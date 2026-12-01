@@ -26,7 +26,7 @@ linters:
     rules:
       - linters:
           - revive
-        path: pkg/
+        path: pkg/version/
         text: "var-naming" # https://github.com/pulumi/ci-mgmt/issues/2100
 formatters:
   enable:
