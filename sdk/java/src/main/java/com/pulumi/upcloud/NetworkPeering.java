@@ -38,8 +38,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.inputs.NetworkPeeringNetworkArgs;
  * import com.pulumi.upcloud.inputs.NetworkPeeringPeerNetworkArgs;
  * import com.pulumi.codegen.internal.KeyedValue;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -59,7 +59,7 @@ import javax.annotation.Nullable;
  *         var example = new Network("example", NetworkArgs.builder()
  *             .name("network-peering-example-net")
  *             .zone("nl-ams1")
- *             .router(exampleUpcloudRouter.id())
+ *             .router(exampleUpcloudRouter.get("id"))
  *             .ipNetwork(NetworkIpNetworkArgs.builder()
  *                 .address("10.0.0.0/24")
  *                 .dhcp(true)

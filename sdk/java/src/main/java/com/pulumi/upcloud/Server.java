@@ -42,8 +42,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.inputs.ServerTemplateArgs;
  * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
  * import com.pulumi.upcloud.inputs.ServerLoginArgs;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -63,7 +63,7 @@ import javax.annotation.Nullable;
  *             .template(ServerTemplateArgs.builder()
  *                 .storage("Ubuntu Server 24.04 LTS (Noble Numbat)")
  *                 .size(25)
- *                 .backupRules(List.of(Map.ofEntries(
+ *                 .backupRules(Arrays.asList(Map.ofEntries(
  *                     Map.entry("interval", "daily"),
  *                     Map.entry("time", "0100"),
  *                     Map.entry("retention", 8)
@@ -344,9 +344,25 @@ public class Server extends com.pulumi.resources.CustomResource {
     public Output<Optional<String>> serverGroup() {
         return Codegen.optional(this.serverGroup);
     }
+    /**
+     * Simple backup schedule configuration
+     * 
+     *     The simple backups provide a simplified way to back up *all* of the storages attached to a given server. This means you cannot have simple backup set for a server, and individual `backupRules` on the storages attached to the server. Such configuration will throw an error during execution. This also applies to `backupRules` defined for server templates.
+     *     
+     *     Also, due to how UpCloud API works with simple backups and how Terraform orders the update operations, it is advised to never switch between `simpleBackup` on the server and individual storages `backupRules` in one apply. If you want to switch from using server simple backup to per-storage defined backup rules,  please first remove `simpleBackup` block from a server, run `terraform apply`, then add `backupRule` to desired storages and run `terraform apply` again.
+     * 
+     */
     @Export(name="simpleBackup", refs={ServerSimpleBackup.class}, tree="[0]")
     private Output</* @Nullable */ ServerSimpleBackup> simpleBackup;
 
+    /**
+     * @return Simple backup schedule configuration
+     * 
+     *     The simple backups provide a simplified way to back up *all* of the storages attached to a given server. This means you cannot have simple backup set for a server, and individual `backupRules` on the storages attached to the server. Such configuration will throw an error during execution. This also applies to `backupRules` defined for server templates.
+     *     
+     *     Also, due to how UpCloud API works with simple backups and how Terraform orders the update operations, it is advised to never switch between `simpleBackup` on the server and individual storages `backupRules` in one apply. If you want to switch from using server simple backup to per-storage defined backup rules,  please first remove `simpleBackup` block from a server, run `terraform apply`, then add `backupRule` to desired storages and run `terraform apply` again.
+     * 
+     */
     public Output<Optional<ServerSimpleBackup>> simpleBackup() {
         return Codegen.optional(this.simpleBackup);
     }

@@ -48,9 +48,25 @@ public final class ServerTemplateArgs extends com.pulumi.resources.ResourceArgs 
         return Optional.ofNullable(this.addressPosition);
     }
 
+    /**
+     * The criteria to backup the storage.
+     * 
+     *     Please keep in mind that it&#39;s not possible to have a storage with `backupRule` attached to a server with `simpleBackup` specified. Such configurations will throw errors during execution.
+     *     
+     *     Also, due to how UpCloud API works with simple backups and how Terraform orders the update operations, it is advised to never switch between `simpleBackup` on the server and individual storages `backupRules` in one apply. If you want to switch from using server simple backup to per-storage defined backup rules,  please first remove `simpleBackup` block from a server, run `terraform apply`, then add `backupRule` to desired storages and run `terraform apply` again.
+     * 
+     */
     @Import(name="backupRule")
     private @Nullable Output<ServerTemplateBackupRuleArgs> backupRule;
 
+    /**
+     * @return The criteria to backup the storage.
+     * 
+     *     Please keep in mind that it&#39;s not possible to have a storage with `backupRule` attached to a server with `simpleBackup` specified. Such configurations will throw errors during execution.
+     *     
+     *     Also, due to how UpCloud API works with simple backups and how Terraform orders the update operations, it is advised to never switch between `simpleBackup` on the server and individual storages `backupRules` in one apply. If you want to switch from using server simple backup to per-storage defined backup rules,  please first remove `simpleBackup` block from a server, run `terraform apply`, then add `backupRule` to desired storages and run `terraform apply` again.
+     * 
+     */
     public Optional<Output<ServerTemplateBackupRuleArgs>> backupRule() {
         return Optional.ofNullable(this.backupRule);
     }
@@ -257,11 +273,31 @@ public final class ServerTemplateArgs extends com.pulumi.resources.ResourceArgs 
             return addressPosition(Output.of(addressPosition));
         }
 
+        /**
+         * @param backupRule The criteria to backup the storage.
+         * 
+         *     Please keep in mind that it&#39;s not possible to have a storage with `backupRule` attached to a server with `simpleBackup` specified. Such configurations will throw errors during execution.
+         *     
+         *     Also, due to how UpCloud API works with simple backups and how Terraform orders the update operations, it is advised to never switch between `simpleBackup` on the server and individual storages `backupRules` in one apply. If you want to switch from using server simple backup to per-storage defined backup rules,  please first remove `simpleBackup` block from a server, run `terraform apply`, then add `backupRule` to desired storages and run `terraform apply` again.
+         * 
+         * @return builder
+         * 
+         */
         public Builder backupRule(@Nullable Output<ServerTemplateBackupRuleArgs> backupRule) {
             $.backupRule = backupRule;
             return this;
         }
 
+        /**
+         * @param backupRule The criteria to backup the storage.
+         * 
+         *     Please keep in mind that it&#39;s not possible to have a storage with `backupRule` attached to a server with `simpleBackup` specified. Such configurations will throw errors during execution.
+         *     
+         *     Also, due to how UpCloud API works with simple backups and how Terraform orders the update operations, it is advised to never switch between `simpleBackup` on the server and individual storages `backupRules` in one apply. If you want to switch from using server simple backup to per-storage defined backup rules,  please first remove `simpleBackup` block from a server, run `terraform apply`, then add `backupRule` to desired storages and run `terraform apply` again.
+         * 
+         * @return builder
+         * 
+         */
         public Builder backupRule(ServerTemplateBackupRuleArgs backupRule) {
             return backupRule(Output.of(backupRule));
         }

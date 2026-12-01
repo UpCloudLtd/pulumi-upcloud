@@ -39,8 +39,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.GatewayArgs;
  * import com.pulumi.upcloud.inputs.GatewayRouterArgs;
  * import com.pulumi.resources.CustomResourceOptions;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -56,7 +56,7 @@ import javax.annotation.Nullable;
  *         var this_ = new Router("this", RouterArgs.builder()
  *             .name("gateway-example-router")
  *             .build(), CustomResourceOptions.builder()
- *                 .ignoreChanges("staticRoutes")
+ *                 .ignoreChanges(staticRoutes)
  *                 .build());
  * 
  *         // Create network for the gateway
@@ -132,9 +132,17 @@ public class Gateway extends com.pulumi.resources.CustomResource {
     public Output<String> configuredStatus() {
         return this.configuredStatus;
     }
+    /**
+     * Names of connections attached to the gateway. Note that this field can have outdated information as connections are created by a separate resource. To make sure that you have the most recent data run &#39;terraform refresh&#39;.
+     * 
+     */
     @Export(name="connections", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> connections;
 
+    /**
+     * @return Names of connections attached to the gateway. Note that this field can have outdated information as connections are created by a separate resource. To make sure that you have the most recent data run &#39;terraform refresh&#39;.
+     * 
+     */
     public Output<List<String>> connections() {
         return this.connections;
     }

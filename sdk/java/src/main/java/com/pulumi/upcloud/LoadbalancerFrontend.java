@@ -41,8 +41,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.inputs.LoadbalancerNetworkArgs;
  * import com.pulumi.upcloud.LoadbalancerBackend;
  * import com.pulumi.upcloud.LoadbalancerBackendArgs;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -67,13 +67,13 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var lbFe1 = new LoadbalancerFrontend("lbFe1", LoadbalancerFrontendArgs.builder()
- *             .loadbalancer(upcloudLoadbalancer.lb().id())
+ *             .loadbalancer(upcloudLoadbalancer.get("lb").get("id"))
  *             .name("lb-fe-1-test")
  *             .mode("http")
  *             .port(8080)
- *             .defaultBackendName(upcloudLoadbalancerBackend.lbBe1().name())
+ *             .defaultBackendName(upcloudLoadbalancerBackend.get("lbBe1").get("name"))
  *             .networks(LoadbalancerFrontendNetworkArgs.builder()
- *                 .name(upcloudLoadbalancer.lb().networks()[1].name())
+ *                 .name(upcloudLoadbalancer.get("lb").get("networks")[1].get("name"))
  *                 .build())
  *             .build());
  * 
@@ -87,7 +87,7 @@ import javax.annotation.Nullable;
  *                     .name("Private-Net")
  *                     .type("private")
  *                     .family("IPv4")
- *                     .network(upcloudNetwork.lbNetwork().id())
+ *                     .network(upcloudNetwork.get("lbNetwork").get("id"))
  *                     .build(),
  *                 LoadbalancerNetworkArgs.builder()
  *                     .name("Public-Net")
@@ -97,7 +97,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var lbBe1 = new LoadbalancerBackend("lbBe1", LoadbalancerBackendArgs.builder()
- *             .loadbalancer(upcloudLoadbalancer.lb().id())
+ *             .loadbalancer(upcloudLoadbalancer.get("lb").get("id"))
  *             .name("lb-be-1-test")
  *             .build());
  * 
@@ -197,9 +197,17 @@ public class LoadbalancerFrontend extends com.pulumi.resources.CustomResource {
     public Output<Integer> port() {
         return this.port;
     }
+    /**
+     * Frontend properties. Properties can be set back to defaults by defining an empty `properties {}` block. For `terraform import`, an empty or non-empty block is also required.
+     * 
+     */
     @Export(name="properties", refs={LoadbalancerFrontendProperties.class}, tree="[0]")
     private Output</* @Nullable */ LoadbalancerFrontendProperties> properties;
 
+    /**
+     * @return Frontend properties. Properties can be set back to defaults by defining an empty `properties {}` block. For `terraform import`, an empty or non-empty block is also required.
+     * 
+     */
     public Output<Optional<LoadbalancerFrontendProperties>> properties() {
         return Codegen.optional(this.properties);
     }

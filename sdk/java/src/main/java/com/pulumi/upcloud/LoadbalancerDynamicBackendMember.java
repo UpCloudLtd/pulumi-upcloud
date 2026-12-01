@@ -38,8 +38,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.LoadbalancerBackendArgs;
  * import com.pulumi.upcloud.LoadbalancerDynamicBackendMember;
  * import com.pulumi.upcloud.LoadbalancerDynamicBackendMemberArgs;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -68,11 +68,11 @@ import javax.annotation.Nullable;
  *             .name("lb-test")
  *             .plan("development")
  *             .zone(lbZone)
- *             .network(upcloudNetwork.lbNetwork().id())
+ *             .network(upcloudNetwork.get("lbNetwork").get("id"))
  *             .build());
  * 
  *         var lbDns1 = new LoadbalancerResolver("lbDns1", LoadbalancerResolverArgs.builder()
- *             .loadbalancer(upcloudLoadbalancer.lb().id())
+ *             .loadbalancer(upcloudLoadbalancer.get("lb").get("id"))
  *             .name("lb-resolver-1-test")
  *             .cacheInvalid(10)
  *             .cacheValid(100)
@@ -85,13 +85,13 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var lbBe1 = new LoadbalancerBackend("lbBe1", LoadbalancerBackendArgs.builder()
- *             .loadbalancer(upcloudLoadbalancer.lb().id())
- *             .resolverName(upcloudLoadbalancerResolver.lbDns1().name())
+ *             .loadbalancer(upcloudLoadbalancer.get("lb").get("id"))
+ *             .resolverName(upcloudLoadbalancerResolver.get("lbDns1").get("name"))
  *             .name("lb-be-1-test")
  *             .build());
  * 
  *         var lbBe1Dm1 = new LoadbalancerDynamicBackendMember("lbBe1Dm1", LoadbalancerDynamicBackendMemberArgs.builder()
- *             .backend(upcloudLoadbalancerBackend.lbBe1().id())
+ *             .backend(upcloudLoadbalancerBackend.get("lbBe1").get("id"))
  *             .name("lb-be-1-dm-1-test")
  *             .weight(10)
  *             .maxSessions(10)

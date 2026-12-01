@@ -40,8 +40,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.inputs.GatewayConnectionLocalRouteArgs;
  * import com.pulumi.upcloud.inputs.GatewayConnectionRemoteRouteArgs;
  * import com.pulumi.resources.CustomResourceOptions;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -56,7 +56,7 @@ import javax.annotation.Nullable;
  *         var this_ = new Router("this", RouterArgs.builder()
  *             .name("gateway-example-router")
  *             .build(), CustomResourceOptions.builder()
- *                 .ignoreChanges("staticRoutes")
+ *                 .ignoreChanges(staticRoutes)
  *                 .build());
  * 
  *         var thisNetwork = new Network("thisNetwork", NetworkArgs.builder()

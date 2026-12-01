@@ -32,8 +32,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.inputs.ServerLoginArgs;
  * import com.pulumi.upcloud.inputs.ServerTemplateArgs;
  * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -68,7 +68,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var myNewFloatingAddress = new FloatingIpAddress("myNewFloatingAddress", FloatingIpAddressArgs.builder()
- *             .macAddress(example.networkInterfaces().applyValue(_networkInterfaces -> _networkInterfaces[0].macAddress()))
+ *             .macAddress(example.networkInterfaces().applyValue(_networkInterfaces -> _networkInterfaces.get(0).macAddress()))
  *             .build());
  * 
  *     }

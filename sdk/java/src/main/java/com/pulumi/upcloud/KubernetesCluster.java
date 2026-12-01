@@ -41,8 +41,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.GatewayArgs;
  * import com.pulumi.upcloud.inputs.GatewayRouterArgs;
  * import com.pulumi.resources.CustomResourceOptions;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -132,9 +132,17 @@ public class KubernetesCluster extends com.pulumi.resources.CustomResource {
     public Output<List<String>> controlPlaneIpFilters() {
         return this.controlPlaneIpFilters;
     }
+    /**
+     * Fetch the cluster kubeconfig and connection details into the `kubeconfig` attribute. Note that this stores the cluster credentials in the Terraform state. Consider using the `upcloud.KubernetesCluster` ephemeral resource instead to keep the credentials out of the state. Defaults to `false`.
+     * 
+     */
     @Export(name="fetchKubeconfig", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> fetchKubeconfig;
 
+    /**
+     * @return Fetch the cluster kubeconfig and connection details into the `kubeconfig` attribute. Note that this stores the cluster credentials in the Terraform state. Consider using the `upcloud.KubernetesCluster` ephemeral resource instead to keep the credentials out of the state. Defaults to `false`.
+     * 
+     */
     public Output<Boolean> fetchKubeconfig() {
         return this.fetchKubeconfig;
     }

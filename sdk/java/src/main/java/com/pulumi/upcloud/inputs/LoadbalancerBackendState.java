@@ -62,9 +62,17 @@ public final class LoadbalancerBackendState extends com.pulumi.resources.Resourc
         return Optional.ofNullable(this.name);
     }
 
+    /**
+     * Backend properties. Properties can be set back to defaults by defining an empty `properties {}` block. For `terraform import`, an empty or non-empty block is also required.
+     * 
+     */
     @Import(name="properties")
     private @Nullable Output<LoadbalancerBackendPropertiesArgs> properties;
 
+    /**
+     * @return Backend properties. Properties can be set back to defaults by defining an empty `properties {}` block. For `terraform import`, an empty or non-empty block is also required.
+     * 
+     */
     public Optional<Output<LoadbalancerBackendPropertiesArgs>> properties() {
         return Optional.ofNullable(this.properties);
     }
@@ -201,11 +209,23 @@ public final class LoadbalancerBackendState extends com.pulumi.resources.Resourc
             return name(Output.of(name));
         }
 
+        /**
+         * @param properties Backend properties. Properties can be set back to defaults by defining an empty `properties {}` block. For `terraform import`, an empty or non-empty block is also required.
+         * 
+         * @return builder
+         * 
+         */
         public Builder properties(@Nullable Output<LoadbalancerBackendPropertiesArgs> properties) {
             $.properties = properties;
             return this;
         }
 
+        /**
+         * @param properties Backend properties. Properties can be set back to defaults by defining an empty `properties {}` block. For `terraform import`, an empty or non-empty block is also required.
+         * 
+         * @return builder
+         * 
+         */
         public Builder properties(LoadbalancerBackendPropertiesArgs properties) {
             return properties(Output.of(properties));
         }

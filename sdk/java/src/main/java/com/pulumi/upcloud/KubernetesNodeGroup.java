@@ -46,8 +46,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.inputs.KubernetesNodeGroupGpuPlanArgs;
  * import com.pulumi.upcloud.inputs.KubernetesNodeGroupCloudNativePlanArgs;
  * import com.pulumi.resources.CustomResourceOptions;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -82,7 +82,7 @@ import javax.annotation.Nullable;
  * 
  *         // Create a Kubernetes cluster node group
  *         var group = new KubernetesNodeGroup("group", KubernetesNodeGroupArgs.builder()
- *             .cluster(upcloudKubernetesCluster.example().id())
+ *             .cluster(upcloudKubernetesCluster.get("example").get("id"))
  *             .nodeCount(2)
  *             .name("medium")
  *             .plan("2xCPU-4GB")
@@ -96,7 +96,7 @@ import javax.annotation.Nullable;
  * 
  *         // Create a Kubernetes cluster node group with a GPU plan, with a custom storage size
  *         var groupGpu = new KubernetesNodeGroup("groupGpu", KubernetesNodeGroupArgs.builder()
- *             .cluster(upcloudKubernetesCluster.example().id())
+ *             .cluster(upcloudKubernetesCluster.get("example").get("id"))
  *             .nodeCount(2)
  *             .name("gpu-workers")
  *             .plan("GPU-8xCPU-64GB-1xL40S")
@@ -108,7 +108,7 @@ import javax.annotation.Nullable;
  * 
  *         // Create a Kubernetes cluster node group with a Cloud Native plan, with a custom storage size and tier
  *         var groupCloudNative = new KubernetesNodeGroup("groupCloudNative", KubernetesNodeGroupArgs.builder()
- *             .cluster(upcloudKubernetesCluster.example().id())
+ *             .cluster(upcloudKubernetesCluster.get("example").get("id"))
  *             .nodeCount(4)
  *             .name("cloud-native-workers")
  *             .plan("CLOUDNATIVE-4xCPU-8GB")

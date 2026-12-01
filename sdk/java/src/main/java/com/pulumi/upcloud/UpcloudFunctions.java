@@ -75,8 +75,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetHostsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -116,8 +116,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetHostsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -157,8 +157,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetHostsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -198,8 +198,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetHostsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -239,8 +239,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetHostsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -280,8 +280,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetHostsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -321,8 +321,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetHostsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -360,8 +360,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetIpAddressesArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -399,8 +399,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetIpAddressesArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -438,8 +438,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetIpAddressesArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -477,8 +477,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetIpAddressesArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -516,8 +516,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetIpAddressesArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -555,8 +555,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetIpAddressesArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -594,8 +594,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetIpAddressesArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -620,6 +620,8 @@ public final class UpcloudFunctions {
         return Deployment.getInstance().invokeAsync("upcloud:index/getIpAddresses:getIpAddresses", TypeShape.of(GetIpAddressesResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Managed Kubernetes cluster details. Please refer to Terraform documentation on sensitive data to keep the credential data as safe as possible.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -640,8 +642,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.kubernetes.NamespaceArgs;
      * import com.pulumi.local.File;
      * import com.pulumi.local.FileArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -679,7 +681,7 @@ public final class UpcloudFunctions {
      * 
      *         // Use the Kubernetes provider resources to interact with the cluster
      *         var exampleNamespace = new Namespace("exampleNamespace", NamespaceArgs.builder()
-     *             .metadata(List.of(Map.of("name", "example-namespace")))
+     *             .metadata(Arrays.asList(Map.of("name", "example-namespace")))
      *             .build());
      * 
      *         // In addition, write the kubeconfig to a file to interact with the cluster with `kubectl` or other clients
@@ -698,6 +700,8 @@ public final class UpcloudFunctions {
         return getKubernetesCluster(args, InvokeOptions.Empty);
     }
     /**
+     * Managed Kubernetes cluster details. Please refer to Terraform documentation on sensitive data to keep the credential data as safe as possible.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -718,8 +722,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.kubernetes.NamespaceArgs;
      * import com.pulumi.local.File;
      * import com.pulumi.local.FileArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -757,7 +761,7 @@ public final class UpcloudFunctions {
      * 
      *         // Use the Kubernetes provider resources to interact with the cluster
      *         var exampleNamespace = new Namespace("exampleNamespace", NamespaceArgs.builder()
-     *             .metadata(List.of(Map.of("name", "example-namespace")))
+     *             .metadata(Arrays.asList(Map.of("name", "example-namespace")))
      *             .build());
      * 
      *         // In addition, write the kubeconfig to a file to interact with the cluster with `kubectl` or other clients
@@ -776,6 +780,8 @@ public final class UpcloudFunctions {
         return getKubernetesClusterPlain(args, InvokeOptions.Empty);
     }
     /**
+     * Managed Kubernetes cluster details. Please refer to Terraform documentation on sensitive data to keep the credential data as safe as possible.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -796,8 +802,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.kubernetes.NamespaceArgs;
      * import com.pulumi.local.File;
      * import com.pulumi.local.FileArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -835,7 +841,7 @@ public final class UpcloudFunctions {
      * 
      *         // Use the Kubernetes provider resources to interact with the cluster
      *         var exampleNamespace = new Namespace("exampleNamespace", NamespaceArgs.builder()
-     *             .metadata(List.of(Map.of("name", "example-namespace")))
+     *             .metadata(Arrays.asList(Map.of("name", "example-namespace")))
      *             .build());
      * 
      *         // In addition, write the kubeconfig to a file to interact with the cluster with `kubectl` or other clients
@@ -854,6 +860,8 @@ public final class UpcloudFunctions {
         return Deployment.getInstance().invoke("upcloud:index/getKubernetesCluster:getKubernetesCluster", TypeShape.of(GetKubernetesClusterResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Managed Kubernetes cluster details. Please refer to Terraform documentation on sensitive data to keep the credential data as safe as possible.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -874,8 +882,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.kubernetes.NamespaceArgs;
      * import com.pulumi.local.File;
      * import com.pulumi.local.FileArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -913,7 +921,7 @@ public final class UpcloudFunctions {
      * 
      *         // Use the Kubernetes provider resources to interact with the cluster
      *         var exampleNamespace = new Namespace("exampleNamespace", NamespaceArgs.builder()
-     *             .metadata(List.of(Map.of("name", "example-namespace")))
+     *             .metadata(Arrays.asList(Map.of("name", "example-namespace")))
      *             .build());
      * 
      *         // In addition, write the kubeconfig to a file to interact with the cluster with `kubectl` or other clients
@@ -932,6 +940,8 @@ public final class UpcloudFunctions {
         return Deployment.getInstance().invoke("upcloud:index/getKubernetesCluster:getKubernetesCluster", TypeShape.of(GetKubernetesClusterResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Managed Kubernetes cluster details. Please refer to Terraform documentation on sensitive data to keep the credential data as safe as possible.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -952,8 +962,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.kubernetes.NamespaceArgs;
      * import com.pulumi.local.File;
      * import com.pulumi.local.FileArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -991,7 +1001,7 @@ public final class UpcloudFunctions {
      * 
      *         // Use the Kubernetes provider resources to interact with the cluster
      *         var exampleNamespace = new Namespace("exampleNamespace", NamespaceArgs.builder()
-     *             .metadata(List.of(Map.of("name", "example-namespace")))
+     *             .metadata(Arrays.asList(Map.of("name", "example-namespace")))
      *             .build());
      * 
      *         // In addition, write the kubeconfig to a file to interact with the cluster with `kubectl` or other clients
@@ -1022,8 +1032,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1059,8 +1069,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1096,8 +1106,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1133,8 +1143,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1170,8 +1180,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1207,8 +1217,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1244,8 +1254,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1284,8 +1294,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.ManagedDatabaseMysqlArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedDatabaseMysqlSessionsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1297,7 +1307,7 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Use data source to gather a list of the active sessions for a Managed MySQL Database
+     *         // Use function to gather a list of the active sessions for a Managed MySQL Database
      *         // Create a Managed MySQL resource
      *         var exampleManagedDatabaseMysql = new ManagedDatabaseMysql("exampleManagedDatabaseMysql", ManagedDatabaseMysqlArgs.builder()
      *             .name("mysql-example1")
@@ -1336,8 +1346,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.ManagedDatabaseMysqlArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedDatabaseMysqlSessionsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1349,7 +1359,7 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Use data source to gather a list of the active sessions for a Managed MySQL Database
+     *         // Use function to gather a list of the active sessions for a Managed MySQL Database
      *         // Create a Managed MySQL resource
      *         var exampleManagedDatabaseMysql = new ManagedDatabaseMysql("exampleManagedDatabaseMysql", ManagedDatabaseMysqlArgs.builder()
      *             .name("mysql-example1")
@@ -1388,8 +1398,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.ManagedDatabaseMysqlArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedDatabaseMysqlSessionsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1401,7 +1411,7 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Use data source to gather a list of the active sessions for a Managed MySQL Database
+     *         // Use function to gather a list of the active sessions for a Managed MySQL Database
      *         // Create a Managed MySQL resource
      *         var exampleManagedDatabaseMysql = new ManagedDatabaseMysql("exampleManagedDatabaseMysql", ManagedDatabaseMysqlArgs.builder()
      *             .name("mysql-example1")
@@ -1440,8 +1450,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.ManagedDatabaseMysqlArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedDatabaseMysqlSessionsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1453,7 +1463,7 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Use data source to gather a list of the active sessions for a Managed MySQL Database
+     *         // Use function to gather a list of the active sessions for a Managed MySQL Database
      *         // Create a Managed MySQL resource
      *         var exampleManagedDatabaseMysql = new ManagedDatabaseMysql("exampleManagedDatabaseMysql", ManagedDatabaseMysqlArgs.builder()
      *             .name("mysql-example1")
@@ -1492,8 +1502,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.ManagedDatabaseMysqlArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedDatabaseMysqlSessionsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1505,7 +1515,7 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Use data source to gather a list of the active sessions for a Managed MySQL Database
+     *         // Use function to gather a list of the active sessions for a Managed MySQL Database
      *         // Create a Managed MySQL resource
      *         var exampleManagedDatabaseMysql = new ManagedDatabaseMysql("exampleManagedDatabaseMysql", ManagedDatabaseMysqlArgs.builder()
      *             .name("mysql-example1")
@@ -1545,8 +1555,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.inputs.ManagedDatabaseOpensearchPropertiesArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedDatabaseOpensearchIndicesArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1558,7 +1568,7 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Use data source to gather a list of the indices for a Managed OpenSearch Database
+     *         // Use function to gather a list of the indices for a Managed OpenSearch Database
      *         // Create a Managed OpenSearch resource
      *         var exampleManagedDatabaseOpensearch = new ManagedDatabaseOpensearch("exampleManagedDatabaseOpensearch", ManagedDatabaseOpensearchArgs.builder()
      *             .name("opensearch-example")
@@ -1602,8 +1612,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.inputs.ManagedDatabaseOpensearchPropertiesArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedDatabaseOpensearchIndicesArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1615,7 +1625,7 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Use data source to gather a list of the indices for a Managed OpenSearch Database
+     *         // Use function to gather a list of the indices for a Managed OpenSearch Database
      *         // Create a Managed OpenSearch resource
      *         var exampleManagedDatabaseOpensearch = new ManagedDatabaseOpensearch("exampleManagedDatabaseOpensearch", ManagedDatabaseOpensearchArgs.builder()
      *             .name("opensearch-example")
@@ -1659,8 +1669,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.inputs.ManagedDatabaseOpensearchPropertiesArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedDatabaseOpensearchIndicesArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1672,7 +1682,7 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Use data source to gather a list of the indices for a Managed OpenSearch Database
+     *         // Use function to gather a list of the indices for a Managed OpenSearch Database
      *         // Create a Managed OpenSearch resource
      *         var exampleManagedDatabaseOpensearch = new ManagedDatabaseOpensearch("exampleManagedDatabaseOpensearch", ManagedDatabaseOpensearchArgs.builder()
      *             .name("opensearch-example")
@@ -1716,8 +1726,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.inputs.ManagedDatabaseOpensearchPropertiesArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedDatabaseOpensearchIndicesArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1729,7 +1739,7 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Use data source to gather a list of the indices for a Managed OpenSearch Database
+     *         // Use function to gather a list of the indices for a Managed OpenSearch Database
      *         // Create a Managed OpenSearch resource
      *         var exampleManagedDatabaseOpensearch = new ManagedDatabaseOpensearch("exampleManagedDatabaseOpensearch", ManagedDatabaseOpensearchArgs.builder()
      *             .name("opensearch-example")
@@ -1773,8 +1783,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.inputs.ManagedDatabaseOpensearchPropertiesArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedDatabaseOpensearchIndicesArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1786,7 +1796,7 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Use data source to gather a list of the indices for a Managed OpenSearch Database
+     *         // Use function to gather a list of the indices for a Managed OpenSearch Database
      *         // Create a Managed OpenSearch resource
      *         var exampleManagedDatabaseOpensearch = new ManagedDatabaseOpensearch("exampleManagedDatabaseOpensearch", ManagedDatabaseOpensearchArgs.builder()
      *             .name("opensearch-example")
@@ -1829,8 +1839,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.ManagedDatabasePostgresqlArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedDatabasePostgresqlSessionsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1842,7 +1852,7 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Use data source to gather a list of the active sessions for a Managed PostgreSQL Database
+     *         // Use function to gather a list of the active sessions for a Managed PostgreSQL Database
      *         // Create a Managed PostgreSQL resource
      *         var exampleManagedDatabasePostgresql = new ManagedDatabasePostgresql("exampleManagedDatabasePostgresql", ManagedDatabasePostgresqlArgs.builder()
      *             .name("mysql-example1")
@@ -1881,8 +1891,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.ManagedDatabasePostgresqlArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedDatabasePostgresqlSessionsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1894,7 +1904,7 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Use data source to gather a list of the active sessions for a Managed PostgreSQL Database
+     *         // Use function to gather a list of the active sessions for a Managed PostgreSQL Database
      *         // Create a Managed PostgreSQL resource
      *         var exampleManagedDatabasePostgresql = new ManagedDatabasePostgresql("exampleManagedDatabasePostgresql", ManagedDatabasePostgresqlArgs.builder()
      *             .name("mysql-example1")
@@ -1933,8 +1943,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.ManagedDatabasePostgresqlArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedDatabasePostgresqlSessionsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1946,7 +1956,7 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Use data source to gather a list of the active sessions for a Managed PostgreSQL Database
+     *         // Use function to gather a list of the active sessions for a Managed PostgreSQL Database
      *         // Create a Managed PostgreSQL resource
      *         var exampleManagedDatabasePostgresql = new ManagedDatabasePostgresql("exampleManagedDatabasePostgresql", ManagedDatabasePostgresqlArgs.builder()
      *             .name("mysql-example1")
@@ -1985,8 +1995,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.ManagedDatabasePostgresqlArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedDatabasePostgresqlSessionsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1998,7 +2008,7 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Use data source to gather a list of the active sessions for a Managed PostgreSQL Database
+     *         // Use function to gather a list of the active sessions for a Managed PostgreSQL Database
      *         // Create a Managed PostgreSQL resource
      *         var exampleManagedDatabasePostgresql = new ManagedDatabasePostgresql("exampleManagedDatabasePostgresql", ManagedDatabasePostgresqlArgs.builder()
      *             .name("mysql-example1")
@@ -2037,8 +2047,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.ManagedDatabasePostgresqlArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedDatabasePostgresqlSessionsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -2050,7 +2060,7 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Use data source to gather a list of the active sessions for a Managed PostgreSQL Database
+     *         // Use function to gather a list of the active sessions for a Managed PostgreSQL Database
      *         // Create a Managed PostgreSQL resource
      *         var exampleManagedDatabasePostgresql = new ManagedDatabasePostgresql("exampleManagedDatabasePostgresql", ManagedDatabasePostgresqlArgs.builder()
      *             .name("mysql-example1")
@@ -2089,8 +2099,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.ManagedDatabaseValkeyArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedDatabaseValkeySessionsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -2102,7 +2112,7 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Use data source to gather a list of the active sessions for a Managed Valkey Database
+     *         // Use function to gather a list of the active sessions for a Managed Valkey Database
      *         // Create a Managed Valkey resource
      *         var exampleManagedDatabaseValkey = new ManagedDatabaseValkey("exampleManagedDatabaseValkey", ManagedDatabaseValkeyArgs.builder()
      *             .name("example")
@@ -2141,8 +2151,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.ManagedDatabaseValkeyArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedDatabaseValkeySessionsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -2154,7 +2164,7 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Use data source to gather a list of the active sessions for a Managed Valkey Database
+     *         // Use function to gather a list of the active sessions for a Managed Valkey Database
      *         // Create a Managed Valkey resource
      *         var exampleManagedDatabaseValkey = new ManagedDatabaseValkey("exampleManagedDatabaseValkey", ManagedDatabaseValkeyArgs.builder()
      *             .name("example")
@@ -2193,8 +2203,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.ManagedDatabaseValkeyArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedDatabaseValkeySessionsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -2206,7 +2216,7 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Use data source to gather a list of the active sessions for a Managed Valkey Database
+     *         // Use function to gather a list of the active sessions for a Managed Valkey Database
      *         // Create a Managed Valkey resource
      *         var exampleManagedDatabaseValkey = new ManagedDatabaseValkey("exampleManagedDatabaseValkey", ManagedDatabaseValkeyArgs.builder()
      *             .name("example")
@@ -2245,8 +2255,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.ManagedDatabaseValkeyArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedDatabaseValkeySessionsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -2258,7 +2268,7 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Use data source to gather a list of the active sessions for a Managed Valkey Database
+     *         // Use function to gather a list of the active sessions for a Managed Valkey Database
      *         // Create a Managed Valkey resource
      *         var exampleManagedDatabaseValkey = new ManagedDatabaseValkey("exampleManagedDatabaseValkey", ManagedDatabaseValkeyArgs.builder()
      *             .name("example")
@@ -2297,8 +2307,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.ManagedDatabaseValkeyArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedDatabaseValkeySessionsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -2310,7 +2320,7 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Use data source to gather a list of the active sessions for a Managed Valkey Database
+     *         // Use function to gather a list of the active sessions for a Managed Valkey Database
      *         // Create a Managed Valkey resource
      *         var exampleManagedDatabaseValkey = new ManagedDatabaseValkey("exampleManagedDatabaseValkey", ManagedDatabaseValkeyArgs.builder()
      *             .name("example")
@@ -2382,8 +2392,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedObjectStorageRegionsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -2421,8 +2431,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedObjectStorageRegionsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -2460,8 +2470,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedObjectStorageRegionsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -2499,8 +2509,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedObjectStorageRegionsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -2538,8 +2548,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedObjectStorageRegionsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -2577,8 +2587,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedObjectStorageRegionsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -2616,8 +2626,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetManagedObjectStorageRegionsArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -2704,8 +2714,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetServerArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -2744,8 +2754,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetServerArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -2784,8 +2794,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetServerArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -2824,8 +2834,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetServerArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -2864,8 +2874,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetServerArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -2911,8 +2921,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
      * import com.pulumi.upcloud.inputs.ServerTemplateArgs;
      * import com.pulumi.resources.CustomResourceOptions;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -2959,7 +2969,7 @@ public final class UpcloudFunctions {
      *                 .storage(appImage.id())
      *                 .build())
      *             .build(), CustomResourceOptions.builder()
-     *                 .ignoreChanges("template.storage()")
+     *                 .ignoreChanges("template.storage")
      *                 .build());
      * 
      *     }
@@ -2992,8 +3002,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
      * import com.pulumi.upcloud.inputs.ServerTemplateArgs;
      * import com.pulumi.resources.CustomResourceOptions;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -3040,7 +3050,7 @@ public final class UpcloudFunctions {
      *                 .storage(appImage.id())
      *                 .build())
      *             .build(), CustomResourceOptions.builder()
-     *                 .ignoreChanges("template.storage()")
+     *                 .ignoreChanges("template.storage")
      *                 .build());
      * 
      *     }
@@ -3073,8 +3083,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
      * import com.pulumi.upcloud.inputs.ServerTemplateArgs;
      * import com.pulumi.resources.CustomResourceOptions;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -3121,7 +3131,7 @@ public final class UpcloudFunctions {
      *                 .storage(appImage.id())
      *                 .build())
      *             .build(), CustomResourceOptions.builder()
-     *                 .ignoreChanges("template.storage()")
+     *                 .ignoreChanges("template.storage")
      *                 .build());
      * 
      *     }
@@ -3154,8 +3164,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
      * import com.pulumi.upcloud.inputs.ServerTemplateArgs;
      * import com.pulumi.resources.CustomResourceOptions;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -3202,7 +3212,7 @@ public final class UpcloudFunctions {
      *                 .storage(appImage.id())
      *                 .build())
      *             .build(), CustomResourceOptions.builder()
-     *                 .ignoreChanges("template.storage()")
+     *                 .ignoreChanges("template.storage")
      *                 .build());
      * 
      *     }
@@ -3235,8 +3245,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
      * import com.pulumi.upcloud.inputs.ServerTemplateArgs;
      * import com.pulumi.resources.CustomResourceOptions;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -3283,7 +3293,7 @@ public final class UpcloudFunctions {
      *                 .storage(appImage.id())
      *                 .build())
      *             .build(), CustomResourceOptions.builder()
-     *                 .ignoreChanges("template.storage()")
+     *                 .ignoreChanges("template.storage")
      *                 .build());
      * 
      *     }
@@ -3316,8 +3326,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
      * import com.pulumi.upcloud.inputs.ServerTemplateArgs;
      * import com.pulumi.resources.CustomResourceOptions;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -3364,7 +3374,7 @@ public final class UpcloudFunctions {
      *                 .storage(appImage.id())
      *                 .build())
      *             .build(), CustomResourceOptions.builder()
-     *                 .ignoreChanges("template.storage()")
+     *                 .ignoreChanges("template.storage")
      *                 .build());
      * 
      *     }
@@ -3397,8 +3407,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
      * import com.pulumi.upcloud.inputs.ServerTemplateArgs;
      * import com.pulumi.resources.CustomResourceOptions;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -3445,7 +3455,7 @@ public final class UpcloudFunctions {
      *                 .storage(appImage.id())
      *                 .build())
      *             .build(), CustomResourceOptions.builder()
-     *                 .ignoreChanges("template.storage()")
+     *                 .ignoreChanges("template.storage")
      *                 .build());
      * 
      *     }

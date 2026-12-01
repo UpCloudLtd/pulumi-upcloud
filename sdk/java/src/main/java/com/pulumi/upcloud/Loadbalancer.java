@@ -37,8 +37,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.Loadbalancer;
  * import com.pulumi.upcloud.LoadbalancerArgs;
  * import com.pulumi.upcloud.inputs.LoadbalancerNetworkArgs;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -72,7 +72,7 @@ import javax.annotation.Nullable;
  *                     .name("Private-Net")
  *                     .type("private")
  *                     .family("IPv4")
- *                     .network(upcloudNetwork.lbNetwork().id())
+ *                     .network(upcloudNetwork.get("lbNetwork").get("id"))
  *                     .build(),
  *                 LoadbalancerNetworkArgs.builder()
  *                     .name("Public-Net")

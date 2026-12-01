@@ -35,8 +35,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.LoadbalancerArgs;
  * import com.pulumi.upcloud.LoadbalancerBackend;
  * import com.pulumi.upcloud.LoadbalancerBackendArgs;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -65,11 +65,11 @@ import javax.annotation.Nullable;
  *             .name("lb-test")
  *             .plan("development")
  *             .zone(lbZone)
- *             .network(upcloudNetwork.lbNetwork().id())
+ *             .network(upcloudNetwork.get("lbNetwork").get("id"))
  *             .build());
  * 
  *         var lbBe1 = new LoadbalancerBackend("lbBe1", LoadbalancerBackendArgs.builder()
- *             .loadbalancer(upcloudLoadbalancer.lb().id())
+ *             .loadbalancer(upcloudLoadbalancer.get("lb").get("id"))
  *             .name("lb-be-1-test")
  *             .build());
  * 
@@ -123,9 +123,17 @@ public class LoadbalancerBackend extends com.pulumi.resources.CustomResource {
     public Output<String> name() {
         return this.name;
     }
+    /**
+     * Backend properties. Properties can be set back to defaults by defining an empty `properties {}` block. For `terraform import`, an empty or non-empty block is also required.
+     * 
+     */
     @Export(name="properties", refs={LoadbalancerBackendProperties.class}, tree="[0]")
     private Output</* @Nullable */ LoadbalancerBackendProperties> properties;
 
+    /**
+     * @return Backend properties. Properties can be set back to defaults by defining an empty `properties {}` block. For `terraform import`, an empty or non-empty block is also required.
+     * 
+     */
     public Output<Optional<LoadbalancerBackendProperties>> properties() {
         return Codegen.optional(this.properties);
     }
