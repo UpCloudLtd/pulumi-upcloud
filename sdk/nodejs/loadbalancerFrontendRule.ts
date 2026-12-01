@@ -18,18 +18,15 @@ import * as utilities from "./utilities";
  * const config = new pulumi.Config();
  * const lbZone = config.get("lbZone") || "fi-hel2";
  * const lbNetwork = new upcloud.Network("lb_network", {
- *     name: "lb-test-net",
- *     zone: lbZone,
  *     ipNetwork: {
  *         address: "10.0.0.0/24",
  *         dhcp: true,
  *         family: "IPv4",
  *     },
+ *     name: "lb-test-net",
+ *     zone: lbZone,
  * });
  * const lbFe1R1 = new upcloud.LoadbalancerFrontendRule("lb_fe_1_r1", {
- *     frontend: upcloudLoadbalancerFrontend.lbFe1.id,
- *     name: "lb-fe-1-r1-test",
- *     priority: 10,
  *     matchers: {
  *         srcIps: [{
  *             value: "192.168.0.0/24",
@@ -44,6 +41,9 @@ import * as utilities from "./utilities";
  *             backendName: upcloudLoadbalancerBackend.lbBe1.name,
  *         }],
  *     },
+ *     frontend: upcloudLoadbalancerFrontend.lbFe1.id,
+ *     name: "lb-fe-1-r1-test",
+ *     priority: 10,
  * });
  * const lbFe1 = new upcloud.LoadbalancerFrontend("lb_fe_1", {
  *     loadbalancer: upcloudLoadbalancer.lb.id,
@@ -53,10 +53,6 @@ import * as utilities from "./utilities";
  *     defaultBackendName: upcloudLoadbalancerBackend.lbBe1.name,
  * });
  * const lb = new upcloud.Loadbalancer("lb", {
- *     configuredStatus: "started",
- *     name: "lb-test",
- *     plan: "development",
- *     zone: lbZone,
  *     networks: [
  *         {
  *             type: "public",
@@ -70,6 +66,10 @@ import * as utilities from "./utilities";
  *             network: upcloudNetwork.lbNetwork.id,
  *         },
  *     ],
+ *     configuredStatus: "started",
+ *     name: "lb-test",
+ *     plan: "development",
+ *     zone: lbZone,
  * });
  * const lbBe1 = new upcloud.LoadbalancerBackend("lb_be_1", {
  *     loadbalancer: upcloudLoadbalancer.lb.id,
@@ -89,6 +89,17 @@ export class LoadbalancerFrontendRule extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: LoadbalancerFrontendRuleState, opts?: pulumi.CustomResourceOptions): LoadbalancerFrontendRule {
         return new LoadbalancerFrontendRule(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing LoadbalancerFrontendRule resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: LoadbalancerFrontendRuleState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("upcloud:index/loadbalancerFrontendRule:LoadbalancerFrontendRule", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -176,27 +187,27 @@ export interface LoadbalancerFrontendRuleState {
     /**
      * Rule actions.
      */
-    actions?: pulumi.Input<inputs.LoadbalancerFrontendRuleActions>;
+    actions?: pulumi.Input<inputs.LoadbalancerFrontendRuleActions | undefined>;
     /**
      * ID of the load balancer frontend to which the frontend rule is connected.
      */
-    frontend?: pulumi.Input<string>;
+    frontend?: pulumi.Input<string | undefined>;
     /**
      * Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests.
      */
-    matchers?: pulumi.Input<inputs.LoadbalancerFrontendRuleMatchers>;
+    matchers?: pulumi.Input<inputs.LoadbalancerFrontendRuleMatchers | undefined>;
     /**
      * Defines boolean operator used to combine multiple matchers. Defaults to `and`.
      */
-    matchingCondition?: pulumi.Input<string>;
+    matchingCondition?: pulumi.Input<string | undefined>;
     /**
      * The name of the frontend rule. Must be unique within the frontend.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Rule with the higher priority goes first. Rules with the same priority processed in alphabetical order.
      */
-    priority?: pulumi.Input<number>;
+    priority?: pulumi.Input<number | undefined>;
 }
 
 /**
@@ -206,7 +217,7 @@ export interface LoadbalancerFrontendRuleArgs {
     /**
      * Rule actions.
      */
-    actions?: pulumi.Input<inputs.LoadbalancerFrontendRuleActions>;
+    actions?: pulumi.Input<inputs.LoadbalancerFrontendRuleActions | undefined>;
     /**
      * ID of the load balancer frontend to which the frontend rule is connected.
      */
@@ -214,15 +225,15 @@ export interface LoadbalancerFrontendRuleArgs {
     /**
      * Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests.
      */
-    matchers?: pulumi.Input<inputs.LoadbalancerFrontendRuleMatchers>;
+    matchers?: pulumi.Input<inputs.LoadbalancerFrontendRuleMatchers | undefined>;
     /**
      * Defines boolean operator used to combine multiple matchers. Defaults to `and`.
      */
-    matchingCondition?: pulumi.Input<string>;
+    matchingCondition?: pulumi.Input<string | undefined>;
     /**
      * The name of the frontend rule. Must be unique within the frontend.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Rule with the higher priority goes first. Rules with the same priority processed in alphabetical order.
      */

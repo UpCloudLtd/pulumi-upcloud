@@ -38,6 +38,12 @@ namespace UpCloud.Pulumi.UpCloud
     ///     // Service with custom properties
     ///     var example2 = new UpCloud.ManagedDatabasePostgresql("example_2", new()
     ///     {
+    ///         Properties = new UpCloud.Inputs.ManagedDatabasePostgresqlPropertiesArgs
+    ///         {
+    ///             Timezone = "Europe/Helsinki",
+    ///             AdminUsername = "admin",
+    ///             AdminPassword = "&lt;ADMIN_PASSWORD&gt;",
+    ///         },
     ///         Name = "postgres-2",
     ///         PlanCompute = "rdb.standard.2CPU-8GB",
     ///         PlanNodeCount = 2,
@@ -45,12 +51,6 @@ namespace UpCloud.Pulumi.UpCloud
     ///         PlanBackups = "regular",
     ///         Title = "postgres",
     ///         Zone = "fi-hel1",
-    ///         Properties = new UpCloud.Inputs.ManagedDatabasePostgresqlPropertiesArgs
-    ///         {
-    ///             Timezone = "Europe/Helsinki",
-    ///             AdminUsername = "admin",
-    ///             AdminPassword = "&lt;ADMIN_PASSWORD&gt;",
-    ///         },
     ///     });
     /// 
     /// });

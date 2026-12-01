@@ -37,8 +37,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.ManagedDatabaseOpensearch;
  * import com.pulumi.upcloud.ManagedDatabaseOpensearchArgs;
  * import com.pulumi.upcloud.inputs.ManagedDatabaseOpensearchPropertiesArgs;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -60,15 +60,15 @@ import javax.annotation.Nullable;
  * 
  *         // Service with custom properties and access control
  *         var example2 = new ManagedDatabaseOpensearch("example2", ManagedDatabaseOpensearchArgs.builder()
+ *             .properties(ManagedDatabaseOpensearchPropertiesArgs.builder()
+ *                 .publicAccess(false)
+ *                 .build())
  *             .name("opensearch-2")
  *             .title("opensearch-2-example-2")
  *             .plan("1x2xCPU-4GB-80GB-1D")
  *             .zone("fi-hel1")
  *             .accessControl(true)
  *             .extendedAccessControl(true)
- *             .properties(ManagedDatabaseOpensearchPropertiesArgs.builder()
- *                 .publicAccess(false)
- *                 .build())
  *             .build());
  * 
  *     }

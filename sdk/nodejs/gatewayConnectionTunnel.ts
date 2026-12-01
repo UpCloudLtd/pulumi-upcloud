@@ -17,28 +17,25 @@ import * as utilities from "./utilities";
  *     ignoreChanges: [staticRoutes],
  * });
  * const thisNetwork = new upcloud.Network("this", {
- *     name: "gateway-example-net",
- *     zone: "pl-waw1",
  *     ipNetwork: {
  *         address: "172.16.2.0/24",
  *         dhcp: true,
  *         family: "IPv4",
  *     },
+ *     name: "gateway-example-net",
+ *     zone: "pl-waw1",
  *     router: _this.id,
  * });
  * const thisGateway = new upcloud.Gateway("this", {
+ *     router: {
+ *         id: _this.id,
+ *     },
  *     name: "gateway-example-gw",
  *     zone: "pl-waw1",
  *     features: ["vpn"],
  *     plan: "advanced",
- *     router: {
- *         id: _this.id,
- *     },
  * });
  * const thisGatewayConnection = new upcloud.GatewayConnection("this", {
- *     gateway: thisGateway.id,
- *     name: "test-connection",
- *     type: "ipsec",
  *     localRoutes: [{
  *         name: "local-route",
  *         type: "static",
@@ -49,15 +46,18 @@ import * as utilities from "./utilities";
  *         type: "static",
  *         staticNetwork: "100.123.123.0/24",
  *     }],
+ *     gateway: thisGateway.id,
+ *     name: "test-connection",
+ *     type: "ipsec",
  * });
  * const thisGatewayConnectionTunnel = new upcloud.GatewayConnectionTunnel("this", {
- *     connectionId: thisGatewayConnection.id,
- *     name: "test-tunnel",
- *     localAddressName: thisGateway.address.apply(address => address?.[0]?.name),
- *     remoteAddress: "100.123.123.10",
  *     ipsecAuthPsk: {
  *         psk: "you_probably_want_to_use_env_vars_here",
  *     },
+ *     connectionId: thisGatewayConnection.id,
+ *     name: "test-tunnel",
+ *     localAddressName: thisGateway.address.apply(address => address?.[0]?.name).apply(x =>String(x)),
+ *     remoteAddress: "100.123.123.10",
  * });
  * ```
  */
@@ -73,6 +73,17 @@ export class GatewayConnectionTunnel extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: GatewayConnectionTunnelState, opts?: pulumi.CustomResourceOptions): GatewayConnectionTunnel {
         return new GatewayConnectionTunnel(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing GatewayConnectionTunnel resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: GatewayConnectionTunnelState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("upcloud:index/gatewayConnectionTunnel:GatewayConnectionTunnel", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -178,35 +189,35 @@ export interface GatewayConnectionTunnelState {
     /**
      * ID of the upcloud.GatewayConnection resource to which the tunnel belongs
      */
-    connectionId?: pulumi.Input<string>;
+    connectionId?: pulumi.Input<string | undefined>;
     /**
      * Configuration for authenticating with pre-shared key
      */
-    ipsecAuthPsk?: pulumi.Input<inputs.GatewayConnectionTunnelIpsecAuthPsk>;
+    ipsecAuthPsk?: pulumi.Input<inputs.GatewayConnectionTunnelIpsecAuthPsk | undefined>;
     /**
      * IPsec configuration for the tunnel
      */
-    ipsecProperties?: pulumi.Input<inputs.GatewayConnectionTunnelIpsecProperties>;
+    ipsecProperties?: pulumi.Input<inputs.GatewayConnectionTunnelIpsecProperties | undefined>;
     /**
      * Public (UpCloud) endpoint address of this tunnel
      */
-    localAddressName?: pulumi.Input<string>;
+    localAddressName?: pulumi.Input<string | undefined>;
     /**
      * The name of the tunnel, should be unique within the connection
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Tunnel's current operational, effective state
      */
-    operationalState?: pulumi.Input<string>;
+    operationalState?: pulumi.Input<string | undefined>;
     /**
      * Remote public IP address of the tunnel
      */
-    remoteAddress?: pulumi.Input<string>;
+    remoteAddress?: pulumi.Input<string | undefined>;
     /**
      * The UUID of the tunnel
      */
-    uuid?: pulumi.Input<string>;
+    uuid?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -224,7 +235,7 @@ export interface GatewayConnectionTunnelArgs {
     /**
      * IPsec configuration for the tunnel
      */
-    ipsecProperties?: pulumi.Input<inputs.GatewayConnectionTunnelIpsecProperties>;
+    ipsecProperties?: pulumi.Input<inputs.GatewayConnectionTunnelIpsecProperties | undefined>;
     /**
      * Public (UpCloud) endpoint address of this tunnel
      */
@@ -232,7 +243,7 @@ export interface GatewayConnectionTunnelArgs {
     /**
      * The name of the tunnel, should be unique within the connection
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Remote public IP address of the tunnel
      */

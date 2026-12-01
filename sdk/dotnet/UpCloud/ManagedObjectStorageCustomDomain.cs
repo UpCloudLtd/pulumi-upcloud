@@ -25,9 +25,6 @@ namespace UpCloud.Pulumi.UpCloud
     /// {
     ///     var thisManagedObjectStorage = new UpCloud.ManagedObjectStorage("this", new()
     ///     {
-    ///         Name = "object-storage-custom-domain-example",
-    ///         Region = "europe-1",
-    ///         ConfiguredStatus = "started",
     ///         Networks = new[]
     ///         {
     ///             new UpCloud.Inputs.ManagedObjectStorageNetworkArgs
@@ -37,6 +34,9 @@ namespace UpCloud.Pulumi.UpCloud
     ///                 Type = "public",
     ///             },
     ///         },
+    ///         Name = "object-storage-custom-domain-example",
+    ///         Region = "europe-1",
+    ///         ConfiguredStatus = "started",
     ///     });
     /// 
     ///     var @this = UpCloud.GetLoadBalancerDnsChallengeDomain.Invoke();

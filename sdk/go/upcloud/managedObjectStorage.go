@@ -37,22 +37,19 @@ import (
 //			}
 //			// Create network for the Managed Object Storage
 //			thisNetwork, err := upcloud.NewNetwork(ctx, "this", &upcloud.NetworkArgs{
-//				Name: pulumi.String("object-storage-example-net"),
-//				Zone: pulumi.String("fi-hel1"),
 //				IpNetwork: &upcloud.NetworkIpNetworkArgs{
 //					Address: pulumi.String("172.16.2.0/24"),
 //					Dhcp:    pulumi.Bool(true),
 //					Family:  pulumi.String("IPv4"),
 //				},
+//				Name:   pulumi.String("object-storage-example-net"),
+//				Zone:   pulumi.String("fi-hel1"),
 //				Router: this.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = upcloud.NewManagedObjectStorage(ctx, "this", &upcloud.ManagedObjectStorageArgs{
-//				Name:             pulumi.String("example"),
-//				Region:           pulumi.String("europe-1"),
-//				ConfiguredStatus: pulumi.String("started"),
 //				Networks: upcloud.ManagedObjectStorageNetworkArray{
 //					&upcloud.ManagedObjectStorageNetworkArgs{
 //						Family: pulumi.String("IPv4"),
@@ -61,6 +58,9 @@ import (
 //						Uuid:   thisNetwork.ID(),
 //					},
 //				},
+//				Name:             pulumi.String("example"),
+//				Region:           pulumi.String("europe-1"),
+//				ConfiguredStatus: pulumi.String("started"),
 //				Labels: pulumi.StringMap{
 //					"managed-by": pulumi.String("terraform"),
 //				},
@@ -175,6 +175,12 @@ type ManagedObjectStorageState struct {
 
 func (ManagedObjectStorageState) ElementType() reflect.Type {
 	return reflect.TypeOf((*managedObjectStorageState)(nil)).Elem()
+}
+
+// ManagedObjectStorageExists checks whether an existing ManagedObjectStorage resource with the given ID exists.
+func ManagedObjectStorageExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ManagedObjectStorageState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("upcloud:index/managedObjectStorage:ManagedObjectStorage", id, state, "", opts...)
 }
 
 type managedObjectStorageArgs struct {

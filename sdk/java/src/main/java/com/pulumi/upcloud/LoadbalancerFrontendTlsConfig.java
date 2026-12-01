@@ -38,8 +38,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.LoadbalancerArgs;
  * import com.pulumi.upcloud.LoadbalancerBackend;
  * import com.pulumi.upcloud.LoadbalancerBackendArgs;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -53,20 +53,20 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         var lbFe1Tls1 = new LoadbalancerFrontendTlsConfig("lbFe1Tls1", LoadbalancerFrontendTlsConfigArgs.builder()
- *             .frontend(upcloudLoadbalancerFrontend.lbFe1().id())
+ *             .frontend(upcloudLoadbalancerFrontend.get("lbFe1").get("id"))
  *             .name("lb-fe-1-tls1-test")
- *             .certificateBundle(upcloudLoadbalancerManualCertificateBundle.lb-cb-m1().id())
+ *             .certificateBundle(upcloudLoadbalancerManualCertificateBundle.get("lb-cb-m1").get("id"))
  *             .build());
  * 
  *         final var lbZone = config.get("lbZone").orElse("fi-hel2");
  *         var lbNetwork = new Network("lbNetwork", NetworkArgs.builder()
- *             .name("lb-test-net")
- *             .zone(lbZone)
  *             .ipNetwork(NetworkIpNetworkArgs.builder()
  *                 .address("10.0.0.0/24")
  *                 .dhcp(true)
  *                 .family("IPv4")
  *                 .build())
+ *             .name("lb-test-net")
+ *             .zone(lbZone)
  *             .build());
  * 
  *         var lb_cb_m1 = new LoadbalancerManualCertificateBundle("lb-cb-m1", LoadbalancerManualCertificateBundleArgs.builder()
@@ -76,11 +76,11 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var lbFe1 = new LoadbalancerFrontend("lbFe1", LoadbalancerFrontendArgs.builder()
- *             .loadbalancer(upcloudLoadbalancer.lb().id())
+ *             .loadbalancer(upcloudLoadbalancer.get("lb").get("id"))
  *             .name("lb-fe-1-test")
  *             .mode("http")
  *             .port(8080)
- *             .defaultBackendName(upcloudLoadbalancerBackend.lbBe1().name())
+ *             .defaultBackendName(upcloudLoadbalancerBackend.get("lbBe1").get("name"))
  *             .build());
  * 
  *         var lb = new Loadbalancer("lb", LoadbalancerArgs.builder()
@@ -88,11 +88,11 @@ import javax.annotation.Nullable;
  *             .name("lb-test")
  *             .plan("development")
  *             .zone(lbZone)
- *             .network(upcloudNetwork.lbNetwork().id())
+ *             .network(upcloudNetwork.get("lbNetwork").get("id"))
  *             .build());
  * 
  *         var lbBe1 = new LoadbalancerBackend("lbBe1", LoadbalancerBackendArgs.builder()
- *             .loadbalancer(upcloudLoadbalancer.lb().id())
+ *             .loadbalancer(upcloudLoadbalancer.get("lb").get("id"))
  *             .name("lb-be-1-test")
  *             .build());
  * 

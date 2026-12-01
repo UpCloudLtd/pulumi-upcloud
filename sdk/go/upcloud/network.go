@@ -36,9 +36,6 @@ import (
 //			}
 //			// SDN network with a router
 //			_, err = upcloud.NewNetwork(ctx, "example_network", &upcloud.NetworkArgs{
-//				Name:   pulumi.String("example_private_net"),
-//				Zone:   pulumi.String("nl-ams1"),
-//				Router: exampleRouter.ID(),
 //				IpNetwork: &upcloud.NetworkIpNetworkArgs{
 //					Address:          pulumi.String("10.0.0.0/24"),
 //					Dhcp:             pulumi.Bool(true),
@@ -46,6 +43,9 @@ import (
 //					Family:           pulumi.String("IPv4"),
 //					Gateway:          pulumi.String("10.0.0.1"),
 //				},
+//				Name:   pulumi.String("example_private_net"),
+//				Zone:   pulumi.String("nl-ams1"),
+//				Router: exampleRouter.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -153,6 +153,12 @@ type NetworkState struct {
 
 func (NetworkState) ElementType() reflect.Type {
 	return reflect.TypeOf((*networkState)(nil)).Elem()
+}
+
+// NetworkExists checks whether an existing Network resource with the given ID exists.
+func NetworkExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NetworkState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("upcloud:index/network:Network", id, state, "", opts...)
 }
 
 type networkArgs struct {

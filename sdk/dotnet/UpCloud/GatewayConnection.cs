@@ -34,19 +34,23 @@ namespace UpCloud.Pulumi.UpCloud
     /// 
     ///     var thisNetwork = new UpCloud.Network("this", new()
     ///     {
-    ///         Name = "gateway-example-net",
-    ///         Zone = "pl-waw1",
     ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
     ///         {
     ///             Address = "172.16.2.0/24",
     ///             Dhcp = true,
     ///             Family = "IPv4",
     ///         },
+    ///         Name = "gateway-example-net",
+    ///         Zone = "pl-waw1",
     ///         Router = @this.Id,
     ///     });
     /// 
     ///     var thisGateway = new UpCloud.Gateway("this", new()
     ///     {
+    ///         Router = new UpCloud.Inputs.GatewayRouterArgs
+    ///         {
+    ///             Id = @this.Id,
+    ///         },
     ///         Name = "gateway-example-gw",
     ///         Zone = "pl-waw1",
     ///         Features = new[]
@@ -54,17 +58,10 @@ namespace UpCloud.Pulumi.UpCloud
     ///             "vpn",
     ///         },
     ///         Plan = "advanced",
-    ///         Router = new UpCloud.Inputs.GatewayRouterArgs
-    ///         {
-    ///             Id = @this.Id,
-    ///         },
     ///     });
     /// 
     ///     var thisGatewayConnection = new UpCloud.GatewayConnection("this", new()
     ///     {
-    ///         Gateway = thisGateway.Id,
-    ///         Name = "test-connection",
-    ///         Type = "ipsec",
     ///         LocalRoutes = new[]
     ///         {
     ///             new UpCloud.Inputs.GatewayConnectionLocalRouteArgs
@@ -83,6 +80,9 @@ namespace UpCloud.Pulumi.UpCloud
     ///                 StaticNetwork = "100.123.123.0/24",
     ///             },
     ///         },
+    ///         Gateway = thisGateway.Id,
+    ///         Name = "test-connection",
+    ///         Type = "ipsec",
     ///     });
     /// 
     /// });

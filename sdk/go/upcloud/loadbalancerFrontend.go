@@ -35,37 +35,33 @@ import (
 //				lbZone = param
 //			}
 //			_, err := upcloud.NewNetwork(ctx, "lb_network", &upcloud.NetworkArgs{
-//				Name: pulumi.String("lb-test-net"),
-//				Zone: pulumi.String(lbZone),
 //				IpNetwork: &upcloud.NetworkIpNetworkArgs{
 //					Address: pulumi.String("10.0.0.0/24"),
 //					Dhcp:    pulumi.Bool(true),
 //					Family:  pulumi.String("IPv4"),
 //				},
+//				Name: pulumi.String("lb-test-net"),
+//				Zone: pulumi.String(lbZone),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = upcloud.NewLoadbalancerFrontend(ctx, "lb_fe_1", &upcloud.LoadbalancerFrontendArgs{
-//				Loadbalancer:       pulumi.Any(upcloudLoadbalancer.Lb.Id),
-//				Name:               pulumi.String("lb-fe-1-test"),
-//				Mode:               pulumi.String("http"),
-//				Port:               pulumi.Int(8080),
-//				DefaultBackendName: pulumi.Any(upcloudLoadbalancerBackend.LbBe1.Name),
 //				Networks: upcloud.LoadbalancerFrontendNetworkArray{
 //					&upcloud.LoadbalancerFrontendNetworkArgs{
 //						Name: pulumi.Any(upcloudLoadbalancer.Lb.Networks[1].Name),
 //					},
 //				},
+//				Loadbalancer:       pulumi.Any(upcloudLoadbalancer.Lb.Id),
+//				Name:               pulumi.String("lb-fe-1-test"),
+//				Mode:               pulumi.String("http"),
+//				Port:               pulumi.Int(8080),
+//				DefaultBackendName: pulumi.Any(upcloudLoadbalancerBackend.LbBe1.Name),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = upcloud.NewLoadbalancer(ctx, "lb", &upcloud.LoadbalancerArgs{
-//				ConfiguredStatus: pulumi.String("started"),
-//				Name:             pulumi.String("lb-test"),
-//				Plan:             pulumi.String("development"),
-//				Zone:             pulumi.String(lbZone),
 //				Networks: upcloud.LoadbalancerNetworkArray{
 //					&upcloud.LoadbalancerNetworkArgs{
 //						Name:    pulumi.String("Private-Net"),
@@ -79,6 +75,10 @@ import (
 //						Family: pulumi.String("IPv4"),
 //					},
 //				},
+//				ConfiguredStatus: pulumi.String("started"),
+//				Name:             pulumi.String("lb-test"),
+//				Plan:             pulumi.String("development"),
+//				Zone:             pulumi.String(lbZone),
 //			})
 //			if err != nil {
 //				return err
@@ -111,7 +111,8 @@ type LoadbalancerFrontend struct {
 	// Networks that frontend will be listening. Networks are required if load balancer has `networks` defined. This field will be required when deprecated field `network` is removed from load balancer resource.
 	Networks LoadbalancerFrontendNetworkArrayOutput `pulumi:"networks"`
 	// Port to listen for incoming requests.
-	Port       pulumi.IntOutput                        `pulumi:"port"`
+	Port pulumi.IntOutput `pulumi:"port"`
+	// Frontend properties. Properties can be set back to defaults by defining an empty `properties {}` block. For `terraform import`, an empty or non-empty block is also required.
 	Properties LoadbalancerFrontendPropertiesPtrOutput `pulumi:"properties"`
 	// Set of frontend rule names.
 	Rules pulumi.StringArrayOutput `pulumi:"rules"`
@@ -174,7 +175,8 @@ type loadbalancerFrontendState struct {
 	// Networks that frontend will be listening. Networks are required if load balancer has `networks` defined. This field will be required when deprecated field `network` is removed from load balancer resource.
 	Networks []LoadbalancerFrontendNetwork `pulumi:"networks"`
 	// Port to listen for incoming requests.
-	Port       *int                            `pulumi:"port"`
+	Port *int `pulumi:"port"`
+	// Frontend properties. Properties can be set back to defaults by defining an empty `properties {}` block. For `terraform import`, an empty or non-empty block is also required.
 	Properties *LoadbalancerFrontendProperties `pulumi:"properties"`
 	// Set of frontend rule names.
 	Rules []string `pulumi:"rules"`
@@ -196,7 +198,8 @@ type LoadbalancerFrontendState struct {
 	// Networks that frontend will be listening. Networks are required if load balancer has `networks` defined. This field will be required when deprecated field `network` is removed from load balancer resource.
 	Networks LoadbalancerFrontendNetworkArrayInput
 	// Port to listen for incoming requests.
-	Port       pulumi.IntPtrInput
+	Port pulumi.IntPtrInput
+	// Frontend properties. Properties can be set back to defaults by defining an empty `properties {}` block. For `terraform import`, an empty or non-empty block is also required.
 	Properties LoadbalancerFrontendPropertiesPtrInput
 	// Set of frontend rule names.
 	Rules pulumi.StringArrayInput
@@ -206,6 +209,12 @@ type LoadbalancerFrontendState struct {
 
 func (LoadbalancerFrontendState) ElementType() reflect.Type {
 	return reflect.TypeOf((*loadbalancerFrontendState)(nil)).Elem()
+}
+
+// LoadbalancerFrontendExists checks whether an existing LoadbalancerFrontend resource with the given ID exists.
+func LoadbalancerFrontendExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LoadbalancerFrontendState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("upcloud:index/loadbalancerFrontend:LoadbalancerFrontend", id, state, "", opts...)
 }
 
 type loadbalancerFrontendArgs struct {
@@ -222,7 +231,8 @@ type loadbalancerFrontendArgs struct {
 	// Networks that frontend will be listening. Networks are required if load balancer has `networks` defined. This field will be required when deprecated field `network` is removed from load balancer resource.
 	Networks []LoadbalancerFrontendNetwork `pulumi:"networks"`
 	// Port to listen for incoming requests.
-	Port       int                             `pulumi:"port"`
+	Port int `pulumi:"port"`
+	// Frontend properties. Properties can be set back to defaults by defining an empty `properties {}` block. For `terraform import`, an empty or non-empty block is also required.
 	Properties *LoadbalancerFrontendProperties `pulumi:"properties"`
 }
 
@@ -241,7 +251,8 @@ type LoadbalancerFrontendArgs struct {
 	// Networks that frontend will be listening. Networks are required if load balancer has `networks` defined. This field will be required when deprecated field `network` is removed from load balancer resource.
 	Networks LoadbalancerFrontendNetworkArrayInput
 	// Port to listen for incoming requests.
-	Port       pulumi.IntInput
+	Port pulumi.IntInput
+	// Frontend properties. Properties can be set back to defaults by defining an empty `properties {}` block. For `terraform import`, an empty or non-empty block is also required.
 	Properties LoadbalancerFrontendPropertiesPtrInput
 }
 
@@ -364,6 +375,7 @@ func (o LoadbalancerFrontendOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v *LoadbalancerFrontend) pulumi.IntOutput { return v.Port }).(pulumi.IntOutput)
 }
 
+// Frontend properties. Properties can be set back to defaults by defining an empty `properties {}` block. For `terraform import`, an empty or non-empty block is also required.
 func (o LoadbalancerFrontendOutput) Properties() LoadbalancerFrontendPropertiesPtrOutput {
 	return o.ApplyT(func(v *LoadbalancerFrontend) LoadbalancerFrontendPropertiesPtrOutput { return v.Properties }).(LoadbalancerFrontendPropertiesPtrOutput)
 }

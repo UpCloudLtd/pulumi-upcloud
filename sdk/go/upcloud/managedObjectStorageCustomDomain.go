@@ -29,9 +29,6 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			thisManagedObjectStorage, err := upcloud.NewManagedObjectStorage(ctx, "this", &upcloud.ManagedObjectStorageArgs{
-//				Name:             pulumi.String("object-storage-custom-domain-example"),
-//				Region:           pulumi.String("europe-1"),
-//				ConfiguredStatus: pulumi.String("started"),
 //				Networks: upcloud.ManagedObjectStorageNetworkArray{
 //					&upcloud.ManagedObjectStorageNetworkArgs{
 //						Family: pulumi.String("IPv4"),
@@ -39,6 +36,9 @@ import (
 //						Type:   pulumi.String("public"),
 //					},
 //				},
+//				Name:             pulumi.String("object-storage-custom-domain-example"),
+//				Region:           pulumi.String("europe-1"),
+//				ConfiguredStatus: pulumi.String("started"),
 //			})
 //			if err != nil {
 //				return err
@@ -135,6 +135,12 @@ type ManagedObjectStorageCustomDomainState struct {
 
 func (ManagedObjectStorageCustomDomainState) ElementType() reflect.Type {
 	return reflect.TypeOf((*managedObjectStorageCustomDomainState)(nil)).Elem()
+}
+
+// ManagedObjectStorageCustomDomainExists checks whether an existing ManagedObjectStorageCustomDomain resource with the given ID exists.
+func ManagedObjectStorageCustomDomainExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ManagedObjectStorageCustomDomainState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("upcloud:index/managedObjectStorageCustomDomain:ManagedObjectStorageCustomDomain", id, state, "", opts...)
 }
 
 type managedObjectStorageCustomDomainArgs struct {

@@ -41,8 +41,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.FileStorageShareArgs;
  * import com.pulumi.upcloud.FileStorageShareAcl;
  * import com.pulumi.upcloud.FileStorageShareAclArgs;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -56,16 +56,22 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         // Create network for the File Storage
  *         var this_ = new Network("this", NetworkArgs.builder()
- *             .name("file-storage-net-test")
- *             .zone("fi-hel2")
  *             .ipNetwork(NetworkIpNetworkArgs.builder()
  *                 .address("172.16.8.0/24")
  *                 .dhcp(true)
  *                 .family("IPv4")
  *                 .build())
+ *             .name("file-storage-net-test")
+ *             .zone("fi-hel2")
  *             .build());
  * 
  *         var example = new FileStorage("example", FileStorageArgs.builder()
+ *             .networks(FileStorageNetworkArgs.builder()
+ *                 .family("IPv4")
+ *                 .name("example-private-net")
+ *                 .uuid(this_.id())
+ *                 .ipAddress("172.16.8.11")
+ *                 .build())
  *             .name("example-file-storage-test")
  *             .size(250)
  *             .zone("fi-hel2")
@@ -75,12 +81,6 @@ import javax.annotation.Nullable;
  *                 Map.entry("environment", "staging"),
  *                 Map.entry("customer", "example-customer")
  *             ))
- *             .networks(FileStorageNetworkArgs.builder()
- *                 .family("IPv4")
- *                 .name("example-private-net")
- *                 .uuid(this_.id())
- *                 .ipAddress("172.16.8.11")
- *                 .build())
  *             .build());
  * 
  *         var exampleFileStorageShare = new FileStorageShare("exampleFileStorageShare", FileStorageShareArgs.builder()

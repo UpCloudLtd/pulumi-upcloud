@@ -21,13 +21,13 @@ import * as utilities from "./utilities";
  * const config = new pulumi.Config();
  * const lbZone = config.get("lbZone") || "fi-hel2";
  * const lbNetwork = new upcloud.Network("lb_network", {
- *     name: "lb-test-net",
- *     zone: lbZone,
  *     ipNetwork: {
  *         address: "10.0.0.0/24",
  *         dhcp: true,
  *         family: "IPv4",
  *     },
+ *     name: "lb-test-net",
+ *     zone: lbZone,
  * });
  * const lb_cb_m1 = new upcloud.LoadbalancerManualCertificateBundle("lb-cb-m1", {
  *     name: "lb-cb-m1-test",
@@ -66,6 +66,17 @@ export class LoadbalancerFrontendTlsConfig extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: LoadbalancerFrontendTlsConfigState, opts?: pulumi.CustomResourceOptions): LoadbalancerFrontendTlsConfig {
         return new LoadbalancerFrontendTlsConfig(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing LoadbalancerFrontendTlsConfig resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: LoadbalancerFrontendTlsConfigState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("upcloud:index/loadbalancerFrontendTlsConfig:LoadbalancerFrontendTlsConfig", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -135,15 +146,15 @@ export interface LoadbalancerFrontendTlsConfigState {
     /**
      * Reference to certificate bundle ID.
      */
-    certificateBundle?: pulumi.Input<string>;
+    certificateBundle?: pulumi.Input<string | undefined>;
     /**
      * ID of the load balancer frontend to which the TLS config is connected.
      */
-    frontend?: pulumi.Input<string>;
+    frontend?: pulumi.Input<string | undefined>;
     /**
      * The name of the TLS config. Must be unique within customer account.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -161,5 +172,5 @@ export interface LoadbalancerFrontendTlsConfigArgs {
     /**
      * The name of the TLS config. Must be unique within customer account.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
 }

@@ -34,9 +34,17 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
         return this.controlPlaneIpFilters;
     }
 
+    /**
+     * Fetch the cluster kubeconfig and connection details into the `kubeconfig` attribute. Note that this stores the cluster credentials in the Terraform state. Consider using the `upcloud.KubernetesCluster` ephemeral resource instead to keep the credentials out of the state. Defaults to `false`.
+     * 
+     */
     @Import(name="fetchKubeconfig")
     private @Nullable Output<Boolean> fetchKubeconfig;
 
+    /**
+     * @return Fetch the cluster kubeconfig and connection details into the `kubeconfig` attribute. Note that this stores the cluster credentials in the Terraform state. Consider using the `upcloud.KubernetesCluster` ephemeral resource instead to keep the credentials out of the state. Defaults to `false`.
+     * 
+     */
     public Optional<Output<Boolean>> fetchKubeconfig() {
         return Optional.ofNullable(this.fetchKubeconfig);
     }
@@ -245,11 +253,23 @@ public final class KubernetesClusterArgs extends com.pulumi.resources.ResourceAr
             return controlPlaneIpFilters(List.of(controlPlaneIpFilters));
         }
 
+        /**
+         * @param fetchKubeconfig Fetch the cluster kubeconfig and connection details into the `kubeconfig` attribute. Note that this stores the cluster credentials in the Terraform state. Consider using the `upcloud.KubernetesCluster` ephemeral resource instead to keep the credentials out of the state. Defaults to `false`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder fetchKubeconfig(@Nullable Output<Boolean> fetchKubeconfig) {
             $.fetchKubeconfig = fetchKubeconfig;
             return this;
         }
 
+        /**
+         * @param fetchKubeconfig Fetch the cluster kubeconfig and connection details into the `kubeconfig` attribute. Note that this stores the cluster credentials in the Terraform state. Consider using the `upcloud.KubernetesCluster` ephemeral resource instead to keep the credentials out of the state. Defaults to `false`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder fetchKubeconfig(Boolean fetchKubeconfig) {
             return fetchKubeconfig(Output.of(fetchKubeconfig));
         }

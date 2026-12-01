@@ -36,8 +36,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.LoadbalancerBackendArgs;
  * import com.pulumi.upcloud.LoadbalancerStaticBackendMember;
  * import com.pulumi.upcloud.LoadbalancerStaticBackendMemberArgs;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -52,13 +52,13 @@ import javax.annotation.Nullable;
  *         final var config = ctx.config();
  *         final var lbZone = config.get("lbZone").orElse("fi-hel2");
  *         var lbNetwork = new Network("lbNetwork", NetworkArgs.builder()
- *             .name("lb-test-net")
- *             .zone(lbZone)
  *             .ipNetwork(NetworkIpNetworkArgs.builder()
  *                 .address("10.0.0.0/24")
  *                 .dhcp(true)
  *                 .family("IPv4")
  *                 .build())
+ *             .name("lb-test-net")
+ *             .zone(lbZone)
  *             .build());
  * 
  *         var lb = new Loadbalancer("lb", LoadbalancerArgs.builder()
@@ -66,16 +66,16 @@ import javax.annotation.Nullable;
  *             .name("lb-test")
  *             .plan("development")
  *             .zone(lbZone)
- *             .network(upcloudNetwork.lbNetwork().id())
+ *             .network(upcloudNetwork.get("lbNetwork").get("id"))
  *             .build());
  * 
  *         var lbBe1 = new LoadbalancerBackend("lbBe1", LoadbalancerBackendArgs.builder()
- *             .loadbalancer(upcloudLoadbalancer.lb().id())
+ *             .loadbalancer(upcloudLoadbalancer.get("lb").get("id"))
  *             .name("lb-be-1-test")
  *             .build());
  * 
  *         var lbBe1Sm1 = new LoadbalancerStaticBackendMember("lbBe1Sm1", LoadbalancerStaticBackendMemberArgs.builder()
- *             .backend(upcloudLoadbalancerBackend.lbBe1().id())
+ *             .backend(upcloudLoadbalancerBackend.get("lbBe1").get("id"))
  *             .name("lb-be-1-sm-1-test")
  *             .ip("10.0.0.10")
  *             .port(8000)

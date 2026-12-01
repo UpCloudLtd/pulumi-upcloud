@@ -13,6 +13,8 @@ namespace UpCloud.Pulumi.UpCloud
     public static class GetKubernetesCluster
     {
         /// <summary>
+        /// Managed Kubernetes cluster details. Please refer to Terraform documentation on sensitive data to keep the credential data as safe as possible.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -28,14 +30,14 @@ namespace UpCloud.Pulumi.UpCloud
         ///     // Create a network for the Kubernetes cluster
         ///     var exampleNetwork = new UpCloud.Network("example", new()
         ///     {
-        ///         Name = "example-network",
-        ///         Zone = "de-fra1",
         ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
         ///         {
         ///             Address = "172.16.1.0/24",
         ///             Dhcp = true,
         ///             Family = "IPv4",
         ///         },
+        ///         Name = "example-network",
+        ///         Zone = "de-fra1",
         ///     });
         /// 
         ///     // Create a Kubernetes cluster
@@ -57,7 +59,7 @@ namespace UpCloud.Pulumi.UpCloud
         ///     });
         /// 
         ///     // Use the Kubernetes provider resources to interact with the cluster
-        ///     var exampleNamespace = new Kubernetes.Index.Namespace("example", new()
+        ///     var exampleNamespace = new Kubernetes.Namespace("example", new()
         ///     {
         ///         Metadata = new[]
         ///         {
@@ -69,7 +71,7 @@ namespace UpCloud.Pulumi.UpCloud
         ///     });
         /// 
         ///     // In addition, write the kubeconfig to a file to interact with the cluster with `kubectl` or other clients
-        ///     var exampleFile = new Local.Index.File("example", new()
+        ///     var exampleFile = new Local.File("example", new()
         ///     {
         ///         Content = example.Apply(getKubernetesClusterResult =&gt; getKubernetesClusterResult.Kubeconfig),
         ///         Filename = "example.conf",
@@ -82,6 +84,8 @@ namespace UpCloud.Pulumi.UpCloud
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetKubernetesClusterResult>("upcloud:index/getKubernetesCluster:getKubernetesCluster", args ?? new GetKubernetesClusterArgs(), options.WithDefaults());
 
         /// <summary>
+        /// Managed Kubernetes cluster details. Please refer to Terraform documentation on sensitive data to keep the credential data as safe as possible.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -97,14 +101,14 @@ namespace UpCloud.Pulumi.UpCloud
         ///     // Create a network for the Kubernetes cluster
         ///     var exampleNetwork = new UpCloud.Network("example", new()
         ///     {
-        ///         Name = "example-network",
-        ///         Zone = "de-fra1",
         ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
         ///         {
         ///             Address = "172.16.1.0/24",
         ///             Dhcp = true,
         ///             Family = "IPv4",
         ///         },
+        ///         Name = "example-network",
+        ///         Zone = "de-fra1",
         ///     });
         /// 
         ///     // Create a Kubernetes cluster
@@ -126,7 +130,7 @@ namespace UpCloud.Pulumi.UpCloud
         ///     });
         /// 
         ///     // Use the Kubernetes provider resources to interact with the cluster
-        ///     var exampleNamespace = new Kubernetes.Index.Namespace("example", new()
+        ///     var exampleNamespace = new Kubernetes.Namespace("example", new()
         ///     {
         ///         Metadata = new[]
         ///         {
@@ -138,7 +142,7 @@ namespace UpCloud.Pulumi.UpCloud
         ///     });
         /// 
         ///     // In addition, write the kubeconfig to a file to interact with the cluster with `kubectl` or other clients
-        ///     var exampleFile = new Local.Index.File("example", new()
+        ///     var exampleFile = new Local.File("example", new()
         ///     {
         ///         Content = example.Apply(getKubernetesClusterResult =&gt; getKubernetesClusterResult.Kubeconfig),
         ///         Filename = "example.conf",
@@ -151,6 +155,8 @@ namespace UpCloud.Pulumi.UpCloud
             => global::Pulumi.Deployment.Instance.Invoke<GetKubernetesClusterResult>("upcloud:index/getKubernetesCluster:getKubernetesCluster", args ?? new GetKubernetesClusterInvokeArgs(), options.WithDefaults());
 
         /// <summary>
+        /// Managed Kubernetes cluster details. Please refer to Terraform documentation on sensitive data to keep the credential data as safe as possible.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -166,14 +172,14 @@ namespace UpCloud.Pulumi.UpCloud
         ///     // Create a network for the Kubernetes cluster
         ///     var exampleNetwork = new UpCloud.Network("example", new()
         ///     {
-        ///         Name = "example-network",
-        ///         Zone = "de-fra1",
         ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
         ///         {
         ///             Address = "172.16.1.0/24",
         ///             Dhcp = true,
         ///             Family = "IPv4",
         ///         },
+        ///         Name = "example-network",
+        ///         Zone = "de-fra1",
         ///     });
         /// 
         ///     // Create a Kubernetes cluster
@@ -195,7 +201,7 @@ namespace UpCloud.Pulumi.UpCloud
         ///     });
         /// 
         ///     // Use the Kubernetes provider resources to interact with the cluster
-        ///     var exampleNamespace = new Kubernetes.Index.Namespace("example", new()
+        ///     var exampleNamespace = new Kubernetes.Namespace("example", new()
         ///     {
         ///         Metadata = new[]
         ///         {
@@ -207,7 +213,7 @@ namespace UpCloud.Pulumi.UpCloud
         ///     });
         /// 
         ///     // In addition, write the kubeconfig to a file to interact with the cluster with `kubectl` or other clients
-        ///     var exampleFile = new Local.Index.File("example", new()
+        ///     var exampleFile = new Local.File("example", new()
         ///     {
         ///         Content = example.Apply(getKubernetesClusterResult =&gt; getKubernetesClusterResult.Kubeconfig),
         ///         Filename = "example.conf",

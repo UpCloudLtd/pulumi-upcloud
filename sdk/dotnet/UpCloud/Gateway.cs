@@ -38,19 +38,23 @@ namespace UpCloud.Pulumi.UpCloud
     ///     // Create network for the gateway
     ///     var thisNetwork = new UpCloud.Network("this", new()
     ///     {
-    ///         Name = "gateway-example-net",
-    ///         Zone = "pl-waw1",
     ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
     ///         {
     ///             Address = "172.16.2.0/24",
     ///             Dhcp = true,
     ///             Family = "IPv4",
     ///         },
+    ///         Name = "gateway-example-net",
+    ///         Zone = "pl-waw1",
     ///         Router = @this.Id,
     ///     });
     /// 
     ///     var thisGateway = new UpCloud.Gateway("this", new()
     ///     {
+    ///         Router = new UpCloud.Inputs.GatewayRouterArgs
+    ///         {
+    ///             Id = @this.Id,
+    ///         },
     ///         Name = "gateway-example-gw",
     ///         Zone = "pl-waw1",
     ///         Features = new[]
@@ -58,10 +62,6 @@ namespace UpCloud.Pulumi.UpCloud
     ///             "nat",
     ///         },
     ///         Plan = "development",
-    ///         Router = new UpCloud.Inputs.GatewayRouterArgs
-    ///         {
-    ///             Id = @this.Id,
-    ///         },
     ///         Labels = 
     ///         {
     ///             { "managed-by", "terraform" },
@@ -92,6 +92,9 @@ namespace UpCloud.Pulumi.UpCloud
         [Output("configuredStatus")]
         public Output<string> ConfiguredStatus { get; private set; } = null!;
 
+        /// <summary>
+        /// Names of connections attached to the gateway. Note that this field can have outdated information as connections are created by a separate resource. To make sure that you have the most recent data run 'terraform refresh'.
+        /// </summary>
         [Output("connections")]
         public Output<ImmutableArray<string>> Connections { get; private set; } = null!;
 
@@ -278,6 +281,10 @@ namespace UpCloud.Pulumi.UpCloud
 
         [Input("connections")]
         private InputList<string>? _connections;
+
+        /// <summary>
+        /// Names of connections attached to the gateway. Note that this field can have outdated information as connections are created by a separate resource. To make sure that you have the most recent data run 'terraform refresh'.
+        /// </summary>
         public InputList<string> Connections
         {
             get => _connections ?? (_connections = new InputList<string>());

@@ -64,9 +64,17 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.configuredStatus);
     }
 
+    /**
+     * Names of connections attached to the gateway. Note that this field can have outdated information as connections are created by a separate resource. To make sure that you have the most recent data run &#39;terraform refresh&#39;.
+     * 
+     */
     @Import(name="connections")
     private @Nullable Output<List<String>> connections;
 
+    /**
+     * @return Names of connections attached to the gateway. Note that this field can have outdated information as connections are created by a separate resource. To make sure that you have the most recent data run &#39;terraform refresh&#39;.
+     * 
+     */
     public Optional<Output<List<String>>> connections() {
         return Optional.ofNullable(this.connections);
     }
@@ -283,15 +291,33 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
             return configuredStatus(Output.of(configuredStatus));
         }
 
+        /**
+         * @param connections Names of connections attached to the gateway. Note that this field can have outdated information as connections are created by a separate resource. To make sure that you have the most recent data run &#39;terraform refresh&#39;.
+         * 
+         * @return builder
+         * 
+         */
         public Builder connections(@Nullable Output<List<String>> connections) {
             $.connections = connections;
             return this;
         }
 
+        /**
+         * @param connections Names of connections attached to the gateway. Note that this field can have outdated information as connections are created by a separate resource. To make sure that you have the most recent data run &#39;terraform refresh&#39;.
+         * 
+         * @return builder
+         * 
+         */
         public Builder connections(List<String> connections) {
             return connections(Output.of(connections));
         }
 
+        /**
+         * @param connections Names of connections attached to the gateway. Note that this field can have outdated information as connections are created by a separate resource. To make sure that you have the most recent data run &#39;terraform refresh&#39;.
+         * 
+         * @return builder
+         * 
+         */
         public Builder connections(String... connections) {
             return connections(List.of(connections));
         }

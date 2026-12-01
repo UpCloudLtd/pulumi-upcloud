@@ -27,23 +27,18 @@ namespace UpCloud.Pulumi.UpCloud
     ///     var lbZone = config.Get("lbZone") ?? "fi-hel2";
     ///     var lbNetwork = new UpCloud.Network("lb_network", new()
     ///     {
-    ///         Name = "lb-test-net",
-    ///         Zone = lbZone,
     ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
     ///         {
     ///             Address = "10.0.0.0/24",
     ///             Dhcp = true,
     ///             Family = "IPv4",
     ///         },
+    ///         Name = "lb-test-net",
+    ///         Zone = lbZone,
     ///     });
     /// 
     ///     var lbFe1 = new UpCloud.LoadbalancerFrontend("lb_fe_1", new()
     ///     {
-    ///         Loadbalancer = upcloudLoadbalancer.Lb.Id,
-    ///         Name = "lb-fe-1-test",
-    ///         Mode = "http",
-    ///         Port = 8080,
-    ///         DefaultBackendName = upcloudLoadbalancerBackend.LbBe1.Name,
     ///         Networks = new[]
     ///         {
     ///             new UpCloud.Inputs.LoadbalancerFrontendNetworkArgs
@@ -51,14 +46,15 @@ namespace UpCloud.Pulumi.UpCloud
     ///                 Name = upcloudLoadbalancer.Lb.Networks[1].Name,
     ///             },
     ///         },
+    ///         Loadbalancer = upcloudLoadbalancer.Lb.Id,
+    ///         Name = "lb-fe-1-test",
+    ///         Mode = "http",
+    ///         Port = 8080,
+    ///         DefaultBackendName = upcloudLoadbalancerBackend.LbBe1.Name,
     ///     });
     /// 
     ///     var lb = new UpCloud.Loadbalancer("lb", new()
     ///     {
-    ///         ConfiguredStatus = "started",
-    ///         Name = "lb-test",
-    ///         Plan = "development",
-    ///         Zone = lbZone,
     ///         Networks = new[]
     ///         {
     ///             new UpCloud.Inputs.LoadbalancerNetworkArgs
@@ -75,6 +71,10 @@ namespace UpCloud.Pulumi.UpCloud
     ///                 Family = "IPv4",
     ///             },
     ///         },
+    ///         ConfiguredStatus = "started",
+    ///         Name = "lb-test",
+    ///         Plan = "development",
+    ///         Zone = lbZone,
     ///     });
     /// 
     ///     var lbBe1 = new UpCloud.LoadbalancerBackend("lb_be_1", new()
@@ -92,7 +92,7 @@ namespace UpCloud.Pulumi.UpCloud
         /// <summary>
         /// The name of the backend where traffic will be routed by default. The default backend can be overridden in frontend rules.
         /// 
-        /// 	Note that the frontend resource depends on the default backend resource. Use the `Name` field of a backend resource as the value for this field (like in the example above) or the `DependsOn` meta argument to ensure the resources are created and destroyed in the correct order.
+        ///     Note that the frontend resource depends on the default backend resource. Use the `Name` field of a backend resource as the value for this field (like in the example above) or the `DependsOn` meta argument to ensure the resources are created and destroyed in the correct order.
         /// </summary>
         [Output("defaultBackendName")]
         public Output<string> DefaultBackendName { get; private set; } = null!;
@@ -127,6 +127,9 @@ namespace UpCloud.Pulumi.UpCloud
         [Output("port")]
         public Output<int> Port { get; private set; } = null!;
 
+        /// <summary>
+        /// Frontend properties. Properties can be set back to defaults by defining an empty `properties {}` block. For `terraform import`, an empty or non-empty block is also required.
+        /// </summary>
         [Output("properties")]
         public Output<Outputs.LoadbalancerFrontendProperties?> Properties { get; private set; } = null!;
 
@@ -192,7 +195,7 @@ namespace UpCloud.Pulumi.UpCloud
         /// <summary>
         /// The name of the backend where traffic will be routed by default. The default backend can be overridden in frontend rules.
         /// 
-        /// 	Note that the frontend resource depends on the default backend resource. Use the `Name` field of a backend resource as the value for this field (like in the example above) or the `DependsOn` meta argument to ensure the resources are created and destroyed in the correct order.
+        ///     Note that the frontend resource depends on the default backend resource. Use the `Name` field of a backend resource as the value for this field (like in the example above) or the `DependsOn` meta argument to ensure the resources are created and destroyed in the correct order.
         /// </summary>
         [Input("defaultBackendName", required: true)]
         public Input<string> DefaultBackendName { get; set; } = null!;
@@ -233,6 +236,9 @@ namespace UpCloud.Pulumi.UpCloud
         [Input("port", required: true)]
         public Input<int> Port { get; set; } = null!;
 
+        /// <summary>
+        /// Frontend properties. Properties can be set back to defaults by defining an empty `properties {}` block. For `terraform import`, an empty or non-empty block is also required.
+        /// </summary>
         [Input("properties")]
         public Input<Inputs.LoadbalancerFrontendPropertiesArgs>? Properties { get; set; }
 
@@ -247,7 +253,7 @@ namespace UpCloud.Pulumi.UpCloud
         /// <summary>
         /// The name of the backend where traffic will be routed by default. The default backend can be overridden in frontend rules.
         /// 
-        /// 	Note that the frontend resource depends on the default backend resource. Use the `Name` field of a backend resource as the value for this field (like in the example above) or the `DependsOn` meta argument to ensure the resources are created and destroyed in the correct order.
+        ///     Note that the frontend resource depends on the default backend resource. Use the `Name` field of a backend resource as the value for this field (like in the example above) or the `DependsOn` meta argument to ensure the resources are created and destroyed in the correct order.
         /// </summary>
         [Input("defaultBackendName")]
         public Input<string>? DefaultBackendName { get; set; }
@@ -288,6 +294,9 @@ namespace UpCloud.Pulumi.UpCloud
         [Input("port")]
         public Input<int>? Port { get; set; }
 
+        /// <summary>
+        /// Frontend properties. Properties can be set back to defaults by defining an empty `properties {}` block. For `terraform import`, an empty or non-empty block is also required.
+        /// </summary>
         [Input("properties")]
         public Input<Inputs.LoadbalancerFrontendPropertiesGetArgs>? Properties { get; set; }
 

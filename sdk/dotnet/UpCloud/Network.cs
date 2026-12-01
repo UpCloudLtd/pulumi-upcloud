@@ -31,9 +31,6 @@ namespace UpCloud.Pulumi.UpCloud
     ///     // SDN network with a router
     ///     var exampleNetwork = new UpCloud.Network("example_network", new()
     ///     {
-    ///         Name = "example_private_net",
-    ///         Zone = "nl-ams1",
-    ///         Router = exampleRouter.Id,
     ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
     ///         {
     ///             Address = "10.0.0.0/24",
@@ -42,6 +39,9 @@ namespace UpCloud.Pulumi.UpCloud
     ///             Family = "IPv4",
     ///             Gateway = "10.0.0.1",
     ///         },
+    ///         Name = "example_private_net",
+    ///         Zone = "nl-ams1",
+    ///         Router = exampleRouter.Id,
     ///     });
     /// 
     /// });

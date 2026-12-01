@@ -41,8 +41,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.GatewayArgs;
  * import com.pulumi.upcloud.inputs.GatewayRouterArgs;
  * import com.pulumi.resources.CustomResourceOptions;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -56,13 +56,13 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         // Create a network for the Kubernetes cluster
  *         var example = new Network("example", NetworkArgs.builder()
- *             .name("example-network")
- *             .zone("de-fra1")
  *             .ipNetwork(NetworkIpNetworkArgs.builder()
  *                 .address("172.16.1.0/24")
  *                 .dhcp(true)
  *                 .family("IPv4")
  *                 .build())
+ *             .name("example-network")
+ *             .zone("de-fra1")
  *             .build(), CustomResourceOptions.builder()
  *                 .ignoreChanges("router")
  *                 .build());
@@ -81,23 +81,23 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var example2Gateway = new Gateway("example2Gateway", GatewayArgs.builder()
- *             .name("example2-nat-gateway")
- *             .zone("de-fra1")
- *             .features("nat")
  *             .router(GatewayRouterArgs.builder()
  *                 .id(example2.id())
  *                 .build())
+ *             .name("example2-nat-gateway")
+ *             .zone("de-fra1")
+ *             .features("nat")
  *             .build());
  * 
  *         var example2Network = new Network("example2Network", NetworkArgs.builder()
- *             .name("example2-network")
- *             .zone("de-fra1")
  *             .ipNetwork(NetworkIpNetworkArgs.builder()
  *                 .address("10.10.0.0/24")
  *                 .dhcp(true)
  *                 .family("IPv4")
  *                 .dhcpDefaultRoute(true)
  *                 .build())
+ *             .name("example2-network")
+ *             .zone("de-fra1")
  *             .router(example2.id())
  *             .build());
  * 
@@ -132,9 +132,17 @@ public class KubernetesCluster extends com.pulumi.resources.CustomResource {
     public Output<List<String>> controlPlaneIpFilters() {
         return this.controlPlaneIpFilters;
     }
+    /**
+     * Fetch the cluster kubeconfig and connection details into the `kubeconfig` attribute. Note that this stores the cluster credentials in the Terraform state. Consider using the `upcloud.KubernetesCluster` ephemeral resource instead to keep the credentials out of the state. Defaults to `false`.
+     * 
+     */
     @Export(name="fetchKubeconfig", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> fetchKubeconfig;
 
+    /**
+     * @return Fetch the cluster kubeconfig and connection details into the `kubeconfig` attribute. Note that this stores the cluster credentials in the Terraform state. Consider using the `upcloud.KubernetesCluster` ephemeral resource instead to keep the credentials out of the state. Defaults to `false`.
+     * 
+     */
     public Output<Boolean> fetchKubeconfig() {
         return this.fetchKubeconfig;
     }

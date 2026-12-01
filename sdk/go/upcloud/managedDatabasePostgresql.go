@@ -43,6 +43,11 @@ import (
 //			}
 //			// Service with custom properties
 //			_, err = upcloud.NewManagedDatabasePostgresql(ctx, "example_2", &upcloud.ManagedDatabasePostgresqlArgs{
+//				Properties: &upcloud.ManagedDatabasePostgresqlPropertiesArgs{
+//					Timezone:      pulumi.String("Europe/Helsinki"),
+//					AdminUsername: pulumi.String("admin"),
+//					AdminPassword: pulumi.String("<ADMIN_PASSWORD>"),
+//				},
 //				Name:           pulumi.String("postgres-2"),
 //				PlanCompute:    pulumi.String("rdb.standard.2CPU-8GB"),
 //				PlanNodeCount:  pulumi.Int(2),
@@ -50,11 +55,6 @@ import (
 //				PlanBackups:    pulumi.String("regular"),
 //				Title:          pulumi.String("postgres"),
 //				Zone:           pulumi.String("fi-hel1"),
-//				Properties: &upcloud.ManagedDatabasePostgresqlPropertiesArgs{
-//					Timezone:      pulumi.String("Europe/Helsinki"),
-//					AdminUsername: pulumi.String("admin"),
-//					AdminPassword: pulumi.String("<ADMIN_PASSWORD>"),
-//				},
 //			})
 //			if err != nil {
 //				return err
@@ -303,6 +303,12 @@ type ManagedDatabasePostgresqlState struct {
 
 func (ManagedDatabasePostgresqlState) ElementType() reflect.Type {
 	return reflect.TypeOf((*managedDatabasePostgresqlState)(nil)).Elem()
+}
+
+// ManagedDatabasePostgresqlExists checks whether an existing ManagedDatabasePostgresql resource with the given ID exists.
+func ManagedDatabasePostgresqlExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ManagedDatabasePostgresqlState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("upcloud:index/managedDatabasePostgresql:ManagedDatabasePostgresql", id, state, "", opts...)
 }
 
 type managedDatabasePostgresqlArgs struct {

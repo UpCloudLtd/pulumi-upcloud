@@ -35,14 +35,14 @@ namespace UpCloud.Pulumi.UpCloud
     ///     // Service with custom properties
     ///     var example2 = new UpCloud.ManagedDatabaseValkey("example_2", new()
     ///     {
-    ///         Name = "valkey-2",
-    ///         Title = "valkey-example-2",
-    ///         Plan = "1x1xCPU-2GB",
-    ///         Zone = "fi-hel1",
     ///         Properties = new UpCloud.Inputs.ManagedDatabaseValkeyPropertiesArgs
     ///         {
     ///             PublicAccess = false,
     ///         },
+    ///         Name = "valkey-2",
+    ///         Title = "valkey-example-2",
+    ///         Plan = "1x1xCPU-2GB",
+    ///         Zone = "fi-hel1",
     ///     });
     /// 
     /// });

@@ -69,7 +69,7 @@ class AwaitableGetManagedDatabaseOpensearchIndicesResult(GetManagedDatabaseOpens
             service=self.service)
 
 
-def get_managed_database_opensearch_indices(indices: Optional[Sequence[Union['GetManagedDatabaseOpensearchIndicesIndexArgs', 'GetManagedDatabaseOpensearchIndicesIndexArgsDict']]] = None,
+def get_managed_database_opensearch_indices(indices: Optional[Sequence[Union['GetManagedDatabaseOpensearchIndicesIndexArgs', 'GetManagedDatabaseOpensearchIndicesIndexArgsDict', 'outputs.GetManagedDatabaseOpensearchIndicesIndexResult']]] = None,
                                             service: Optional[_builtins.str] = None,
                                             opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetManagedDatabaseOpensearchIndicesResult:
     """
@@ -81,17 +81,17 @@ def get_managed_database_opensearch_indices(indices: Optional[Sequence[Union['Ge
     import pulumi
     import pulumi_upcloud as upcloud
 
-    # Use data source to gather a list of the indices for a Managed OpenSearch Database
+    # Use function to gather a list of the indices for a Managed OpenSearch Database
     # Create a Managed OpenSearch resource
     example_managed_database_opensearch = upcloud.ManagedDatabaseOpensearch("example",
-        name="opensearch-example",
-        title="opensearch-example",
-        plan="1x2xCPU-4GB-80GB-1D",
-        zone="fi-hel1",
         properties={
             "automatic_utility_network_ip_filter": False,
             "public_access": False,
-        })
+        },
+        name="opensearch-example",
+        title="opensearch-example",
+        plan="1x2xCPU-4GB-80GB-1D",
+        zone="fi-hel1")
     # Read the available indices of the newly created service
     example = upcloud.get_managed_database_opensearch_indices_output(service=example_managed_database_opensearch.id)
     ```
@@ -106,8 +106,8 @@ def get_managed_database_opensearch_indices(indices: Optional[Sequence[Union['Ge
         id=pulumi.get(__ret__, 'id'),
         indices=pulumi.get(__ret__, 'indices'),
         service=pulumi.get(__ret__, 'service'))
-def get_managed_database_opensearch_indices_output(indices: Optional[pulumi.Input[Optional[Sequence[Union['GetManagedDatabaseOpensearchIndicesIndexArgs', 'GetManagedDatabaseOpensearchIndicesIndexArgsDict']]]]] = None,
-                                                   service: Optional[pulumi.Input[_builtins.str]] = None,
+def get_managed_database_opensearch_indices_output(indices: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedDatabaseOpensearchIndicesIndexArgs', 'GetManagedDatabaseOpensearchIndicesIndexArgsDict', 'outputs.GetManagedDatabaseOpensearchIndicesIndexResult']]]]] = None,
+                                                   service: pulumi.Input[Optional[_builtins.str]] = None,
                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedDatabaseOpensearchIndicesResult]:
     """
     OpenSearch indices
@@ -118,17 +118,17 @@ def get_managed_database_opensearch_indices_output(indices: Optional[pulumi.Inpu
     import pulumi
     import pulumi_upcloud as upcloud
 
-    # Use data source to gather a list of the indices for a Managed OpenSearch Database
+    # Use function to gather a list of the indices for a Managed OpenSearch Database
     # Create a Managed OpenSearch resource
     example_managed_database_opensearch = upcloud.ManagedDatabaseOpensearch("example",
-        name="opensearch-example",
-        title="opensearch-example",
-        plan="1x2xCPU-4GB-80GB-1D",
-        zone="fi-hel1",
         properties={
             "automatic_utility_network_ip_filter": False,
             "public_access": False,
-        })
+        },
+        name="opensearch-example",
+        title="opensearch-example",
+        plan="1x2xCPU-4GB-80GB-1D",
+        zone="fi-hel1")
     # Read the available indices of the newly created service
     example = upcloud.get_managed_database_opensearch_indices_output(service=example_managed_database_opensearch.id)
     ```

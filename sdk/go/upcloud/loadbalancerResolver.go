@@ -35,13 +35,13 @@ import (
 //				lbZone = param
 //			}
 //			_, err := upcloud.NewNetwork(ctx, "lb_network", &upcloud.NetworkArgs{
-//				Name: pulumi.String("lb-test-net"),
-//				Zone: pulumi.String(lbZone),
 //				IpNetwork: &upcloud.NetworkIpNetworkArgs{
 //					Address: pulumi.String("10.0.0.0/24"),
 //					Dhcp:    pulumi.Bool(true),
 //					Family:  pulumi.String("IPv4"),
 //				},
+//				Name: pulumi.String("lb-test-net"),
+//				Zone: pulumi.String(lbZone),
 //			})
 //			if err != nil {
 //				return err
@@ -187,6 +187,12 @@ type LoadbalancerResolverState struct {
 
 func (LoadbalancerResolverState) ElementType() reflect.Type {
 	return reflect.TypeOf((*loadbalancerResolverState)(nil)).Elem()
+}
+
+// LoadbalancerResolverExists checks whether an existing LoadbalancerResolver resource with the given ID exists.
+func LoadbalancerResolverExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LoadbalancerResolverState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("upcloud:index/loadbalancerResolver:LoadbalancerResolver", id, state, "", opts...)
 }
 
 type loadbalancerResolverArgs struct {

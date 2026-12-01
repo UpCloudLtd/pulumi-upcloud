@@ -32,10 +32,6 @@ namespace UpCloud.Pulumi.UpCloud
     ///     // Floating IP address assigned to a server resource.
     ///     var example = new UpCloud.Server("example", new()
     ///     {
-    ///         Hostname = "terraform.example.tld",
-    ///         Zone = "de-fra1",
-    ///         Plan = "1xCPU-1GB",
-    ///         Metadata = true,
     ///         Login = new UpCloud.Inputs.ServerLoginArgs
     ///         {
     ///             PasswordDelivery = "none",
@@ -51,6 +47,10 @@ namespace UpCloud.Pulumi.UpCloud
     ///                 Type = "public",
     ///             },
     ///         },
+    ///         Hostname = "terraform.example.tld",
+    ///         Zone = "de-fra1",
+    ///         Plan = "1xCPU-1GB",
+    ///         Metadata = true,
     ///     });
     /// 
     ///     var myNewFloatingAddress = new UpCloud.FloatingIpAddress("my_new_floating_address", new()

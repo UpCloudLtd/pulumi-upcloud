@@ -35,13 +35,13 @@ import (
 //				lbZone = param
 //			}
 //			_, err := upcloud.NewNetwork(ctx, "lb_network", &upcloud.NetworkArgs{
-//				Name: pulumi.String("lb-test-net"),
-//				Zone: pulumi.String(lbZone),
 //				IpNetwork: &upcloud.NetworkIpNetworkArgs{
 //					Address: pulumi.String("10.0.0.0/24"),
 //					Dhcp:    pulumi.Bool(true),
 //					Family:  pulumi.String("IPv4"),
 //				},
+//				Name: pulumi.String("lb-test-net"),
+//				Zone: pulumi.String(lbZone),
 //			})
 //			if err != nil {
 //				return err
@@ -188,6 +188,12 @@ type LoadbalancerDynamicBackendMemberState struct {
 
 func (LoadbalancerDynamicBackendMemberState) ElementType() reflect.Type {
 	return reflect.TypeOf((*loadbalancerDynamicBackendMemberState)(nil)).Elem()
+}
+
+// LoadbalancerDynamicBackendMemberExists checks whether an existing LoadbalancerDynamicBackendMember resource with the given ID exists.
+func LoadbalancerDynamicBackendMemberExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LoadbalancerDynamicBackendMemberState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("upcloud:index/loadbalancerDynamicBackendMember:LoadbalancerDynamicBackendMember", id, state, "", opts...)
 }
 
 type loadbalancerDynamicBackendMemberArgs struct {
