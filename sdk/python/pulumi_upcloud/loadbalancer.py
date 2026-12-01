@@ -493,18 +493,14 @@ class Loadbalancer(pulumi.CustomResource):
         if lb_zone is None:
             lb_zone = "fi-hel2"
         lb_network = upcloud.Network("lb_network",
-            name="lb-test-net",
-            zone=lb_zone,
             ip_network={
                 "address": "10.0.0.0/24",
                 "dhcp": True,
                 "family": "IPv4",
-            })
+            },
+            name="lb-test-net",
+            zone=lb_zone)
         lb = upcloud.Loadbalancer("lb",
-            configured_status="started",
-            name="lb-test",
-            plan="development",
-            zone=lb_zone,
             networks=[
                 {
                     "name": "Private-Net",
@@ -517,7 +513,11 @@ class Loadbalancer(pulumi.CustomResource):
                     "type": "public",
                     "family": "IPv4",
                 },
-            ])
+            ],
+            configured_status="started",
+            name="lb-test",
+            plan="development",
+            zone=lb_zone)
         ```
 
 
@@ -554,18 +554,14 @@ class Loadbalancer(pulumi.CustomResource):
         if lb_zone is None:
             lb_zone = "fi-hel2"
         lb_network = upcloud.Network("lb_network",
-            name="lb-test-net",
-            zone=lb_zone,
             ip_network={
                 "address": "10.0.0.0/24",
                 "dhcp": True,
                 "family": "IPv4",
-            })
+            },
+            name="lb-test-net",
+            zone=lb_zone)
         lb = upcloud.Loadbalancer("lb",
-            configured_status="started",
-            name="lb-test",
-            plan="development",
-            zone=lb_zone,
             networks=[
                 {
                     "name": "Private-Net",
@@ -578,7 +574,11 @@ class Loadbalancer(pulumi.CustomResource):
                     "type": "public",
                     "family": "IPv4",
                 },
-            ])
+            ],
+            configured_status="started",
+            name="lb-test",
+            plan="development",
+            zone=lb_zone)
         ```
 
 

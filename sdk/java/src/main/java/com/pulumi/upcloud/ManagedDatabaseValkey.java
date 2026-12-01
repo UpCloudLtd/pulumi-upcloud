@@ -60,13 +60,13 @@ import javax.annotation.Nullable;
  * 
  *         // Service with custom properties
  *         var example2 = new ManagedDatabaseValkey("example2", ManagedDatabaseValkeyArgs.builder()
+ *             .properties(ManagedDatabaseValkeyPropertiesArgs.builder()
+ *                 .publicAccess(false)
+ *                 .build())
  *             .name("valkey-2")
  *             .title("valkey-example-2")
  *             .plan("1x1xCPU-2GB")
  *             .zone("fi-hel1")
- *             .properties(ManagedDatabaseValkeyPropertiesArgs.builder()
- *                 .publicAccess(false)
- *                 .build())
  *             .build());
  * 
  *     }

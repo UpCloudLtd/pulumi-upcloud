@@ -24,13 +24,13 @@ import * as utilities from "./utilities";
  * });
  * // Service with custom properties
  * const example2 = new upcloud.ManagedDatabaseValkey("example_2", {
+ *     properties: {
+ *         publicAccess: false,
+ *     },
  *     name: "valkey-2",
  *     title: "valkey-example-2",
  *     plan: "1x1xCPU-2GB",
  *     zone: "fi-hel1",
- *     properties: {
- *         publicAccess: false,
- *     },
  * });
  * ```
  */

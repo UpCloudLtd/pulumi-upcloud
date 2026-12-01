@@ -43,16 +43,16 @@ import (
 //				return err
 //			}
 //			_, err = upcloud.NewServer(ctx, "example", &upcloud.ServerArgs{
-//				Hostname: pulumi.String("debian.example.tld"),
-//				Zone:     pulumi.String("fi-hel1"),
+//				Template: &upcloud.ServerTemplateArgs{
+//					Storage: pulumi.String(appImage.Id),
+//				},
 //				NetworkInterfaces: upcloud.ServerNetworkInterfaceArray{
 //					&upcloud.ServerNetworkInterfaceArgs{
 //						Type: pulumi.String("public"),
 //					},
 //				},
-//				Template: &upcloud.ServerTemplateArgs{
-//					Storage: pulumi.String(appImage.Id),
-//				},
+//				Hostname: pulumi.String("debian.example.tld"),
+//				Zone:     pulumi.String("fi-hel1"),
 //			})
 //			if err != nil {
 //				return err
@@ -61,16 +61,16 @@ import (
 //			//
 //			// Use the lifecycle meta-argument to ignore changes in server's template triggered by new image version
 //			_, err = upcloud.NewServer(ctx, "example2", &upcloud.ServerArgs{
-//				Hostname: pulumi.String("debian.example2.tld"),
-//				Zone:     pulumi.String("fi-hel1"),
+//				Template: &upcloud.ServerTemplateArgs{
+//					Storage: pulumi.String(appImage.Id),
+//				},
 //				NetworkInterfaces: upcloud.ServerNetworkInterfaceArray{
 //					&upcloud.ServerNetworkInterfaceArgs{
 //						Type: pulumi.String("public"),
 //					},
 //				},
-//				Template: &upcloud.ServerTemplateArgs{
-//					Storage: pulumi.String(appImage.Id),
-//				},
+//				Hostname: pulumi.String("debian.example2.tld"),
+//				Zone:     pulumi.String("fi-hel1"),
 //			}, pulumi.IgnoreChanges([]string{
 //				"template.storage",
 //			}))

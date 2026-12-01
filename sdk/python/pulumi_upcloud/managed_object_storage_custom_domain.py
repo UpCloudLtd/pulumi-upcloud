@@ -181,14 +181,14 @@ class ManagedObjectStorageCustomDomain(pulumi.CustomResource):
         import pulumi_upcloud as upcloud
 
         this_managed_object_storage = upcloud.ManagedObjectStorage("this",
-            name="object-storage-custom-domain-example",
-            region="europe-1",
-            configured_status="started",
             networks=[{
                 "family": "IPv4",
                 "name": "public",
                 "type": "public",
-            }])
+            }],
+            name="object-storage-custom-domain-example",
+            region="europe-1",
+            configured_status="started")
         this = upcloud.get_load_balancer_dns_challenge_domain()
         # Before creating the custom domain, configure the DNS settings for your custom domain. For example, if your custom domain is objects.example.com, you should configure the following DNS records:
         # - "_acme-challenge.objects IN CNAME ${data.upcloud_load_balancer_dns_challenge_domain.this.domain}"
@@ -223,14 +223,14 @@ class ManagedObjectStorageCustomDomain(pulumi.CustomResource):
         import pulumi_upcloud as upcloud
 
         this_managed_object_storage = upcloud.ManagedObjectStorage("this",
-            name="object-storage-custom-domain-example",
-            region="europe-1",
-            configured_status="started",
             networks=[{
                 "family": "IPv4",
                 "name": "public",
                 "type": "public",
-            }])
+            }],
+            name="object-storage-custom-domain-example",
+            region="europe-1",
+            configured_status="started")
         this = upcloud.get_load_balancer_dns_challenge_domain()
         # Before creating the custom domain, configure the DNS settings for your custom domain. For example, if your custom domain is objects.example.com, you should configure the following DNS records:
         # - "_acme-challenge.objects IN CNAME ${data.upcloud_load_balancer_dns_challenge_domain.this.domain}"

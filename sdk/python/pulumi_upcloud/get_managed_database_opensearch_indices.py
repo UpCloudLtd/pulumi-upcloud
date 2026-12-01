@@ -84,14 +84,14 @@ def get_managed_database_opensearch_indices(indices: Optional[Sequence[Union['Ge
     # Use function to gather a list of the indices for a Managed OpenSearch Database
     # Create a Managed OpenSearch resource
     example_managed_database_opensearch = upcloud.ManagedDatabaseOpensearch("example",
-        name="opensearch-example",
-        title="opensearch-example",
-        plan="1x2xCPU-4GB-80GB-1D",
-        zone="fi-hel1",
         properties={
             "automatic_utility_network_ip_filter": False,
             "public_access": False,
-        })
+        },
+        name="opensearch-example",
+        title="opensearch-example",
+        plan="1x2xCPU-4GB-80GB-1D",
+        zone="fi-hel1")
     # Read the available indices of the newly created service
     example = upcloud.get_managed_database_opensearch_indices_output(service=example_managed_database_opensearch.id)
     ```
@@ -121,14 +121,14 @@ def get_managed_database_opensearch_indices_output(indices: pulumi.Input[Optiona
     # Use function to gather a list of the indices for a Managed OpenSearch Database
     # Create a Managed OpenSearch resource
     example_managed_database_opensearch = upcloud.ManagedDatabaseOpensearch("example",
-        name="opensearch-example",
-        title="opensearch-example",
-        plan="1x2xCPU-4GB-80GB-1D",
-        zone="fi-hel1",
         properties={
             "automatic_utility_network_ip_filter": False,
             "public_access": False,
-        })
+        },
+        name="opensearch-example",
+        title="opensearch-example",
+        plan="1x2xCPU-4GB-80GB-1D",
+        zone="fi-hel1")
     # Read the available indices of the newly created service
     example = upcloud.get_managed_database_opensearch_indices_output(service=example_managed_database_opensearch.id)
     ```

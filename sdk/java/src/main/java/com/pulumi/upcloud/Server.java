@@ -40,8 +40,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.Server;
  * import com.pulumi.upcloud.ServerArgs;
  * import com.pulumi.upcloud.inputs.ServerTemplateArgs;
- * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
  * import com.pulumi.upcloud.inputs.ServerLoginArgs;
+ * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -56,30 +56,30 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new Server("example", ServerArgs.builder()
- *             .hostname("terraform.example.tld")
- *             .zone("de-fra1")
- *             .plan("1xCPU-1GB")
- *             .metadata(true)
  *             .template(ServerTemplateArgs.builder()
- *                 .storage("Ubuntu Server 24.04 LTS (Noble Numbat)")
- *                 .size(25)
  *                 .backupRules(Arrays.asList(Map.ofEntries(
  *                     Map.entry("interval", "daily"),
  *                     Map.entry("time", "0100"),
  *                     Map.entry("retention", 8)
  *                 )))
+ *                 .storage("Ubuntu Server 24.04 LTS (Noble Numbat)")
+ *                 .size(25)
  *                 .build())
- *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
- *                 .type("public")
- *                 .build())
- *             .labels(Map.ofEntries(
- *                 Map.entry("env", "dev"),
- *                 Map.entry("production", "false")
- *             ))
  *             .login(ServerLoginArgs.builder()
  *                 .user("myusername")
  *                 .keys("<YOUR SSH PUBLIC KEY>")
  *                 .build())
+ *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
+ *                 .type("public")
+ *                 .build())
+ *             .hostname("terraform.example.tld")
+ *             .zone("de-fra1")
+ *             .plan("1xCPU-1GB")
+ *             .metadata(true)
+ *             .labels(Map.ofEntries(
+ *                 Map.entry("env", "dev"),
+ *                 Map.entry("production", "false")
+ *             ))
  *             .build());
  * 
  *     }

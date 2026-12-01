@@ -26,24 +26,18 @@ namespace UpCloud.Pulumi.UpCloud
     ///     // Attach an SDN private firewall ruleset to a server
     ///     var example = new UpCloud.Network("example", new()
     ///     {
-    ///         Name = "terraform-example-private-network",
-    ///         Zone = "de-fra1",
     ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
     ///         {
     ///             Address = "172.24.1.0/24",
     ///             Dhcp = true,
     ///             Family = "IPv4",
     ///         },
+    ///         Name = "terraform-example-private-network",
+    ///         Zone = "de-fra1",
     ///     });
     /// 
     ///     var exampleServer = new UpCloud.Server("example", new()
     ///     {
-    ///         Hostname = "terraform.example.tld",
-    ///         Zone = "de-fra1",
-    ///         Plan = "1xCPU-1GB",
-    ///         FirewallPrivate = true,
-    ///         FirewallPrivateDefaultIncomingAction = "drop",
-    ///         FirewallPrivateDefaultOutgoingAction = "accept",
     ///         Template = new UpCloud.Inputs.ServerTemplateArgs
     ///         {
     ///             Storage = "Ubuntu Server 24.04 LTS (Noble Numbat)",
@@ -56,6 +50,12 @@ namespace UpCloud.Pulumi.UpCloud
     ///                 Network = example.Id,
     ///             },
     ///         },
+    ///         Hostname = "terraform.example.tld",
+    ///         Zone = "de-fra1",
+    ///         Plan = "1xCPU-1GB",
+    ///         FirewallPrivate = true,
+    ///         FirewallPrivateDefaultIncomingAction = "drop",
+    ///         FirewallPrivateDefaultOutgoingAction = "accept",
     ///     });
     /// 
     ///     var exampleFirewallRuleset = new UpCloud.FirewallRuleset("example", new()

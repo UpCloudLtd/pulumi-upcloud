@@ -195,26 +195,26 @@ def get_storage(access_type: Optional[_builtins.str] = None,
         name_regex="^app_image.*",
         most_recent=True)
     example = upcloud.Server("example",
-        hostname="debian.example.tld",
-        zone="fi-hel1",
+        template={
+            "storage": app_image.id,
+        },
         network_interfaces=[{
             "type": "public",
         }],
-        template={
-            "storage": app_image.id,
-        })
+        hostname="debian.example.tld",
+        zone="fi-hel1")
     # Build only new servers with your latest custom image 
     #
     # Use the lifecycle meta-argument to ignore changes in server's template triggered by new image version
     example2 = upcloud.Server("example2",
-        hostname="debian.example2.tld",
-        zone="fi-hel1",
-        network_interfaces=[{
-            "type": "public",
-        }],
         template={
             "storage": app_image.id,
         },
+        network_interfaces=[{
+            "type": "public",
+        }],
+        hostname="debian.example2.tld",
+        zone="fi-hel1",
         opts = pulumi.ResourceOptions(ignore_changes=["template.storage"]))
     ```
     """
@@ -274,26 +274,26 @@ def get_storage_output(access_type: pulumi.Input[Optional[Optional[_builtins.str
         name_regex="^app_image.*",
         most_recent=True)
     example = upcloud.Server("example",
-        hostname="debian.example.tld",
-        zone="fi-hel1",
+        template={
+            "storage": app_image.id,
+        },
         network_interfaces=[{
             "type": "public",
         }],
-        template={
-            "storage": app_image.id,
-        })
+        hostname="debian.example.tld",
+        zone="fi-hel1")
     # Build only new servers with your latest custom image 
     #
     # Use the lifecycle meta-argument to ignore changes in server's template triggered by new image version
     example2 = upcloud.Server("example2",
-        hostname="debian.example2.tld",
-        zone="fi-hel1",
-        network_interfaces=[{
-            "type": "public",
-        }],
         template={
             "storage": app_image.id,
         },
+        network_interfaces=[{
+            "type": "public",
+        }],
+        hostname="debian.example2.tld",
+        zone="fi-hel1",
         opts = pulumi.ResourceOptions(ignore_changes=["template.storage"]))
     ```
     """

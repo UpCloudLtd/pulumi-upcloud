@@ -367,22 +367,22 @@ class Gateway(pulumi.CustomResource):
         opts = pulumi.ResourceOptions(ignore_changes=[static_routes]))
         # Create network for the gateway
         this_network = upcloud.Network("this",
-            name="gateway-example-net",
-            zone="pl-waw1",
             ip_network={
                 "address": "172.16.2.0/24",
                 "dhcp": True,
                 "family": "IPv4",
             },
+            name="gateway-example-net",
+            zone="pl-waw1",
             router=this.id)
         this_gateway = upcloud.Gateway("this",
+            router={
+                "id": this.id,
+            },
             name="gateway-example-gw",
             zone="pl-waw1",
             features=["nat"],
             plan="development",
-            router={
-                "id": this.id,
-            },
             labels={
                 "managed-by": "terraform",
             })
@@ -420,22 +420,22 @@ class Gateway(pulumi.CustomResource):
         opts = pulumi.ResourceOptions(ignore_changes=[static_routes]))
         # Create network for the gateway
         this_network = upcloud.Network("this",
-            name="gateway-example-net",
-            zone="pl-waw1",
             ip_network={
                 "address": "172.16.2.0/24",
                 "dhcp": True,
                 "family": "IPv4",
             },
+            name="gateway-example-net",
+            zone="pl-waw1",
             router=this.id)
         this_gateway = upcloud.Gateway("this",
+            router={
+                "id": this.id,
+            },
             name="gateway-example-gw",
             zone="pl-waw1",
             features=["nat"],
             plan="development",
-            router={
-                "id": this.id,
-            },
             labels={
                 "managed-by": "terraform",
             })

@@ -58,26 +58,26 @@ import javax.annotation.Nullable;
  * 
  *         // Create network for the Managed Object Storage
  *         var thisNetwork = new Network("thisNetwork", NetworkArgs.builder()
- *             .name("object-storage-example-net")
- *             .zone("fi-hel1")
  *             .ipNetwork(NetworkIpNetworkArgs.builder()
  *                 .address("172.16.2.0/24")
  *                 .dhcp(true)
  *                 .family("IPv4")
  *                 .build())
+ *             .name("object-storage-example-net")
+ *             .zone("fi-hel1")
  *             .router(this_.id())
  *             .build());
  * 
  *         var thisManagedObjectStorage = new ManagedObjectStorage("thisManagedObjectStorage", ManagedObjectStorageArgs.builder()
- *             .name("example")
- *             .region("europe-1")
- *             .configuredStatus("started")
  *             .networks(ManagedObjectStorageNetworkArgs.builder()
  *                 .family("IPv4")
  *                 .name("example-private-net")
  *                 .type("private")
  *                 .uuid(thisNetwork.id())
  *                 .build())
+ *             .name("example")
+ *             .region("europe-1")
+ *             .configuredStatus("started")
  *             .labels(Map.of("managed-by", "terraform"))
  *             .build());
  * 

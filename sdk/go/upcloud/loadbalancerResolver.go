@@ -35,13 +35,13 @@ import (
 //				lbZone = param
 //			}
 //			_, err := upcloud.NewNetwork(ctx, "lb_network", &upcloud.NetworkArgs{
-//				Name: pulumi.String("lb-test-net"),
-//				Zone: pulumi.String(lbZone),
 //				IpNetwork: &upcloud.NetworkIpNetworkArgs{
 //					Address: pulumi.String("10.0.0.0/24"),
 //					Dhcp:    pulumi.Bool(true),
 //					Family:  pulumi.String("IPv4"),
 //				},
+//				Name: pulumi.String("lb-test-net"),
+//				Zone: pulumi.String(lbZone),
 //			})
 //			if err != nil {
 //				return err

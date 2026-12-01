@@ -56,13 +56,13 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         // Create a network for the Kubernetes cluster
  *         var example = new Network("example", NetworkArgs.builder()
- *             .name("example-network")
- *             .zone("de-fra1")
  *             .ipNetwork(NetworkIpNetworkArgs.builder()
  *                 .address("172.16.1.0/24")
  *                 .dhcp(true)
  *                 .family("IPv4")
  *                 .build())
+ *             .name("example-network")
+ *             .zone("de-fra1")
  *             .build(), CustomResourceOptions.builder()
  *                 .ignoreChanges("router")
  *                 .build());
@@ -81,23 +81,23 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var example2Gateway = new Gateway("example2Gateway", GatewayArgs.builder()
- *             .name("example2-nat-gateway")
- *             .zone("de-fra1")
- *             .features("nat")
  *             .router(GatewayRouterArgs.builder()
  *                 .id(example2.id())
  *                 .build())
+ *             .name("example2-nat-gateway")
+ *             .zone("de-fra1")
+ *             .features("nat")
  *             .build());
  * 
  *         var example2Network = new Network("example2Network", NetworkArgs.builder()
- *             .name("example2-network")
- *             .zone("de-fra1")
  *             .ipNetwork(NetworkIpNetworkArgs.builder()
  *                 .address("10.10.0.0/24")
  *                 .dhcp(true)
  *                 .family("IPv4")
  *                 .dhcpDefaultRoute(true)
  *                 .build())
+ *             .name("example2-network")
+ *             .zone("de-fra1")
  *             .router(example2.id())
  *             .build());
  * 

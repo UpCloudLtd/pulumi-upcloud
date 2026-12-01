@@ -53,20 +53,16 @@ import javax.annotation.Nullable;
  *         final var config = ctx.config();
  *         final var lbZone = config.get("lbZone").orElse("fi-hel2");
  *         var lbNetwork = new Network("lbNetwork", NetworkArgs.builder()
- *             .name("lb-test-net")
- *             .zone(lbZone)
  *             .ipNetwork(NetworkIpNetworkArgs.builder()
  *                 .address("10.0.0.0/24")
  *                 .dhcp(true)
  *                 .family("IPv4")
  *                 .build())
+ *             .name("lb-test-net")
+ *             .zone(lbZone)
  *             .build());
  * 
  *         var lb = new Loadbalancer("lb", LoadbalancerArgs.builder()
- *             .configuredStatus("started")
- *             .name("lb-test")
- *             .plan("development")
- *             .zone(lbZone)
  *             .networks(            
  *                 LoadbalancerNetworkArgs.builder()
  *                     .name("Private-Net")
@@ -79,6 +75,10 @@ import javax.annotation.Nullable;
  *                     .type("public")
  *                     .family("IPv4")
  *                     .build())
+ *             .configuredStatus("started")
+ *             .name("lb-test")
+ *             .plan("development")
+ *             .zone(lbZone)
  *             .build());
  * 
  *     }

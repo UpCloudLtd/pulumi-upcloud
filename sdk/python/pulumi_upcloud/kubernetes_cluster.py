@@ -486,13 +486,13 @@ class KubernetesCluster(pulumi.CustomResource):
 
         # Create a network for the Kubernetes cluster
         example = upcloud.Network("example",
-            name="example-network",
-            zone="de-fra1",
             ip_network={
                 "address": "172.16.1.0/24",
                 "dhcp": True,
                 "family": "IPv4",
             },
+            name="example-network",
+            zone="de-fra1",
             opts = pulumi.ResourceOptions(ignore_changes=["router"]))
         # Create a Kubernetes cluster
         example_kubernetes_cluster = upcloud.KubernetesCluster("example",
@@ -503,21 +503,21 @@ class KubernetesCluster(pulumi.CustomResource):
         # Kubernetes cluster with private node groups requires a network that is routed through NAT gateway.
         example2 = upcloud.Router("example2", name="example2-router")
         example2_gateway = upcloud.Gateway("example2",
-            name="example2-nat-gateway",
-            zone="de-fra1",
-            features=["nat"],
             router={
                 "id": example2.id,
-            })
-        example2_network = upcloud.Network("example2",
-            name="example2-network",
+            },
+            name="example2-nat-gateway",
             zone="de-fra1",
+            features=["nat"])
+        example2_network = upcloud.Network("example2",
             ip_network={
                 "address": "10.10.0.0/24",
                 "dhcp": True,
                 "family": "IPv4",
                 "dhcp_default_route": True,
             },
+            name="example2-network",
+            zone="de-fra1",
             router=example2.id)
         example2_kubernetes_cluster = upcloud.KubernetesCluster("example2",
             control_plane_ip_filters=["0.0.0.0/0"],
@@ -562,13 +562,13 @@ class KubernetesCluster(pulumi.CustomResource):
 
         # Create a network for the Kubernetes cluster
         example = upcloud.Network("example",
-            name="example-network",
-            zone="de-fra1",
             ip_network={
                 "address": "172.16.1.0/24",
                 "dhcp": True,
                 "family": "IPv4",
             },
+            name="example-network",
+            zone="de-fra1",
             opts = pulumi.ResourceOptions(ignore_changes=["router"]))
         # Create a Kubernetes cluster
         example_kubernetes_cluster = upcloud.KubernetesCluster("example",
@@ -579,21 +579,21 @@ class KubernetesCluster(pulumi.CustomResource):
         # Kubernetes cluster with private node groups requires a network that is routed through NAT gateway.
         example2 = upcloud.Router("example2", name="example2-router")
         example2_gateway = upcloud.Gateway("example2",
-            name="example2-nat-gateway",
-            zone="de-fra1",
-            features=["nat"],
             router={
                 "id": example2.id,
-            })
-        example2_network = upcloud.Network("example2",
-            name="example2-network",
+            },
+            name="example2-nat-gateway",
             zone="de-fra1",
+            features=["nat"])
+        example2_network = upcloud.Network("example2",
             ip_network={
                 "address": "10.10.0.0/24",
                 "dhcp": True,
                 "family": "IPv4",
                 "dhcp_default_route": True,
             },
+            name="example2-network",
+            zone="de-fra1",
             router=example2.id)
         example2_kubernetes_cluster = upcloud.KubernetesCluster("example2",
             control_plane_ip_filters=["0.0.0.0/0"],

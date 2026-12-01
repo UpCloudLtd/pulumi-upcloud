@@ -842,13 +842,6 @@ class ManagedDatabaseMysql(pulumi.CustomResource):
         # Service with custom properties
         # Note that this basically sets strict mode off which is not normally recommended
         example3 = upcloud.ManagedDatabaseMysql("example_3",
-            name="mysql-3",
-            title="mysql-3-example-3",
-            plan_compute="rdb.standard.2CPU-8GB",
-            plan_node_count=2,
-            plan_storage_gib=120,
-            plan_backups="regular",
-            zone="fi-hel1",
             properties={
                 "sql_mode": "NO_ENGINE_SUBSTITUTION",
                 "wait_timeout": 300,
@@ -856,7 +849,14 @@ class ManagedDatabaseMysql(pulumi.CustomResource):
                 "max_allowed_packet": 16000000,
                 "admin_username": "admin",
                 "admin_password": "<ADMIN_PASSWORD>",
-            })
+            },
+            name="mysql-3",
+            title="mysql-3-example-3",
+            plan_compute="rdb.standard.2CPU-8GB",
+            plan_node_count=2,
+            plan_storage_gib=120,
+            plan_backups="regular",
+            zone="fi-hel1")
         ```
 
 
@@ -918,13 +918,6 @@ class ManagedDatabaseMysql(pulumi.CustomResource):
         # Service with custom properties
         # Note that this basically sets strict mode off which is not normally recommended
         example3 = upcloud.ManagedDatabaseMysql("example_3",
-            name="mysql-3",
-            title="mysql-3-example-3",
-            plan_compute="rdb.standard.2CPU-8GB",
-            plan_node_count=2,
-            plan_storage_gib=120,
-            plan_backups="regular",
-            zone="fi-hel1",
             properties={
                 "sql_mode": "NO_ENGINE_SUBSTITUTION",
                 "wait_timeout": 300,
@@ -932,7 +925,14 @@ class ManagedDatabaseMysql(pulumi.CustomResource):
                 "max_allowed_packet": 16000000,
                 "admin_username": "admin",
                 "admin_password": "<ADMIN_PASSWORD>",
-            })
+            },
+            name="mysql-3",
+            title="mysql-3-example-3",
+            plan_compute="rdb.standard.2CPU-8GB",
+            plan_node_count=2,
+            plan_storage_gib=120,
+            plan_backups="regular",
+            zone="fi-hel1")
         ```
 
 

@@ -76,13 +76,6 @@ import javax.annotation.Nullable;
  *         // Service with custom properties
  *         // Note that this basically sets strict mode off which is not normally recommended
  *         var example3 = new ManagedDatabaseMysql("example3", ManagedDatabaseMysqlArgs.builder()
- *             .name("mysql-3")
- *             .title("mysql-3-example-3")
- *             .planCompute("rdb.standard.2CPU-8GB")
- *             .planNodeCount(2)
- *             .planStorageGib(120)
- *             .planBackups("regular")
- *             .zone("fi-hel1")
  *             .properties(ManagedDatabaseMysqlPropertiesArgs.builder()
  *                 .sqlMode("NO_ENGINE_SUBSTITUTION")
  *                 .waitTimeout(300)
@@ -91,6 +84,13 @@ import javax.annotation.Nullable;
  *                 .adminUsername("admin")
  *                 .adminPassword("<ADMIN_PASSWORD>")
  *                 .build())
+ *             .name("mysql-3")
+ *             .title("mysql-3-example-3")
+ *             .planCompute("rdb.standard.2CPU-8GB")
+ *             .planNodeCount(2)
+ *             .planStorageGib(120)
+ *             .planBackups("regular")
+ *             .zone("fi-hel1")
  *             .build());
  * 
  *     }

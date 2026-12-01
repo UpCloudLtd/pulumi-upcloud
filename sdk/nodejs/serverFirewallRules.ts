@@ -20,11 +20,6 @@ import * as utilities from "./utilities";
  * // The list of firewall rules applied to the server can be expanded by providing additional server_firewall_rules blocks.
  * // Note: upcloud_firewall_rules configures public firewall rules on the server.
  * const example = new upcloud.Server("example", {
- *     firewall: true,
- *     hostname: "terraform.example.tld",
- *     zone: "de-fra1",
- *     plan: "1xCPU-1GB",
- *     metadata: true,
  *     login: {
  *         passwordDelivery: "none",
  *     },
@@ -34,9 +29,13 @@ import * as utilities from "./utilities";
  *     networkInterfaces: [{
  *         type: "utility",
  *     }],
+ *     firewall: true,
+ *     hostname: "terraform.example.tld",
+ *     zone: "de-fra1",
+ *     plan: "1xCPU-1GB",
+ *     metadata: true,
  * });
  * const exampleServerFirewallRules = new upcloud.ServerFirewallRules("example", {
- *     serverId: example.id,
  *     firewallRules: [{
  *         action: "accept",
  *         comment: "Allow SSH from this network",
@@ -48,6 +47,7 @@ import * as utilities from "./utilities";
  *         sourceAddressEnd: "192.168.1.255",
  *         sourceAddressStart: "192.168.1.1",
  *     }],
+ *     serverId: example.id,
  * });
  * ```
  *

@@ -45,14 +45,14 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var thisManagedObjectStorage = new ManagedObjectStorage("thisManagedObjectStorage", ManagedObjectStorageArgs.builder()
- *             .name("object-storage-custom-domain-example")
- *             .region("europe-1")
- *             .configuredStatus("started")
  *             .networks(ManagedObjectStorageNetworkArgs.builder()
  *                 .family("IPv4")
  *                 .name("public")
  *                 .type("public")
  *                 .build())
+ *             .name("object-storage-custom-domain-example")
+ *             .region("europe-1")
+ *             .configuredStatus("started")
  *             .build());
  * 
  *         final var this = UpcloudFunctions.getLoadBalancerDnsChallengeDomain(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);

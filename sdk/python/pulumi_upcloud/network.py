@@ -250,16 +250,16 @@ class Network(pulumi.CustomResource):
         example_router = upcloud.Router("example_router", name="example_router")
         # SDN network with a router
         example_network = upcloud.Network("example_network",
-            name="example_private_net",
-            zone="nl-ams1",
-            router=example_router.id,
             ip_network={
                 "address": "10.0.0.0/24",
                 "dhcp": True,
                 "dhcp_default_route": False,
                 "family": "IPv4",
                 "gateway": "10.0.0.1",
-            })
+            },
+            name="example_private_net",
+            zone="nl-ams1",
+            router=example_router.id)
         ```
 
         ## Import
@@ -297,16 +297,16 @@ class Network(pulumi.CustomResource):
         example_router = upcloud.Router("example_router", name="example_router")
         # SDN network with a router
         example_network = upcloud.Network("example_network",
-            name="example_private_net",
-            zone="nl-ams1",
-            router=example_router.id,
             ip_network={
                 "address": "10.0.0.0/24",
                 "dhcp": True,
                 "dhcp_default_route": False,
                 "family": "IPv4",
                 "gateway": "10.0.0.1",
-            })
+            },
+            name="example_private_net",
+            zone="nl-ams1",
+            router=example_router.id)
         ```
 
         ## Import

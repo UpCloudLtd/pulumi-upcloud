@@ -35,37 +35,33 @@ import (
 //				lbZone = param
 //			}
 //			_, err := upcloud.NewNetwork(ctx, "lb_network", &upcloud.NetworkArgs{
-//				Name: pulumi.String("lb-test-net"),
-//				Zone: pulumi.String(lbZone),
 //				IpNetwork: &upcloud.NetworkIpNetworkArgs{
 //					Address: pulumi.String("10.0.0.0/24"),
 //					Dhcp:    pulumi.Bool(true),
 //					Family:  pulumi.String("IPv4"),
 //				},
+//				Name: pulumi.String("lb-test-net"),
+//				Zone: pulumi.String(lbZone),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = upcloud.NewLoadbalancerFrontend(ctx, "lb_fe_1", &upcloud.LoadbalancerFrontendArgs{
-//				Loadbalancer:       pulumi.Any(upcloudLoadbalancer.Lb.Id),
-//				Name:               pulumi.String("lb-fe-1-test"),
-//				Mode:               pulumi.String("http"),
-//				Port:               pulumi.Int(8080),
-//				DefaultBackendName: pulumi.Any(upcloudLoadbalancerBackend.LbBe1.Name),
 //				Networks: upcloud.LoadbalancerFrontendNetworkArray{
 //					&upcloud.LoadbalancerFrontendNetworkArgs{
 //						Name: pulumi.Any(upcloudLoadbalancer.Lb.Networks[1].Name),
 //					},
 //				},
+//				Loadbalancer:       pulumi.Any(upcloudLoadbalancer.Lb.Id),
+//				Name:               pulumi.String("lb-fe-1-test"),
+//				Mode:               pulumi.String("http"),
+//				Port:               pulumi.Int(8080),
+//				DefaultBackendName: pulumi.Any(upcloudLoadbalancerBackend.LbBe1.Name),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = upcloud.NewLoadbalancer(ctx, "lb", &upcloud.LoadbalancerArgs{
-//				ConfiguredStatus: pulumi.String("started"),
-//				Name:             pulumi.String("lb-test"),
-//				Plan:             pulumi.String("development"),
-//				Zone:             pulumi.String(lbZone),
 //				Networks: upcloud.LoadbalancerNetworkArray{
 //					&upcloud.LoadbalancerNetworkArgs{
 //						Name:    pulumi.String("Private-Net"),
@@ -79,6 +75,10 @@ import (
 //						Family: pulumi.String("IPv4"),
 //					},
 //				},
+//				ConfiguredStatus: pulumi.String("started"),
+//				Name:             pulumi.String("lb-test"),
+//				Plan:             pulumi.String("development"),
+//				Zone:             pulumi.String(lbZone),
 //			})
 //			if err != nil {
 //				return err

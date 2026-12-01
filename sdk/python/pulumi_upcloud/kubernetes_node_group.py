@@ -554,13 +554,13 @@ class KubernetesNodeGroup(pulumi.CustomResource):
 
         # Create a network for the Kubernetes cluster
         example = upcloud.Network("example",
-            name="example-network",
-            zone="de-fra1",
             ip_network={
                 "address": "172.16.1.0/24",
                 "dhcp": True,
                 "family": "IPv4",
             },
+            name="example-network",
+            zone="de-fra1",
             opts = pulumi.ResourceOptions(ignore_changes=["router"]))
         # Create a Kubernetes cluster
         example_kubernetes_cluster = upcloud.KubernetesCluster("example",
@@ -570,40 +570,40 @@ class KubernetesNodeGroup(pulumi.CustomResource):
             zone="de-fra1")
         # Create a Kubernetes cluster node group
         group = upcloud.KubernetesNodeGroup("group",
+            taints=[{
+                "effect": "NoExecute",
+                "key": "taintKey",
+                "value": "taintValue",
+            }],
             cluster=upcloud_kubernetes_cluster["example"]["id"],
             node_count=2,
             name="medium",
             plan="2xCPU-4GB",
             labels={
                 "managedBy": "terraform",
-            },
-            taints=[{
-                "effect": "NoExecute",
-                "key": "taintKey",
-                "value": "taintValue",
-            }])
+            })
         # Create a Kubernetes cluster node group with a GPU plan, with a custom storage size
         group_gpu = upcloud.KubernetesNodeGroup("group_gpu",
+            gpu_plan={
+                "storage_size": 250,
+            },
             cluster=upcloud_kubernetes_cluster["example"]["id"],
             node_count=2,
             name="gpu-workers",
             plan="GPU-8xCPU-64GB-1xL40S",
-            gpu_plan={
-                "storage_size": 250,
-            },
             labels={
                 "gpu": "NVIDIA-L40S",
             })
         # Create a Kubernetes cluster node group with a Cloud Native plan, with a custom storage size and tier
         group_cloud_native = upcloud.KubernetesNodeGroup("group_cloud_native",
-            cluster=upcloud_kubernetes_cluster["example"]["id"],
-            node_count=4,
-            name="cloud-native-workers",
-            plan="CLOUDNATIVE-4xCPU-8GB",
             cloud_native_plan={
                 "storage_size": 100,
                 "storage_tier": "standard",
-            })
+            },
+            cluster=upcloud_kubernetes_cluster["example"]["id"],
+            node_count=4,
+            name="cloud-native-workers",
+            plan="CLOUDNATIVE-4xCPU-8GB")
         ```
 
 
@@ -644,13 +644,13 @@ class KubernetesNodeGroup(pulumi.CustomResource):
 
         # Create a network for the Kubernetes cluster
         example = upcloud.Network("example",
-            name="example-network",
-            zone="de-fra1",
             ip_network={
                 "address": "172.16.1.0/24",
                 "dhcp": True,
                 "family": "IPv4",
             },
+            name="example-network",
+            zone="de-fra1",
             opts = pulumi.ResourceOptions(ignore_changes=["router"]))
         # Create a Kubernetes cluster
         example_kubernetes_cluster = upcloud.KubernetesCluster("example",
@@ -660,40 +660,40 @@ class KubernetesNodeGroup(pulumi.CustomResource):
             zone="de-fra1")
         # Create a Kubernetes cluster node group
         group = upcloud.KubernetesNodeGroup("group",
+            taints=[{
+                "effect": "NoExecute",
+                "key": "taintKey",
+                "value": "taintValue",
+            }],
             cluster=upcloud_kubernetes_cluster["example"]["id"],
             node_count=2,
             name="medium",
             plan="2xCPU-4GB",
             labels={
                 "managedBy": "terraform",
-            },
-            taints=[{
-                "effect": "NoExecute",
-                "key": "taintKey",
-                "value": "taintValue",
-            }])
+            })
         # Create a Kubernetes cluster node group with a GPU plan, with a custom storage size
         group_gpu = upcloud.KubernetesNodeGroup("group_gpu",
+            gpu_plan={
+                "storage_size": 250,
+            },
             cluster=upcloud_kubernetes_cluster["example"]["id"],
             node_count=2,
             name="gpu-workers",
             plan="GPU-8xCPU-64GB-1xL40S",
-            gpu_plan={
-                "storage_size": 250,
-            },
             labels={
                 "gpu": "NVIDIA-L40S",
             })
         # Create a Kubernetes cluster node group with a Cloud Native plan, with a custom storage size and tier
         group_cloud_native = upcloud.KubernetesNodeGroup("group_cloud_native",
-            cluster=upcloud_kubernetes_cluster["example"]["id"],
-            node_count=4,
-            name="cloud-native-workers",
-            plan="CLOUDNATIVE-4xCPU-8GB",
             cloud_native_plan={
                 "storage_size": 100,
                 "storage_tier": "standard",
-            })
+            },
+            cluster=upcloud_kubernetes_cluster["example"]["id"],
+            node_count=4,
+            name="cloud-native-workers",
+            plan="CLOUDNATIVE-4xCPU-8GB")
         ```
 
 

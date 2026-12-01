@@ -27,14 +27,8 @@ namespace UpCloud.Pulumi.UpCloud
     /// {
     ///     var example = new UpCloud.Server("example", new()
     ///     {
-    ///         Hostname = "terraform.example.tld",
-    ///         Zone = "de-fra1",
-    ///         Plan = "1xCPU-1GB",
-    ///         Metadata = true,
     ///         Template = new UpCloud.Inputs.ServerTemplateArgs
     ///         {
-    ///             Storage = "Ubuntu Server 24.04 LTS (Noble Numbat)",
-    ///             Size = 25,
     ///             BackupRules = new[]
     ///             {
     ///                 
@@ -44,18 +38,8 @@ namespace UpCloud.Pulumi.UpCloud
     ///                     { "retention", 8 },
     ///                 },
     ///             },
-    ///         },
-    ///         NetworkInterfaces = new[]
-    ///         {
-    ///             new UpCloud.Inputs.ServerNetworkInterfaceArgs
-    ///             {
-    ///                 Type = "public",
-    ///             },
-    ///         },
-    ///         Labels = 
-    ///         {
-    ///             { "env", "dev" },
-    ///             { "production", "false" },
+    ///             Storage = "Ubuntu Server 24.04 LTS (Noble Numbat)",
+    ///             Size = 25,
     ///         },
     ///         Login = new UpCloud.Inputs.ServerLoginArgs
     ///         {
@@ -64,6 +48,22 @@ namespace UpCloud.Pulumi.UpCloud
     ///             {
     ///                 "&lt;YOUR SSH PUBLIC KEY&gt;",
     ///             },
+    ///         },
+    ///         NetworkInterfaces = new[]
+    ///         {
+    ///             new UpCloud.Inputs.ServerNetworkInterfaceArgs
+    ///             {
+    ///                 Type = "public",
+    ///             },
+    ///         },
+    ///         Hostname = "terraform.example.tld",
+    ///         Zone = "de-fra1",
+    ///         Plan = "1xCPU-1GB",
+    ///         Metadata = true,
+    ///         Labels = 
+    ///         {
+    ///             { "env", "dev" },
+    ///             { "production", "false" },
     ///         },
     ///     });
     /// 

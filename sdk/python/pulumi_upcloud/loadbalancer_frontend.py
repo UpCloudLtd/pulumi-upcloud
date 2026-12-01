@@ -324,27 +324,23 @@ class LoadbalancerFrontend(pulumi.CustomResource):
         if lb_zone is None:
             lb_zone = "fi-hel2"
         lb_network = upcloud.Network("lb_network",
-            name="lb-test-net",
-            zone=lb_zone,
             ip_network={
                 "address": "10.0.0.0/24",
                 "dhcp": True,
                 "family": "IPv4",
-            })
+            },
+            name="lb-test-net",
+            zone=lb_zone)
         lb_fe1 = upcloud.LoadbalancerFrontend("lb_fe_1",
+            networks=[{
+                "name": upcloud_loadbalancer["lb"]["networks"][1]["name"],
+            }],
             loadbalancer=upcloud_loadbalancer["lb"]["id"],
             name="lb-fe-1-test",
             mode="http",
             port=8080,
-            default_backend_name=upcloud_loadbalancer_backend["lbBe1"]["name"],
-            networks=[{
-                "name": upcloud_loadbalancer["lb"]["networks"][1]["name"],
-            }])
+            default_backend_name=upcloud_loadbalancer_backend["lbBe1"]["name"])
         lb = upcloud.Loadbalancer("lb",
-            configured_status="started",
-            name="lb-test",
-            plan="development",
-            zone=lb_zone,
             networks=[
                 {
                     "name": "Private-Net",
@@ -357,7 +353,11 @@ class LoadbalancerFrontend(pulumi.CustomResource):
                     "type": "public",
                     "family": "IPv4",
                 },
-            ])
+            ],
+            configured_status="started",
+            name="lb-test",
+            plan="development",
+            zone=lb_zone)
         lb_be1 = upcloud.LoadbalancerBackend("lb_be_1",
             loadbalancer=upcloud_loadbalancer["lb"]["id"],
             name="lb-be-1-test")
@@ -396,27 +396,23 @@ class LoadbalancerFrontend(pulumi.CustomResource):
         if lb_zone is None:
             lb_zone = "fi-hel2"
         lb_network = upcloud.Network("lb_network",
-            name="lb-test-net",
-            zone=lb_zone,
             ip_network={
                 "address": "10.0.0.0/24",
                 "dhcp": True,
                 "family": "IPv4",
-            })
+            },
+            name="lb-test-net",
+            zone=lb_zone)
         lb_fe1 = upcloud.LoadbalancerFrontend("lb_fe_1",
+            networks=[{
+                "name": upcloud_loadbalancer["lb"]["networks"][1]["name"],
+            }],
             loadbalancer=upcloud_loadbalancer["lb"]["id"],
             name="lb-fe-1-test",
             mode="http",
             port=8080,
-            default_backend_name=upcloud_loadbalancer_backend["lbBe1"]["name"],
-            networks=[{
-                "name": upcloud_loadbalancer["lb"]["networks"][1]["name"],
-            }])
+            default_backend_name=upcloud_loadbalancer_backend["lbBe1"]["name"])
         lb = upcloud.Loadbalancer("lb",
-            configured_status="started",
-            name="lb-test",
-            plan="development",
-            zone=lb_zone,
             networks=[
                 {
                     "name": "Private-Net",
@@ -429,7 +425,11 @@ class LoadbalancerFrontend(pulumi.CustomResource):
                     "type": "public",
                     "family": "IPv4",
                 },
-            ])
+            ],
+            configured_status="started",
+            name="lb-test",
+            plan="development",
+            zone=lb_zone)
         lb_be1 = upcloud.LoadbalancerBackend("lb_be_1",
             loadbalancer=upcloud_loadbalancer["lb"]["id"],
             name="lb-be-1-test")

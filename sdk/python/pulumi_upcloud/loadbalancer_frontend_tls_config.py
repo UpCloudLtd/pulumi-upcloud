@@ -156,13 +156,13 @@ class LoadbalancerFrontendTlsConfig(pulumi.CustomResource):
         if lb_zone is None:
             lb_zone = "fi-hel2"
         lb_network = upcloud.Network("lb_network",
-            name="lb-test-net",
-            zone=lb_zone,
             ip_network={
                 "address": "10.0.0.0/24",
                 "dhcp": True,
                 "family": "IPv4",
-            })
+            },
+            name="lb-test-net",
+            zone=lb_zone)
         lb_cb_m1 = upcloud.LoadbalancerManualCertificateBundle("lb-cb-m1",
             name="lb-cb-m1-test",
             certificate="LS0tLS1CRUdJTiBDRVJ...",
@@ -215,13 +215,13 @@ class LoadbalancerFrontendTlsConfig(pulumi.CustomResource):
         if lb_zone is None:
             lb_zone = "fi-hel2"
         lb_network = upcloud.Network("lb_network",
-            name="lb-test-net",
-            zone=lb_zone,
             ip_network={
                 "address": "10.0.0.0/24",
                 "dhcp": True,
                 "family": "IPv4",
-            })
+            },
+            name="lb-test-net",
+            zone=lb_zone)
         lb_cb_m1 = upcloud.LoadbalancerManualCertificateBundle("lb-cb-m1",
             name="lb-cb-m1-test",
             certificate="LS0tLS1CRUdJTiBDRVJ...",

@@ -283,24 +283,24 @@ class ManagedObjectStorage(pulumi.CustomResource):
         this = upcloud.Router("this", name="object-storage-example-router")
         # Create network for the Managed Object Storage
         this_network = upcloud.Network("this",
-            name="object-storage-example-net",
-            zone="fi-hel1",
             ip_network={
                 "address": "172.16.2.0/24",
                 "dhcp": True,
                 "family": "IPv4",
             },
+            name="object-storage-example-net",
+            zone="fi-hel1",
             router=this.id)
         this_managed_object_storage = upcloud.ManagedObjectStorage("this",
-            name="example",
-            region="europe-1",
-            configured_status="started",
             networks=[{
                 "family": "IPv4",
                 "name": "example-private-net",
                 "type": "private",
                 "uuid": this_network.id,
             }],
+            name="example",
+            region="europe-1",
+            configured_status="started",
             labels={
                 "managed-by": "terraform",
             })
@@ -334,24 +334,24 @@ class ManagedObjectStorage(pulumi.CustomResource):
         this = upcloud.Router("this", name="object-storage-example-router")
         # Create network for the Managed Object Storage
         this_network = upcloud.Network("this",
-            name="object-storage-example-net",
-            zone="fi-hel1",
             ip_network={
                 "address": "172.16.2.0/24",
                 "dhcp": True,
                 "family": "IPv4",
             },
+            name="object-storage-example-net",
+            zone="fi-hel1",
             router=this.id)
         this_managed_object_storage = upcloud.ManagedObjectStorage("this",
-            name="example",
-            region="europe-1",
-            configured_status="started",
             networks=[{
                 "family": "IPv4",
                 "name": "example-private-net",
                 "type": "private",
                 "uuid": this_network.id,
             }],
+            name="example",
+            region="europe-1",
+            configured_status="started",
             labels={
                 "managed-by": "terraform",
             })

@@ -61,24 +61,24 @@ import javax.annotation.Nullable;
  * 
  *         // Create network for the gateway
  *         var thisNetwork = new Network("thisNetwork", NetworkArgs.builder()
- *             .name("gateway-example-net")
- *             .zone("pl-waw1")
  *             .ipNetwork(NetworkIpNetworkArgs.builder()
  *                 .address("172.16.2.0/24")
  *                 .dhcp(true)
  *                 .family("IPv4")
  *                 .build())
+ *             .name("gateway-example-net")
+ *             .zone("pl-waw1")
  *             .router(this_.id())
  *             .build());
  * 
  *         var thisGateway = new Gateway("thisGateway", GatewayArgs.builder()
+ *             .router(GatewayRouterArgs.builder()
+ *                 .id(this_.id())
+ *                 .build())
  *             .name("gateway-example-gw")
  *             .zone("pl-waw1")
  *             .features("nat")
  *             .plan("development")
- *             .router(GatewayRouterArgs.builder()
- *                 .id(this_.id())
- *                 .build())
  *             .labels(Map.of("managed-by", "terraform"))
  *             .build());
  * 

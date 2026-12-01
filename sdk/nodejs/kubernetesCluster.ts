@@ -17,13 +17,13 @@ import * as utilities from "./utilities";
  *
  * // Create a network for the Kubernetes cluster
  * const example = new upcloud.Network("example", {
- *     name: "example-network",
- *     zone: "de-fra1",
  *     ipNetwork: {
  *         address: "172.16.1.0/24",
  *         dhcp: true,
  *         family: "IPv4",
  *     },
+ *     name: "example-network",
+ *     zone: "de-fra1",
  * }, {
  *     ignoreChanges: ["router"],
  * });
@@ -37,22 +37,22 @@ import * as utilities from "./utilities";
  * // Kubernetes cluster with private node groups requires a network that is routed through NAT gateway.
  * const example2 = new upcloud.Router("example2", {name: "example2-router"});
  * const example2Gateway = new upcloud.Gateway("example2", {
- *     name: "example2-nat-gateway",
- *     zone: "de-fra1",
- *     features: ["nat"],
  *     router: {
  *         id: example2.id,
  *     },
+ *     name: "example2-nat-gateway",
+ *     zone: "de-fra1",
+ *     features: ["nat"],
  * });
  * const example2Network = new upcloud.Network("example2", {
- *     name: "example2-network",
- *     zone: "de-fra1",
  *     ipNetwork: {
  *         address: "10.10.0.0/24",
  *         dhcp: true,
  *         family: "IPv4",
  *         dhcpDefaultRoute: true,
  *     },
+ *     name: "example2-network",
+ *     zone: "de-fra1",
  *     router: example2.id,
  * });
  * const example2KubernetesCluster = new upcloud.KubernetesCluster("example2", {

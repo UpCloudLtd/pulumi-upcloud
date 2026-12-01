@@ -14,14 +14,14 @@ import * as utilities from "./utilities";
  * import * as upcloud from "@upcloud/pulumi-upcloud";
  *
  * const thisManagedObjectStorage = new upcloud.ManagedObjectStorage("this", {
- *     name: "object-storage-custom-domain-example",
- *     region: "europe-1",
- *     configuredStatus: "started",
  *     networks: [{
  *         family: "IPv4",
  *         name: "public",
  *         type: "public",
  *     }],
+ *     name: "object-storage-custom-domain-example",
+ *     region: "europe-1",
+ *     configuredStatus: "started",
  * });
  * const _this = upcloud.getLoadBalancerDnsChallengeDomain({});
  * // Before creating the custom domain, configure the DNS settings for your custom domain. For example, if your custom domain is objects.example.com, you should configure the following DNS records:

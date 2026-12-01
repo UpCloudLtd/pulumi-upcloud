@@ -58,13 +58,6 @@ import (
 //			// Service with custom properties
 //			// Note that this basically sets strict mode off which is not normally recommended
 //			_, err = upcloud.NewManagedDatabaseMysql(ctx, "example_3", &upcloud.ManagedDatabaseMysqlArgs{
-//				Name:           pulumi.String("mysql-3"),
-//				Title:          pulumi.String("mysql-3-example-3"),
-//				PlanCompute:    pulumi.String("rdb.standard.2CPU-8GB"),
-//				PlanNodeCount:  pulumi.Int(2),
-//				PlanStorageGib: pulumi.Int(120),
-//				PlanBackups:    pulumi.String("regular"),
-//				Zone:           pulumi.String("fi-hel1"),
 //				Properties: &upcloud.ManagedDatabaseMysqlPropertiesArgs{
 //					SqlMode:          pulumi.String("NO_ENGINE_SUBSTITUTION"),
 //					WaitTimeout:      pulumi.Int(300),
@@ -73,6 +66,13 @@ import (
 //					AdminUsername:    pulumi.String("admin"),
 //					AdminPassword:    pulumi.String("<ADMIN_PASSWORD>"),
 //				},
+//				Name:           pulumi.String("mysql-3"),
+//				Title:          pulumi.String("mysql-3-example-3"),
+//				PlanCompute:    pulumi.String("rdb.standard.2CPU-8GB"),
+//				PlanNodeCount:  pulumi.Int(2),
+//				PlanStorageGib: pulumi.Int(120),
+//				PlanBackups:    pulumi.String("regular"),
+//				Zone:           pulumi.String("fi-hel1"),
 //			})
 //			if err != nil {
 //				return err

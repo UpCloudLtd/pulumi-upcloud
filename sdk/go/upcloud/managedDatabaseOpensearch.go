@@ -40,15 +40,15 @@ import (
 //			}
 //			// Service with custom properties and access control
 //			_, err = upcloud.NewManagedDatabaseOpensearch(ctx, "example_2", &upcloud.ManagedDatabaseOpensearchArgs{
+//				Properties: &upcloud.ManagedDatabaseOpensearchPropertiesArgs{
+//					PublicAccess: pulumi.Bool(false),
+//				},
 //				Name:                  pulumi.String("opensearch-2"),
 //				Title:                 pulumi.String("opensearch-2-example-2"),
 //				Plan:                  pulumi.String("1x2xCPU-4GB-80GB-1D"),
 //				Zone:                  pulumi.String("fi-hel1"),
 //				AccessControl:         pulumi.Bool(true),
 //				ExtendedAccessControl: pulumi.Bool(true),
-//				Properties: &upcloud.ManagedDatabaseOpensearchPropertiesArgs{
-//					PublicAccess: pulumi.Bool(false),
-//				},
 //			})
 //			if err != nil {
 //				return err

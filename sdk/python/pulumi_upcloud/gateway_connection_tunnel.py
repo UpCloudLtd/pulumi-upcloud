@@ -279,26 +279,23 @@ class GatewayConnectionTunnel(pulumi.CustomResource):
         this = upcloud.Router("this", name="gateway-example-router",
         opts = pulumi.ResourceOptions(ignore_changes=[static_routes]))
         this_network = upcloud.Network("this",
-            name="gateway-example-net",
-            zone="pl-waw1",
             ip_network={
                 "address": "172.16.2.0/24",
                 "dhcp": True,
                 "family": "IPv4",
             },
+            name="gateway-example-net",
+            zone="pl-waw1",
             router=this.id)
         this_gateway = upcloud.Gateway("this",
+            router={
+                "id": this.id,
+            },
             name="gateway-example-gw",
             zone="pl-waw1",
             features=["vpn"],
-            plan="advanced",
-            router={
-                "id": this.id,
-            })
+            plan="advanced")
         this_gateway_connection = upcloud.GatewayConnection("this",
-            gateway=this_gateway.id,
-            name="test-connection",
-            type="ipsec",
             local_routes=[{
                 "name": "local-route",
                 "type": "static",
@@ -308,15 +305,18 @@ class GatewayConnectionTunnel(pulumi.CustomResource):
                 "name": "remote-route",
                 "type": "static",
                 "static_network": "100.123.123.0/24",
-            }])
+            }],
+            gateway=this_gateway.id,
+            name="test-connection",
+            type="ipsec")
         this_gateway_connection_tunnel = upcloud.GatewayConnectionTunnel("this",
+            ipsec_auth_psk={
+                "psk": "you_probably_want_to_use_env_vars_here",
+            },
             connection_id=this_gateway_connection.id,
             name="test-tunnel",
             local_address_name=this_gateway.address[0]["name"].apply(lambda x: str(x)),
-            remote_address="100.123.123.10",
-            ipsec_auth_psk={
-                "psk": "you_probably_want_to_use_env_vars_here",
-            })
+            remote_address="100.123.123.10")
         ```
 
 
@@ -345,26 +345,23 @@ class GatewayConnectionTunnel(pulumi.CustomResource):
         this = upcloud.Router("this", name="gateway-example-router",
         opts = pulumi.ResourceOptions(ignore_changes=[static_routes]))
         this_network = upcloud.Network("this",
-            name="gateway-example-net",
-            zone="pl-waw1",
             ip_network={
                 "address": "172.16.2.0/24",
                 "dhcp": True,
                 "family": "IPv4",
             },
+            name="gateway-example-net",
+            zone="pl-waw1",
             router=this.id)
         this_gateway = upcloud.Gateway("this",
+            router={
+                "id": this.id,
+            },
             name="gateway-example-gw",
             zone="pl-waw1",
             features=["vpn"],
-            plan="advanced",
-            router={
-                "id": this.id,
-            })
+            plan="advanced")
         this_gateway_connection = upcloud.GatewayConnection("this",
-            gateway=this_gateway.id,
-            name="test-connection",
-            type="ipsec",
             local_routes=[{
                 "name": "local-route",
                 "type": "static",
@@ -374,15 +371,18 @@ class GatewayConnectionTunnel(pulumi.CustomResource):
                 "name": "remote-route",
                 "type": "static",
                 "static_network": "100.123.123.0/24",
-            }])
+            }],
+            gateway=this_gateway.id,
+            name="test-connection",
+            type="ipsec")
         this_gateway_connection_tunnel = upcloud.GatewayConnectionTunnel("this",
+            ipsec_auth_psk={
+                "psk": "you_probably_want_to_use_env_vars_here",
+            },
             connection_id=this_gateway_connection.id,
             name="test-tunnel",
             local_address_name=this_gateway.address[0]["name"].apply(lambda x: str(x)),
-            remote_address="100.123.123.10",
-            ipsec_auth_psk={
-                "psk": "you_probably_want_to_use_env_vars_here",
-            })
+            remote_address="100.123.123.10")
         ```
 
 

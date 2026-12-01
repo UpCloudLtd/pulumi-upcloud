@@ -35,16 +35,16 @@ namespace UpCloud.Pulumi.UpCloud
     ///     // Service with custom properties and access control
     ///     var example2 = new UpCloud.ManagedDatabaseOpensearch("example_2", new()
     ///     {
+    ///         Properties = new UpCloud.Inputs.ManagedDatabaseOpensearchPropertiesArgs
+    ///         {
+    ///             PublicAccess = false,
+    ///         },
     ///         Name = "opensearch-2",
     ///         Title = "opensearch-2-example-2",
     ///         Plan = "1x2xCPU-4GB-80GB-1D",
     ///         Zone = "fi-hel1",
     ///         AccessControl = true,
     ///         ExtendedAccessControl = true,
-    ///         Properties = new UpCloud.Inputs.ManagedDatabaseOpensearchPropertiesArgs
-    ///         {
-    ///             PublicAccess = false,
-    ///         },
     ///     });
     /// 
     /// });

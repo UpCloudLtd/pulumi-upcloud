@@ -30,14 +30,14 @@ namespace UpCloud.Pulumi.UpCloud
         ///     // Create a network for the Kubernetes cluster
         ///     var exampleNetwork = new UpCloud.Network("example", new()
         ///     {
-        ///         Name = "example-network",
-        ///         Zone = "de-fra1",
         ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
         ///         {
         ///             Address = "172.16.1.0/24",
         ///             Dhcp = true,
         ///             Family = "IPv4",
         ///         },
+        ///         Name = "example-network",
+        ///         Zone = "de-fra1",
         ///     });
         /// 
         ///     // Create a Kubernetes cluster
@@ -101,14 +101,14 @@ namespace UpCloud.Pulumi.UpCloud
         ///     // Create a network for the Kubernetes cluster
         ///     var exampleNetwork = new UpCloud.Network("example", new()
         ///     {
-        ///         Name = "example-network",
-        ///         Zone = "de-fra1",
         ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
         ///         {
         ///             Address = "172.16.1.0/24",
         ///             Dhcp = true,
         ///             Family = "IPv4",
         ///         },
+        ///         Name = "example-network",
+        ///         Zone = "de-fra1",
         ///     });
         /// 
         ///     // Create a Kubernetes cluster
@@ -172,14 +172,14 @@ namespace UpCloud.Pulumi.UpCloud
         ///     // Create a network for the Kubernetes cluster
         ///     var exampleNetwork = new UpCloud.Network("example", new()
         ///     {
-        ///         Name = "example-network",
-        ///         Zone = "de-fra1",
         ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
         ///         {
         ///             Address = "172.16.1.0/24",
         ///             Dhcp = true,
         ///             Family = "IPv4",
         ///         },
+        ///         Name = "example-network",
+        ///         Zone = "de-fra1",
         ///     });
         /// 
         ///     // Create a Kubernetes cluster

@@ -17,15 +17,21 @@ import * as utilities from "./utilities";
  *
  * // Create network for the File Storage
  * const _this = new upcloud.Network("this", {
- *     name: "file-storage-net-test",
- *     zone: "fi-hel2",
  *     ipNetwork: {
  *         address: "172.16.8.0/24",
  *         dhcp: true,
  *         family: "IPv4",
  *     },
+ *     name: "file-storage-net-test",
+ *     zone: "fi-hel2",
  * });
  * const example = new upcloud.FileStorage("example", {
+ *     networks: [{
+ *         family: "IPv4",
+ *         name: "example-private-net",
+ *         uuid: _this.id,
+ *         ipAddress: "172.16.8.11",
+ *     }],
  *     name: "example-file-storage-test",
  *     size: 250,
  *     zone: "fi-hel2",
@@ -35,12 +41,6 @@ import * as utilities from "./utilities";
  *         environment: "staging",
  *         customer: "example-customer",
  *     },
- *     networks: [{
- *         family: "IPv4",
- *         name: "example-private-net",
- *         uuid: _this.id,
- *         ipAddress: "172.16.8.11",
- *     }],
  * });
  * const exampleFileStorageShare = new upcloud.FileStorageShare("example", {
  *     fileStorage: example.id,

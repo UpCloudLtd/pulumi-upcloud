@@ -154,11 +154,6 @@ class ServerFirewallRules(pulumi.CustomResource):
         # The list of firewall rules applied to the server can be expanded by providing additional server_firewall_rules blocks.
         # Note: upcloud_firewall_rules configures public firewall rules on the server.
         example = upcloud.Server("example",
-            firewall=True,
-            hostname="terraform.example.tld",
-            zone="de-fra1",
-            plan="1xCPU-1GB",
-            metadata=True,
             login={
                 "password_delivery": "none",
             },
@@ -167,9 +162,13 @@ class ServerFirewallRules(pulumi.CustomResource):
             },
             network_interfaces=[{
                 "type": "utility",
-            }])
+            }],
+            firewall=True,
+            hostname="terraform.example.tld",
+            zone="de-fra1",
+            plan="1xCPU-1GB",
+            metadata=True)
         example_server_firewall_rules = upcloud.ServerFirewallRules("example",
-            server_id=example.id,
             firewall_rules=[{
                 "action": "accept",
                 "comment": "Allow SSH from this network",
@@ -180,7 +179,8 @@ class ServerFirewallRules(pulumi.CustomResource):
                 "protocol": "tcp",
                 "source_address_end": "192.168.1.255",
                 "source_address_start": "192.168.1.1",
-            }])
+            }],
+            server_id=example.id)
         ```
 
         ## Import
@@ -225,11 +225,6 @@ class ServerFirewallRules(pulumi.CustomResource):
         # The list of firewall rules applied to the server can be expanded by providing additional server_firewall_rules blocks.
         # Note: upcloud_firewall_rules configures public firewall rules on the server.
         example = upcloud.Server("example",
-            firewall=True,
-            hostname="terraform.example.tld",
-            zone="de-fra1",
-            plan="1xCPU-1GB",
-            metadata=True,
             login={
                 "password_delivery": "none",
             },
@@ -238,9 +233,13 @@ class ServerFirewallRules(pulumi.CustomResource):
             },
             network_interfaces=[{
                 "type": "utility",
-            }])
+            }],
+            firewall=True,
+            hostname="terraform.example.tld",
+            zone="de-fra1",
+            plan="1xCPU-1GB",
+            metadata=True)
         example_server_firewall_rules = upcloud.ServerFirewallRules("example",
-            server_id=example.id,
             firewall_rules=[{
                 "action": "accept",
                 "comment": "Allow SSH from this network",
@@ -251,7 +250,8 @@ class ServerFirewallRules(pulumi.CustomResource):
                 "protocol": "tcp",
                 "source_address_end": "192.168.1.255",
                 "source_address_start": "192.168.1.1",
-            }])
+            }],
+            server_id=example.id)
         ```
 
         ## Import

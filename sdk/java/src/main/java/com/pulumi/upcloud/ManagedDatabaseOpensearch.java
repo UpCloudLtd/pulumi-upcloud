@@ -60,15 +60,15 @@ import javax.annotation.Nullable;
  * 
  *         // Service with custom properties and access control
  *         var example2 = new ManagedDatabaseOpensearch("example2", ManagedDatabaseOpensearchArgs.builder()
+ *             .properties(ManagedDatabaseOpensearchPropertiesArgs.builder()
+ *                 .publicAccess(false)
+ *                 .build())
  *             .name("opensearch-2")
  *             .title("opensearch-2-example-2")
  *             .plan("1x2xCPU-4GB-80GB-1D")
  *             .zone("fi-hel1")
  *             .accessControl(true)
  *             .extendedAccessControl(true)
- *             .properties(ManagedDatabaseOpensearchPropertiesArgs.builder()
- *                 .publicAccess(false)
- *                 .build())
  *             .build());
  * 
  *     }

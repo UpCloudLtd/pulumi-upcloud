@@ -17,28 +17,25 @@ import * as utilities from "./utilities";
  *     ignoreChanges: [staticRoutes],
  * });
  * const thisNetwork = new upcloud.Network("this", {
- *     name: "gateway-example-net",
- *     zone: "pl-waw1",
  *     ipNetwork: {
  *         address: "172.16.2.0/24",
  *         dhcp: true,
  *         family: "IPv4",
  *     },
+ *     name: "gateway-example-net",
+ *     zone: "pl-waw1",
  *     router: _this.id,
  * });
  * const thisGateway = new upcloud.Gateway("this", {
+ *     router: {
+ *         id: _this.id,
+ *     },
  *     name: "gateway-example-gw",
  *     zone: "pl-waw1",
  *     features: ["vpn"],
  *     plan: "advanced",
- *     router: {
- *         id: _this.id,
- *     },
  * });
  * const thisGatewayConnection = new upcloud.GatewayConnection("this", {
- *     gateway: thisGateway.id,
- *     name: "test-connection",
- *     type: "ipsec",
  *     localRoutes: [{
  *         name: "local-route",
  *         type: "static",
@@ -49,6 +46,9 @@ import * as utilities from "./utilities";
  *         type: "static",
  *         staticNetwork: "100.123.123.0/24",
  *     }],
+ *     gateway: thisGateway.id,
+ *     name: "test-connection",
+ *     type: "ipsec",
  * });
  * ```
  */

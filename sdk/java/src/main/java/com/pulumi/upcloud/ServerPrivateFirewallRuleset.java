@@ -52,22 +52,16 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         // Attach an SDN private firewall ruleset to a server
  *         var example = new Network("example", NetworkArgs.builder()
- *             .name("terraform-example-private-network")
- *             .zone("de-fra1")
  *             .ipNetwork(NetworkIpNetworkArgs.builder()
  *                 .address("172.24.1.0/24")
  *                 .dhcp(true)
  *                 .family("IPv4")
  *                 .build())
+ *             .name("terraform-example-private-network")
+ *             .zone("de-fra1")
  *             .build());
  * 
  *         var exampleServer = new Server("exampleServer", ServerArgs.builder()
- *             .hostname("terraform.example.tld")
- *             .zone("de-fra1")
- *             .plan("1xCPU-1GB")
- *             .firewallPrivate(true)
- *             .firewallPrivateDefaultIncomingAction("drop")
- *             .firewallPrivateDefaultOutgoingAction("accept")
  *             .template(ServerTemplateArgs.builder()
  *                 .storage("Ubuntu Server 24.04 LTS (Noble Numbat)")
  *                 .build())
@@ -75,6 +69,12 @@ import javax.annotation.Nullable;
  *                 .type("private")
  *                 .network(example.id())
  *                 .build())
+ *             .hostname("terraform.example.tld")
+ *             .zone("de-fra1")
+ *             .plan("1xCPU-1GB")
+ *             .firewallPrivate(true)
+ *             .firewallPrivateDefaultIncomingAction("drop")
+ *             .firewallPrivateDefaultOutgoingAction("accept")
  *             .build());
  * 
  *         var exampleFirewallRuleset = new FirewallRuleset("exampleFirewallRuleset", FirewallRulesetArgs.builder()

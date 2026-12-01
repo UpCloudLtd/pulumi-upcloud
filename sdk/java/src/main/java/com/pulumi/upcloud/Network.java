@@ -54,9 +54,6 @@ import javax.annotation.Nullable;
  * 
  *         // SDN network with a router
  *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
- *             .name("example_private_net")
- *             .zone("nl-ams1")
- *             .router(exampleRouter.id())
  *             .ipNetwork(NetworkIpNetworkArgs.builder()
  *                 .address("10.0.0.0/24")
  *                 .dhcp(true)
@@ -64,6 +61,9 @@ import javax.annotation.Nullable;
  *                 .family("IPv4")
  *                 .gateway("10.0.0.1")
  *                 .build())
+ *             .name("example_private_net")
+ *             .zone("nl-ams1")
+ *             .router(exampleRouter.id())
  *             .build());
  * 
  *     }

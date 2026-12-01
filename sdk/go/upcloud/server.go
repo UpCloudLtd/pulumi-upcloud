@@ -31,13 +31,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := upcloud.NewServer(ctx, "example", &upcloud.ServerArgs{
-//				Hostname: pulumi.String("terraform.example.tld"),
-//				Zone:     pulumi.String("de-fra1"),
-//				Plan:     pulumi.String("1xCPU-1GB"),
-//				Metadata: pulumi.Bool(true),
 //				Template: &upcloud.ServerTemplateArgs{
-//					Storage: pulumi.String("Ubuntu Server 24.04 LTS (Noble Numbat)"),
-//					Size:    pulumi.Int(25),
 //					BackupRules: []map[string]interface{}{
 //						map[string]interface{}{
 //							"interval":  "daily",
@@ -45,21 +39,27 @@ import (
 //							"retention": 8,
 //						},
 //					},
-//				},
-//				NetworkInterfaces: upcloud.ServerNetworkInterfaceArray{
-//					&upcloud.ServerNetworkInterfaceArgs{
-//						Type: pulumi.String("public"),
-//					},
-//				},
-//				Labels: pulumi.StringMap{
-//					"env":        pulumi.String("dev"),
-//					"production": pulumi.String("false"),
+//					Storage: pulumi.String("Ubuntu Server 24.04 LTS (Noble Numbat)"),
+//					Size:    pulumi.Int(25),
 //				},
 //				Login: &upcloud.ServerLoginArgs{
 //					User: pulumi.String("myusername"),
 //					Keys: pulumi.StringArray{
 //						pulumi.String("<YOUR SSH PUBLIC KEY>"),
 //					},
+//				},
+//				NetworkInterfaces: upcloud.ServerNetworkInterfaceArray{
+//					&upcloud.ServerNetworkInterfaceArgs{
+//						Type: pulumi.String("public"),
+//					},
+//				},
+//				Hostname: pulumi.String("terraform.example.tld"),
+//				Zone:     pulumi.String("de-fra1"),
+//				Plan:     pulumi.String("1xCPU-1GB"),
+//				Metadata: pulumi.Bool(true),
+//				Labels: pulumi.StringMap{
+//					"env":        pulumi.String("dev"),
+//					"production": pulumi.String("false"),
 //				},
 //			})
 //			if err != nil {

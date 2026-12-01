@@ -63,6 +63,11 @@ import javax.annotation.Nullable;
  * 
  *         // Service with custom properties
  *         var example2 = new ManagedDatabasePostgresql("example2", ManagedDatabasePostgresqlArgs.builder()
+ *             .properties(ManagedDatabasePostgresqlPropertiesArgs.builder()
+ *                 .timezone("Europe/Helsinki")
+ *                 .adminUsername("admin")
+ *                 .adminPassword("<ADMIN_PASSWORD>")
+ *                 .build())
  *             .name("postgres-2")
  *             .planCompute("rdb.standard.2CPU-8GB")
  *             .planNodeCount(2)
@@ -70,11 +75,6 @@ import javax.annotation.Nullable;
  *             .planBackups("regular")
  *             .title("postgres")
  *             .zone("fi-hel1")
- *             .properties(ManagedDatabasePostgresqlPropertiesArgs.builder()
- *                 .timezone("Europe/Helsinki")
- *                 .adminUsername("admin")
- *                 .adminPassword("<ADMIN_PASSWORD>")
- *                 .build())
  *             .build());
  * 
  *     }

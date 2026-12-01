@@ -24,15 +24,15 @@ import * as utilities from "./utilities";
  * });
  * // Service with custom properties and access control
  * const example2 = new upcloud.ManagedDatabaseOpensearch("example_2", {
+ *     properties: {
+ *         publicAccess: false,
+ *     },
  *     name: "opensearch-2",
  *     title: "opensearch-2-example-2",
  *     plan: "1x2xCPU-4GB-80GB-1D",
  *     zone: "fi-hel1",
  *     accessControl: true,
  *     extendedAccessControl: true,
- *     properties: {
- *         publicAccess: false,
- *     },
  * });
  * ```
  */

@@ -38,19 +38,23 @@ namespace UpCloud.Pulumi.UpCloud
     ///     // Create network for the gateway
     ///     var thisNetwork = new UpCloud.Network("this", new()
     ///     {
-    ///         Name = "gateway-example-net",
-    ///         Zone = "pl-waw1",
     ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
     ///         {
     ///             Address = "172.16.2.0/24",
     ///             Dhcp = true,
     ///             Family = "IPv4",
     ///         },
+    ///         Name = "gateway-example-net",
+    ///         Zone = "pl-waw1",
     ///         Router = @this.Id,
     ///     });
     /// 
     ///     var thisGateway = new UpCloud.Gateway("this", new()
     ///     {
+    ///         Router = new UpCloud.Inputs.GatewayRouterArgs
+    ///         {
+    ///             Id = @this.Id,
+    ///         },
     ///         Name = "gateway-example-gw",
     ///         Zone = "pl-waw1",
     ///         Features = new[]
@@ -58,10 +62,6 @@ namespace UpCloud.Pulumi.UpCloud
     ///             "nat",
     ///         },
     ///         Plan = "development",
-    ///         Router = new UpCloud.Inputs.GatewayRouterArgs
-    ///         {
-    ///             Id = @this.Id,
-    ///         },
     ///         Labels = 
     ///         {
     ///             { "managed-by", "terraform" },

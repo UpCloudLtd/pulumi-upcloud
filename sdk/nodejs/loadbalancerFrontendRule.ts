@@ -18,18 +18,15 @@ import * as utilities from "./utilities";
  * const config = new pulumi.Config();
  * const lbZone = config.get("lbZone") || "fi-hel2";
  * const lbNetwork = new upcloud.Network("lb_network", {
- *     name: "lb-test-net",
- *     zone: lbZone,
  *     ipNetwork: {
  *         address: "10.0.0.0/24",
  *         dhcp: true,
  *         family: "IPv4",
  *     },
+ *     name: "lb-test-net",
+ *     zone: lbZone,
  * });
  * const lbFe1R1 = new upcloud.LoadbalancerFrontendRule("lb_fe_1_r1", {
- *     frontend: upcloudLoadbalancerFrontend.lbFe1.id,
- *     name: "lb-fe-1-r1-test",
- *     priority: 10,
  *     matchers: {
  *         srcIps: [{
  *             value: "192.168.0.0/24",
@@ -44,6 +41,9 @@ import * as utilities from "./utilities";
  *             backendName: upcloudLoadbalancerBackend.lbBe1.name,
  *         }],
  *     },
+ *     frontend: upcloudLoadbalancerFrontend.lbFe1.id,
+ *     name: "lb-fe-1-r1-test",
+ *     priority: 10,
  * });
  * const lbFe1 = new upcloud.LoadbalancerFrontend("lb_fe_1", {
  *     loadbalancer: upcloudLoadbalancer.lb.id,
@@ -53,10 +53,6 @@ import * as utilities from "./utilities";
  *     defaultBackendName: upcloudLoadbalancerBackend.lbBe1.name,
  * });
  * const lb = new upcloud.Loadbalancer("lb", {
- *     configuredStatus: "started",
- *     name: "lb-test",
- *     plan: "development",
- *     zone: lbZone,
  *     networks: [
  *         {
  *             type: "public",
@@ -70,6 +66,10 @@ import * as utilities from "./utilities";
  *             network: upcloudNetwork.lbNetwork.id,
  *         },
  *     ],
+ *     configuredStatus: "started",
+ *     name: "lb-test",
+ *     plan: "development",
+ *     zone: lbZone,
  * });
  * const lbBe1 = new upcloud.LoadbalancerBackend("lb_be_1", {
  *     loadbalancer: upcloudLoadbalancer.lb.id,

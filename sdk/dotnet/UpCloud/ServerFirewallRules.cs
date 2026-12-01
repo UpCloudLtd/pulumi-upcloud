@@ -29,11 +29,6 @@ namespace UpCloud.Pulumi.UpCloud
     ///     // Note: upcloud_firewall_rules configures public firewall rules on the server.
     ///     var example = new UpCloud.Server("example", new()
     ///     {
-    ///         Firewall = true,
-    ///         Hostname = "terraform.example.tld",
-    ///         Zone = "de-fra1",
-    ///         Plan = "1xCPU-1GB",
-    ///         Metadata = true,
     ///         Login = new UpCloud.Inputs.ServerLoginArgs
     ///         {
     ///             PasswordDelivery = "none",
@@ -49,11 +44,15 @@ namespace UpCloud.Pulumi.UpCloud
     ///                 Type = "utility",
     ///             },
     ///         },
+    ///         Firewall = true,
+    ///         Hostname = "terraform.example.tld",
+    ///         Zone = "de-fra1",
+    ///         Plan = "1xCPU-1GB",
+    ///         Metadata = true,
     ///     });
     /// 
     ///     var exampleServerFirewallRules = new UpCloud.ServerFirewallRules("example", new()
     ///     {
-    ///         ServerId = example.Id,
     ///         FirewallRules = new[]
     ///         {
     ///             new UpCloud.Inputs.ServerFirewallRulesFirewallRuleArgs
@@ -69,6 +68,7 @@ namespace UpCloud.Pulumi.UpCloud
     ///                 SourceAddressStart = "192.168.1.1",
     ///             },
     ///         },
+    ///         ServerId = example.Id,
     ///     });
     /// 
     /// });

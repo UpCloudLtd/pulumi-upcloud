@@ -27,22 +27,18 @@ namespace UpCloud.Pulumi.UpCloud
     ///     var lbZone = config.Get("lbZone") ?? "fi-hel2";
     ///     var lbNetwork = new UpCloud.Network("lb_network", new()
     ///     {
-    ///         Name = "lb-test-net",
-    ///         Zone = lbZone,
     ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
     ///         {
     ///             Address = "10.0.0.0/24",
     ///             Dhcp = true,
     ///             Family = "IPv4",
     ///         },
+    ///         Name = "lb-test-net",
+    ///         Zone = lbZone,
     ///     });
     /// 
     ///     var lb = new UpCloud.Loadbalancer("lb", new()
     ///     {
-    ///         ConfiguredStatus = "started",
-    ///         Name = "lb-test",
-    ///         Plan = "development",
-    ///         Zone = lbZone,
     ///         Networks = new[]
     ///         {
     ///             new UpCloud.Inputs.LoadbalancerNetworkArgs
@@ -59,6 +55,10 @@ namespace UpCloud.Pulumi.UpCloud
     ///                 Family = "IPv4",
     ///             },
     ///         },
+    ///         ConfiguredStatus = "started",
+    ///         Name = "lb-test",
+    ///         Plan = "development",
+    ///         Zone = lbZone,
     ///     });
     /// 
     /// });

@@ -62,19 +62,16 @@ import javax.annotation.Nullable;
  *         final var config = ctx.config();
  *         final var lbZone = config.get("lbZone").orElse("fi-hel2");
  *         var lbNetwork = new Network("lbNetwork", NetworkArgs.builder()
- *             .name("lb-test-net")
- *             .zone(lbZone)
  *             .ipNetwork(NetworkIpNetworkArgs.builder()
  *                 .address("10.0.0.0/24")
  *                 .dhcp(true)
  *                 .family("IPv4")
  *                 .build())
+ *             .name("lb-test-net")
+ *             .zone(lbZone)
  *             .build());
  * 
  *         var lbFe1R1 = new LoadbalancerFrontendRule("lbFe1R1", LoadbalancerFrontendRuleArgs.builder()
- *             .frontend(upcloudLoadbalancerFrontend.get("lbFe1").get("id"))
- *             .name("lb-fe-1-r1-test")
- *             .priority(10)
  *             .matchers(LoadbalancerFrontendRuleMatchersArgs.builder()
  *                 .srcIps(LoadbalancerFrontendRuleMatchersSrcIpArgs.builder()
  *                     .value("192.168.0.0/24")
@@ -89,6 +86,9 @@ import javax.annotation.Nullable;
  *                     .backendName(upcloudLoadbalancerBackend.get("lbBe1").get("name"))
  *                     .build())
  *                 .build())
+ *             .frontend(upcloudLoadbalancerFrontend.get("lbFe1").get("id"))
+ *             .name("lb-fe-1-r1-test")
+ *             .priority(10)
  *             .build());
  * 
  *         var lbFe1 = new LoadbalancerFrontend("lbFe1", LoadbalancerFrontendArgs.builder()
@@ -100,10 +100,6 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var lb = new Loadbalancer("lb", LoadbalancerArgs.builder()
- *             .configuredStatus("started")
- *             .name("lb-test")
- *             .plan("development")
- *             .zone(lbZone)
  *             .networks(            
  *                 LoadbalancerNetworkArgs.builder()
  *                     .type("public")
@@ -116,6 +112,10 @@ import javax.annotation.Nullable;
  *                     .name("private")
  *                     .network(upcloudNetwork.get("lbNetwork").get("id"))
  *                     .build())
+ *             .configuredStatus("started")
+ *             .name("lb-test")
+ *             .plan("development")
+ *             .zone(lbZone)
  *             .build());
  * 
  *         var lbBe1 = new LoadbalancerBackend("lbBe1", LoadbalancerBackendArgs.builder()

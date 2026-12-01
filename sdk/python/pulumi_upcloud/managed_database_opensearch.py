@@ -745,15 +745,15 @@ class ManagedDatabaseOpensearch(pulumi.CustomResource):
             zone="fi-hel2")
         # Service with custom properties and access control
         example2 = upcloud.ManagedDatabaseOpensearch("example_2",
+            properties={
+                "public_access": False,
+            },
             name="opensearch-2",
             title="opensearch-2-example-2",
             plan="1x2xCPU-4GB-80GB-1D",
             zone="fi-hel1",
             access_control=True,
-            extended_access_control=True,
-            properties={
-                "public_access": False,
-            })
+            extended_access_control=True)
         ```
 
 
@@ -799,15 +799,15 @@ class ManagedDatabaseOpensearch(pulumi.CustomResource):
             zone="fi-hel2")
         # Service with custom properties and access control
         example2 = upcloud.ManagedDatabaseOpensearch("example_2",
+            properties={
+                "public_access": False,
+            },
             name="opensearch-2",
             title="opensearch-2-example-2",
             plan="1x2xCPU-4GB-80GB-1D",
             zone="fi-hel1",
             access_control=True,
-            extended_access_control=True,
-            properties={
-                "public_access": False,
-            })
+            extended_access_control=True)
         ```
 
 

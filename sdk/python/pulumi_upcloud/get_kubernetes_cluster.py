@@ -115,13 +115,13 @@ def get_kubernetes_cluster(id: Optional[_builtins.str] = None,
 
     # Create a network for the Kubernetes cluster
     example_network = upcloud.Network("example",
-        name="example-network",
-        zone="de-fra1",
         ip_network={
             "address": "172.16.1.0/24",
             "dhcp": True,
             "family": "IPv4",
-        })
+        },
+        name="example-network",
+        zone="de-fra1")
     # Create a Kubernetes cluster
     example_kubernetes_cluster = upcloud.KubernetesCluster("example",
         control_plane_ip_filters=["0.0.0.0/0"],
@@ -168,13 +168,13 @@ def get_kubernetes_cluster_output(id: pulumi.Input[Optional[_builtins.str]] = No
 
     # Create a network for the Kubernetes cluster
     example_network = upcloud.Network("example",
-        name="example-network",
-        zone="de-fra1",
         ip_network={
             "address": "172.16.1.0/24",
             "dhcp": True,
             "family": "IPv4",
-        })
+        },
+        name="example-network",
+        zone="de-fra1")
     # Create a Kubernetes cluster
     example_kubernetes_cluster = upcloud.KubernetesCluster("example",
         control_plane_ip_filters=["0.0.0.0/0"],

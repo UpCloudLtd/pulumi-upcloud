@@ -679,13 +679,13 @@ class ManagedDatabaseValkey(pulumi.CustomResource):
             zone="fi-hel2")
         # Service with custom properties
         example2 = upcloud.ManagedDatabaseValkey("example_2",
+            properties={
+                "public_access": False,
+            },
             name="valkey-2",
             title="valkey-example-2",
             plan="1x1xCPU-2GB",
-            zone="fi-hel1",
-            properties={
-                "public_access": False,
-            })
+            zone="fi-hel1")
         ```
 
 
@@ -729,13 +729,13 @@ class ManagedDatabaseValkey(pulumi.CustomResource):
             zone="fi-hel2")
         # Service with custom properties
         example2 = upcloud.ManagedDatabaseValkey("example_2",
+            properties={
+                "public_access": False,
+            },
             name="valkey-2",
             title="valkey-example-2",
             plan="1x1xCPU-2GB",
-            zone="fi-hel1",
-            properties={
-                "public_access": False,
-            })
+            zone="fi-hel1")
         ```
 
 

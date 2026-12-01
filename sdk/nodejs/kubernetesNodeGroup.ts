@@ -17,13 +17,13 @@ import * as utilities from "./utilities";
  *
  * // Create a network for the Kubernetes cluster
  * const example = new upcloud.Network("example", {
- *     name: "example-network",
- *     zone: "de-fra1",
  *     ipNetwork: {
  *         address: "172.16.1.0/24",
  *         dhcp: true,
  *         family: "IPv4",
  *     },
+ *     name: "example-network",
+ *     zone: "de-fra1",
  * }, {
  *     ignoreChanges: ["router"],
  * });
@@ -36,6 +36,11 @@ import * as utilities from "./utilities";
  * });
  * // Create a Kubernetes cluster node group
  * const group = new upcloud.KubernetesNodeGroup("group", {
+ *     taints: [{
+ *         effect: "NoExecute",
+ *         key: "taintKey",
+ *         value: "taintValue",
+ *     }],
  *     cluster: upcloudKubernetesCluster.example.id,
  *     nodeCount: 2,
  *     name: "medium",
@@ -43,35 +48,30 @@ import * as utilities from "./utilities";
  *     labels: {
  *         managedBy: "terraform",
  *     },
- *     taints: [{
- *         effect: "NoExecute",
- *         key: "taintKey",
- *         value: "taintValue",
- *     }],
  * });
  * // Create a Kubernetes cluster node group with a GPU plan, with a custom storage size
  * const groupGpu = new upcloud.KubernetesNodeGroup("group_gpu", {
+ *     gpuPlan: {
+ *         storageSize: 250,
+ *     },
  *     cluster: upcloudKubernetesCluster.example.id,
  *     nodeCount: 2,
  *     name: "gpu-workers",
  *     plan: "GPU-8xCPU-64GB-1xL40S",
- *     gpuPlan: {
- *         storageSize: 250,
- *     },
  *     labels: {
  *         gpu: "NVIDIA-L40S",
  *     },
  * });
  * // Create a Kubernetes cluster node group with a Cloud Native plan, with a custom storage size and tier
  * const groupCloudNative = new upcloud.KubernetesNodeGroup("group_cloud_native", {
- *     cluster: upcloudKubernetesCluster.example.id,
- *     nodeCount: 4,
- *     name: "cloud-native-workers",
- *     plan: "CLOUDNATIVE-4xCPU-8GB",
  *     cloudNativePlan: {
  *         storageSize: 100,
  *         storageTier: "standard",
  *     },
+ *     cluster: upcloudKubernetesCluster.example.id,
+ *     nodeCount: 4,
+ *     name: "cloud-native-workers",
+ *     plan: "CLOUDNATIVE-4xCPU-8GB",
  * });
  * ```
  */

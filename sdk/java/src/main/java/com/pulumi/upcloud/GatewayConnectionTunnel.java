@@ -61,30 +61,27 @@ import javax.annotation.Nullable;
  *                 .build());
  * 
  *         var thisNetwork = new Network("thisNetwork", NetworkArgs.builder()
- *             .name("gateway-example-net")
- *             .zone("pl-waw1")
  *             .ipNetwork(NetworkIpNetworkArgs.builder()
  *                 .address("172.16.2.0/24")
  *                 .dhcp(true)
  *                 .family("IPv4")
  *                 .build())
+ *             .name("gateway-example-net")
+ *             .zone("pl-waw1")
  *             .router(this_.id())
  *             .build());
  * 
  *         var thisGateway = new Gateway("thisGateway", GatewayArgs.builder()
+ *             .router(GatewayRouterArgs.builder()
+ *                 .id(this_.id())
+ *                 .build())
  *             .name("gateway-example-gw")
  *             .zone("pl-waw1")
  *             .features("vpn")
  *             .plan("advanced")
- *             .router(GatewayRouterArgs.builder()
- *                 .id(this_.id())
- *                 .build())
  *             .build());
  * 
  *         var thisGatewayConnection = new GatewayConnection("thisGatewayConnection", GatewayConnectionArgs.builder()
- *             .gateway(thisGateway.id())
- *             .name("test-connection")
- *             .type("ipsec")
  *             .localRoutes(GatewayConnectionLocalRouteArgs.builder()
  *                 .name("local-route")
  *                 .type("static")
@@ -95,16 +92,19 @@ import javax.annotation.Nullable;
  *                 .type("static")
  *                 .staticNetwork("100.123.123.0/24")
  *                 .build())
+ *             .gateway(thisGateway.id())
+ *             .name("test-connection")
+ *             .type("ipsec")
  *             .build());
  * 
  *         var thisGatewayConnectionTunnel = new GatewayConnectionTunnel("thisGatewayConnectionTunnel", GatewayConnectionTunnelArgs.builder()
+ *             .ipsecAuthPsk(GatewayConnectionTunnelIpsecAuthPskArgs.builder()
+ *                 .psk("you_probably_want_to_use_env_vars_here")
+ *                 .build())
  *             .connectionId(thisGatewayConnection.id())
  *             .name("test-tunnel")
  *             .localAddressName(((String) thisGateway.address().applyValue(_address -> _address[0].get("name"))))
  *             .remoteAddress("100.123.123.10")
- *             .ipsecAuthPsk(GatewayConnectionTunnelIpsecAuthPskArgs.builder()
- *                 .psk("you_probably_want_to_use_env_vars_here")
- *                 .build())
  *             .build());
  * 
  *     }

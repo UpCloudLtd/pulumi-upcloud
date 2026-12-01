@@ -657,13 +657,13 @@ public final class UpcloudFunctions {
      *     public static void stack(Context ctx) {
      *         // Create a network for the Kubernetes cluster
      *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
-     *             .name("example-network")
-     *             .zone("de-fra1")
      *             .ipNetwork(NetworkIpNetworkArgs.builder()
      *                 .address("172.16.1.0/24")
      *                 .dhcp(true)
      *                 .family("IPv4")
      *                 .build())
+     *             .name("example-network")
+     *             .zone("de-fra1")
      *             .build());
      * 
      *         // Create a Kubernetes cluster
@@ -737,13 +737,13 @@ public final class UpcloudFunctions {
      *     public static void stack(Context ctx) {
      *         // Create a network for the Kubernetes cluster
      *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
-     *             .name("example-network")
-     *             .zone("de-fra1")
      *             .ipNetwork(NetworkIpNetworkArgs.builder()
      *                 .address("172.16.1.0/24")
      *                 .dhcp(true)
      *                 .family("IPv4")
      *                 .build())
+     *             .name("example-network")
+     *             .zone("de-fra1")
      *             .build());
      * 
      *         // Create a Kubernetes cluster
@@ -817,13 +817,13 @@ public final class UpcloudFunctions {
      *     public static void stack(Context ctx) {
      *         // Create a network for the Kubernetes cluster
      *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
-     *             .name("example-network")
-     *             .zone("de-fra1")
      *             .ipNetwork(NetworkIpNetworkArgs.builder()
      *                 .address("172.16.1.0/24")
      *                 .dhcp(true)
      *                 .family("IPv4")
      *                 .build())
+     *             .name("example-network")
+     *             .zone("de-fra1")
      *             .build());
      * 
      *         // Create a Kubernetes cluster
@@ -897,13 +897,13 @@ public final class UpcloudFunctions {
      *     public static void stack(Context ctx) {
      *         // Create a network for the Kubernetes cluster
      *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
-     *             .name("example-network")
-     *             .zone("de-fra1")
      *             .ipNetwork(NetworkIpNetworkArgs.builder()
      *                 .address("172.16.1.0/24")
      *                 .dhcp(true)
      *                 .family("IPv4")
      *                 .build())
+     *             .name("example-network")
+     *             .zone("de-fra1")
      *             .build());
      * 
      *         // Create a Kubernetes cluster
@@ -977,13 +977,13 @@ public final class UpcloudFunctions {
      *     public static void stack(Context ctx) {
      *         // Create a network for the Kubernetes cluster
      *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
-     *             .name("example-network")
-     *             .zone("de-fra1")
      *             .ipNetwork(NetworkIpNetworkArgs.builder()
      *                 .address("172.16.1.0/24")
      *                 .dhcp(true)
      *                 .family("IPv4")
      *                 .build())
+     *             .name("example-network")
+     *             .zone("de-fra1")
      *             .build());
      * 
      *         // Create a Kubernetes cluster
@@ -1571,14 +1571,14 @@ public final class UpcloudFunctions {
      *         // Use function to gather a list of the indices for a Managed OpenSearch Database
      *         // Create a Managed OpenSearch resource
      *         var exampleManagedDatabaseOpensearch = new ManagedDatabaseOpensearch("exampleManagedDatabaseOpensearch", ManagedDatabaseOpensearchArgs.builder()
-     *             .name("opensearch-example")
-     *             .title("opensearch-example")
-     *             .plan("1x2xCPU-4GB-80GB-1D")
-     *             .zone("fi-hel1")
      *             .properties(ManagedDatabaseOpensearchPropertiesArgs.builder()
      *                 .automaticUtilityNetworkIpFilter(false)
      *                 .publicAccess(false)
      *                 .build())
+     *             .name("opensearch-example")
+     *             .title("opensearch-example")
+     *             .plan("1x2xCPU-4GB-80GB-1D")
+     *             .zone("fi-hel1")
      *             .build());
      * 
      *         // Read the available indices of the newly created service
@@ -1628,14 +1628,14 @@ public final class UpcloudFunctions {
      *         // Use function to gather a list of the indices for a Managed OpenSearch Database
      *         // Create a Managed OpenSearch resource
      *         var exampleManagedDatabaseOpensearch = new ManagedDatabaseOpensearch("exampleManagedDatabaseOpensearch", ManagedDatabaseOpensearchArgs.builder()
-     *             .name("opensearch-example")
-     *             .title("opensearch-example")
-     *             .plan("1x2xCPU-4GB-80GB-1D")
-     *             .zone("fi-hel1")
      *             .properties(ManagedDatabaseOpensearchPropertiesArgs.builder()
      *                 .automaticUtilityNetworkIpFilter(false)
      *                 .publicAccess(false)
      *                 .build())
+     *             .name("opensearch-example")
+     *             .title("opensearch-example")
+     *             .plan("1x2xCPU-4GB-80GB-1D")
+     *             .zone("fi-hel1")
      *             .build());
      * 
      *         // Read the available indices of the newly created service
@@ -1685,14 +1685,14 @@ public final class UpcloudFunctions {
      *         // Use function to gather a list of the indices for a Managed OpenSearch Database
      *         // Create a Managed OpenSearch resource
      *         var exampleManagedDatabaseOpensearch = new ManagedDatabaseOpensearch("exampleManagedDatabaseOpensearch", ManagedDatabaseOpensearchArgs.builder()
-     *             .name("opensearch-example")
-     *             .title("opensearch-example")
-     *             .plan("1x2xCPU-4GB-80GB-1D")
-     *             .zone("fi-hel1")
      *             .properties(ManagedDatabaseOpensearchPropertiesArgs.builder()
      *                 .automaticUtilityNetworkIpFilter(false)
      *                 .publicAccess(false)
      *                 .build())
+     *             .name("opensearch-example")
+     *             .title("opensearch-example")
+     *             .plan("1x2xCPU-4GB-80GB-1D")
+     *             .zone("fi-hel1")
      *             .build());
      * 
      *         // Read the available indices of the newly created service
@@ -1742,14 +1742,14 @@ public final class UpcloudFunctions {
      *         // Use function to gather a list of the indices for a Managed OpenSearch Database
      *         // Create a Managed OpenSearch resource
      *         var exampleManagedDatabaseOpensearch = new ManagedDatabaseOpensearch("exampleManagedDatabaseOpensearch", ManagedDatabaseOpensearchArgs.builder()
-     *             .name("opensearch-example")
-     *             .title("opensearch-example")
-     *             .plan("1x2xCPU-4GB-80GB-1D")
-     *             .zone("fi-hel1")
      *             .properties(ManagedDatabaseOpensearchPropertiesArgs.builder()
      *                 .automaticUtilityNetworkIpFilter(false)
      *                 .publicAccess(false)
      *                 .build())
+     *             .name("opensearch-example")
+     *             .title("opensearch-example")
+     *             .plan("1x2xCPU-4GB-80GB-1D")
+     *             .zone("fi-hel1")
      *             .build());
      * 
      *         // Read the available indices of the newly created service
@@ -1799,14 +1799,14 @@ public final class UpcloudFunctions {
      *         // Use function to gather a list of the indices for a Managed OpenSearch Database
      *         // Create a Managed OpenSearch resource
      *         var exampleManagedDatabaseOpensearch = new ManagedDatabaseOpensearch("exampleManagedDatabaseOpensearch", ManagedDatabaseOpensearchArgs.builder()
-     *             .name("opensearch-example")
-     *             .title("opensearch-example")
-     *             .plan("1x2xCPU-4GB-80GB-1D")
-     *             .zone("fi-hel1")
      *             .properties(ManagedDatabaseOpensearchPropertiesArgs.builder()
      *                 .automaticUtilityNetworkIpFilter(false)
      *                 .publicAccess(false)
      *                 .build())
+     *             .name("opensearch-example")
+     *             .title("opensearch-example")
+     *             .plan("1x2xCPU-4GB-80GB-1D")
+     *             .zone("fi-hel1")
      *             .build());
      * 
      *         // Read the available indices of the newly created service
@@ -2918,8 +2918,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.inputs.GetStorageArgs;
      * import com.pulumi.upcloud.Server;
      * import com.pulumi.upcloud.ServerArgs;
-     * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
      * import com.pulumi.upcloud.inputs.ServerTemplateArgs;
+     * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
      * import com.pulumi.resources.CustomResourceOptions;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -2946,28 +2946,28 @@ public final class UpcloudFunctions {
      *             .build());
      * 
      *         var example = new Server("example", ServerArgs.builder()
-     *             .hostname("debian.example.tld")
-     *             .zone("fi-hel1")
-     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
-     *                 .type("public")
-     *                 .build())
      *             .template(ServerTemplateArgs.builder()
      *                 .storage(appImage.id())
      *                 .build())
+     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
+     *                 .type("public")
+     *                 .build())
+     *             .hostname("debian.example.tld")
+     *             .zone("fi-hel1")
      *             .build());
      * 
      *         // Build only new servers with your latest custom image 
      *         //
      *         // Use the lifecycle meta-argument to ignore changes in server's template triggered by new image version
      *         var example2 = new Server("example2", ServerArgs.builder()
-     *             .hostname("debian.example2.tld")
-     *             .zone("fi-hel1")
-     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
-     *                 .type("public")
-     *                 .build())
      *             .template(ServerTemplateArgs.builder()
      *                 .storage(appImage.id())
      *                 .build())
+     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
+     *                 .type("public")
+     *                 .build())
+     *             .hostname("debian.example2.tld")
+     *             .zone("fi-hel1")
      *             .build(), CustomResourceOptions.builder()
      *                 .ignoreChanges("template.storage")
      *                 .build());
@@ -2999,8 +2999,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.inputs.GetStorageArgs;
      * import com.pulumi.upcloud.Server;
      * import com.pulumi.upcloud.ServerArgs;
-     * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
      * import com.pulumi.upcloud.inputs.ServerTemplateArgs;
+     * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
      * import com.pulumi.resources.CustomResourceOptions;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -3027,28 +3027,28 @@ public final class UpcloudFunctions {
      *             .build());
      * 
      *         var example = new Server("example", ServerArgs.builder()
-     *             .hostname("debian.example.tld")
-     *             .zone("fi-hel1")
-     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
-     *                 .type("public")
-     *                 .build())
      *             .template(ServerTemplateArgs.builder()
      *                 .storage(appImage.id())
      *                 .build())
+     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
+     *                 .type("public")
+     *                 .build())
+     *             .hostname("debian.example.tld")
+     *             .zone("fi-hel1")
      *             .build());
      * 
      *         // Build only new servers with your latest custom image 
      *         //
      *         // Use the lifecycle meta-argument to ignore changes in server's template triggered by new image version
      *         var example2 = new Server("example2", ServerArgs.builder()
-     *             .hostname("debian.example2.tld")
-     *             .zone("fi-hel1")
-     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
-     *                 .type("public")
-     *                 .build())
      *             .template(ServerTemplateArgs.builder()
      *                 .storage(appImage.id())
      *                 .build())
+     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
+     *                 .type("public")
+     *                 .build())
+     *             .hostname("debian.example2.tld")
+     *             .zone("fi-hel1")
      *             .build(), CustomResourceOptions.builder()
      *                 .ignoreChanges("template.storage")
      *                 .build());
@@ -3080,8 +3080,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.inputs.GetStorageArgs;
      * import com.pulumi.upcloud.Server;
      * import com.pulumi.upcloud.ServerArgs;
-     * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
      * import com.pulumi.upcloud.inputs.ServerTemplateArgs;
+     * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
      * import com.pulumi.resources.CustomResourceOptions;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -3108,28 +3108,28 @@ public final class UpcloudFunctions {
      *             .build());
      * 
      *         var example = new Server("example", ServerArgs.builder()
-     *             .hostname("debian.example.tld")
-     *             .zone("fi-hel1")
-     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
-     *                 .type("public")
-     *                 .build())
      *             .template(ServerTemplateArgs.builder()
      *                 .storage(appImage.id())
      *                 .build())
+     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
+     *                 .type("public")
+     *                 .build())
+     *             .hostname("debian.example.tld")
+     *             .zone("fi-hel1")
      *             .build());
      * 
      *         // Build only new servers with your latest custom image 
      *         //
      *         // Use the lifecycle meta-argument to ignore changes in server's template triggered by new image version
      *         var example2 = new Server("example2", ServerArgs.builder()
-     *             .hostname("debian.example2.tld")
-     *             .zone("fi-hel1")
-     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
-     *                 .type("public")
-     *                 .build())
      *             .template(ServerTemplateArgs.builder()
      *                 .storage(appImage.id())
      *                 .build())
+     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
+     *                 .type("public")
+     *                 .build())
+     *             .hostname("debian.example2.tld")
+     *             .zone("fi-hel1")
      *             .build(), CustomResourceOptions.builder()
      *                 .ignoreChanges("template.storage")
      *                 .build());
@@ -3161,8 +3161,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.inputs.GetStorageArgs;
      * import com.pulumi.upcloud.Server;
      * import com.pulumi.upcloud.ServerArgs;
-     * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
      * import com.pulumi.upcloud.inputs.ServerTemplateArgs;
+     * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
      * import com.pulumi.resources.CustomResourceOptions;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -3189,28 +3189,28 @@ public final class UpcloudFunctions {
      *             .build());
      * 
      *         var example = new Server("example", ServerArgs.builder()
-     *             .hostname("debian.example.tld")
-     *             .zone("fi-hel1")
-     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
-     *                 .type("public")
-     *                 .build())
      *             .template(ServerTemplateArgs.builder()
      *                 .storage(appImage.id())
      *                 .build())
+     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
+     *                 .type("public")
+     *                 .build())
+     *             .hostname("debian.example.tld")
+     *             .zone("fi-hel1")
      *             .build());
      * 
      *         // Build only new servers with your latest custom image 
      *         //
      *         // Use the lifecycle meta-argument to ignore changes in server's template triggered by new image version
      *         var example2 = new Server("example2", ServerArgs.builder()
-     *             .hostname("debian.example2.tld")
-     *             .zone("fi-hel1")
-     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
-     *                 .type("public")
-     *                 .build())
      *             .template(ServerTemplateArgs.builder()
      *                 .storage(appImage.id())
      *                 .build())
+     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
+     *                 .type("public")
+     *                 .build())
+     *             .hostname("debian.example2.tld")
+     *             .zone("fi-hel1")
      *             .build(), CustomResourceOptions.builder()
      *                 .ignoreChanges("template.storage")
      *                 .build());
@@ -3242,8 +3242,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.inputs.GetStorageArgs;
      * import com.pulumi.upcloud.Server;
      * import com.pulumi.upcloud.ServerArgs;
-     * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
      * import com.pulumi.upcloud.inputs.ServerTemplateArgs;
+     * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
      * import com.pulumi.resources.CustomResourceOptions;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -3270,28 +3270,28 @@ public final class UpcloudFunctions {
      *             .build());
      * 
      *         var example = new Server("example", ServerArgs.builder()
-     *             .hostname("debian.example.tld")
-     *             .zone("fi-hel1")
-     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
-     *                 .type("public")
-     *                 .build())
      *             .template(ServerTemplateArgs.builder()
      *                 .storage(appImage.id())
      *                 .build())
+     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
+     *                 .type("public")
+     *                 .build())
+     *             .hostname("debian.example.tld")
+     *             .zone("fi-hel1")
      *             .build());
      * 
      *         // Build only new servers with your latest custom image 
      *         //
      *         // Use the lifecycle meta-argument to ignore changes in server's template triggered by new image version
      *         var example2 = new Server("example2", ServerArgs.builder()
-     *             .hostname("debian.example2.tld")
-     *             .zone("fi-hel1")
-     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
-     *                 .type("public")
-     *                 .build())
      *             .template(ServerTemplateArgs.builder()
      *                 .storage(appImage.id())
      *                 .build())
+     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
+     *                 .type("public")
+     *                 .build())
+     *             .hostname("debian.example2.tld")
+     *             .zone("fi-hel1")
      *             .build(), CustomResourceOptions.builder()
      *                 .ignoreChanges("template.storage")
      *                 .build());
@@ -3323,8 +3323,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.inputs.GetStorageArgs;
      * import com.pulumi.upcloud.Server;
      * import com.pulumi.upcloud.ServerArgs;
-     * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
      * import com.pulumi.upcloud.inputs.ServerTemplateArgs;
+     * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
      * import com.pulumi.resources.CustomResourceOptions;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -3351,28 +3351,28 @@ public final class UpcloudFunctions {
      *             .build());
      * 
      *         var example = new Server("example", ServerArgs.builder()
-     *             .hostname("debian.example.tld")
-     *             .zone("fi-hel1")
-     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
-     *                 .type("public")
-     *                 .build())
      *             .template(ServerTemplateArgs.builder()
      *                 .storage(appImage.id())
      *                 .build())
+     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
+     *                 .type("public")
+     *                 .build())
+     *             .hostname("debian.example.tld")
+     *             .zone("fi-hel1")
      *             .build());
      * 
      *         // Build only new servers with your latest custom image 
      *         //
      *         // Use the lifecycle meta-argument to ignore changes in server's template triggered by new image version
      *         var example2 = new Server("example2", ServerArgs.builder()
-     *             .hostname("debian.example2.tld")
-     *             .zone("fi-hel1")
-     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
-     *                 .type("public")
-     *                 .build())
      *             .template(ServerTemplateArgs.builder()
      *                 .storage(appImage.id())
      *                 .build())
+     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
+     *                 .type("public")
+     *                 .build())
+     *             .hostname("debian.example2.tld")
+     *             .zone("fi-hel1")
      *             .build(), CustomResourceOptions.builder()
      *                 .ignoreChanges("template.storage")
      *                 .build());
@@ -3404,8 +3404,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.inputs.GetStorageArgs;
      * import com.pulumi.upcloud.Server;
      * import com.pulumi.upcloud.ServerArgs;
-     * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
      * import com.pulumi.upcloud.inputs.ServerTemplateArgs;
+     * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
      * import com.pulumi.resources.CustomResourceOptions;
      * import java.util.ArrayList;
      * import java.util.Arrays;
@@ -3432,28 +3432,28 @@ public final class UpcloudFunctions {
      *             .build());
      * 
      *         var example = new Server("example", ServerArgs.builder()
-     *             .hostname("debian.example.tld")
-     *             .zone("fi-hel1")
-     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
-     *                 .type("public")
-     *                 .build())
      *             .template(ServerTemplateArgs.builder()
      *                 .storage(appImage.id())
      *                 .build())
+     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
+     *                 .type("public")
+     *                 .build())
+     *             .hostname("debian.example.tld")
+     *             .zone("fi-hel1")
      *             .build());
      * 
      *         // Build only new servers with your latest custom image 
      *         //
      *         // Use the lifecycle meta-argument to ignore changes in server's template triggered by new image version
      *         var example2 = new Server("example2", ServerArgs.builder()
-     *             .hostname("debian.example2.tld")
-     *             .zone("fi-hel1")
-     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
-     *                 .type("public")
-     *                 .build())
      *             .template(ServerTemplateArgs.builder()
      *                 .storage(appImage.id())
      *                 .build())
+     *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
+     *                 .type("public")
+     *                 .build())
+     *             .hostname("debian.example2.tld")
+     *             .zone("fi-hel1")
      *             .build(), CustomResourceOptions.builder()
      *                 .ignoreChanges("template.storage")
      *                 .build());

@@ -57,31 +57,27 @@ import javax.annotation.Nullable;
  *         final var config = ctx.config();
  *         final var lbZone = config.get("lbZone").orElse("fi-hel2");
  *         var lbNetwork = new Network("lbNetwork", NetworkArgs.builder()
- *             .name("lb-test-net")
- *             .zone(lbZone)
  *             .ipNetwork(NetworkIpNetworkArgs.builder()
  *                 .address("10.0.0.0/24")
  *                 .dhcp(true)
  *                 .family("IPv4")
  *                 .build())
+ *             .name("lb-test-net")
+ *             .zone(lbZone)
  *             .build());
  * 
  *         var lbFe1 = new LoadbalancerFrontend("lbFe1", LoadbalancerFrontendArgs.builder()
+ *             .networks(LoadbalancerFrontendNetworkArgs.builder()
+ *                 .name(upcloudLoadbalancer.get("lb").get("networks")[1].get("name"))
+ *                 .build())
  *             .loadbalancer(upcloudLoadbalancer.get("lb").get("id"))
  *             .name("lb-fe-1-test")
  *             .mode("http")
  *             .port(8080)
  *             .defaultBackendName(upcloudLoadbalancerBackend.get("lbBe1").get("name"))
- *             .networks(LoadbalancerFrontendNetworkArgs.builder()
- *                 .name(upcloudLoadbalancer.get("lb").get("networks")[1].get("name"))
- *                 .build())
  *             .build());
  * 
  *         var lb = new Loadbalancer("lb", LoadbalancerArgs.builder()
- *             .configuredStatus("started")
- *             .name("lb-test")
- *             .plan("development")
- *             .zone(lbZone)
  *             .networks(            
  *                 LoadbalancerNetworkArgs.builder()
  *                     .name("Private-Net")
@@ -94,6 +90,10 @@ import javax.annotation.Nullable;
  *                     .type("public")
  *                     .family("IPv4")
  *                     .build())
+ *             .configuredStatus("started")
+ *             .name("lb-test")
+ *             .plan("development")
+ *             .zone(lbZone)
  *             .build());
  * 
  *         var lbBe1 = new LoadbalancerBackend("lbBe1", LoadbalancerBackendArgs.builder()

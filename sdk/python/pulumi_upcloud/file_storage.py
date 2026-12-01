@@ -282,14 +282,20 @@ class FileStorage(pulumi.CustomResource):
 
         # Create network for the File Storage
         this = upcloud.Network("this",
-            name="file-storage-net-test",
-            zone="fi-hel2",
             ip_network={
                 "address": "172.16.8.0/24",
                 "dhcp": True,
                 "family": "IPv4",
-            })
+            },
+            name="file-storage-net-test",
+            zone="fi-hel2")
         example = upcloud.FileStorage("example",
+            networks=[{
+                "family": "IPv4",
+                "name": "example-private-net",
+                "uuid": this.id,
+                "ip_address": "172.16.8.11",
+            }],
             name="example-file-storage-test",
             size=250,
             zone="fi-hel2",
@@ -298,13 +304,7 @@ class FileStorage(pulumi.CustomResource):
             labels={
                 "environment": "staging",
                 "customer": "example-customer",
-            },
-            networks=[{
-                "family": "IPv4",
-                "name": "example-private-net",
-                "uuid": this.id,
-                "ip_address": "172.16.8.11",
-            }])
+            })
         example_file_storage_share = upcloud.FileStorageShare("example",
             file_storage=example.id,
             name="write-to-project",
@@ -345,14 +345,20 @@ class FileStorage(pulumi.CustomResource):
 
         # Create network for the File Storage
         this = upcloud.Network("this",
-            name="file-storage-net-test",
-            zone="fi-hel2",
             ip_network={
                 "address": "172.16.8.0/24",
                 "dhcp": True,
                 "family": "IPv4",
-            })
+            },
+            name="file-storage-net-test",
+            zone="fi-hel2")
         example = upcloud.FileStorage("example",
+            networks=[{
+                "family": "IPv4",
+                "name": "example-private-net",
+                "uuid": this.id,
+                "ip_address": "172.16.8.11",
+            }],
             name="example-file-storage-test",
             size=250,
             zone="fi-hel2",
@@ -361,13 +367,7 @@ class FileStorage(pulumi.CustomResource):
             labels={
                 "environment": "staging",
                 "customer": "example-customer",
-            },
-            networks=[{
-                "family": "IPv4",
-                "name": "example-private-net",
-                "uuid": this.id,
-                "ip_address": "172.16.8.11",
-            }])
+            })
         example_file_storage_share = upcloud.FileStorageShare("example",
             file_storage=example.id,
             name="write-to-project",

@@ -31,13 +31,13 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			// Create a network for the Kubernetes cluster
 //			exampleNetwork, err := upcloud.NewNetwork(ctx, "example", &upcloud.NetworkArgs{
-//				Name: pulumi.String("example-network"),
-//				Zone: pulumi.String("de-fra1"),
 //				IpNetwork: &upcloud.NetworkIpNetworkArgs{
 //					Address: pulumi.String("172.16.1.0/24"),
 //					Dhcp:    pulumi.Bool(true),
 //					Family:  pulumi.String("IPv4"),
 //				},
+//				Name: pulumi.String("example-network"),
+//				Zone: pulumi.String("de-fra1"),
 //			})
 //			if err != nil {
 //				return err

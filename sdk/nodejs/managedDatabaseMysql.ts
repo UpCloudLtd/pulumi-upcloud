@@ -39,13 +39,6 @@ import * as utilities from "./utilities";
  * // Service with custom properties
  * // Note that this basically sets strict mode off which is not normally recommended
  * const example3 = new upcloud.ManagedDatabaseMysql("example_3", {
- *     name: "mysql-3",
- *     title: "mysql-3-example-3",
- *     planCompute: "rdb.standard.2CPU-8GB",
- *     planNodeCount: 2,
- *     planStorageGib: 120,
- *     planBackups: "regular",
- *     zone: "fi-hel1",
  *     properties: {
  *         sqlMode: "NO_ENGINE_SUBSTITUTION",
  *         waitTimeout: 300,
@@ -54,6 +47,13 @@ import * as utilities from "./utilities";
  *         adminUsername: "admin",
  *         adminPassword: "<ADMIN_PASSWORD>",
  *     },
+ *     name: "mysql-3",
+ *     title: "mysql-3-example-3",
+ *     planCompute: "rdb.standard.2CPU-8GB",
+ *     planNodeCount: 2,
+ *     planStorageGib: 120,
+ *     planBackups: "regular",
+ *     zone: "fi-hel1",
  * });
  * ```
  */

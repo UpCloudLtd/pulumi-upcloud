@@ -39,28 +39,28 @@ import (
 //			}
 //			// Create network for the gateway
 //			_, err = upcloud.NewNetwork(ctx, "this", &upcloud.NetworkArgs{
-//				Name: pulumi.String("gateway-example-net"),
-//				Zone: pulumi.String("pl-waw1"),
 //				IpNetwork: &upcloud.NetworkIpNetworkArgs{
 //					Address: pulumi.String("172.16.2.0/24"),
 //					Dhcp:    pulumi.Bool(true),
 //					Family:  pulumi.String("IPv4"),
 //				},
+//				Name:   pulumi.String("gateway-example-net"),
+//				Zone:   pulumi.String("pl-waw1"),
 //				Router: this.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = upcloud.NewGateway(ctx, "this", &upcloud.GatewayArgs{
+//				Router: &upcloud.GatewayRouterArgs{
+//					Id: this.ID(),
+//				},
 //				Name: pulumi.String("gateway-example-gw"),
 //				Zone: pulumi.String("pl-waw1"),
 //				Features: pulumi.StringArray{
 //					pulumi.String("nat"),
 //				},
 //				Plan: pulumi.String("development"),
-//				Router: &upcloud.GatewayRouterArgs{
-//					Id: this.ID(),
-//				},
 //				Labels: pulumi.StringMap{
 //					"managed-by": pulumi.String("terraform"),
 //				},

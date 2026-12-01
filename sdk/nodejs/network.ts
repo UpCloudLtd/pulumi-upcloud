@@ -18,9 +18,6 @@ import * as utilities from "./utilities";
  * const exampleRouter = new upcloud.Router("example_router", {name: "example_router"});
  * // SDN network with a router
  * const exampleNetwork = new upcloud.Network("example_network", {
- *     name: "example_private_net",
- *     zone: "nl-ams1",
- *     router: exampleRouter.id,
  *     ipNetwork: {
  *         address: "10.0.0.0/24",
  *         dhcp: true,
@@ -28,6 +25,9 @@ import * as utilities from "./utilities";
  *         family: "IPv4",
  *         gateway: "10.0.0.1",
  *     },
+ *     name: "example_private_net",
+ *     zone: "nl-ams1",
+ *     router: exampleRouter.id,
  * });
  * ```
  *

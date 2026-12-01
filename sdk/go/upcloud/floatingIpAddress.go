@@ -36,10 +36,6 @@ import (
 //			}
 //			// Floating IP address assigned to a server resource.
 //			example, err := upcloud.NewServer(ctx, "example", &upcloud.ServerArgs{
-//				Hostname: pulumi.String("terraform.example.tld"),
-//				Zone:     pulumi.String("de-fra1"),
-//				Plan:     pulumi.String("1xCPU-1GB"),
-//				Metadata: pulumi.Bool(true),
 //				Login: &upcloud.ServerLoginArgs{
 //					PasswordDelivery: pulumi.String("none"),
 //				},
@@ -51,6 +47,10 @@ import (
 //						Type: pulumi.String("public"),
 //					},
 //				},
+//				Hostname: pulumi.String("terraform.example.tld"),
+//				Zone:     pulumi.String("de-fra1"),
+//				Plan:     pulumi.String("1xCPU-1GB"),
+//				Metadata: pulumi.Bool(true),
 //			})
 //			if err != nil {
 //				return err

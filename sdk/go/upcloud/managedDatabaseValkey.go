@@ -40,13 +40,13 @@ import (
 //			}
 //			// Service with custom properties
 //			_, err = upcloud.NewManagedDatabaseValkey(ctx, "example_2", &upcloud.ManagedDatabaseValkeyArgs{
+//				Properties: &upcloud.ManagedDatabaseValkeyPropertiesArgs{
+//					PublicAccess: pulumi.Bool(false),
+//				},
 //				Name:  pulumi.String("valkey-2"),
 //				Title: pulumi.String("valkey-example-2"),
 //				Plan:  pulumi.String("1x1xCPU-2GB"),
 //				Zone:  pulumi.String("fi-hel1"),
-//				Properties: &upcloud.ManagedDatabaseValkeyPropertiesArgs{
-//					PublicAccess: pulumi.Bool(false),
-//				},
 //			})
 //			if err != nil {
 //				return err

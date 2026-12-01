@@ -35,36 +35,33 @@ import (
 //				return err
 //			}
 //			_, err = upcloud.NewNetwork(ctx, "this", &upcloud.NetworkArgs{
-//				Name: pulumi.String("gateway-example-net"),
-//				Zone: pulumi.String("pl-waw1"),
 //				IpNetwork: &upcloud.NetworkIpNetworkArgs{
 //					Address: pulumi.String("172.16.2.0/24"),
 //					Dhcp:    pulumi.Bool(true),
 //					Family:  pulumi.String("IPv4"),
 //				},
+//				Name:   pulumi.String("gateway-example-net"),
+//				Zone:   pulumi.String("pl-waw1"),
 //				Router: this.ID(),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			thisGateway, err := upcloud.NewGateway(ctx, "this", &upcloud.GatewayArgs{
+//				Router: &upcloud.GatewayRouterArgs{
+//					Id: this.ID(),
+//				},
 //				Name: pulumi.String("gateway-example-gw"),
 //				Zone: pulumi.String("pl-waw1"),
 //				Features: pulumi.StringArray{
 //					pulumi.String("vpn"),
 //				},
 //				Plan: pulumi.String("advanced"),
-//				Router: &upcloud.GatewayRouterArgs{
-//					Id: this.ID(),
-//				},
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = upcloud.NewGatewayConnection(ctx, "this", &upcloud.GatewayConnectionArgs{
-//				Gateway: thisGateway.ID(),
-//				Name:    pulumi.String("test-connection"),
-//				Type:    pulumi.String("ipsec"),
 //				LocalRoutes: upcloud.GatewayConnectionLocalRouteArray{
 //					&upcloud.GatewayConnectionLocalRouteArgs{
 //						Name:          pulumi.String("local-route"),
@@ -79,6 +76,9 @@ import (
 //						StaticNetwork: pulumi.String("100.123.123.0/24"),
 //					},
 //				},
+//				Gateway: thisGateway.ID(),
+//				Name:    pulumi.String("test-connection"),
+//				Type:    pulumi.String("ipsec"),
 //			})
 //			if err != nil {
 //				return err

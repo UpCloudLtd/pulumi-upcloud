@@ -30,24 +30,18 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			// Attach an SDN private firewall ruleset to a server
 //			example, err := upcloud.NewNetwork(ctx, "example", &upcloud.NetworkArgs{
-//				Name: pulumi.String("terraform-example-private-network"),
-//				Zone: pulumi.String("de-fra1"),
 //				IpNetwork: &upcloud.NetworkIpNetworkArgs{
 //					Address: pulumi.String("172.24.1.0/24"),
 //					Dhcp:    pulumi.Bool(true),
 //					Family:  pulumi.String("IPv4"),
 //				},
+//				Name: pulumi.String("terraform-example-private-network"),
+//				Zone: pulumi.String("de-fra1"),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			exampleServer, err := upcloud.NewServer(ctx, "example", &upcloud.ServerArgs{
-//				Hostname:                             pulumi.String("terraform.example.tld"),
-//				Zone:                                 pulumi.String("de-fra1"),
-//				Plan:                                 pulumi.String("1xCPU-1GB"),
-//				FirewallPrivate:                      pulumi.Bool(true),
-//				FirewallPrivateDefaultIncomingAction: pulumi.String("drop"),
-//				FirewallPrivateDefaultOutgoingAction: pulumi.String("accept"),
 //				Template: &upcloud.ServerTemplateArgs{
 //					Storage: pulumi.String("Ubuntu Server 24.04 LTS (Noble Numbat)"),
 //				},
@@ -57,6 +51,12 @@ import (
 //						Network: example.ID(),
 //					},
 //				},
+//				Hostname:                             pulumi.String("terraform.example.tld"),
+//				Zone:                                 pulumi.String("de-fra1"),
+//				Plan:                                 pulumi.String("1xCPU-1GB"),
+//				FirewallPrivate:                      pulumi.Bool(true),
+//				FirewallPrivateDefaultIncomingAction: pulumi.String("drop"),
+//				FirewallPrivateDefaultOutgoingAction: pulumi.String("accept"),
 //			})
 //			if err != nil {
 //				return err

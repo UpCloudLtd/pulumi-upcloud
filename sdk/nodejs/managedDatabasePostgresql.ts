@@ -27,6 +27,11 @@ import * as utilities from "./utilities";
  * });
  * // Service with custom properties
  * const example2 = new upcloud.ManagedDatabasePostgresql("example_2", {
+ *     properties: {
+ *         timezone: "Europe/Helsinki",
+ *         adminUsername: "admin",
+ *         adminPassword: "<ADMIN_PASSWORD>",
+ *     },
  *     name: "postgres-2",
  *     planCompute: "rdb.standard.2CPU-8GB",
  *     planNodeCount: 2,
@@ -34,11 +39,6 @@ import * as utilities from "./utilities";
  *     planBackups: "regular",
  *     title: "postgres",
  *     zone: "fi-hel1",
- *     properties: {
- *         timezone: "Europe/Helsinki",
- *         adminUsername: "admin",
- *         adminPassword: "<ADMIN_PASSWORD>",
- *     },
  * });
  * ```
  */

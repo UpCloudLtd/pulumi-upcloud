@@ -18,29 +18,25 @@ import * as utilities from "./utilities";
  * const config = new pulumi.Config();
  * const lbZone = config.get("lbZone") || "fi-hel2";
  * const lbNetwork = new upcloud.Network("lb_network", {
- *     name: "lb-test-net",
- *     zone: lbZone,
  *     ipNetwork: {
  *         address: "10.0.0.0/24",
  *         dhcp: true,
  *         family: "IPv4",
  *     },
+ *     name: "lb-test-net",
+ *     zone: lbZone,
  * });
  * const lbFe1 = new upcloud.LoadbalancerFrontend("lb_fe_1", {
+ *     networks: [{
+ *         name: upcloudLoadbalancer.lb.networks[1].name,
+ *     }],
  *     loadbalancer: upcloudLoadbalancer.lb.id,
  *     name: "lb-fe-1-test",
  *     mode: "http",
  *     port: 8080,
  *     defaultBackendName: upcloudLoadbalancerBackend.lbBe1.name,
- *     networks: [{
- *         name: upcloudLoadbalancer.lb.networks[1].name,
- *     }],
  * });
  * const lb = new upcloud.Loadbalancer("lb", {
- *     configuredStatus: "started",
- *     name: "lb-test",
- *     plan: "development",
- *     zone: lbZone,
  *     networks: [
  *         {
  *             name: "Private-Net",
@@ -54,6 +50,10 @@ import * as utilities from "./utilities";
  *             family: "IPv4",
  *         },
  *     ],
+ *     configuredStatus: "started",
+ *     name: "lb-test",
+ *     plan: "development",
+ *     zone: lbZone,
  * });
  * const lbBe1 = new upcloud.LoadbalancerBackend("lb_be_1", {
  *     loadbalancer: upcloudLoadbalancer.lb.id,

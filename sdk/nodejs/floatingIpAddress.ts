@@ -17,10 +17,6 @@ import * as utilities from "./utilities";
  * const myFloatingAddress = new upcloud.FloatingIpAddress("my_floating_address", {zone: "de-fra1"});
  * // Floating IP address assigned to a server resource.
  * const example = new upcloud.Server("example", {
- *     hostname: "terraform.example.tld",
- *     zone: "de-fra1",
- *     plan: "1xCPU-1GB",
- *     metadata: true,
  *     login: {
  *         passwordDelivery: "none",
  *     },
@@ -30,6 +26,10 @@ import * as utilities from "./utilities";
  *     networkInterfaces: [{
  *         type: "public",
  *     }],
+ *     hostname: "terraform.example.tld",
+ *     zone: "de-fra1",
+ *     plan: "1xCPU-1GB",
+ *     metadata: true,
  * });
  * const myNewFloatingAddress = new upcloud.FloatingIpAddress("my_new_floating_address", {macAddress: example.networkInterfaces.apply(networkInterfaces => networkInterfaces?.[0]?.macAddress)});
  * ```

@@ -15,21 +15,15 @@ import * as utilities from "./utilities";
  *
  * // Attach an SDN private firewall ruleset to a server
  * const example = new upcloud.Network("example", {
- *     name: "terraform-example-private-network",
- *     zone: "de-fra1",
  *     ipNetwork: {
  *         address: "172.24.1.0/24",
  *         dhcp: true,
  *         family: "IPv4",
  *     },
+ *     name: "terraform-example-private-network",
+ *     zone: "de-fra1",
  * });
  * const exampleServer = new upcloud.Server("example", {
- *     hostname: "terraform.example.tld",
- *     zone: "de-fra1",
- *     plan: "1xCPU-1GB",
- *     firewallPrivate: true,
- *     firewallPrivateDefaultIncomingAction: "drop",
- *     firewallPrivateDefaultOutgoingAction: "accept",
  *     template: {
  *         storage: "Ubuntu Server 24.04 LTS (Noble Numbat)",
  *     },
@@ -37,6 +31,12 @@ import * as utilities from "./utilities";
  *         type: "private",
  *         network: example.id,
  *     }],
+ *     hostname: "terraform.example.tld",
+ *     zone: "de-fra1",
+ *     plan: "1xCPU-1GB",
+ *     firewallPrivate: true,
+ *     firewallPrivateDefaultIncomingAction: "drop",
+ *     firewallPrivateDefaultOutgoingAction: "accept",
  * });
  * const exampleFirewallRuleset = new upcloud.FirewallRuleset("example", {
  *     name: "example-private-ruleset",

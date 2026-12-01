@@ -21,23 +21,23 @@ import * as utilities from "./utilities";
  * });
  * // Create network for the gateway
  * const thisNetwork = new upcloud.Network("this", {
- *     name: "gateway-example-net",
- *     zone: "pl-waw1",
  *     ipNetwork: {
  *         address: "172.16.2.0/24",
  *         dhcp: true,
  *         family: "IPv4",
  *     },
+ *     name: "gateway-example-net",
+ *     zone: "pl-waw1",
  *     router: _this.id,
  * });
  * const thisGateway = new upcloud.Gateway("this", {
+ *     router: {
+ *         id: _this.id,
+ *     },
  *     name: "gateway-example-gw",
  *     zone: "pl-waw1",
  *     features: ["nat"],
  *     plan: "development",
- *     router: {
- *         id: _this.id,
- *     },
  *     labels: {
  *         "managed-by": "terraform",
  *     },

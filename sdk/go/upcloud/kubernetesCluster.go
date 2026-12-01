@@ -30,13 +30,13 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			// Create a network for the Kubernetes cluster
 //			example, err := upcloud.NewNetwork(ctx, "example", &upcloud.NetworkArgs{
-//				Name: pulumi.String("example-network"),
-//				Zone: pulumi.String("de-fra1"),
 //				IpNetwork: &upcloud.NetworkIpNetworkArgs{
 //					Address: pulumi.String("172.16.1.0/24"),
 //					Dhcp:    pulumi.Bool(true),
 //					Family:  pulumi.String("IPv4"),
 //				},
+//				Name: pulumi.String("example-network"),
+//				Zone: pulumi.String("de-fra1"),
 //			}, pulumi.IgnoreChanges([]string{
 //				"router",
 //			}))
@@ -63,27 +63,27 @@ import (
 //				return err
 //			}
 //			_, err = upcloud.NewGateway(ctx, "example2", &upcloud.GatewayArgs{
+//				Router: &upcloud.GatewayRouterArgs{
+//					Id: example2.ID(),
+//				},
 //				Name: pulumi.String("example2-nat-gateway"),
 //				Zone: pulumi.String("de-fra1"),
 //				Features: pulumi.StringArray{
 //					pulumi.String("nat"),
-//				},
-//				Router: &upcloud.GatewayRouterArgs{
-//					Id: example2.ID(),
 //				},
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			example2Network, err := upcloud.NewNetwork(ctx, "example2", &upcloud.NetworkArgs{
-//				Name: pulumi.String("example2-network"),
-//				Zone: pulumi.String("de-fra1"),
 //				IpNetwork: &upcloud.NetworkIpNetworkArgs{
 //					Address:          pulumi.String("10.10.0.0/24"),
 //					Dhcp:             pulumi.Bool(true),
 //					Family:           pulumi.String("IPv4"),
 //					DhcpDefaultRoute: pulumi.Bool(true),
 //				},
+//				Name:   pulumi.String("example2-network"),
+//				Zone:   pulumi.String("de-fra1"),
 //				Router: example2.ID(),
 //			})
 //			if err != nil {

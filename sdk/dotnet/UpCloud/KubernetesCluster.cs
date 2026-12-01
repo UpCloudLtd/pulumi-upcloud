@@ -26,14 +26,14 @@ namespace UpCloud.Pulumi.UpCloud
     ///     // Create a network for the Kubernetes cluster
     ///     var example = new UpCloud.Network("example", new()
     ///     {
-    ///         Name = "example-network",
-    ///         Zone = "de-fra1",
     ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
     ///         {
     ///             Address = "172.16.1.0/24",
     ///             Dhcp = true,
     ///             Family = "IPv4",
     ///         },
+    ///         Name = "example-network",
+    ///         Zone = "de-fra1",
     ///     }, new CustomResourceOptions
     ///     {
     ///         IgnoreChanges =
@@ -62,22 +62,20 @@ namespace UpCloud.Pulumi.UpCloud
     /// 
     ///     var example2Gateway = new UpCloud.Gateway("example2", new()
     ///     {
+    ///         Router = new UpCloud.Inputs.GatewayRouterArgs
+    ///         {
+    ///             Id = example2.Id,
+    ///         },
     ///         Name = "example2-nat-gateway",
     ///         Zone = "de-fra1",
     ///         Features = new[]
     ///         {
     ///             "nat",
     ///         },
-    ///         Router = new UpCloud.Inputs.GatewayRouterArgs
-    ///         {
-    ///             Id = example2.Id,
-    ///         },
     ///     });
     /// 
     ///     var example2Network = new UpCloud.Network("example2", new()
     ///     {
-    ///         Name = "example2-network",
-    ///         Zone = "de-fra1",
     ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
     ///         {
     ///             Address = "10.10.0.0/24",
@@ -85,6 +83,8 @@ namespace UpCloud.Pulumi.UpCloud
     ///             Family = "IPv4",
     ///             DhcpDefaultRoute = true,
     ///         },
+    ///         Name = "example2-network",
+    ///         Zone = "de-fra1",
     ///         Router = example2.Id,
     ///     });
     /// 

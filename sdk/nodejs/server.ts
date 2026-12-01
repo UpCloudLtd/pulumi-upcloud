@@ -18,29 +18,29 @@ import * as utilities from "./utilities";
  * import * as upcloud from "@upcloud/pulumi-upcloud";
  *
  * const example = new upcloud.Server("example", {
- *     hostname: "terraform.example.tld",
- *     zone: "de-fra1",
- *     plan: "1xCPU-1GB",
- *     metadata: true,
  *     template: {
- *         storage: "Ubuntu Server 24.04 LTS (Noble Numbat)",
- *         size: 25,
  *         backupRules: [{
  *             interval: "daily",
  *             time: "0100",
  *             retention: 8,
  *         }],
- *     },
- *     networkInterfaces: [{
- *         type: "public",
- *     }],
- *     labels: {
- *         env: "dev",
- *         production: "false",
+ *         storage: "Ubuntu Server 24.04 LTS (Noble Numbat)",
+ *         size: 25,
  *     },
  *     login: {
  *         user: "myusername",
  *         keys: ["<YOUR SSH PUBLIC KEY>"],
+ *     },
+ *     networkInterfaces: [{
+ *         type: "public",
+ *     }],
+ *     hostname: "terraform.example.tld",
+ *     zone: "de-fra1",
+ *     plan: "1xCPU-1GB",
+ *     metadata: true,
+ *     labels: {
+ *         env: "dev",
+ *         production: "false",
  *     },
  * });
  * ```

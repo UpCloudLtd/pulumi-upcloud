@@ -26,27 +26,27 @@ import * as utilities from "./utilities";
  *     mostRecent: true,
  * });
  * const example = new upcloud.Server("example", {
- *     hostname: "debian.example.tld",
- *     zone: "fi-hel1",
- *     networkInterfaces: [{
- *         type: "public",
- *     }],
  *     template: {
  *         storage: appImage.then(appImage => appImage.id),
  *     },
+ *     networkInterfaces: [{
+ *         type: "public",
+ *     }],
+ *     hostname: "debian.example.tld",
+ *     zone: "fi-hel1",
  * });
  * // Build only new servers with your latest custom image 
  * //
  * // Use the lifecycle meta-argument to ignore changes in server's template triggered by new image version
  * const example2 = new upcloud.Server("example2", {
- *     hostname: "debian.example2.tld",
- *     zone: "fi-hel1",
- *     networkInterfaces: [{
- *         type: "public",
- *     }],
  *     template: {
  *         storage: appImage.then(appImage => appImage.id),
  *     },
+ *     networkInterfaces: [{
+ *         type: "public",
+ *     }],
+ *     hostname: "debian.example2.tld",
+ *     zone: "fi-hel1",
  * }, {
  *     ignoreChanges: ["template.storage"],
  * });
@@ -140,27 +140,27 @@ export interface GetStorageResult {
  *     mostRecent: true,
  * });
  * const example = new upcloud.Server("example", {
- *     hostname: "debian.example.tld",
- *     zone: "fi-hel1",
- *     networkInterfaces: [{
- *         type: "public",
- *     }],
  *     template: {
  *         storage: appImage.then(appImage => appImage.id),
  *     },
+ *     networkInterfaces: [{
+ *         type: "public",
+ *     }],
+ *     hostname: "debian.example.tld",
+ *     zone: "fi-hel1",
  * });
  * // Build only new servers with your latest custom image 
  * //
  * // Use the lifecycle meta-argument to ignore changes in server's template triggered by new image version
  * const example2 = new upcloud.Server("example2", {
- *     hostname: "debian.example2.tld",
- *     zone: "fi-hel1",
- *     networkInterfaces: [{
- *         type: "public",
- *     }],
  *     template: {
  *         storage: appImage.then(appImage => appImage.id),
  *     },
+ *     networkInterfaces: [{
+ *         type: "public",
+ *     }],
+ *     hostname: "debian.example2.tld",
+ *     zone: "fi-hel1",
  * }, {
  *     ignoreChanges: ["template.storage"],
  * });

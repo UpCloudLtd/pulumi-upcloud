@@ -30,14 +30,14 @@ import (
 //			// Use function to gather a list of the indices for a Managed OpenSearch Database
 //			// Create a Managed OpenSearch resource
 //			exampleManagedDatabaseOpensearch, err := upcloud.NewManagedDatabaseOpensearch(ctx, "example", &upcloud.ManagedDatabaseOpensearchArgs{
-//				Name:  pulumi.String("opensearch-example"),
-//				Title: pulumi.String("opensearch-example"),
-//				Plan:  pulumi.String("1x2xCPU-4GB-80GB-1D"),
-//				Zone:  pulumi.String("fi-hel1"),
 //				Properties: &upcloud.ManagedDatabaseOpensearchPropertiesArgs{
 //					AutomaticUtilityNetworkIpFilter: pulumi.Bool(false),
 //					PublicAccess:                    pulumi.Bool(false),
 //				},
+//				Name:  pulumi.String("opensearch-example"),
+//				Title: pulumi.String("opensearch-example"),
+//				Plan:  pulumi.String("1x2xCPU-4GB-80GB-1D"),
+//				Zone:  pulumi.String("fi-hel1"),
 //			})
 //			if err != nil {
 //				return err

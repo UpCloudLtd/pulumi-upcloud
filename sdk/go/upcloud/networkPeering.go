@@ -38,14 +38,14 @@ import (
 //				return err
 //			}
 //			example, err := upcloud.NewNetwork(ctx, "example", &upcloud.NetworkArgs{
-//				Name:   pulumi.String("network-peering-example-net"),
-//				Zone:   pulumi.String("nl-ams1"),
-//				Router: pulumi.Any(exampleUpcloudRouter.Id),
 //				IpNetwork: &upcloud.NetworkIpNetworkArgs{
 //					Address: pulumi.String("10.0.0.0/24"),
 //					Dhcp:    pulumi.Bool(true),
 //					Family:  pulumi.String("IPv4"),
 //				},
+//				Name:   pulumi.String("network-peering-example-net"),
+//				Zone:   pulumi.String("nl-ams1"),
+//				Router: pulumi.Any(exampleUpcloudRouter.Id),
 //			})
 //			if err != nil {
 //				return err
@@ -54,13 +54,13 @@ import (
 //			for index := 0; index < 1; index++ {
 //				key0 := index
 //				__res, err := upcloud.NewNetworkPeering(ctx, fmt.Sprintf("this-%v", key0), &upcloud.NetworkPeeringArgs{
-//					Name: pulumi.String("network-peering-example-peering"),
 //					Network: &upcloud.NetworkPeeringNetworkArgs{
 //						Uuid: example.ID(),
 //					},
 //					PeerNetwork: &upcloud.NetworkPeeringPeerNetworkArgs{
 //						Uuid: pulumi.String("0305723a-e5cb-4ef6-985d-e36ed44d133a"),
 //					},
+//					Name: pulumi.String("network-peering-example-peering"),
 //				})
 //				if err != nil {
 //					return err

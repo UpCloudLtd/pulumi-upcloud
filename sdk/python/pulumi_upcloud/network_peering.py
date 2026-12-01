@@ -219,24 +219,24 @@ class NetworkPeering(pulumi.CustomResource):
         # Network peering requires the networks to have routers attached to them.
         this = upcloud.Router("this", name="network-peering-example-router")
         example = upcloud.Network("example",
-            name="network-peering-example-net",
-            zone="nl-ams1",
-            router=example_upcloud_router["id"],
             ip_network={
                 "address": "10.0.0.0/24",
                 "dhcp": True,
                 "family": "IPv4",
-            })
+            },
+            name="network-peering-example-net",
+            zone="nl-ams1",
+            router=example_upcloud_router["id"])
         this_network_peering: list[upcloud.NetworkPeering] = []
         for this_network_peering_range in [{"value": i} for i in range(0, 1)]:
             this_network_peering.append(upcloud.NetworkPeering(f"this-{this_network_peering_range['value']}",
-                name="network-peering-example-peering",
                 network={
                     "uuid": example.id,
                 },
                 peer_network={
                     "uuid": "0305723a-e5cb-4ef6-985d-e36ed44d133a",
-                }))
+                },
+                name="network-peering-example-peering"))
         ```
 
 
@@ -267,24 +267,24 @@ class NetworkPeering(pulumi.CustomResource):
         # Network peering requires the networks to have routers attached to them.
         this = upcloud.Router("this", name="network-peering-example-router")
         example = upcloud.Network("example",
-            name="network-peering-example-net",
-            zone="nl-ams1",
-            router=example_upcloud_router["id"],
             ip_network={
                 "address": "10.0.0.0/24",
                 "dhcp": True,
                 "family": "IPv4",
-            })
+            },
+            name="network-peering-example-net",
+            zone="nl-ams1",
+            router=example_upcloud_router["id"])
         this_network_peering: list[upcloud.NetworkPeering] = []
         for this_network_peering_range in [{"value": i} for i in range(0, 1)]:
             this_network_peering.append(upcloud.NetworkPeering(f"this-{this_network_peering_range['value']}",
-                name="network-peering-example-peering",
                 network={
                     "uuid": example.id,
                 },
                 peer_network={
                     "uuid": "0305723a-e5cb-4ef6-985d-e36ed44d133a",
-                }))
+                },
+                name="network-peering-example-peering"))
         ```
 
 

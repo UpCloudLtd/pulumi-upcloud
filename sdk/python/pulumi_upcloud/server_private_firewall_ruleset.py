@@ -116,27 +116,27 @@ class ServerPrivateFirewallRuleset(pulumi.CustomResource):
 
         # Attach an SDN private firewall ruleset to a server
         example = upcloud.Network("example",
-            name="terraform-example-private-network",
-            zone="de-fra1",
             ip_network={
                 "address": "172.24.1.0/24",
                 "dhcp": True,
                 "family": "IPv4",
-            })
+            },
+            name="terraform-example-private-network",
+            zone="de-fra1")
         example_server = upcloud.Server("example",
-            hostname="terraform.example.tld",
-            zone="de-fra1",
-            plan="1xCPU-1GB",
-            firewall_private=True,
-            firewall_private_default_incoming_action="drop",
-            firewall_private_default_outgoing_action="accept",
             template={
                 "storage": "Ubuntu Server 24.04 LTS (Noble Numbat)",
             },
             network_interfaces=[{
                 "type": "private",
                 "network": example.id,
-            }])
+            }],
+            hostname="terraform.example.tld",
+            zone="de-fra1",
+            plan="1xCPU-1GB",
+            firewall_private=True,
+            firewall_private_default_incoming_action="drop",
+            firewall_private_default_outgoing_action="accept")
         example_firewall_ruleset = upcloud.FirewallRuleset("example",
             name="example-private-ruleset",
             description="Private SDN ruleset",
@@ -188,27 +188,27 @@ class ServerPrivateFirewallRuleset(pulumi.CustomResource):
 
         # Attach an SDN private firewall ruleset to a server
         example = upcloud.Network("example",
-            name="terraform-example-private-network",
-            zone="de-fra1",
             ip_network={
                 "address": "172.24.1.0/24",
                 "dhcp": True,
                 "family": "IPv4",
-            })
+            },
+            name="terraform-example-private-network",
+            zone="de-fra1")
         example_server = upcloud.Server("example",
-            hostname="terraform.example.tld",
-            zone="de-fra1",
-            plan="1xCPU-1GB",
-            firewall_private=True,
-            firewall_private_default_incoming_action="drop",
-            firewall_private_default_outgoing_action="accept",
             template={
                 "storage": "Ubuntu Server 24.04 LTS (Noble Numbat)",
             },
             network_interfaces=[{
                 "type": "private",
                 "network": example.id,
-            }])
+            }],
+            hostname="terraform.example.tld",
+            zone="de-fra1",
+            plan="1xCPU-1GB",
+            firewall_private=True,
+            firewall_private_default_incoming_action="drop",
+            firewall_private_default_outgoing_action="accept")
         example_firewall_ruleset = upcloud.FirewallRuleset("example",
             name="example-private-ruleset",
             description="Private SDN ruleset",

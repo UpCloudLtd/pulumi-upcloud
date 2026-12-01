@@ -30,18 +30,26 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			// Create network for the File Storage
 //			this, err := upcloud.NewNetwork(ctx, "this", &upcloud.NetworkArgs{
-//				Name: pulumi.String("file-storage-net-test"),
-//				Zone: pulumi.String("fi-hel2"),
 //				IpNetwork: &upcloud.NetworkIpNetworkArgs{
 //					Address: pulumi.String("172.16.8.0/24"),
 //					Dhcp:    pulumi.Bool(true),
 //					Family:  pulumi.String("IPv4"),
 //				},
+//				Name: pulumi.String("file-storage-net-test"),
+//				Zone: pulumi.String("fi-hel2"),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			example, err := upcloud.NewFileStorage(ctx, "example", &upcloud.FileStorageArgs{
+//				Networks: upcloud.FileStorageNetworkArray{
+//					&upcloud.FileStorageNetworkArgs{
+//						Family:    pulumi.String("IPv4"),
+//						Name:      pulumi.String("example-private-net"),
+//						Uuid:      this.ID(),
+//						IpAddress: pulumi.String("172.16.8.11"),
+//					},
+//				},
 //				Name:             pulumi.String("example-file-storage-test"),
 //				Size:             pulumi.Int(250),
 //				Zone:             pulumi.String("fi-hel2"),
@@ -50,14 +58,6 @@ import (
 //				Labels: pulumi.StringMap{
 //					"environment": pulumi.String("staging"),
 //					"customer":    pulumi.String("example-customer"),
-//				},
-//				Networks: upcloud.FileStorageNetworkArray{
-//					&upcloud.FileStorageNetworkArgs{
-//						Family:    pulumi.String("IPv4"),
-//						Name:      pulumi.String("example-private-net"),
-//						Uuid:      this.ID(),
-//						IpAddress: pulumi.String("172.16.8.11"),
-//					},
 //				},
 //			})
 //			if err != nil {
