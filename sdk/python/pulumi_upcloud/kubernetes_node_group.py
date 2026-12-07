@@ -552,22 +552,23 @@ class KubernetesNodeGroup(pulumi.CustomResource):
         import pulumi
         import pulumi_upcloud as upcloud
 
-        # Create a network for the Kubernetes cluster
-        example = upcloud.Network("example",
+        # Create a network and a router for the Kubernetes cluster
+        example = upcloud.Router("example", name="example-router")
+        example_network = upcloud.Network("example",
             ip_network={
                 "address": "172.16.1.0/24",
                 "dhcp": True,
                 "family": "IPv4",
             },
             name="example-network",
-            zone="de-fra1",
-            opts = pulumi.ResourceOptions(ignore_changes=["router"]))
+            zone="fi-hel2",
+            router=example.id)
         # Create a Kubernetes cluster
         example_kubernetes_cluster = upcloud.KubernetesCluster("example",
             control_plane_ip_filters=["0.0.0.0/0"],
             name="exampleapp",
-            network=example.id,
-            zone="de-fra1")
+            network=example_network.id,
+            zone="fi-hel2")
         # Create a Kubernetes cluster node group
         group = upcloud.KubernetesNodeGroup("group",
             taints=[{
@@ -578,7 +579,7 @@ class KubernetesNodeGroup(pulumi.CustomResource):
             cluster=upcloud_kubernetes_cluster["example"]["id"],
             node_count=2,
             name="medium",
-            plan="2xCPU-4GB",
+            plan="PREMIUM-2xCPU-4GB",
             labels={
                 "managedBy": "terraform",
             })
@@ -642,22 +643,23 @@ class KubernetesNodeGroup(pulumi.CustomResource):
         import pulumi
         import pulumi_upcloud as upcloud
 
-        # Create a network for the Kubernetes cluster
-        example = upcloud.Network("example",
+        # Create a network and a router for the Kubernetes cluster
+        example = upcloud.Router("example", name="example-router")
+        example_network = upcloud.Network("example",
             ip_network={
                 "address": "172.16.1.0/24",
                 "dhcp": True,
                 "family": "IPv4",
             },
             name="example-network",
-            zone="de-fra1",
-            opts = pulumi.ResourceOptions(ignore_changes=["router"]))
+            zone="fi-hel2",
+            router=example.id)
         # Create a Kubernetes cluster
         example_kubernetes_cluster = upcloud.KubernetesCluster("example",
             control_plane_ip_filters=["0.0.0.0/0"],
             name="exampleapp",
-            network=example.id,
-            zone="de-fra1")
+            network=example_network.id,
+            zone="fi-hel2")
         # Create a Kubernetes cluster node group
         group = upcloud.KubernetesNodeGroup("group",
             taints=[{
@@ -668,7 +670,7 @@ class KubernetesNodeGroup(pulumi.CustomResource):
             cluster=upcloud_kubernetes_cluster["example"]["id"],
             node_count=2,
             name="medium",
-            plan="2xCPU-4GB",
+            plan="PREMIUM-2xCPU-4GB",
             labels={
                 "managedBy": "terraform",
             })

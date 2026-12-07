@@ -154,7 +154,7 @@ type FirewallRulesetRule struct {
 	DestinationPortStart *int `pulumi:"destinationPortStart"`
 	// Traffic direction the rule applies to.
 	Direction string `pulumi:"direction"`
-	// Whether the rule is enabled.
+	// Whether the rule is enabled. Defaults to `true`.
 	Enabled *bool `pulumi:"enabled"`
 	// Address family.
 	Family string `pulumi:"family"`
@@ -162,7 +162,7 @@ type FirewallRulesetRule struct {
 	IcmpType *int `pulumi:"icmpType"`
 	// Rule position (1-based). Computed from the rule's index in the list.
 	Position *int `pulumi:"position"`
-	// IP protocol.
+	// IP protocol. Leave out or set `all` to match all protocols.
 	Protocol *string `pulumi:"protocol"`
 	// Source CIDR block.
 	SourceAddressCidr *string `pulumi:"sourceAddressCidr"`
@@ -204,7 +204,7 @@ type FirewallRulesetRuleArgs struct {
 	DestinationPortStart pulumi.IntPtrInput `pulumi:"destinationPortStart"`
 	// Traffic direction the rule applies to.
 	Direction pulumi.StringInput `pulumi:"direction"`
-	// Whether the rule is enabled.
+	// Whether the rule is enabled. Defaults to `true`.
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
 	// Address family.
 	Family pulumi.StringInput `pulumi:"family"`
@@ -212,7 +212,7 @@ type FirewallRulesetRuleArgs struct {
 	IcmpType pulumi.IntPtrInput `pulumi:"icmpType"`
 	// Rule position (1-based). Computed from the rule's index in the list.
 	Position pulumi.IntPtrInput `pulumi:"position"`
-	// IP protocol.
+	// IP protocol. Leave out or set `all` to match all protocols.
 	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
 	// Source CIDR block.
 	SourceAddressCidr pulumi.StringPtrInput `pulumi:"sourceAddressCidr"`
@@ -317,7 +317,7 @@ func (o FirewallRulesetRuleOutput) Direction() pulumi.StringOutput {
 	return o.ApplyT(func(v FirewallRulesetRule) string { return v.Direction }).(pulumi.StringOutput)
 }
 
-// Whether the rule is enabled.
+// Whether the rule is enabled. Defaults to `true`.
 func (o FirewallRulesetRuleOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v FirewallRulesetRule) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
 }
@@ -337,7 +337,7 @@ func (o FirewallRulesetRuleOutput) Position() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v FirewallRulesetRule) *int { return v.Position }).(pulumi.IntPtrOutput)
 }
 
-// IP protocol.
+// IP protocol. Leave out or set `all` to match all protocols.
 func (o FirewallRulesetRuleOutput) Protocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FirewallRulesetRule) *string { return v.Protocol }).(pulumi.StringPtrOutput)
 }
@@ -1417,6 +1417,1050 @@ func (o GatewayRouterPtrOutput) Id() pulumi.StringPtrOutput {
 		}
 		return &v.Id
 	}).(pulumi.StringPtrOutput)
+}
+
+type KubernetesClusterAuthenticationClaimMappings struct {
+	// Mappings for extra user attributes.
+	Extras []KubernetesClusterAuthenticationClaimMappingsExtra `pulumi:"extras"`
+	// Mapping for the Kubernetes groups. Use either `claim` with `prefix` or `expression`.
+	Groups *KubernetesClusterAuthenticationClaimMappingsGroups `pulumi:"groups"`
+	// Mapping for the Kubernetes user UID. Use either `claim` or `expression`.
+	Uid *KubernetesClusterAuthenticationClaimMappingsUid `pulumi:"uid"`
+	// Mapping for the Kubernetes username. Use either `claim` with `prefix` or `expression`.
+	Username KubernetesClusterAuthenticationClaimMappingsUsername `pulumi:"username"`
+}
+
+// KubernetesClusterAuthenticationClaimMappingsInput is an input type that accepts KubernetesClusterAuthenticationClaimMappingsArgs and KubernetesClusterAuthenticationClaimMappingsOutput values.
+// You can construct a concrete instance of `KubernetesClusterAuthenticationClaimMappingsInput` via:
+//
+//	KubernetesClusterAuthenticationClaimMappingsArgs{...}
+type KubernetesClusterAuthenticationClaimMappingsInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterAuthenticationClaimMappingsOutput() KubernetesClusterAuthenticationClaimMappingsOutput
+	ToKubernetesClusterAuthenticationClaimMappingsOutputWithContext(context.Context) KubernetesClusterAuthenticationClaimMappingsOutput
+}
+
+type KubernetesClusterAuthenticationClaimMappingsArgs struct {
+	// Mappings for extra user attributes.
+	Extras KubernetesClusterAuthenticationClaimMappingsExtraArrayInput `pulumi:"extras"`
+	// Mapping for the Kubernetes groups. Use either `claim` with `prefix` or `expression`.
+	Groups KubernetesClusterAuthenticationClaimMappingsGroupsPtrInput `pulumi:"groups"`
+	// Mapping for the Kubernetes user UID. Use either `claim` or `expression`.
+	Uid KubernetesClusterAuthenticationClaimMappingsUidPtrInput `pulumi:"uid"`
+	// Mapping for the Kubernetes username. Use either `claim` with `prefix` or `expression`.
+	Username KubernetesClusterAuthenticationClaimMappingsUsernameInput `pulumi:"username"`
+}
+
+func (KubernetesClusterAuthenticationClaimMappingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterAuthenticationClaimMappings)(nil)).Elem()
+}
+
+func (i KubernetesClusterAuthenticationClaimMappingsArgs) ToKubernetesClusterAuthenticationClaimMappingsOutput() KubernetesClusterAuthenticationClaimMappingsOutput {
+	return i.ToKubernetesClusterAuthenticationClaimMappingsOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterAuthenticationClaimMappingsArgs) ToKubernetesClusterAuthenticationClaimMappingsOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterAuthenticationClaimMappingsOutput)
+}
+
+func (i KubernetesClusterAuthenticationClaimMappingsArgs) ToKubernetesClusterAuthenticationClaimMappingsPtrOutput() KubernetesClusterAuthenticationClaimMappingsPtrOutput {
+	return i.ToKubernetesClusterAuthenticationClaimMappingsPtrOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterAuthenticationClaimMappingsArgs) ToKubernetesClusterAuthenticationClaimMappingsPtrOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterAuthenticationClaimMappingsOutput).ToKubernetesClusterAuthenticationClaimMappingsPtrOutputWithContext(ctx)
+}
+
+// KubernetesClusterAuthenticationClaimMappingsPtrInput is an input type that accepts KubernetesClusterAuthenticationClaimMappingsArgs, KubernetesClusterAuthenticationClaimMappingsPtr and KubernetesClusterAuthenticationClaimMappingsPtrOutput values.
+// You can construct a concrete instance of `KubernetesClusterAuthenticationClaimMappingsPtrInput` via:
+//
+//	        KubernetesClusterAuthenticationClaimMappingsArgs{...}
+//
+//	or:
+//
+//	        nil
+type KubernetesClusterAuthenticationClaimMappingsPtrInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterAuthenticationClaimMappingsPtrOutput() KubernetesClusterAuthenticationClaimMappingsPtrOutput
+	ToKubernetesClusterAuthenticationClaimMappingsPtrOutputWithContext(context.Context) KubernetesClusterAuthenticationClaimMappingsPtrOutput
+}
+
+type kubernetesClusterAuthenticationClaimMappingsPtrType KubernetesClusterAuthenticationClaimMappingsArgs
+
+func KubernetesClusterAuthenticationClaimMappingsPtr(v *KubernetesClusterAuthenticationClaimMappingsArgs) KubernetesClusterAuthenticationClaimMappingsPtrInput {
+	return (*kubernetesClusterAuthenticationClaimMappingsPtrType)(v)
+}
+
+func (*kubernetesClusterAuthenticationClaimMappingsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesClusterAuthenticationClaimMappings)(nil)).Elem()
+}
+
+func (i *kubernetesClusterAuthenticationClaimMappingsPtrType) ToKubernetesClusterAuthenticationClaimMappingsPtrOutput() KubernetesClusterAuthenticationClaimMappingsPtrOutput {
+	return i.ToKubernetesClusterAuthenticationClaimMappingsPtrOutputWithContext(context.Background())
+}
+
+func (i *kubernetesClusterAuthenticationClaimMappingsPtrType) ToKubernetesClusterAuthenticationClaimMappingsPtrOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterAuthenticationClaimMappingsPtrOutput)
+}
+
+type KubernetesClusterAuthenticationClaimMappingsOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterAuthenticationClaimMappingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterAuthenticationClaimMappings)(nil)).Elem()
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsOutput) ToKubernetesClusterAuthenticationClaimMappingsOutput() KubernetesClusterAuthenticationClaimMappingsOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsOutput) ToKubernetesClusterAuthenticationClaimMappingsOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsOutput) ToKubernetesClusterAuthenticationClaimMappingsPtrOutput() KubernetesClusterAuthenticationClaimMappingsPtrOutput {
+	return o.ToKubernetesClusterAuthenticationClaimMappingsPtrOutputWithContext(context.Background())
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsOutput) ToKubernetesClusterAuthenticationClaimMappingsPtrOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KubernetesClusterAuthenticationClaimMappings) *KubernetesClusterAuthenticationClaimMappings {
+		return &v
+	}).(KubernetesClusterAuthenticationClaimMappingsPtrOutput)
+}
+
+// Mappings for extra user attributes.
+func (o KubernetesClusterAuthenticationClaimMappingsOutput) Extras() KubernetesClusterAuthenticationClaimMappingsExtraArrayOutput {
+	return o.ApplyT(func(v KubernetesClusterAuthenticationClaimMappings) []KubernetesClusterAuthenticationClaimMappingsExtra {
+		return v.Extras
+	}).(KubernetesClusterAuthenticationClaimMappingsExtraArrayOutput)
+}
+
+// Mapping for the Kubernetes groups. Use either `claim` with `prefix` or `expression`.
+func (o KubernetesClusterAuthenticationClaimMappingsOutput) Groups() KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterAuthenticationClaimMappings) *KubernetesClusterAuthenticationClaimMappingsGroups {
+		return v.Groups
+	}).(KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput)
+}
+
+// Mapping for the Kubernetes user UID. Use either `claim` or `expression`.
+func (o KubernetesClusterAuthenticationClaimMappingsOutput) Uid() KubernetesClusterAuthenticationClaimMappingsUidPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterAuthenticationClaimMappings) *KubernetesClusterAuthenticationClaimMappingsUid {
+		return v.Uid
+	}).(KubernetesClusterAuthenticationClaimMappingsUidPtrOutput)
+}
+
+// Mapping for the Kubernetes username. Use either `claim` with `prefix` or `expression`.
+func (o KubernetesClusterAuthenticationClaimMappingsOutput) Username() KubernetesClusterAuthenticationClaimMappingsUsernameOutput {
+	return o.ApplyT(func(v KubernetesClusterAuthenticationClaimMappings) KubernetesClusterAuthenticationClaimMappingsUsername {
+		return v.Username
+	}).(KubernetesClusterAuthenticationClaimMappingsUsernameOutput)
+}
+
+type KubernetesClusterAuthenticationClaimMappingsPtrOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterAuthenticationClaimMappingsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesClusterAuthenticationClaimMappings)(nil)).Elem()
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsPtrOutput) ToKubernetesClusterAuthenticationClaimMappingsPtrOutput() KubernetesClusterAuthenticationClaimMappingsPtrOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsPtrOutput) ToKubernetesClusterAuthenticationClaimMappingsPtrOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsPtrOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsPtrOutput) Elem() KubernetesClusterAuthenticationClaimMappingsOutput {
+	return o.ApplyT(func(v *KubernetesClusterAuthenticationClaimMappings) KubernetesClusterAuthenticationClaimMappings {
+		if v != nil {
+			return *v
+		}
+		var ret KubernetesClusterAuthenticationClaimMappings
+		return ret
+	}).(KubernetesClusterAuthenticationClaimMappingsOutput)
+}
+
+// Mappings for extra user attributes.
+func (o KubernetesClusterAuthenticationClaimMappingsPtrOutput) Extras() KubernetesClusterAuthenticationClaimMappingsExtraArrayOutput {
+	return o.ApplyT(func(v *KubernetesClusterAuthenticationClaimMappings) []KubernetesClusterAuthenticationClaimMappingsExtra {
+		if v == nil {
+			return nil
+		}
+		return v.Extras
+	}).(KubernetesClusterAuthenticationClaimMappingsExtraArrayOutput)
+}
+
+// Mapping for the Kubernetes groups. Use either `claim` with `prefix` or `expression`.
+func (o KubernetesClusterAuthenticationClaimMappingsPtrOutput) Groups() KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterAuthenticationClaimMappings) *KubernetesClusterAuthenticationClaimMappingsGroups {
+		if v == nil {
+			return nil
+		}
+		return v.Groups
+	}).(KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput)
+}
+
+// Mapping for the Kubernetes user UID. Use either `claim` or `expression`.
+func (o KubernetesClusterAuthenticationClaimMappingsPtrOutput) Uid() KubernetesClusterAuthenticationClaimMappingsUidPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterAuthenticationClaimMappings) *KubernetesClusterAuthenticationClaimMappingsUid {
+		if v == nil {
+			return nil
+		}
+		return v.Uid
+	}).(KubernetesClusterAuthenticationClaimMappingsUidPtrOutput)
+}
+
+// Mapping for the Kubernetes username. Use either `claim` with `prefix` or `expression`.
+func (o KubernetesClusterAuthenticationClaimMappingsPtrOutput) Username() KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterAuthenticationClaimMappings) *KubernetesClusterAuthenticationClaimMappingsUsername {
+		if v == nil {
+			return nil
+		}
+		return &v.Username
+	}).(KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput)
+}
+
+type KubernetesClusterAuthenticationClaimMappingsExtra struct {
+	// Domain-prefixed, lowercase key for the extra attribute, e.g. `example.org/foo`.
+	Key string `pulumi:"key"`
+	// CEL expression producing the extra attribute value (string or string array), e.g. `claims.some_claim`.
+	ValueExpression string `pulumi:"valueExpression"`
+}
+
+// KubernetesClusterAuthenticationClaimMappingsExtraInput is an input type that accepts KubernetesClusterAuthenticationClaimMappingsExtraArgs and KubernetesClusterAuthenticationClaimMappingsExtraOutput values.
+// You can construct a concrete instance of `KubernetesClusterAuthenticationClaimMappingsExtraInput` via:
+//
+//	KubernetesClusterAuthenticationClaimMappingsExtraArgs{...}
+type KubernetesClusterAuthenticationClaimMappingsExtraInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterAuthenticationClaimMappingsExtraOutput() KubernetesClusterAuthenticationClaimMappingsExtraOutput
+	ToKubernetesClusterAuthenticationClaimMappingsExtraOutputWithContext(context.Context) KubernetesClusterAuthenticationClaimMappingsExtraOutput
+}
+
+type KubernetesClusterAuthenticationClaimMappingsExtraArgs struct {
+	// Domain-prefixed, lowercase key for the extra attribute, e.g. `example.org/foo`.
+	Key pulumi.StringInput `pulumi:"key"`
+	// CEL expression producing the extra attribute value (string or string array), e.g. `claims.some_claim`.
+	ValueExpression pulumi.StringInput `pulumi:"valueExpression"`
+}
+
+func (KubernetesClusterAuthenticationClaimMappingsExtraArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterAuthenticationClaimMappingsExtra)(nil)).Elem()
+}
+
+func (i KubernetesClusterAuthenticationClaimMappingsExtraArgs) ToKubernetesClusterAuthenticationClaimMappingsExtraOutput() KubernetesClusterAuthenticationClaimMappingsExtraOutput {
+	return i.ToKubernetesClusterAuthenticationClaimMappingsExtraOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterAuthenticationClaimMappingsExtraArgs) ToKubernetesClusterAuthenticationClaimMappingsExtraOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsExtraOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterAuthenticationClaimMappingsExtraOutput)
+}
+
+// KubernetesClusterAuthenticationClaimMappingsExtraArrayInput is an input type that accepts KubernetesClusterAuthenticationClaimMappingsExtraArray and KubernetesClusterAuthenticationClaimMappingsExtraArrayOutput values.
+// You can construct a concrete instance of `KubernetesClusterAuthenticationClaimMappingsExtraArrayInput` via:
+//
+//	KubernetesClusterAuthenticationClaimMappingsExtraArray{ KubernetesClusterAuthenticationClaimMappingsExtraArgs{...} }
+type KubernetesClusterAuthenticationClaimMappingsExtraArrayInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterAuthenticationClaimMappingsExtraArrayOutput() KubernetesClusterAuthenticationClaimMappingsExtraArrayOutput
+	ToKubernetesClusterAuthenticationClaimMappingsExtraArrayOutputWithContext(context.Context) KubernetesClusterAuthenticationClaimMappingsExtraArrayOutput
+}
+
+type KubernetesClusterAuthenticationClaimMappingsExtraArray []KubernetesClusterAuthenticationClaimMappingsExtraInput
+
+func (KubernetesClusterAuthenticationClaimMappingsExtraArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KubernetesClusterAuthenticationClaimMappingsExtra)(nil)).Elem()
+}
+
+func (i KubernetesClusterAuthenticationClaimMappingsExtraArray) ToKubernetesClusterAuthenticationClaimMappingsExtraArrayOutput() KubernetesClusterAuthenticationClaimMappingsExtraArrayOutput {
+	return i.ToKubernetesClusterAuthenticationClaimMappingsExtraArrayOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterAuthenticationClaimMappingsExtraArray) ToKubernetesClusterAuthenticationClaimMappingsExtraArrayOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsExtraArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterAuthenticationClaimMappingsExtraArrayOutput)
+}
+
+type KubernetesClusterAuthenticationClaimMappingsExtraOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterAuthenticationClaimMappingsExtraOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterAuthenticationClaimMappingsExtra)(nil)).Elem()
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsExtraOutput) ToKubernetesClusterAuthenticationClaimMappingsExtraOutput() KubernetesClusterAuthenticationClaimMappingsExtraOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsExtraOutput) ToKubernetesClusterAuthenticationClaimMappingsExtraOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsExtraOutput {
+	return o
+}
+
+// Domain-prefixed, lowercase key for the extra attribute, e.g. `example.org/foo`.
+func (o KubernetesClusterAuthenticationClaimMappingsExtraOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v KubernetesClusterAuthenticationClaimMappingsExtra) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// CEL expression producing the extra attribute value (string or string array), e.g. `claims.some_claim`.
+func (o KubernetesClusterAuthenticationClaimMappingsExtraOutput) ValueExpression() pulumi.StringOutput {
+	return o.ApplyT(func(v KubernetesClusterAuthenticationClaimMappingsExtra) string { return v.ValueExpression }).(pulumi.StringOutput)
+}
+
+type KubernetesClusterAuthenticationClaimMappingsExtraArrayOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterAuthenticationClaimMappingsExtraArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KubernetesClusterAuthenticationClaimMappingsExtra)(nil)).Elem()
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsExtraArrayOutput) ToKubernetesClusterAuthenticationClaimMappingsExtraArrayOutput() KubernetesClusterAuthenticationClaimMappingsExtraArrayOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsExtraArrayOutput) ToKubernetesClusterAuthenticationClaimMappingsExtraArrayOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsExtraArrayOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsExtraArrayOutput) Index(i pulumi.IntInput) KubernetesClusterAuthenticationClaimMappingsExtraOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) KubernetesClusterAuthenticationClaimMappingsExtra {
+		return vs[0].([]KubernetesClusterAuthenticationClaimMappingsExtra)[vs[1].(int)]
+	}).(KubernetesClusterAuthenticationClaimMappingsExtraOutput)
+}
+
+type KubernetesClusterAuthenticationClaimMappingsGroups struct {
+	// JWT claim to use, e.g. `email`. Requires `prefix`. Mutually exclusive with `expression`.
+	Claim *string `pulumi:"claim"`
+	// CEL expression producing the attribute value, e.g. `claims.email`. Mutually exclusive with `claim` and `prefix`.
+	Expression *string `pulumi:"expression"`
+	// Prefix prepended to the claim's value, e.g. `oidc:`. Set to an empty string to not use a prefix. Mutually exclusive with `expression`.
+	Prefix *string `pulumi:"prefix"`
+}
+
+// KubernetesClusterAuthenticationClaimMappingsGroupsInput is an input type that accepts KubernetesClusterAuthenticationClaimMappingsGroupsArgs and KubernetesClusterAuthenticationClaimMappingsGroupsOutput values.
+// You can construct a concrete instance of `KubernetesClusterAuthenticationClaimMappingsGroupsInput` via:
+//
+//	KubernetesClusterAuthenticationClaimMappingsGroupsArgs{...}
+type KubernetesClusterAuthenticationClaimMappingsGroupsInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterAuthenticationClaimMappingsGroupsOutput() KubernetesClusterAuthenticationClaimMappingsGroupsOutput
+	ToKubernetesClusterAuthenticationClaimMappingsGroupsOutputWithContext(context.Context) KubernetesClusterAuthenticationClaimMappingsGroupsOutput
+}
+
+type KubernetesClusterAuthenticationClaimMappingsGroupsArgs struct {
+	// JWT claim to use, e.g. `email`. Requires `prefix`. Mutually exclusive with `expression`.
+	Claim pulumi.StringPtrInput `pulumi:"claim"`
+	// CEL expression producing the attribute value, e.g. `claims.email`. Mutually exclusive with `claim` and `prefix`.
+	Expression pulumi.StringPtrInput `pulumi:"expression"`
+	// Prefix prepended to the claim's value, e.g. `oidc:`. Set to an empty string to not use a prefix. Mutually exclusive with `expression`.
+	Prefix pulumi.StringPtrInput `pulumi:"prefix"`
+}
+
+func (KubernetesClusterAuthenticationClaimMappingsGroupsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterAuthenticationClaimMappingsGroups)(nil)).Elem()
+}
+
+func (i KubernetesClusterAuthenticationClaimMappingsGroupsArgs) ToKubernetesClusterAuthenticationClaimMappingsGroupsOutput() KubernetesClusterAuthenticationClaimMappingsGroupsOutput {
+	return i.ToKubernetesClusterAuthenticationClaimMappingsGroupsOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterAuthenticationClaimMappingsGroupsArgs) ToKubernetesClusterAuthenticationClaimMappingsGroupsOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsGroupsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterAuthenticationClaimMappingsGroupsOutput)
+}
+
+func (i KubernetesClusterAuthenticationClaimMappingsGroupsArgs) ToKubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput() KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput {
+	return i.ToKubernetesClusterAuthenticationClaimMappingsGroupsPtrOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterAuthenticationClaimMappingsGroupsArgs) ToKubernetesClusterAuthenticationClaimMappingsGroupsPtrOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterAuthenticationClaimMappingsGroupsOutput).ToKubernetesClusterAuthenticationClaimMappingsGroupsPtrOutputWithContext(ctx)
+}
+
+// KubernetesClusterAuthenticationClaimMappingsGroupsPtrInput is an input type that accepts KubernetesClusterAuthenticationClaimMappingsGroupsArgs, KubernetesClusterAuthenticationClaimMappingsGroupsPtr and KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput values.
+// You can construct a concrete instance of `KubernetesClusterAuthenticationClaimMappingsGroupsPtrInput` via:
+//
+//	        KubernetesClusterAuthenticationClaimMappingsGroupsArgs{...}
+//
+//	or:
+//
+//	        nil
+type KubernetesClusterAuthenticationClaimMappingsGroupsPtrInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput() KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput
+	ToKubernetesClusterAuthenticationClaimMappingsGroupsPtrOutputWithContext(context.Context) KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput
+}
+
+type kubernetesClusterAuthenticationClaimMappingsGroupsPtrType KubernetesClusterAuthenticationClaimMappingsGroupsArgs
+
+func KubernetesClusterAuthenticationClaimMappingsGroupsPtr(v *KubernetesClusterAuthenticationClaimMappingsGroupsArgs) KubernetesClusterAuthenticationClaimMappingsGroupsPtrInput {
+	return (*kubernetesClusterAuthenticationClaimMappingsGroupsPtrType)(v)
+}
+
+func (*kubernetesClusterAuthenticationClaimMappingsGroupsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesClusterAuthenticationClaimMappingsGroups)(nil)).Elem()
+}
+
+func (i *kubernetesClusterAuthenticationClaimMappingsGroupsPtrType) ToKubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput() KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput {
+	return i.ToKubernetesClusterAuthenticationClaimMappingsGroupsPtrOutputWithContext(context.Background())
+}
+
+func (i *kubernetesClusterAuthenticationClaimMappingsGroupsPtrType) ToKubernetesClusterAuthenticationClaimMappingsGroupsPtrOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput)
+}
+
+type KubernetesClusterAuthenticationClaimMappingsGroupsOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterAuthenticationClaimMappingsGroupsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterAuthenticationClaimMappingsGroups)(nil)).Elem()
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsGroupsOutput) ToKubernetesClusterAuthenticationClaimMappingsGroupsOutput() KubernetesClusterAuthenticationClaimMappingsGroupsOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsGroupsOutput) ToKubernetesClusterAuthenticationClaimMappingsGroupsOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsGroupsOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsGroupsOutput) ToKubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput() KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput {
+	return o.ToKubernetesClusterAuthenticationClaimMappingsGroupsPtrOutputWithContext(context.Background())
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsGroupsOutput) ToKubernetesClusterAuthenticationClaimMappingsGroupsPtrOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KubernetesClusterAuthenticationClaimMappingsGroups) *KubernetesClusterAuthenticationClaimMappingsGroups {
+		return &v
+	}).(KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput)
+}
+
+// JWT claim to use, e.g. `email`. Requires `prefix`. Mutually exclusive with `expression`.
+func (o KubernetesClusterAuthenticationClaimMappingsGroupsOutput) Claim() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterAuthenticationClaimMappingsGroups) *string { return v.Claim }).(pulumi.StringPtrOutput)
+}
+
+// CEL expression producing the attribute value, e.g. `claims.email`. Mutually exclusive with `claim` and `prefix`.
+func (o KubernetesClusterAuthenticationClaimMappingsGroupsOutput) Expression() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterAuthenticationClaimMappingsGroups) *string { return v.Expression }).(pulumi.StringPtrOutput)
+}
+
+// Prefix prepended to the claim's value, e.g. `oidc:`. Set to an empty string to not use a prefix. Mutually exclusive with `expression`.
+func (o KubernetesClusterAuthenticationClaimMappingsGroupsOutput) Prefix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterAuthenticationClaimMappingsGroups) *string { return v.Prefix }).(pulumi.StringPtrOutput)
+}
+
+type KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesClusterAuthenticationClaimMappingsGroups)(nil)).Elem()
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput) ToKubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput() KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput) ToKubernetesClusterAuthenticationClaimMappingsGroupsPtrOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput) Elem() KubernetesClusterAuthenticationClaimMappingsGroupsOutput {
+	return o.ApplyT(func(v *KubernetesClusterAuthenticationClaimMappingsGroups) KubernetesClusterAuthenticationClaimMappingsGroups {
+		if v != nil {
+			return *v
+		}
+		var ret KubernetesClusterAuthenticationClaimMappingsGroups
+		return ret
+	}).(KubernetesClusterAuthenticationClaimMappingsGroupsOutput)
+}
+
+// JWT claim to use, e.g. `email`. Requires `prefix`. Mutually exclusive with `expression`.
+func (o KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput) Claim() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterAuthenticationClaimMappingsGroups) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Claim
+	}).(pulumi.StringPtrOutput)
+}
+
+// CEL expression producing the attribute value, e.g. `claims.email`. Mutually exclusive with `claim` and `prefix`.
+func (o KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput) Expression() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterAuthenticationClaimMappingsGroups) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Expression
+	}).(pulumi.StringPtrOutput)
+}
+
+// Prefix prepended to the claim's value, e.g. `oidc:`. Set to an empty string to not use a prefix. Mutually exclusive with `expression`.
+func (o KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput) Prefix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterAuthenticationClaimMappingsGroups) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Prefix
+	}).(pulumi.StringPtrOutput)
+}
+
+type KubernetesClusterAuthenticationClaimMappingsUid struct {
+	// JWT claim to use. Mutually exclusive with `expression`.
+	Claim *string `pulumi:"claim"`
+	// CEL expression producing the attribute value, e.g. `claims.sub`. Mutually exclusive with `claim`.
+	Expression *string `pulumi:"expression"`
+}
+
+// KubernetesClusterAuthenticationClaimMappingsUidInput is an input type that accepts KubernetesClusterAuthenticationClaimMappingsUidArgs and KubernetesClusterAuthenticationClaimMappingsUidOutput values.
+// You can construct a concrete instance of `KubernetesClusterAuthenticationClaimMappingsUidInput` via:
+//
+//	KubernetesClusterAuthenticationClaimMappingsUidArgs{...}
+type KubernetesClusterAuthenticationClaimMappingsUidInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterAuthenticationClaimMappingsUidOutput() KubernetesClusterAuthenticationClaimMappingsUidOutput
+	ToKubernetesClusterAuthenticationClaimMappingsUidOutputWithContext(context.Context) KubernetesClusterAuthenticationClaimMappingsUidOutput
+}
+
+type KubernetesClusterAuthenticationClaimMappingsUidArgs struct {
+	// JWT claim to use. Mutually exclusive with `expression`.
+	Claim pulumi.StringPtrInput `pulumi:"claim"`
+	// CEL expression producing the attribute value, e.g. `claims.sub`. Mutually exclusive with `claim`.
+	Expression pulumi.StringPtrInput `pulumi:"expression"`
+}
+
+func (KubernetesClusterAuthenticationClaimMappingsUidArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterAuthenticationClaimMappingsUid)(nil)).Elem()
+}
+
+func (i KubernetesClusterAuthenticationClaimMappingsUidArgs) ToKubernetesClusterAuthenticationClaimMappingsUidOutput() KubernetesClusterAuthenticationClaimMappingsUidOutput {
+	return i.ToKubernetesClusterAuthenticationClaimMappingsUidOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterAuthenticationClaimMappingsUidArgs) ToKubernetesClusterAuthenticationClaimMappingsUidOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsUidOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterAuthenticationClaimMappingsUidOutput)
+}
+
+func (i KubernetesClusterAuthenticationClaimMappingsUidArgs) ToKubernetesClusterAuthenticationClaimMappingsUidPtrOutput() KubernetesClusterAuthenticationClaimMappingsUidPtrOutput {
+	return i.ToKubernetesClusterAuthenticationClaimMappingsUidPtrOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterAuthenticationClaimMappingsUidArgs) ToKubernetesClusterAuthenticationClaimMappingsUidPtrOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsUidPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterAuthenticationClaimMappingsUidOutput).ToKubernetesClusterAuthenticationClaimMappingsUidPtrOutputWithContext(ctx)
+}
+
+// KubernetesClusterAuthenticationClaimMappingsUidPtrInput is an input type that accepts KubernetesClusterAuthenticationClaimMappingsUidArgs, KubernetesClusterAuthenticationClaimMappingsUidPtr and KubernetesClusterAuthenticationClaimMappingsUidPtrOutput values.
+// You can construct a concrete instance of `KubernetesClusterAuthenticationClaimMappingsUidPtrInput` via:
+//
+//	        KubernetesClusterAuthenticationClaimMappingsUidArgs{...}
+//
+//	or:
+//
+//	        nil
+type KubernetesClusterAuthenticationClaimMappingsUidPtrInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterAuthenticationClaimMappingsUidPtrOutput() KubernetesClusterAuthenticationClaimMappingsUidPtrOutput
+	ToKubernetesClusterAuthenticationClaimMappingsUidPtrOutputWithContext(context.Context) KubernetesClusterAuthenticationClaimMappingsUidPtrOutput
+}
+
+type kubernetesClusterAuthenticationClaimMappingsUidPtrType KubernetesClusterAuthenticationClaimMappingsUidArgs
+
+func KubernetesClusterAuthenticationClaimMappingsUidPtr(v *KubernetesClusterAuthenticationClaimMappingsUidArgs) KubernetesClusterAuthenticationClaimMappingsUidPtrInput {
+	return (*kubernetesClusterAuthenticationClaimMappingsUidPtrType)(v)
+}
+
+func (*kubernetesClusterAuthenticationClaimMappingsUidPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesClusterAuthenticationClaimMappingsUid)(nil)).Elem()
+}
+
+func (i *kubernetesClusterAuthenticationClaimMappingsUidPtrType) ToKubernetesClusterAuthenticationClaimMappingsUidPtrOutput() KubernetesClusterAuthenticationClaimMappingsUidPtrOutput {
+	return i.ToKubernetesClusterAuthenticationClaimMappingsUidPtrOutputWithContext(context.Background())
+}
+
+func (i *kubernetesClusterAuthenticationClaimMappingsUidPtrType) ToKubernetesClusterAuthenticationClaimMappingsUidPtrOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsUidPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterAuthenticationClaimMappingsUidPtrOutput)
+}
+
+type KubernetesClusterAuthenticationClaimMappingsUidOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterAuthenticationClaimMappingsUidOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterAuthenticationClaimMappingsUid)(nil)).Elem()
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsUidOutput) ToKubernetesClusterAuthenticationClaimMappingsUidOutput() KubernetesClusterAuthenticationClaimMappingsUidOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsUidOutput) ToKubernetesClusterAuthenticationClaimMappingsUidOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsUidOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsUidOutput) ToKubernetesClusterAuthenticationClaimMappingsUidPtrOutput() KubernetesClusterAuthenticationClaimMappingsUidPtrOutput {
+	return o.ToKubernetesClusterAuthenticationClaimMappingsUidPtrOutputWithContext(context.Background())
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsUidOutput) ToKubernetesClusterAuthenticationClaimMappingsUidPtrOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsUidPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KubernetesClusterAuthenticationClaimMappingsUid) *KubernetesClusterAuthenticationClaimMappingsUid {
+		return &v
+	}).(KubernetesClusterAuthenticationClaimMappingsUidPtrOutput)
+}
+
+// JWT claim to use. Mutually exclusive with `expression`.
+func (o KubernetesClusterAuthenticationClaimMappingsUidOutput) Claim() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterAuthenticationClaimMappingsUid) *string { return v.Claim }).(pulumi.StringPtrOutput)
+}
+
+// CEL expression producing the attribute value, e.g. `claims.sub`. Mutually exclusive with `claim`.
+func (o KubernetesClusterAuthenticationClaimMappingsUidOutput) Expression() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterAuthenticationClaimMappingsUid) *string { return v.Expression }).(pulumi.StringPtrOutput)
+}
+
+type KubernetesClusterAuthenticationClaimMappingsUidPtrOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterAuthenticationClaimMappingsUidPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesClusterAuthenticationClaimMappingsUid)(nil)).Elem()
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsUidPtrOutput) ToKubernetesClusterAuthenticationClaimMappingsUidPtrOutput() KubernetesClusterAuthenticationClaimMappingsUidPtrOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsUidPtrOutput) ToKubernetesClusterAuthenticationClaimMappingsUidPtrOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsUidPtrOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsUidPtrOutput) Elem() KubernetesClusterAuthenticationClaimMappingsUidOutput {
+	return o.ApplyT(func(v *KubernetesClusterAuthenticationClaimMappingsUid) KubernetesClusterAuthenticationClaimMappingsUid {
+		if v != nil {
+			return *v
+		}
+		var ret KubernetesClusterAuthenticationClaimMappingsUid
+		return ret
+	}).(KubernetesClusterAuthenticationClaimMappingsUidOutput)
+}
+
+// JWT claim to use. Mutually exclusive with `expression`.
+func (o KubernetesClusterAuthenticationClaimMappingsUidPtrOutput) Claim() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterAuthenticationClaimMappingsUid) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Claim
+	}).(pulumi.StringPtrOutput)
+}
+
+// CEL expression producing the attribute value, e.g. `claims.sub`. Mutually exclusive with `claim`.
+func (o KubernetesClusterAuthenticationClaimMappingsUidPtrOutput) Expression() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterAuthenticationClaimMappingsUid) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Expression
+	}).(pulumi.StringPtrOutput)
+}
+
+type KubernetesClusterAuthenticationClaimMappingsUsername struct {
+	// JWT claim to use, e.g. `email`. Requires `prefix`. Mutually exclusive with `expression`.
+	Claim *string `pulumi:"claim"`
+	// CEL expression producing the attribute value, e.g. `claims.email`. Mutually exclusive with `claim` and `prefix`.
+	Expression *string `pulumi:"expression"`
+	// Prefix prepended to the claim's value, e.g. `oidc:`. Set to an empty string to not use a prefix. Mutually exclusive with `expression`.
+	Prefix *string `pulumi:"prefix"`
+}
+
+// KubernetesClusterAuthenticationClaimMappingsUsernameInput is an input type that accepts KubernetesClusterAuthenticationClaimMappingsUsernameArgs and KubernetesClusterAuthenticationClaimMappingsUsernameOutput values.
+// You can construct a concrete instance of `KubernetesClusterAuthenticationClaimMappingsUsernameInput` via:
+//
+//	KubernetesClusterAuthenticationClaimMappingsUsernameArgs{...}
+type KubernetesClusterAuthenticationClaimMappingsUsernameInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterAuthenticationClaimMappingsUsernameOutput() KubernetesClusterAuthenticationClaimMappingsUsernameOutput
+	ToKubernetesClusterAuthenticationClaimMappingsUsernameOutputWithContext(context.Context) KubernetesClusterAuthenticationClaimMappingsUsernameOutput
+}
+
+type KubernetesClusterAuthenticationClaimMappingsUsernameArgs struct {
+	// JWT claim to use, e.g. `email`. Requires `prefix`. Mutually exclusive with `expression`.
+	Claim pulumi.StringPtrInput `pulumi:"claim"`
+	// CEL expression producing the attribute value, e.g. `claims.email`. Mutually exclusive with `claim` and `prefix`.
+	Expression pulumi.StringPtrInput `pulumi:"expression"`
+	// Prefix prepended to the claim's value, e.g. `oidc:`. Set to an empty string to not use a prefix. Mutually exclusive with `expression`.
+	Prefix pulumi.StringPtrInput `pulumi:"prefix"`
+}
+
+func (KubernetesClusterAuthenticationClaimMappingsUsernameArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterAuthenticationClaimMappingsUsername)(nil)).Elem()
+}
+
+func (i KubernetesClusterAuthenticationClaimMappingsUsernameArgs) ToKubernetesClusterAuthenticationClaimMappingsUsernameOutput() KubernetesClusterAuthenticationClaimMappingsUsernameOutput {
+	return i.ToKubernetesClusterAuthenticationClaimMappingsUsernameOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterAuthenticationClaimMappingsUsernameArgs) ToKubernetesClusterAuthenticationClaimMappingsUsernameOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsUsernameOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterAuthenticationClaimMappingsUsernameOutput)
+}
+
+func (i KubernetesClusterAuthenticationClaimMappingsUsernameArgs) ToKubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput() KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput {
+	return i.ToKubernetesClusterAuthenticationClaimMappingsUsernamePtrOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterAuthenticationClaimMappingsUsernameArgs) ToKubernetesClusterAuthenticationClaimMappingsUsernamePtrOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterAuthenticationClaimMappingsUsernameOutput).ToKubernetesClusterAuthenticationClaimMappingsUsernamePtrOutputWithContext(ctx)
+}
+
+// KubernetesClusterAuthenticationClaimMappingsUsernamePtrInput is an input type that accepts KubernetesClusterAuthenticationClaimMappingsUsernameArgs, KubernetesClusterAuthenticationClaimMappingsUsernamePtr and KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput values.
+// You can construct a concrete instance of `KubernetesClusterAuthenticationClaimMappingsUsernamePtrInput` via:
+//
+//	        KubernetesClusterAuthenticationClaimMappingsUsernameArgs{...}
+//
+//	or:
+//
+//	        nil
+type KubernetesClusterAuthenticationClaimMappingsUsernamePtrInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput() KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput
+	ToKubernetesClusterAuthenticationClaimMappingsUsernamePtrOutputWithContext(context.Context) KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput
+}
+
+type kubernetesClusterAuthenticationClaimMappingsUsernamePtrType KubernetesClusterAuthenticationClaimMappingsUsernameArgs
+
+func KubernetesClusterAuthenticationClaimMappingsUsernamePtr(v *KubernetesClusterAuthenticationClaimMappingsUsernameArgs) KubernetesClusterAuthenticationClaimMappingsUsernamePtrInput {
+	return (*kubernetesClusterAuthenticationClaimMappingsUsernamePtrType)(v)
+}
+
+func (*kubernetesClusterAuthenticationClaimMappingsUsernamePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesClusterAuthenticationClaimMappingsUsername)(nil)).Elem()
+}
+
+func (i *kubernetesClusterAuthenticationClaimMappingsUsernamePtrType) ToKubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput() KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput {
+	return i.ToKubernetesClusterAuthenticationClaimMappingsUsernamePtrOutputWithContext(context.Background())
+}
+
+func (i *kubernetesClusterAuthenticationClaimMappingsUsernamePtrType) ToKubernetesClusterAuthenticationClaimMappingsUsernamePtrOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput)
+}
+
+type KubernetesClusterAuthenticationClaimMappingsUsernameOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterAuthenticationClaimMappingsUsernameOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterAuthenticationClaimMappingsUsername)(nil)).Elem()
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsUsernameOutput) ToKubernetesClusterAuthenticationClaimMappingsUsernameOutput() KubernetesClusterAuthenticationClaimMappingsUsernameOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsUsernameOutput) ToKubernetesClusterAuthenticationClaimMappingsUsernameOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsUsernameOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsUsernameOutput) ToKubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput() KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput {
+	return o.ToKubernetesClusterAuthenticationClaimMappingsUsernamePtrOutputWithContext(context.Background())
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsUsernameOutput) ToKubernetesClusterAuthenticationClaimMappingsUsernamePtrOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KubernetesClusterAuthenticationClaimMappingsUsername) *KubernetesClusterAuthenticationClaimMappingsUsername {
+		return &v
+	}).(KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput)
+}
+
+// JWT claim to use, e.g. `email`. Requires `prefix`. Mutually exclusive with `expression`.
+func (o KubernetesClusterAuthenticationClaimMappingsUsernameOutput) Claim() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterAuthenticationClaimMappingsUsername) *string { return v.Claim }).(pulumi.StringPtrOutput)
+}
+
+// CEL expression producing the attribute value, e.g. `claims.email`. Mutually exclusive with `claim` and `prefix`.
+func (o KubernetesClusterAuthenticationClaimMappingsUsernameOutput) Expression() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterAuthenticationClaimMappingsUsername) *string { return v.Expression }).(pulumi.StringPtrOutput)
+}
+
+// Prefix prepended to the claim's value, e.g. `oidc:`. Set to an empty string to not use a prefix. Mutually exclusive with `expression`.
+func (o KubernetesClusterAuthenticationClaimMappingsUsernameOutput) Prefix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterAuthenticationClaimMappingsUsername) *string { return v.Prefix }).(pulumi.StringPtrOutput)
+}
+
+type KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesClusterAuthenticationClaimMappingsUsername)(nil)).Elem()
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput) ToKubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput() KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput) ToKubernetesClusterAuthenticationClaimMappingsUsernamePtrOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput) Elem() KubernetesClusterAuthenticationClaimMappingsUsernameOutput {
+	return o.ApplyT(func(v *KubernetesClusterAuthenticationClaimMappingsUsername) KubernetesClusterAuthenticationClaimMappingsUsername {
+		if v != nil {
+			return *v
+		}
+		var ret KubernetesClusterAuthenticationClaimMappingsUsername
+		return ret
+	}).(KubernetesClusterAuthenticationClaimMappingsUsernameOutput)
+}
+
+// JWT claim to use, e.g. `email`. Requires `prefix`. Mutually exclusive with `expression`.
+func (o KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput) Claim() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterAuthenticationClaimMappingsUsername) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Claim
+	}).(pulumi.StringPtrOutput)
+}
+
+// CEL expression producing the attribute value, e.g. `claims.email`. Mutually exclusive with `claim` and `prefix`.
+func (o KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput) Expression() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterAuthenticationClaimMappingsUsername) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Expression
+	}).(pulumi.StringPtrOutput)
+}
+
+// Prefix prepended to the claim's value, e.g. `oidc:`. Set to an empty string to not use a prefix. Mutually exclusive with `expression`.
+func (o KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput) Prefix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesClusterAuthenticationClaimMappingsUsername) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Prefix
+	}).(pulumi.StringPtrOutput)
+}
+
+type KubernetesClusterAuthenticationClaimValidationRule struct {
+	// Name of the claim to validate. Mutually exclusive with `expression`.
+	Claim *string `pulumi:"claim"`
+	// CEL expression that must evaluate to `true`, e.g. `claims.hd == 'upcloud.com'`. Mutually exclusive with `claim` and `requiredValue`.
+	Expression *string `pulumi:"expression"`
+	// Message to show when the validation fails.
+	Message *string `pulumi:"message"`
+	// Value that the claim must have, e.g. `upcloud.com`. Mutually exclusive with `expression`.
+	RequiredValue *string `pulumi:"requiredValue"`
+}
+
+// KubernetesClusterAuthenticationClaimValidationRuleInput is an input type that accepts KubernetesClusterAuthenticationClaimValidationRuleArgs and KubernetesClusterAuthenticationClaimValidationRuleOutput values.
+// You can construct a concrete instance of `KubernetesClusterAuthenticationClaimValidationRuleInput` via:
+//
+//	KubernetesClusterAuthenticationClaimValidationRuleArgs{...}
+type KubernetesClusterAuthenticationClaimValidationRuleInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterAuthenticationClaimValidationRuleOutput() KubernetesClusterAuthenticationClaimValidationRuleOutput
+	ToKubernetesClusterAuthenticationClaimValidationRuleOutputWithContext(context.Context) KubernetesClusterAuthenticationClaimValidationRuleOutput
+}
+
+type KubernetesClusterAuthenticationClaimValidationRuleArgs struct {
+	// Name of the claim to validate. Mutually exclusive with `expression`.
+	Claim pulumi.StringPtrInput `pulumi:"claim"`
+	// CEL expression that must evaluate to `true`, e.g. `claims.hd == 'upcloud.com'`. Mutually exclusive with `claim` and `requiredValue`.
+	Expression pulumi.StringPtrInput `pulumi:"expression"`
+	// Message to show when the validation fails.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Value that the claim must have, e.g. `upcloud.com`. Mutually exclusive with `expression`.
+	RequiredValue pulumi.StringPtrInput `pulumi:"requiredValue"`
+}
+
+func (KubernetesClusterAuthenticationClaimValidationRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterAuthenticationClaimValidationRule)(nil)).Elem()
+}
+
+func (i KubernetesClusterAuthenticationClaimValidationRuleArgs) ToKubernetesClusterAuthenticationClaimValidationRuleOutput() KubernetesClusterAuthenticationClaimValidationRuleOutput {
+	return i.ToKubernetesClusterAuthenticationClaimValidationRuleOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterAuthenticationClaimValidationRuleArgs) ToKubernetesClusterAuthenticationClaimValidationRuleOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimValidationRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterAuthenticationClaimValidationRuleOutput)
+}
+
+// KubernetesClusterAuthenticationClaimValidationRuleArrayInput is an input type that accepts KubernetesClusterAuthenticationClaimValidationRuleArray and KubernetesClusterAuthenticationClaimValidationRuleArrayOutput values.
+// You can construct a concrete instance of `KubernetesClusterAuthenticationClaimValidationRuleArrayInput` via:
+//
+//	KubernetesClusterAuthenticationClaimValidationRuleArray{ KubernetesClusterAuthenticationClaimValidationRuleArgs{...} }
+type KubernetesClusterAuthenticationClaimValidationRuleArrayInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterAuthenticationClaimValidationRuleArrayOutput() KubernetesClusterAuthenticationClaimValidationRuleArrayOutput
+	ToKubernetesClusterAuthenticationClaimValidationRuleArrayOutputWithContext(context.Context) KubernetesClusterAuthenticationClaimValidationRuleArrayOutput
+}
+
+type KubernetesClusterAuthenticationClaimValidationRuleArray []KubernetesClusterAuthenticationClaimValidationRuleInput
+
+func (KubernetesClusterAuthenticationClaimValidationRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KubernetesClusterAuthenticationClaimValidationRule)(nil)).Elem()
+}
+
+func (i KubernetesClusterAuthenticationClaimValidationRuleArray) ToKubernetesClusterAuthenticationClaimValidationRuleArrayOutput() KubernetesClusterAuthenticationClaimValidationRuleArrayOutput {
+	return i.ToKubernetesClusterAuthenticationClaimValidationRuleArrayOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterAuthenticationClaimValidationRuleArray) ToKubernetesClusterAuthenticationClaimValidationRuleArrayOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimValidationRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterAuthenticationClaimValidationRuleArrayOutput)
+}
+
+type KubernetesClusterAuthenticationClaimValidationRuleOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterAuthenticationClaimValidationRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterAuthenticationClaimValidationRule)(nil)).Elem()
+}
+
+func (o KubernetesClusterAuthenticationClaimValidationRuleOutput) ToKubernetesClusterAuthenticationClaimValidationRuleOutput() KubernetesClusterAuthenticationClaimValidationRuleOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationClaimValidationRuleOutput) ToKubernetesClusterAuthenticationClaimValidationRuleOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimValidationRuleOutput {
+	return o
+}
+
+// Name of the claim to validate. Mutually exclusive with `expression`.
+func (o KubernetesClusterAuthenticationClaimValidationRuleOutput) Claim() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterAuthenticationClaimValidationRule) *string { return v.Claim }).(pulumi.StringPtrOutput)
+}
+
+// CEL expression that must evaluate to `true`, e.g. `claims.hd == 'upcloud.com'`. Mutually exclusive with `claim` and `requiredValue`.
+func (o KubernetesClusterAuthenticationClaimValidationRuleOutput) Expression() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterAuthenticationClaimValidationRule) *string { return v.Expression }).(pulumi.StringPtrOutput)
+}
+
+// Message to show when the validation fails.
+func (o KubernetesClusterAuthenticationClaimValidationRuleOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterAuthenticationClaimValidationRule) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Value that the claim must have, e.g. `upcloud.com`. Mutually exclusive with `expression`.
+func (o KubernetesClusterAuthenticationClaimValidationRuleOutput) RequiredValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterAuthenticationClaimValidationRule) *string { return v.RequiredValue }).(pulumi.StringPtrOutput)
+}
+
+type KubernetesClusterAuthenticationClaimValidationRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterAuthenticationClaimValidationRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KubernetesClusterAuthenticationClaimValidationRule)(nil)).Elem()
+}
+
+func (o KubernetesClusterAuthenticationClaimValidationRuleArrayOutput) ToKubernetesClusterAuthenticationClaimValidationRuleArrayOutput() KubernetesClusterAuthenticationClaimValidationRuleArrayOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationClaimValidationRuleArrayOutput) ToKubernetesClusterAuthenticationClaimValidationRuleArrayOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationClaimValidationRuleArrayOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationClaimValidationRuleArrayOutput) Index(i pulumi.IntInput) KubernetesClusterAuthenticationClaimValidationRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) KubernetesClusterAuthenticationClaimValidationRule {
+		return vs[0].([]KubernetesClusterAuthenticationClaimValidationRule)[vs[1].(int)]
+	}).(KubernetesClusterAuthenticationClaimValidationRuleOutput)
+}
+
+type KubernetesClusterAuthenticationUserValidationRule struct {
+	// CEL expression that must evaluate to `true`, e.g. `!user.username.startsWith('system:')`.
+	Expression string `pulumi:"expression"`
+	// Message to show when the validation fails.
+	Message *string `pulumi:"message"`
+}
+
+// KubernetesClusterAuthenticationUserValidationRuleInput is an input type that accepts KubernetesClusterAuthenticationUserValidationRuleArgs and KubernetesClusterAuthenticationUserValidationRuleOutput values.
+// You can construct a concrete instance of `KubernetesClusterAuthenticationUserValidationRuleInput` via:
+//
+//	KubernetesClusterAuthenticationUserValidationRuleArgs{...}
+type KubernetesClusterAuthenticationUserValidationRuleInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterAuthenticationUserValidationRuleOutput() KubernetesClusterAuthenticationUserValidationRuleOutput
+	ToKubernetesClusterAuthenticationUserValidationRuleOutputWithContext(context.Context) KubernetesClusterAuthenticationUserValidationRuleOutput
+}
+
+type KubernetesClusterAuthenticationUserValidationRuleArgs struct {
+	// CEL expression that must evaluate to `true`, e.g. `!user.username.startsWith('system:')`.
+	Expression pulumi.StringInput `pulumi:"expression"`
+	// Message to show when the validation fails.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+}
+
+func (KubernetesClusterAuthenticationUserValidationRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterAuthenticationUserValidationRule)(nil)).Elem()
+}
+
+func (i KubernetesClusterAuthenticationUserValidationRuleArgs) ToKubernetesClusterAuthenticationUserValidationRuleOutput() KubernetesClusterAuthenticationUserValidationRuleOutput {
+	return i.ToKubernetesClusterAuthenticationUserValidationRuleOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterAuthenticationUserValidationRuleArgs) ToKubernetesClusterAuthenticationUserValidationRuleOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationUserValidationRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterAuthenticationUserValidationRuleOutput)
+}
+
+// KubernetesClusterAuthenticationUserValidationRuleArrayInput is an input type that accepts KubernetesClusterAuthenticationUserValidationRuleArray and KubernetesClusterAuthenticationUserValidationRuleArrayOutput values.
+// You can construct a concrete instance of `KubernetesClusterAuthenticationUserValidationRuleArrayInput` via:
+//
+//	KubernetesClusterAuthenticationUserValidationRuleArray{ KubernetesClusterAuthenticationUserValidationRuleArgs{...} }
+type KubernetesClusterAuthenticationUserValidationRuleArrayInput interface {
+	pulumi.Input
+
+	ToKubernetesClusterAuthenticationUserValidationRuleArrayOutput() KubernetesClusterAuthenticationUserValidationRuleArrayOutput
+	ToKubernetesClusterAuthenticationUserValidationRuleArrayOutputWithContext(context.Context) KubernetesClusterAuthenticationUserValidationRuleArrayOutput
+}
+
+type KubernetesClusterAuthenticationUserValidationRuleArray []KubernetesClusterAuthenticationUserValidationRuleInput
+
+func (KubernetesClusterAuthenticationUserValidationRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KubernetesClusterAuthenticationUserValidationRule)(nil)).Elem()
+}
+
+func (i KubernetesClusterAuthenticationUserValidationRuleArray) ToKubernetesClusterAuthenticationUserValidationRuleArrayOutput() KubernetesClusterAuthenticationUserValidationRuleArrayOutput {
+	return i.ToKubernetesClusterAuthenticationUserValidationRuleArrayOutputWithContext(context.Background())
+}
+
+func (i KubernetesClusterAuthenticationUserValidationRuleArray) ToKubernetesClusterAuthenticationUserValidationRuleArrayOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationUserValidationRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesClusterAuthenticationUserValidationRuleArrayOutput)
+}
+
+type KubernetesClusterAuthenticationUserValidationRuleOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterAuthenticationUserValidationRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesClusterAuthenticationUserValidationRule)(nil)).Elem()
+}
+
+func (o KubernetesClusterAuthenticationUserValidationRuleOutput) ToKubernetesClusterAuthenticationUserValidationRuleOutput() KubernetesClusterAuthenticationUserValidationRuleOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationUserValidationRuleOutput) ToKubernetesClusterAuthenticationUserValidationRuleOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationUserValidationRuleOutput {
+	return o
+}
+
+// CEL expression that must evaluate to `true`, e.g. `!user.username.startsWith('system:')`.
+func (o KubernetesClusterAuthenticationUserValidationRuleOutput) Expression() pulumi.StringOutput {
+	return o.ApplyT(func(v KubernetesClusterAuthenticationUserValidationRule) string { return v.Expression }).(pulumi.StringOutput)
+}
+
+// Message to show when the validation fails.
+func (o KubernetesClusterAuthenticationUserValidationRuleOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesClusterAuthenticationUserValidationRule) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+type KubernetesClusterAuthenticationUserValidationRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (KubernetesClusterAuthenticationUserValidationRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KubernetesClusterAuthenticationUserValidationRule)(nil)).Elem()
+}
+
+func (o KubernetesClusterAuthenticationUserValidationRuleArrayOutput) ToKubernetesClusterAuthenticationUserValidationRuleArrayOutput() KubernetesClusterAuthenticationUserValidationRuleArrayOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationUserValidationRuleArrayOutput) ToKubernetesClusterAuthenticationUserValidationRuleArrayOutputWithContext(ctx context.Context) KubernetesClusterAuthenticationUserValidationRuleArrayOutput {
+	return o
+}
+
+func (o KubernetesClusterAuthenticationUserValidationRuleArrayOutput) Index(i pulumi.IntInput) KubernetesClusterAuthenticationUserValidationRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) KubernetesClusterAuthenticationUserValidationRule {
+		return vs[0].([]KubernetesClusterAuthenticationUserValidationRule)[vs[1].(int)]
+	}).(KubernetesClusterAuthenticationUserValidationRuleOutput)
 }
 
 type KubernetesClusterKubeconfig struct {
@@ -7902,8 +8946,10 @@ type ManagedDatabaseMysqlProperties struct {
 	BackupHour *int `pulumi:"backupHour"`
 	// The minute of an hour when backup for the service is started. New backup is only started if previous backup has already completed.
 	BackupMinute *int `pulumi:"backupMinute"`
-	// The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
+	// The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
 	BinlogRetentionPeriod *int `pulumi:"binlogRetentionPeriod"`
+	// The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except utf8mb40900AiCi has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
+	CollationServer *string `pulumi:"collationServer"`
 	// The number of seconds that the mysqld server waits for a connect packet before responding with Bad handshake.
 	ConnectTimeout *int `pulumi:"connectTimeout"`
 	// Default server time zone as an offset from UTC (from -12:00 to +12:00), a time zone name, or 'SYSTEM' to use the MySQL server default.
@@ -7914,6 +8960,8 @@ type ManagedDatabaseMysqlProperties struct {
 	EndMarkersInJson *bool `pulumi:"endMarkersInJson"`
 	// The number of equality ranges in a query at or above which the optimizer switches from index dives to index statistics when estimating the number of qualifying rows. 0 means always use index dives. Default is 200.
 	EqRangeIndexDiveLimit *int `pulumi:"eqRangeIndexDiveLimit"`
+	// Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+	EventScheduler *string `pulumi:"eventScheduler"`
 	// The maximum permitted result length in bytes for the GROUP_CONCAT() function.
 	GroupConcatMaxLen *int `pulumi:"groupConcatMaxLen"`
 	// The time, in seconds, before cached statistics expire.
@@ -7924,6 +8972,8 @@ type ManagedDatabaseMysqlProperties struct {
 	InnodbChangeBufferMaxSize *int `pulumi:"innodbChangeBufferMaxSize"`
 	// Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent.
 	InnodbFlushNeighbors *int `pulumi:"innodbFlushNeighbors"`
+	// The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodbFtTotalCacheSize controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+	InnodbFtCacheSize *int `pulumi:"innodbFtCacheSize"`
 	// Whether stopword processing is applied when creating or rebuilding an InnoDB FULLTEXT index. Enabled by default.
 	InnodbFtEnableStopword *bool `pulumi:"innodbFtEnableStopword"`
 	// Maximum length of words that are stored in an InnoDB FULLTEXT index. Changing this parameter will lead to a restart of the MySQL service.
@@ -7936,6 +8986,10 @@ type ManagedDatabaseMysqlProperties struct {
 	InnodbFtResultCacheLimit *int `pulumi:"innodbFtResultCacheLimit"`
 	// This option is used to specify your own InnoDB FULLTEXT index stopword list for all InnoDB tables.
 	InnodbFtServerStopwordTable *string `pulumi:"innodbFtServerStopwordTable"`
+	// The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+	InnodbFtSortPllDegree *int `pulumi:"innodbFtSortPllDegree"`
+	// The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+	InnodbFtTotalCacheSize *int `pulumi:"innodbFtTotalCacheSize"`
 	// This option is used to specify your own InnoDB FULLTEXT index stopword list for specific InnoDB tables.
 	InnodbFtUserStopwordTable *string `pulumi:"innodbFtUserStopwordTable"`
 	// The number of I/O operations per second (IOPS) available to InnoDB background tasks, such as flushing pages from the buffer pool and merging data from the change buffer. Set this to a value appropriate for the underlying storage; it must not exceed innodb_io_capacity_max.
@@ -7964,6 +9018,8 @@ type ManagedDatabaseMysqlProperties struct {
 	InnodbReadIoThreads *int `pulumi:"innodbReadIoThreads"`
 	// When enabled a transaction timeout causes InnoDB to abort and roll back the entire transaction. Changing this parameter will lead to a restart of the MySQL service.
 	InnodbRollbackOnTimeout *bool `pulumi:"innodbRollbackOnTimeout"`
+	// The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+	InnodbSortBufferSize *int `pulumi:"innodbSortBufferSize"`
 	// Defines the maximum number of threads permitted inside of InnoDB. Default is 0 (infinite concurrency - no limit).
 	InnodbThreadConcurrency *int `pulumi:"innodbThreadConcurrency"`
 	// The number of I/O threads for write operations in InnoDB. Default is 4. Changing this parameter will lead to a restart of the MySQL service.
@@ -7976,7 +9032,7 @@ type ManagedDatabaseMysqlProperties struct {
 	IpFilters []string `pulumi:"ipFilters"`
 	// The slow log output destination when slowQueryLog is ON. To enable MySQL AI Insights, choose INSIGHTS. To use MySQL AI Insights and the mysql.slow_log table at the same time, choose INSIGHTS,TABLE. To only use the mysql.slow_log table, choose TABLE. To silence slow logs, choose NONE.
 	LogOutput *string `pulumi:"logOutput"`
-	// The slowQueryLogs work as SQL statements that take more than longQueryTime seconds to execute.
+	// The slowQueryLogs work as SQL statements that take more than longQueryTime seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
 	LongQueryTime *float64 `pulumi:"longQueryTime"`
 	// Sets how table and database names are stored and compared. 0 = case-sensitive (default), 1 = names stored lowercase, comparisons are case-insensitive. This option can only be set when creating the service and cannot be changed later. See https://dev.mysql.com/doc/refman/8.0/en/identifier-case-sensitivity.html for details.
 	LowerCaseTableNames *int `pulumi:"lowerCaseTableNames"`
@@ -8016,6 +9072,8 @@ type ManagedDatabaseMysqlProperties struct {
 	PublicAccessPrometheus *bool `pulumi:"publicAccessPrometheus"`
 	// The maximum amount of space in bytes to use for all relay logs while replicating from an external migration source. When the limit is reached, the replication I/O thread stops fetching relay log events until the SQL thread has caught up. Raise this to give a large migration a bigger relay-log budget; ensure the service disk is sized accordingly. The setting applies only on the node replicating from the external source; standby nodes always use the Aiven-managed default (the smaller of 5 GiB and 30% of the service disk), which is also used when this option is left unset. Changing this parameter will lead to a restart of the MySQL service.
 	RelayLogSpaceLimit *int `pulumi:"relayLogSpaceLimit"`
+	// The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
+	SchemaDefinitionCache *int `pulumi:"schemaDefinitionCache"`
 	// Service logging. Store logs for the service so that they are available in the HTTP API and console.
 	ServiceLog *bool `pulumi:"serviceLog"`
 	// Slow query log enables capturing of slow queries. Setting slowQueryLog to false also truncates the mysql.slow_log table.
@@ -8026,6 +9084,8 @@ type ManagedDatabaseMysqlProperties struct {
 	SqlMode *string `pulumi:"sqlMode"`
 	// Require primary key to be defined for new tables or old tables modified with ALTER TABLE and fail if missing. It is recommended to always have primary keys because various functionality may break if any large table is missing them.
 	SqlRequirePrimaryKey *bool `pulumi:"sqlRequirePrimaryKey"`
+	// The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
+	TablespaceDefinitionCache *int `pulumi:"tablespaceDefinitionCache"`
 	// Limits the size of internal in-memory tables. Also set max_heap_table_size. Default is 16777216 (16M).
 	TmpTableSize *int `pulumi:"tmpTableSize"`
 	// MySQL major version.
@@ -8060,8 +9120,10 @@ type ManagedDatabaseMysqlPropertiesArgs struct {
 	BackupHour pulumi.IntPtrInput `pulumi:"backupHour"`
 	// The minute of an hour when backup for the service is started. New backup is only started if previous backup has already completed.
 	BackupMinute pulumi.IntPtrInput `pulumi:"backupMinute"`
-	// The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
+	// The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
 	BinlogRetentionPeriod pulumi.IntPtrInput `pulumi:"binlogRetentionPeriod"`
+	// The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except utf8mb40900AiCi has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
+	CollationServer pulumi.StringPtrInput `pulumi:"collationServer"`
 	// The number of seconds that the mysqld server waits for a connect packet before responding with Bad handshake.
 	ConnectTimeout pulumi.IntPtrInput `pulumi:"connectTimeout"`
 	// Default server time zone as an offset from UTC (from -12:00 to +12:00), a time zone name, or 'SYSTEM' to use the MySQL server default.
@@ -8072,6 +9134,8 @@ type ManagedDatabaseMysqlPropertiesArgs struct {
 	EndMarkersInJson pulumi.BoolPtrInput `pulumi:"endMarkersInJson"`
 	// The number of equality ranges in a query at or above which the optimizer switches from index dives to index statistics when estimating the number of qualifying rows. 0 means always use index dives. Default is 200.
 	EqRangeIndexDiveLimit pulumi.IntPtrInput `pulumi:"eqRangeIndexDiveLimit"`
+	// Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+	EventScheduler pulumi.StringPtrInput `pulumi:"eventScheduler"`
 	// The maximum permitted result length in bytes for the GROUP_CONCAT() function.
 	GroupConcatMaxLen pulumi.IntPtrInput `pulumi:"groupConcatMaxLen"`
 	// The time, in seconds, before cached statistics expire.
@@ -8082,6 +9146,8 @@ type ManagedDatabaseMysqlPropertiesArgs struct {
 	InnodbChangeBufferMaxSize pulumi.IntPtrInput `pulumi:"innodbChangeBufferMaxSize"`
 	// Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent.
 	InnodbFlushNeighbors pulumi.IntPtrInput `pulumi:"innodbFlushNeighbors"`
+	// The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodbFtTotalCacheSize controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+	InnodbFtCacheSize pulumi.IntPtrInput `pulumi:"innodbFtCacheSize"`
 	// Whether stopword processing is applied when creating or rebuilding an InnoDB FULLTEXT index. Enabled by default.
 	InnodbFtEnableStopword pulumi.BoolPtrInput `pulumi:"innodbFtEnableStopword"`
 	// Maximum length of words that are stored in an InnoDB FULLTEXT index. Changing this parameter will lead to a restart of the MySQL service.
@@ -8094,6 +9160,10 @@ type ManagedDatabaseMysqlPropertiesArgs struct {
 	InnodbFtResultCacheLimit pulumi.IntPtrInput `pulumi:"innodbFtResultCacheLimit"`
 	// This option is used to specify your own InnoDB FULLTEXT index stopword list for all InnoDB tables.
 	InnodbFtServerStopwordTable pulumi.StringPtrInput `pulumi:"innodbFtServerStopwordTable"`
+	// The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+	InnodbFtSortPllDegree pulumi.IntPtrInput `pulumi:"innodbFtSortPllDegree"`
+	// The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+	InnodbFtTotalCacheSize pulumi.IntPtrInput `pulumi:"innodbFtTotalCacheSize"`
 	// This option is used to specify your own InnoDB FULLTEXT index stopword list for specific InnoDB tables.
 	InnodbFtUserStopwordTable pulumi.StringPtrInput `pulumi:"innodbFtUserStopwordTable"`
 	// The number of I/O operations per second (IOPS) available to InnoDB background tasks, such as flushing pages from the buffer pool and merging data from the change buffer. Set this to a value appropriate for the underlying storage; it must not exceed innodb_io_capacity_max.
@@ -8122,6 +9192,8 @@ type ManagedDatabaseMysqlPropertiesArgs struct {
 	InnodbReadIoThreads pulumi.IntPtrInput `pulumi:"innodbReadIoThreads"`
 	// When enabled a transaction timeout causes InnoDB to abort and roll back the entire transaction. Changing this parameter will lead to a restart of the MySQL service.
 	InnodbRollbackOnTimeout pulumi.BoolPtrInput `pulumi:"innodbRollbackOnTimeout"`
+	// The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+	InnodbSortBufferSize pulumi.IntPtrInput `pulumi:"innodbSortBufferSize"`
 	// Defines the maximum number of threads permitted inside of InnoDB. Default is 0 (infinite concurrency - no limit).
 	InnodbThreadConcurrency pulumi.IntPtrInput `pulumi:"innodbThreadConcurrency"`
 	// The number of I/O threads for write operations in InnoDB. Default is 4. Changing this parameter will lead to a restart of the MySQL service.
@@ -8134,7 +9206,7 @@ type ManagedDatabaseMysqlPropertiesArgs struct {
 	IpFilters pulumi.StringArrayInput `pulumi:"ipFilters"`
 	// The slow log output destination when slowQueryLog is ON. To enable MySQL AI Insights, choose INSIGHTS. To use MySQL AI Insights and the mysql.slow_log table at the same time, choose INSIGHTS,TABLE. To only use the mysql.slow_log table, choose TABLE. To silence slow logs, choose NONE.
 	LogOutput pulumi.StringPtrInput `pulumi:"logOutput"`
-	// The slowQueryLogs work as SQL statements that take more than longQueryTime seconds to execute.
+	// The slowQueryLogs work as SQL statements that take more than longQueryTime seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
 	LongQueryTime pulumi.Float64PtrInput `pulumi:"longQueryTime"`
 	// Sets how table and database names are stored and compared. 0 = case-sensitive (default), 1 = names stored lowercase, comparisons are case-insensitive. This option can only be set when creating the service and cannot be changed later. See https://dev.mysql.com/doc/refman/8.0/en/identifier-case-sensitivity.html for details.
 	LowerCaseTableNames pulumi.IntPtrInput `pulumi:"lowerCaseTableNames"`
@@ -8174,6 +9246,8 @@ type ManagedDatabaseMysqlPropertiesArgs struct {
 	PublicAccessPrometheus pulumi.BoolPtrInput `pulumi:"publicAccessPrometheus"`
 	// The maximum amount of space in bytes to use for all relay logs while replicating from an external migration source. When the limit is reached, the replication I/O thread stops fetching relay log events until the SQL thread has caught up. Raise this to give a large migration a bigger relay-log budget; ensure the service disk is sized accordingly. The setting applies only on the node replicating from the external source; standby nodes always use the Aiven-managed default (the smaller of 5 GiB and 30% of the service disk), which is also used when this option is left unset. Changing this parameter will lead to a restart of the MySQL service.
 	RelayLogSpaceLimit pulumi.IntPtrInput `pulumi:"relayLogSpaceLimit"`
+	// The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
+	SchemaDefinitionCache pulumi.IntPtrInput `pulumi:"schemaDefinitionCache"`
 	// Service logging. Store logs for the service so that they are available in the HTTP API and console.
 	ServiceLog pulumi.BoolPtrInput `pulumi:"serviceLog"`
 	// Slow query log enables capturing of slow queries. Setting slowQueryLog to false also truncates the mysql.slow_log table.
@@ -8184,6 +9258,8 @@ type ManagedDatabaseMysqlPropertiesArgs struct {
 	SqlMode pulumi.StringPtrInput `pulumi:"sqlMode"`
 	// Require primary key to be defined for new tables or old tables modified with ALTER TABLE and fail if missing. It is recommended to always have primary keys because various functionality may break if any large table is missing them.
 	SqlRequirePrimaryKey pulumi.BoolPtrInput `pulumi:"sqlRequirePrimaryKey"`
+	// The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
+	TablespaceDefinitionCache pulumi.IntPtrInput `pulumi:"tablespaceDefinitionCache"`
 	// Limits the size of internal in-memory tables. Also set max_heap_table_size. Default is 16777216 (16M).
 	TmpTableSize pulumi.IntPtrInput `pulumi:"tmpTableSize"`
 	// MySQL major version.
@@ -8301,9 +9377,14 @@ func (o ManagedDatabaseMysqlPropertiesOutput) BackupMinute() pulumi.IntPtrOutput
 	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *int { return v.BackupMinute }).(pulumi.IntPtrOutput)
 }
 
-// The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
+// The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
 func (o ManagedDatabaseMysqlPropertiesOutput) BinlogRetentionPeriod() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *int { return v.BinlogRetentionPeriod }).(pulumi.IntPtrOutput)
+}
+
+// The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except utf8mb40900AiCi has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
+func (o ManagedDatabaseMysqlPropertiesOutput) CollationServer() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *string { return v.CollationServer }).(pulumi.StringPtrOutput)
 }
 
 // The number of seconds that the mysqld server waits for a connect packet before responding with Bad handshake.
@@ -8331,6 +9412,11 @@ func (o ManagedDatabaseMysqlPropertiesOutput) EqRangeIndexDiveLimit() pulumi.Int
 	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *int { return v.EqRangeIndexDiveLimit }).(pulumi.IntPtrOutput)
 }
 
+// Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+func (o ManagedDatabaseMysqlPropertiesOutput) EventScheduler() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *string { return v.EventScheduler }).(pulumi.StringPtrOutput)
+}
+
 // The maximum permitted result length in bytes for the GROUP_CONCAT() function.
 func (o ManagedDatabaseMysqlPropertiesOutput) GroupConcatMaxLen() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *int { return v.GroupConcatMaxLen }).(pulumi.IntPtrOutput)
@@ -8354,6 +9440,11 @@ func (o ManagedDatabaseMysqlPropertiesOutput) InnodbChangeBufferMaxSize() pulumi
 // Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent.
 func (o ManagedDatabaseMysqlPropertiesOutput) InnodbFlushNeighbors() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *int { return v.InnodbFlushNeighbors }).(pulumi.IntPtrOutput)
+}
+
+// The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodbFtTotalCacheSize controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+func (o ManagedDatabaseMysqlPropertiesOutput) InnodbFtCacheSize() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *int { return v.InnodbFtCacheSize }).(pulumi.IntPtrOutput)
 }
 
 // Whether stopword processing is applied when creating or rebuilding an InnoDB FULLTEXT index. Enabled by default.
@@ -8384,6 +9475,16 @@ func (o ManagedDatabaseMysqlPropertiesOutput) InnodbFtResultCacheLimit() pulumi.
 // This option is used to specify your own InnoDB FULLTEXT index stopword list for all InnoDB tables.
 func (o ManagedDatabaseMysqlPropertiesOutput) InnodbFtServerStopwordTable() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *string { return v.InnodbFtServerStopwordTable }).(pulumi.StringPtrOutput)
+}
+
+// The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+func (o ManagedDatabaseMysqlPropertiesOutput) InnodbFtSortPllDegree() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *int { return v.InnodbFtSortPllDegree }).(pulumi.IntPtrOutput)
+}
+
+// The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+func (o ManagedDatabaseMysqlPropertiesOutput) InnodbFtTotalCacheSize() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *int { return v.InnodbFtTotalCacheSize }).(pulumi.IntPtrOutput)
 }
 
 // This option is used to specify your own InnoDB FULLTEXT index stopword list for specific InnoDB tables.
@@ -8456,6 +9557,11 @@ func (o ManagedDatabaseMysqlPropertiesOutput) InnodbRollbackOnTimeout() pulumi.B
 	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *bool { return v.InnodbRollbackOnTimeout }).(pulumi.BoolPtrOutput)
 }
 
+// The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+func (o ManagedDatabaseMysqlPropertiesOutput) InnodbSortBufferSize() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *int { return v.InnodbSortBufferSize }).(pulumi.IntPtrOutput)
+}
+
 // Defines the maximum number of threads permitted inside of InnoDB. Default is 0 (infinite concurrency - no limit).
 func (o ManagedDatabaseMysqlPropertiesOutput) InnodbThreadConcurrency() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *int { return v.InnodbThreadConcurrency }).(pulumi.IntPtrOutput)
@@ -8486,7 +9592,7 @@ func (o ManagedDatabaseMysqlPropertiesOutput) LogOutput() pulumi.StringPtrOutput
 	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *string { return v.LogOutput }).(pulumi.StringPtrOutput)
 }
 
-// The slowQueryLogs work as SQL statements that take more than longQueryTime seconds to execute.
+// The slowQueryLogs work as SQL statements that take more than longQueryTime seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
 func (o ManagedDatabaseMysqlPropertiesOutput) LongQueryTime() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *float64 { return v.LongQueryTime }).(pulumi.Float64PtrOutput)
 }
@@ -8588,6 +9694,11 @@ func (o ManagedDatabaseMysqlPropertiesOutput) RelayLogSpaceLimit() pulumi.IntPtr
 	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *int { return v.RelayLogSpaceLimit }).(pulumi.IntPtrOutput)
 }
 
+// The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
+func (o ManagedDatabaseMysqlPropertiesOutput) SchemaDefinitionCache() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *int { return v.SchemaDefinitionCache }).(pulumi.IntPtrOutput)
+}
+
 // Service logging. Store logs for the service so that they are available in the HTTP API and console.
 func (o ManagedDatabaseMysqlPropertiesOutput) ServiceLog() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *bool { return v.ServiceLog }).(pulumi.BoolPtrOutput)
@@ -8611,6 +9722,11 @@ func (o ManagedDatabaseMysqlPropertiesOutput) SqlMode() pulumi.StringPtrOutput {
 // Require primary key to be defined for new tables or old tables modified with ALTER TABLE and fail if missing. It is recommended to always have primary keys because various functionality may break if any large table is missing them.
 func (o ManagedDatabaseMysqlPropertiesOutput) SqlRequirePrimaryKey() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *bool { return v.SqlRequirePrimaryKey }).(pulumi.BoolPtrOutput)
+}
+
+// The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
+func (o ManagedDatabaseMysqlPropertiesOutput) TablespaceDefinitionCache() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *int { return v.TablespaceDefinitionCache }).(pulumi.IntPtrOutput)
 }
 
 // Limits the size of internal in-memory tables. Also set max_heap_table_size. Default is 16777216 (16M).
@@ -8717,7 +9833,7 @@ func (o ManagedDatabaseMysqlPropertiesPtrOutput) BackupMinute() pulumi.IntPtrOut
 	}).(pulumi.IntPtrOutput)
 }
 
-// The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
+// The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
 func (o ManagedDatabaseMysqlPropertiesPtrOutput) BinlogRetentionPeriod() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ManagedDatabaseMysqlProperties) *int {
 		if v == nil {
@@ -8725,6 +9841,16 @@ func (o ManagedDatabaseMysqlPropertiesPtrOutput) BinlogRetentionPeriod() pulumi.
 		}
 		return v.BinlogRetentionPeriod
 	}).(pulumi.IntPtrOutput)
+}
+
+// The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except utf8mb40900AiCi has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
+func (o ManagedDatabaseMysqlPropertiesPtrOutput) CollationServer() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseMysqlProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CollationServer
+	}).(pulumi.StringPtrOutput)
 }
 
 // The number of seconds that the mysqld server waits for a connect packet before responding with Bad handshake.
@@ -8777,6 +9903,16 @@ func (o ManagedDatabaseMysqlPropertiesPtrOutput) EqRangeIndexDiveLimit() pulumi.
 	}).(pulumi.IntPtrOutput)
 }
 
+// Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+func (o ManagedDatabaseMysqlPropertiesPtrOutput) EventScheduler() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseMysqlProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EventScheduler
+	}).(pulumi.StringPtrOutput)
+}
+
 // The maximum permitted result length in bytes for the GROUP_CONCAT() function.
 func (o ManagedDatabaseMysqlPropertiesPtrOutput) GroupConcatMaxLen() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ManagedDatabaseMysqlProperties) *int {
@@ -8824,6 +9960,16 @@ func (o ManagedDatabaseMysqlPropertiesPtrOutput) InnodbFlushNeighbors() pulumi.I
 			return nil
 		}
 		return v.InnodbFlushNeighbors
+	}).(pulumi.IntPtrOutput)
+}
+
+// The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodbFtTotalCacheSize controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+func (o ManagedDatabaseMysqlPropertiesPtrOutput) InnodbFtCacheSize() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseMysqlProperties) *int {
+		if v == nil {
+			return nil
+		}
+		return v.InnodbFtCacheSize
 	}).(pulumi.IntPtrOutput)
 }
 
@@ -8885,6 +10031,26 @@ func (o ManagedDatabaseMysqlPropertiesPtrOutput) InnodbFtServerStopwordTable() p
 		}
 		return v.InnodbFtServerStopwordTable
 	}).(pulumi.StringPtrOutput)
+}
+
+// The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+func (o ManagedDatabaseMysqlPropertiesPtrOutput) InnodbFtSortPllDegree() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseMysqlProperties) *int {
+		if v == nil {
+			return nil
+		}
+		return v.InnodbFtSortPllDegree
+	}).(pulumi.IntPtrOutput)
+}
+
+// The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+func (o ManagedDatabaseMysqlPropertiesPtrOutput) InnodbFtTotalCacheSize() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseMysqlProperties) *int {
+		if v == nil {
+			return nil
+		}
+		return v.InnodbFtTotalCacheSize
+	}).(pulumi.IntPtrOutput)
 }
 
 // This option is used to specify your own InnoDB FULLTEXT index stopword list for specific InnoDB tables.
@@ -9027,6 +10193,16 @@ func (o ManagedDatabaseMysqlPropertiesPtrOutput) InnodbRollbackOnTimeout() pulum
 	}).(pulumi.BoolPtrOutput)
 }
 
+// The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+func (o ManagedDatabaseMysqlPropertiesPtrOutput) InnodbSortBufferSize() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseMysqlProperties) *int {
+		if v == nil {
+			return nil
+		}
+		return v.InnodbSortBufferSize
+	}).(pulumi.IntPtrOutput)
+}
+
 // Defines the maximum number of threads permitted inside of InnoDB. Default is 0 (infinite concurrency - no limit).
 func (o ManagedDatabaseMysqlPropertiesPtrOutput) InnodbThreadConcurrency() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ManagedDatabaseMysqlProperties) *int {
@@ -9087,7 +10263,7 @@ func (o ManagedDatabaseMysqlPropertiesPtrOutput) LogOutput() pulumi.StringPtrOut
 	}).(pulumi.StringPtrOutput)
 }
 
-// The slowQueryLogs work as SQL statements that take more than longQueryTime seconds to execute.
+// The slowQueryLogs work as SQL statements that take more than longQueryTime seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
 func (o ManagedDatabaseMysqlPropertiesPtrOutput) LongQueryTime() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *ManagedDatabaseMysqlProperties) *float64 {
 		if v == nil {
@@ -9287,6 +10463,16 @@ func (o ManagedDatabaseMysqlPropertiesPtrOutput) RelayLogSpaceLimit() pulumi.Int
 	}).(pulumi.IntPtrOutput)
 }
 
+// The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
+func (o ManagedDatabaseMysqlPropertiesPtrOutput) SchemaDefinitionCache() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseMysqlProperties) *int {
+		if v == nil {
+			return nil
+		}
+		return v.SchemaDefinitionCache
+	}).(pulumi.IntPtrOutput)
+}
+
 // Service logging. Store logs for the service so that they are available in the HTTP API and console.
 func (o ManagedDatabaseMysqlPropertiesPtrOutput) ServiceLog() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ManagedDatabaseMysqlProperties) *bool {
@@ -9335,6 +10521,16 @@ func (o ManagedDatabaseMysqlPropertiesPtrOutput) SqlRequirePrimaryKey() pulumi.B
 		}
 		return v.SqlRequirePrimaryKey
 	}).(pulumi.BoolPtrOutput)
+}
+
+// The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
+func (o ManagedDatabaseMysqlPropertiesPtrOutput) TablespaceDefinitionCache() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseMysqlProperties) *int {
+		if v == nil {
+			return nil
+		}
+		return v.TablespaceDefinitionCache
+	}).(pulumi.IntPtrOutput)
 }
 
 // Limits the size of internal in-memory tables. Also set max_heap_table_size. Default is 16777216 (16M).
@@ -9388,7 +10584,7 @@ type ManagedDatabaseMysqlPropertiesMigration struct {
 	IgnoreDbs *string `pulumi:"ignoreDbs"`
 	// Comma-separated list of database roles, which should be ignored during migration (supported by PostgreSQL only at the moment).
 	IgnoreRoles *string `pulumi:"ignoreRoles"`
-	// The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+	// The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 	Method *string `pulumi:"method"`
 	// Password for authentication with the server where to migrate data from.
 	Password *string `pulumi:"password"`
@@ -9424,7 +10620,7 @@ type ManagedDatabaseMysqlPropertiesMigrationArgs struct {
 	IgnoreDbs pulumi.StringPtrInput `pulumi:"ignoreDbs"`
 	// Comma-separated list of database roles, which should be ignored during migration (supported by PostgreSQL only at the moment).
 	IgnoreRoles pulumi.StringPtrInput `pulumi:"ignoreRoles"`
-	// The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+	// The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 	Method pulumi.StringPtrInput `pulumi:"method"`
 	// Password for authentication with the server where to migrate data from.
 	Password pulumi.StringPtrInput `pulumi:"password"`
@@ -9540,7 +10736,7 @@ func (o ManagedDatabaseMysqlPropertiesMigrationOutput) IgnoreRoles() pulumi.Stri
 	return o.ApplyT(func(v ManagedDatabaseMysqlPropertiesMigration) *string { return v.IgnoreRoles }).(pulumi.StringPtrOutput)
 }
 
-// The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+// The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 func (o ManagedDatabaseMysqlPropertiesMigrationOutput) Method() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ManagedDatabaseMysqlPropertiesMigration) *string { return v.Method }).(pulumi.StringPtrOutput)
 }
@@ -9644,7 +10840,7 @@ func (o ManagedDatabaseMysqlPropertiesMigrationPtrOutput) IgnoreRoles() pulumi.S
 	}).(pulumi.StringPtrOutput)
 }
 
-// The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+// The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 func (o ManagedDatabaseMysqlPropertiesMigrationPtrOutput) Method() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ManagedDatabaseMysqlPropertiesMigration) *string {
 		if v == nil {
@@ -10369,8 +11565,12 @@ type ManagedDatabaseOpensearchProperties struct {
 	// Script max compilation rate - circuit breaker to prevent/minimize OOMs. Script compilation circuit breaker limits the number of inline script compilations within a period of time. Default is use-context.
 	ScriptMaxCompilationsRate *string `pulumi:"scriptMaxCompilationsRate"`
 	// Search Backpressure Settings.
-	SearchBackpressure       *ManagedDatabaseOpensearchPropertiesSearchBackpressure       `pulumi:"searchBackpressure"`
-	SearchInsightsTopQueries *ManagedDatabaseOpensearchPropertiesSearchInsightsTopQueries `pulumi:"searchInsightsTopQueries"`
+	SearchBackpressure *ManagedDatabaseOpensearchPropertiesSearchBackpressure `pulumi:"searchBackpressure"`
+	// Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+	SearchCancelAfterTimeInterval *string `pulumi:"searchCancelAfterTimeInterval"`
+	// Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+	SearchDefaultSearchTimeout *string                                                      `pulumi:"searchDefaultSearchTimeout"`
+	SearchInsightsTopQueries   *ManagedDatabaseOpensearchPropertiesSearchInsightsTopQueries `pulumi:"searchInsightsTopQueries"`
 	// Maximum number of aggregation buckets allowed in a single response. OpenSearch default value is used when this is not defined.
 	SearchMaxBuckets *int `pulumi:"searchMaxBuckets"`
 	// Segment Replication Backpressure Settings.
@@ -10553,8 +11753,12 @@ type ManagedDatabaseOpensearchPropertiesArgs struct {
 	// Script max compilation rate - circuit breaker to prevent/minimize OOMs. Script compilation circuit breaker limits the number of inline script compilations within a period of time. Default is use-context.
 	ScriptMaxCompilationsRate pulumi.StringPtrInput `pulumi:"scriptMaxCompilationsRate"`
 	// Search Backpressure Settings.
-	SearchBackpressure       ManagedDatabaseOpensearchPropertiesSearchBackpressurePtrInput       `pulumi:"searchBackpressure"`
-	SearchInsightsTopQueries ManagedDatabaseOpensearchPropertiesSearchInsightsTopQueriesPtrInput `pulumi:"searchInsightsTopQueries"`
+	SearchBackpressure ManagedDatabaseOpensearchPropertiesSearchBackpressurePtrInput `pulumi:"searchBackpressure"`
+	// Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+	SearchCancelAfterTimeInterval pulumi.StringPtrInput `pulumi:"searchCancelAfterTimeInterval"`
+	// Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+	SearchDefaultSearchTimeout pulumi.StringPtrInput                                               `pulumi:"searchDefaultSearchTimeout"`
+	SearchInsightsTopQueries   ManagedDatabaseOpensearchPropertiesSearchInsightsTopQueriesPtrInput `pulumi:"searchInsightsTopQueries"`
 	// Maximum number of aggregation buckets allowed in a single response. OpenSearch default value is used when this is not defined.
 	SearchMaxBuckets pulumi.IntPtrInput `pulumi:"searchMaxBuckets"`
 	// Segment Replication Backpressure Settings.
@@ -11037,6 +12241,16 @@ func (o ManagedDatabaseOpensearchPropertiesOutput) SearchBackpressure() ManagedD
 	return o.ApplyT(func(v ManagedDatabaseOpensearchProperties) *ManagedDatabaseOpensearchPropertiesSearchBackpressure {
 		return v.SearchBackpressure
 	}).(ManagedDatabaseOpensearchPropertiesSearchBackpressurePtrOutput)
+}
+
+// Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+func (o ManagedDatabaseOpensearchPropertiesOutput) SearchCancelAfterTimeInterval() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseOpensearchProperties) *string { return v.SearchCancelAfterTimeInterval }).(pulumi.StringPtrOutput)
+}
+
+// Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+func (o ManagedDatabaseOpensearchPropertiesOutput) SearchDefaultSearchTimeout() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseOpensearchProperties) *string { return v.SearchDefaultSearchTimeout }).(pulumi.StringPtrOutput)
 }
 
 func (o ManagedDatabaseOpensearchPropertiesOutput) SearchInsightsTopQueries() ManagedDatabaseOpensearchPropertiesSearchInsightsTopQueriesPtrOutput {
@@ -11848,6 +13062,26 @@ func (o ManagedDatabaseOpensearchPropertiesPtrOutput) SearchBackpressure() Manag
 		}
 		return v.SearchBackpressure
 	}).(ManagedDatabaseOpensearchPropertiesSearchBackpressurePtrOutput)
+}
+
+// Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+func (o ManagedDatabaseOpensearchPropertiesPtrOutput) SearchCancelAfterTimeInterval() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseOpensearchProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SearchCancelAfterTimeInterval
+	}).(pulumi.StringPtrOutput)
+}
+
+// Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+func (o ManagedDatabaseOpensearchPropertiesPtrOutput) SearchDefaultSearchTimeout() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseOpensearchProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SearchDefaultSearchTimeout
+	}).(pulumi.StringPtrOutput)
 }
 
 func (o ManagedDatabaseOpensearchPropertiesPtrOutput) SearchInsightsTopQueries() ManagedDatabaseOpensearchPropertiesSearchInsightsTopQueriesPtrOutput {
@@ -19749,7 +20983,7 @@ type ManagedDatabasePostgresqlPropertiesMigration struct {
 	IgnoreDbs *string `pulumi:"ignoreDbs"`
 	// Comma-separated list of database roles, which should be ignored during migration (supported by PostgreSQL only at the moment).
 	IgnoreRoles *string `pulumi:"ignoreRoles"`
-	// The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+	// The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 	Method *string `pulumi:"method"`
 	// Password for authentication with the server where to migrate data from.
 	Password *string `pulumi:"password"`
@@ -19781,7 +21015,7 @@ type ManagedDatabasePostgresqlPropertiesMigrationArgs struct {
 	IgnoreDbs pulumi.StringPtrInput `pulumi:"ignoreDbs"`
 	// Comma-separated list of database roles, which should be ignored during migration (supported by PostgreSQL only at the moment).
 	IgnoreRoles pulumi.StringPtrInput `pulumi:"ignoreRoles"`
-	// The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+	// The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 	Method pulumi.StringPtrInput `pulumi:"method"`
 	// Password for authentication with the server where to migrate data from.
 	Password pulumi.StringPtrInput `pulumi:"password"`
@@ -19890,7 +21124,7 @@ func (o ManagedDatabasePostgresqlPropertiesMigrationOutput) IgnoreRoles() pulumi
 	return o.ApplyT(func(v ManagedDatabasePostgresqlPropertiesMigration) *string { return v.IgnoreRoles }).(pulumi.StringPtrOutput)
 }
 
-// The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+// The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 func (o ManagedDatabasePostgresqlPropertiesMigrationOutput) Method() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ManagedDatabasePostgresqlPropertiesMigration) *string { return v.Method }).(pulumi.StringPtrOutput)
 }
@@ -19979,7 +21213,7 @@ func (o ManagedDatabasePostgresqlPropertiesMigrationPtrOutput) IgnoreRoles() pul
 	}).(pulumi.StringPtrOutput)
 }
 
-// The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+// The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 func (o ManagedDatabasePostgresqlPropertiesMigrationPtrOutput) Method() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ManagedDatabasePostgresqlPropertiesMigration) *string {
 		if v == nil {
@@ -22038,7 +23272,13 @@ type ManagedDatabaseValkeyProperties struct {
 	ValkeyActiveExpireEffort *int `pulumi:"valkeyActiveExpireEffort"`
 	// Active memory defragmentation. Enable active memory defragmentation. When enabled, Valkey relocates objects off sparsely-used memory pages to reduce fragmentation and return memory to the operating system. Defragmentation runs on the main thread and consumes CPU, so it may increase latency under load.
 	ValkeyActivedefrag *bool `pulumi:"valkeyActivedefrag"`
-	// Valkey IO thread count. Set Valkey IO thread count. Changing this will cause a restart of the Valkey service.
+	// Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+	ValkeyHotkeysSamplingPercentage *int `pulumi:"valkeyHotkeysSamplingPercentage"`
+	// Hot key detection top-K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
+	ValkeyHotkeysTopK *int `pulumi:"valkeyHotkeysTopK"`
+	// Hot key detection window. Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+	ValkeyHotkeysWindowSeconds *int `pulumi:"valkeyHotkeysWindowSeconds"`
+	// Valkey IO thread count. Set Valkey IO thread count. On Valkey 9.0 and later, changes are applied without a restart. On Valkey 8.1, changing this replaces the service nodes.
 	ValkeyIoThreads *int `pulumi:"valkeyIoThreads"`
 	// LFU maxmemory-policy counter decay time in minutes.
 	ValkeyLfuDecayTime *int `pulumi:"valkeyLfuDecayTime"`
@@ -22046,6 +23286,8 @@ type ManagedDatabaseValkeyProperties struct {
 	ValkeyLfuLogFactor *int `pulumi:"valkeyLfuLogFactor"`
 	// Valkey maxmemory-policy.
 	ValkeyMaxmemoryPolicy *string `pulumi:"valkeyMaxmemoryPolicy"`
+	// Valkey modules. Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+	ValkeyModulesEnableds []string `pulumi:"valkeyModulesEnableds"`
 	// Set notify-keyspace-events option.
 	ValkeyNotifyKeyspaceEvents *string `pulumi:"valkeyNotifyKeyspaceEvents"`
 	// Number of Valkey databases. Set number of Valkey databases. Changing this will cause a restart of the Valkey service.
@@ -22106,7 +23348,13 @@ type ManagedDatabaseValkeyPropertiesArgs struct {
 	ValkeyActiveExpireEffort pulumi.IntPtrInput `pulumi:"valkeyActiveExpireEffort"`
 	// Active memory defragmentation. Enable active memory defragmentation. When enabled, Valkey relocates objects off sparsely-used memory pages to reduce fragmentation and return memory to the operating system. Defragmentation runs on the main thread and consumes CPU, so it may increase latency under load.
 	ValkeyActivedefrag pulumi.BoolPtrInput `pulumi:"valkeyActivedefrag"`
-	// Valkey IO thread count. Set Valkey IO thread count. Changing this will cause a restart of the Valkey service.
+	// Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+	ValkeyHotkeysSamplingPercentage pulumi.IntPtrInput `pulumi:"valkeyHotkeysSamplingPercentage"`
+	// Hot key detection top-K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
+	ValkeyHotkeysTopK pulumi.IntPtrInput `pulumi:"valkeyHotkeysTopK"`
+	// Hot key detection window. Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+	ValkeyHotkeysWindowSeconds pulumi.IntPtrInput `pulumi:"valkeyHotkeysWindowSeconds"`
+	// Valkey IO thread count. Set Valkey IO thread count. On Valkey 9.0 and later, changes are applied without a restart. On Valkey 8.1, changing this replaces the service nodes.
 	ValkeyIoThreads pulumi.IntPtrInput `pulumi:"valkeyIoThreads"`
 	// LFU maxmemory-policy counter decay time in minutes.
 	ValkeyLfuDecayTime pulumi.IntPtrInput `pulumi:"valkeyLfuDecayTime"`
@@ -22114,6 +23362,8 @@ type ManagedDatabaseValkeyPropertiesArgs struct {
 	ValkeyLfuLogFactor pulumi.IntPtrInput `pulumi:"valkeyLfuLogFactor"`
 	// Valkey maxmemory-policy.
 	ValkeyMaxmemoryPolicy pulumi.StringPtrInput `pulumi:"valkeyMaxmemoryPolicy"`
+	// Valkey modules. Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+	ValkeyModulesEnableds pulumi.StringArrayInput `pulumi:"valkeyModulesEnableds"`
 	// Set notify-keyspace-events option.
 	ValkeyNotifyKeyspaceEvents pulumi.StringPtrInput `pulumi:"valkeyNotifyKeyspaceEvents"`
 	// Number of Valkey databases. Set number of Valkey databases. Changing this will cause a restart of the Valkey service.
@@ -22287,7 +23537,22 @@ func (o ManagedDatabaseValkeyPropertiesOutput) ValkeyActivedefrag() pulumi.BoolP
 	return o.ApplyT(func(v ManagedDatabaseValkeyProperties) *bool { return v.ValkeyActivedefrag }).(pulumi.BoolPtrOutput)
 }
 
-// Valkey IO thread count. Set Valkey IO thread count. Changing this will cause a restart of the Valkey service.
+// Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+func (o ManagedDatabaseValkeyPropertiesOutput) ValkeyHotkeysSamplingPercentage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseValkeyProperties) *int { return v.ValkeyHotkeysSamplingPercentage }).(pulumi.IntPtrOutput)
+}
+
+// Hot key detection top-K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
+func (o ManagedDatabaseValkeyPropertiesOutput) ValkeyHotkeysTopK() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseValkeyProperties) *int { return v.ValkeyHotkeysTopK }).(pulumi.IntPtrOutput)
+}
+
+// Hot key detection window. Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+func (o ManagedDatabaseValkeyPropertiesOutput) ValkeyHotkeysWindowSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseValkeyProperties) *int { return v.ValkeyHotkeysWindowSeconds }).(pulumi.IntPtrOutput)
+}
+
+// Valkey IO thread count. Set Valkey IO thread count. On Valkey 9.0 and later, changes are applied without a restart. On Valkey 8.1, changing this replaces the service nodes.
 func (o ManagedDatabaseValkeyPropertiesOutput) ValkeyIoThreads() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ManagedDatabaseValkeyProperties) *int { return v.ValkeyIoThreads }).(pulumi.IntPtrOutput)
 }
@@ -22305,6 +23570,11 @@ func (o ManagedDatabaseValkeyPropertiesOutput) ValkeyLfuLogFactor() pulumi.IntPt
 // Valkey maxmemory-policy.
 func (o ManagedDatabaseValkeyPropertiesOutput) ValkeyMaxmemoryPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ManagedDatabaseValkeyProperties) *string { return v.ValkeyMaxmemoryPolicy }).(pulumi.StringPtrOutput)
+}
+
+// Valkey modules. Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+func (o ManagedDatabaseValkeyPropertiesOutput) ValkeyModulesEnableds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ManagedDatabaseValkeyProperties) []string { return v.ValkeyModulesEnableds }).(pulumi.StringArrayOutput)
 }
 
 // Set notify-keyspace-events option.
@@ -22526,7 +23796,37 @@ func (o ManagedDatabaseValkeyPropertiesPtrOutput) ValkeyActivedefrag() pulumi.Bo
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Valkey IO thread count. Set Valkey IO thread count. Changing this will cause a restart of the Valkey service.
+// Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+func (o ManagedDatabaseValkeyPropertiesPtrOutput) ValkeyHotkeysSamplingPercentage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseValkeyProperties) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ValkeyHotkeysSamplingPercentage
+	}).(pulumi.IntPtrOutput)
+}
+
+// Hot key detection top-K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
+func (o ManagedDatabaseValkeyPropertiesPtrOutput) ValkeyHotkeysTopK() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseValkeyProperties) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ValkeyHotkeysTopK
+	}).(pulumi.IntPtrOutput)
+}
+
+// Hot key detection window. Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+func (o ManagedDatabaseValkeyPropertiesPtrOutput) ValkeyHotkeysWindowSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseValkeyProperties) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ValkeyHotkeysWindowSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// Valkey IO thread count. Set Valkey IO thread count. On Valkey 9.0 and later, changes are applied without a restart. On Valkey 8.1, changing this replaces the service nodes.
 func (o ManagedDatabaseValkeyPropertiesPtrOutput) ValkeyIoThreads() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ManagedDatabaseValkeyProperties) *int {
 		if v == nil {
@@ -22564,6 +23864,16 @@ func (o ManagedDatabaseValkeyPropertiesPtrOutput) ValkeyMaxmemoryPolicy() pulumi
 		}
 		return v.ValkeyMaxmemoryPolicy
 	}).(pulumi.StringPtrOutput)
+}
+
+// Valkey modules. Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+func (o ManagedDatabaseValkeyPropertiesPtrOutput) ValkeyModulesEnableds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ManagedDatabaseValkeyProperties) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ValkeyModulesEnableds
+	}).(pulumi.StringArrayOutput)
 }
 
 // Set notify-keyspace-events option.
@@ -22645,7 +23955,7 @@ type ManagedDatabaseValkeyPropertiesMigration struct {
 	IgnoreDbs *string `pulumi:"ignoreDbs"`
 	// Comma-separated list of database roles, which should be ignored during migration (supported by PostgreSQL only at the moment).
 	IgnoreRoles *string `pulumi:"ignoreRoles"`
-	// The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+	// The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 	Method *string `pulumi:"method"`
 	// Password for authentication with the server where to migrate data from.
 	Password *string `pulumi:"password"`
@@ -22677,7 +23987,7 @@ type ManagedDatabaseValkeyPropertiesMigrationArgs struct {
 	IgnoreDbs pulumi.StringPtrInput `pulumi:"ignoreDbs"`
 	// Comma-separated list of database roles, which should be ignored during migration (supported by PostgreSQL only at the moment).
 	IgnoreRoles pulumi.StringPtrInput `pulumi:"ignoreRoles"`
-	// The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+	// The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 	Method pulumi.StringPtrInput `pulumi:"method"`
 	// Password for authentication with the server where to migrate data from.
 	Password pulumi.StringPtrInput `pulumi:"password"`
@@ -22786,7 +24096,7 @@ func (o ManagedDatabaseValkeyPropertiesMigrationOutput) IgnoreRoles() pulumi.Str
 	return o.ApplyT(func(v ManagedDatabaseValkeyPropertiesMigration) *string { return v.IgnoreRoles }).(pulumi.StringPtrOutput)
 }
 
-// The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+// The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 func (o ManagedDatabaseValkeyPropertiesMigrationOutput) Method() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ManagedDatabaseValkeyPropertiesMigration) *string { return v.Method }).(pulumi.StringPtrOutput)
 }
@@ -22875,7 +24185,7 @@ func (o ManagedDatabaseValkeyPropertiesMigrationPtrOutput) IgnoreRoles() pulumi.
 	}).(pulumi.StringPtrOutput)
 }
 
-// The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+// The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 func (o ManagedDatabaseValkeyPropertiesMigrationPtrOutput) Method() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ManagedDatabaseValkeyPropertiesMigration) *string {
 		if v == nil {
@@ -22930,6 +24240,8 @@ type ManagedObjectStorageEndpoint struct {
 	DomainName *string `pulumi:"domainName"`
 	// URL for IAM.
 	IamUrl *string `pulumi:"iamUrl"`
+	// Mode of the endpoint (`api` / `static-website`). `api` endpoints provide S3, IAM and STS access, `static-website` endpoints serve static websites.
+	Mode *string `pulumi:"mode"`
 	// URL for STS.
 	StsUrl *string `pulumi:"stsUrl"`
 	// Type of the endpoint (`private` / `public`).
@@ -22952,6 +24264,8 @@ type ManagedObjectStorageEndpointArgs struct {
 	DomainName pulumi.StringPtrInput `pulumi:"domainName"`
 	// URL for IAM.
 	IamUrl pulumi.StringPtrInput `pulumi:"iamUrl"`
+	// Mode of the endpoint (`api` / `static-website`). `api` endpoints provide S3, IAM and STS access, `static-website` endpoints serve static websites.
+	Mode pulumi.StringPtrInput `pulumi:"mode"`
 	// URL for STS.
 	StsUrl pulumi.StringPtrInput `pulumi:"stsUrl"`
 	// Type of the endpoint (`private` / `public`).
@@ -23017,6 +24331,11 @@ func (o ManagedObjectStorageEndpointOutput) DomainName() pulumi.StringPtrOutput 
 // URL for IAM.
 func (o ManagedObjectStorageEndpointOutput) IamUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ManagedObjectStorageEndpoint) *string { return v.IamUrl }).(pulumi.StringPtrOutput)
+}
+
+// Mode of the endpoint (`api` / `static-website`). `api` endpoints provide S3, IAM and STS access, `static-website` endpoints serve static websites.
+func (o ManagedObjectStorageEndpointOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ManagedObjectStorageEndpoint) *string { return v.Mode }).(pulumi.StringPtrOutput)
 }
 
 // URL for STS.
@@ -29010,6 +30329,20 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayConnectionTunnelIpsecPropertiesPtrInput)(nil)).Elem(), GatewayConnectionTunnelIpsecPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayRouterInput)(nil)).Elem(), GatewayRouterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayRouterPtrInput)(nil)).Elem(), GatewayRouterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterAuthenticationClaimMappingsInput)(nil)).Elem(), KubernetesClusterAuthenticationClaimMappingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterAuthenticationClaimMappingsPtrInput)(nil)).Elem(), KubernetesClusterAuthenticationClaimMappingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterAuthenticationClaimMappingsExtraInput)(nil)).Elem(), KubernetesClusterAuthenticationClaimMappingsExtraArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterAuthenticationClaimMappingsExtraArrayInput)(nil)).Elem(), KubernetesClusterAuthenticationClaimMappingsExtraArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterAuthenticationClaimMappingsGroupsInput)(nil)).Elem(), KubernetesClusterAuthenticationClaimMappingsGroupsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterAuthenticationClaimMappingsGroupsPtrInput)(nil)).Elem(), KubernetesClusterAuthenticationClaimMappingsGroupsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterAuthenticationClaimMappingsUidInput)(nil)).Elem(), KubernetesClusterAuthenticationClaimMappingsUidArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterAuthenticationClaimMappingsUidPtrInput)(nil)).Elem(), KubernetesClusterAuthenticationClaimMappingsUidArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterAuthenticationClaimMappingsUsernameInput)(nil)).Elem(), KubernetesClusterAuthenticationClaimMappingsUsernameArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterAuthenticationClaimMappingsUsernamePtrInput)(nil)).Elem(), KubernetesClusterAuthenticationClaimMappingsUsernameArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterAuthenticationClaimValidationRuleInput)(nil)).Elem(), KubernetesClusterAuthenticationClaimValidationRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterAuthenticationClaimValidationRuleArrayInput)(nil)).Elem(), KubernetesClusterAuthenticationClaimValidationRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterAuthenticationUserValidationRuleInput)(nil)).Elem(), KubernetesClusterAuthenticationUserValidationRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterAuthenticationUserValidationRuleArrayInput)(nil)).Elem(), KubernetesClusterAuthenticationUserValidationRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterKubeconfigInput)(nil)).Elem(), KubernetesClusterKubeconfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterKubeconfigPtrInput)(nil)).Elem(), KubernetesClusterKubeconfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesNodeGroupCloudNativePlanInput)(nil)).Elem(), KubernetesNodeGroupCloudNativePlanArgs{})
@@ -29297,6 +30630,20 @@ func init() {
 	pulumi.RegisterOutputType(GatewayConnectionTunnelIpsecPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(GatewayRouterOutput{})
 	pulumi.RegisterOutputType(GatewayRouterPtrOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterAuthenticationClaimMappingsOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterAuthenticationClaimMappingsPtrOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterAuthenticationClaimMappingsExtraOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterAuthenticationClaimMappingsExtraArrayOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterAuthenticationClaimMappingsGroupsOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterAuthenticationClaimMappingsGroupsPtrOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterAuthenticationClaimMappingsUidOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterAuthenticationClaimMappingsUidPtrOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterAuthenticationClaimMappingsUsernameOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterAuthenticationClaimMappingsUsernamePtrOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterAuthenticationClaimValidationRuleOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterAuthenticationClaimValidationRuleArrayOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterAuthenticationUserValidationRuleOutput{})
+	pulumi.RegisterOutputType(KubernetesClusterAuthenticationUserValidationRuleArrayOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterKubeconfigOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterKubeconfigPtrOutput{})
 	pulumi.RegisterOutputType(KubernetesNodeGroupCloudNativePlanOutput{})

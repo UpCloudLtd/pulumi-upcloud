@@ -13,6 +13,125 @@ namespace UpCloud.Pulumi.UpCloud
     /// <summary>
     /// Manages UpCloud [Block Storage](https://upcloud.com/products/block-storage) devices.
     /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Std = Pulumi.Std;
+    /// using UpCloud = UpCloud.Pulumi.UpCloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     // Storage resource.
+    ///     var exampleStorage = new UpCloud.Storage("example_storage", new()
+    ///     {
+    ///         Size = 10,
+    ///         Tier = "maxiops",
+    ///         Title = "My data collection",
+    ///         Zone = "fi-hel1",
+    ///     });
+    /// 
+    ///     // Storage resource with the optional backup rule. 
+    ///     // This storage resource will be backed up daily at 01:00 hours and each backup will be retained for 8 days.
+    ///     var exampleStorageBackup = new UpCloud.Storage("example_storage_backup", new()
+    ///     {
+    ///         BackupRule = new UpCloud.Inputs.StorageBackupRuleArgs
+    ///         {
+    ///             Interval = "daily",
+    ///             Time = "0100",
+    ///             Retention = 8,
+    ///         },
+    ///         Size = 10,
+    ///         Tier = "maxiops",
+    ///         Title = "My data collection backup",
+    ///         Zone = "fi-hel1",
+    ///     });
+    /// 
+    ///     // Storage resource with the optional import block. 
+    ///     // This storage resource will have its content imported from an accessible website:
+    ///     var exampleStorageHttpImport = new UpCloud.Storage("example_storage_http_import", new()
+    ///     {
+    ///         Import = new UpCloud.Inputs.StorageImportArgs
+    ///         {
+    ///             Source = "http_import",
+    ///             SourceLocation = "http://dl-cdn.alpinelinux.org/alpine/v3.24/releases/x86/alpine-standard-3.24.4-x86.iso",
+    ///         },
+    ///         Size = 10,
+    ///         Tier = "maxiops",
+    ///         Title = "My imported data",
+    ///         Zone = "fi-hel1",
+    ///     });
+    /// 
+    ///     // Storage resource with the optional import block. 
+    ///     // This storage resource will have its content imported from a local file:
+    ///     var exampleStorageDirectUpload = new UpCloud.Storage("example_storage_direct_upload", new()
+    ///     {
+    ///         Import = new UpCloud.Inputs.StorageImportArgs
+    ///         {
+    ///             Source = "direct_upload",
+    ///             SourceLocation = "/tmp/upload_image.img",
+    ///             SourceHash = Std.Filesha256.Invoke(new()
+    ///             {
+    ///                 Input = "/tmp/upload_image.img",
+    ///             }).Result,
+    ///         },
+    ///         Size = 10,
+    ///         Tier = "maxiops",
+    ///         Title = "My imported data",
+    ///         Zone = "fi-hel1",
+    ///     });
+    /// 
+    ///     // Storage resource with the optional clone block. 
+    ///     // This storage resource will be cloned from the referenced storage ID. 
+    ///     // The reference storage should either not be attached to a server or that server be stopped. 
+    ///     // If the storage to clone is not the specified size the storage will be resized after cloning.
+    ///     var exampleStorageClone = new UpCloud.Storage("example_storage_clone", new()
+    ///     {
+    ///         Clone = new UpCloud.Inputs.StorageCloneArgs
+    ///         {
+    ///             Id = "01f936c9-38b2-4a10-b1fe-ad43d3078246",
+    ///         },
+    ///         Size = 20,
+    ///         Tier = "maxiops",
+    ///         Title = "My cloned data",
+    ///         Zone = "fi-hel1",
+    ///     });
+    /// 
+    ///     // Storage resource with the creation of a server resource which will attach the created storage resource.
+    ///     var exampleStorageAttached = new UpCloud.Storage("example_storage_attached", new()
+    ///     {
+    ///         Size = 20,
+    ///         Tier = "maxiops",
+    ///         Title = "My storage",
+    ///         Zone = "fi-hel1",
+    ///     });
+    /// 
+    ///     var exampleServer = new UpCloud.Server("example_server", new()
+    ///     {
+    ///         NetworkInterfaces = new[]
+    ///         {
+    ///             new UpCloud.Inputs.ServerNetworkInterfaceArgs
+    ///             {
+    ///                 Type = "public",
+    ///             },
+    ///         },
+    ///         StorageDevices = new[]
+    ///         {
+    ///             new UpCloud.Inputs.ServerStorageDeviceArgs
+    ///             {
+    ///                 Storage = exampleStorageAttached.Id,
+    ///             },
+    ///         },
+    ///         Zone = "fi-hel1",
+    ///         Plan = "PREMIUM-1xCPU-1GB",
+    ///         Hostname = "terraform.example.tld",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Import
     /// 
     /// The `pulumi import` command can be used, for example:

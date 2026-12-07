@@ -50,17 +50,17 @@ type FirewallRuleset struct {
 
 	// Creation timestamp.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// Whether default DNS rules are enabled.
+	// Whether default DNS rules are enabled. Defaults to `false`.
 	DefaultDnsRulesEnabled pulumi.BoolOutput `pulumi:"defaultDnsRulesEnabled"`
 	// Description of the firewall ruleset.
-	Description pulumi.StringOutput `pulumi:"description"`
-	// Whether the ruleset is enabled.
+	Description pulumi.StringPtrOutput `pulumi:"description"`
+	// Whether the ruleset is enabled. Defaults to `true`.
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
-	// Ruleset labels as key/value pairs.
+	// User defined key-value pairs to classify the firewall ruleset.
 	Labels pulumi.StringMapOutput `pulumi:"labels"`
 	// Name of the firewall ruleset.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+	// Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
 	Rules FirewallRulesetRuleArrayOutput `pulumi:"rules"`
 	// Last update timestamp.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -100,17 +100,17 @@ func GetFirewallRuleset(ctx *pulumi.Context,
 type firewallRulesetState struct {
 	// Creation timestamp.
 	CreatedAt *string `pulumi:"createdAt"`
-	// Whether default DNS rules are enabled.
+	// Whether default DNS rules are enabled. Defaults to `false`.
 	DefaultDnsRulesEnabled *bool `pulumi:"defaultDnsRulesEnabled"`
 	// Description of the firewall ruleset.
 	Description *string `pulumi:"description"`
-	// Whether the ruleset is enabled.
+	// Whether the ruleset is enabled. Defaults to `true`.
 	Enabled *bool `pulumi:"enabled"`
-	// Ruleset labels as key/value pairs.
+	// User defined key-value pairs to classify the firewall ruleset.
 	Labels map[string]string `pulumi:"labels"`
 	// Name of the firewall ruleset.
 	Name *string `pulumi:"name"`
-	// Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+	// Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
 	Rules []FirewallRulesetRule `pulumi:"rules"`
 	// Last update timestamp.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -121,17 +121,17 @@ type firewallRulesetState struct {
 type FirewallRulesetState struct {
 	// Creation timestamp.
 	CreatedAt pulumi.StringPtrInput
-	// Whether default DNS rules are enabled.
+	// Whether default DNS rules are enabled. Defaults to `false`.
 	DefaultDnsRulesEnabled pulumi.BoolPtrInput
 	// Description of the firewall ruleset.
 	Description pulumi.StringPtrInput
-	// Whether the ruleset is enabled.
+	// Whether the ruleset is enabled. Defaults to `true`.
 	Enabled pulumi.BoolPtrInput
-	// Ruleset labels as key/value pairs.
+	// User defined key-value pairs to classify the firewall ruleset.
 	Labels pulumi.StringMapInput
 	// Name of the firewall ruleset.
 	Name pulumi.StringPtrInput
-	// Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+	// Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
 	Rules FirewallRulesetRuleArrayInput
 	// Last update timestamp.
 	UpdatedAt pulumi.StringPtrInput
@@ -150,33 +150,33 @@ func FirewallRulesetExists(ctx *pulumi.Context,
 }
 
 type firewallRulesetArgs struct {
-	// Whether default DNS rules are enabled.
+	// Whether default DNS rules are enabled. Defaults to `false`.
 	DefaultDnsRulesEnabled *bool `pulumi:"defaultDnsRulesEnabled"`
 	// Description of the firewall ruleset.
 	Description *string `pulumi:"description"`
-	// Whether the ruleset is enabled.
+	// Whether the ruleset is enabled. Defaults to `true`.
 	Enabled *bool `pulumi:"enabled"`
-	// Ruleset labels as key/value pairs.
+	// User defined key-value pairs to classify the firewall ruleset.
 	Labels map[string]string `pulumi:"labels"`
 	// Name of the firewall ruleset.
 	Name *string `pulumi:"name"`
-	// Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+	// Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
 	Rules []FirewallRulesetRule `pulumi:"rules"`
 }
 
 // The set of arguments for constructing a FirewallRuleset resource.
 type FirewallRulesetArgs struct {
-	// Whether default DNS rules are enabled.
+	// Whether default DNS rules are enabled. Defaults to `false`.
 	DefaultDnsRulesEnabled pulumi.BoolPtrInput
 	// Description of the firewall ruleset.
 	Description pulumi.StringPtrInput
-	// Whether the ruleset is enabled.
+	// Whether the ruleset is enabled. Defaults to `true`.
 	Enabled pulumi.BoolPtrInput
-	// Ruleset labels as key/value pairs.
+	// User defined key-value pairs to classify the firewall ruleset.
 	Labels pulumi.StringMapInput
 	// Name of the firewall ruleset.
 	Name pulumi.StringPtrInput
-	// Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+	// Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
 	Rules FirewallRulesetRuleArrayInput
 }
 
@@ -272,22 +272,22 @@ func (o FirewallRulesetOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *FirewallRuleset) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// Whether default DNS rules are enabled.
+// Whether default DNS rules are enabled. Defaults to `false`.
 func (o FirewallRulesetOutput) DefaultDnsRulesEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *FirewallRuleset) pulumi.BoolOutput { return v.DefaultDnsRulesEnabled }).(pulumi.BoolOutput)
 }
 
 // Description of the firewall ruleset.
-func (o FirewallRulesetOutput) Description() pulumi.StringOutput {
-	return o.ApplyT(func(v *FirewallRuleset) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
+func (o FirewallRulesetOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FirewallRuleset) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Whether the ruleset is enabled.
+// Whether the ruleset is enabled. Defaults to `true`.
 func (o FirewallRulesetOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *FirewallRuleset) pulumi.BoolOutput { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// Ruleset labels as key/value pairs.
+// User defined key-value pairs to classify the firewall ruleset.
 func (o FirewallRulesetOutput) Labels() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *FirewallRuleset) pulumi.StringMapOutput { return v.Labels }).(pulumi.StringMapOutput)
 }
@@ -297,7 +297,7 @@ func (o FirewallRulesetOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *FirewallRuleset) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+// Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
 func (o FirewallRulesetOutput) Rules() FirewallRulesetRuleArrayOutput {
 	return o.ApplyT(func(v *FirewallRuleset) FirewallRulesetRuleArrayOutput { return v.Rules }).(FirewallRulesetRuleArrayOutput)
 }

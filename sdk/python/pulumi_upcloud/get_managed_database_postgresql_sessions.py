@@ -114,9 +114,12 @@ def get_managed_database_postgresql_sessions(limit: Optional[_builtins.int] = No
     # Use function to gather a list of the active sessions for a Managed PostgreSQL Database
     # Create a Managed PostgreSQL resource
     example_managed_database_postgresql = upcloud.ManagedDatabasePostgresql("example",
-        name="mysql-example1",
-        title="mysql-example1",
-        plan="1x1xCPU-2GB-25GB",
+        name="postgresql-example1",
+        title="postgresql-example1",
+        plan_compute="rdb.standard.2CPU-8GB",
+        plan_node_count=2,
+        plan_storage_gib=120,
+        plan_backups="regular",
         zone="fi-hel1")
     # Read the active sessions of the newly created service
     example = upcloud.get_managed_database_postgresql_sessions_output(service=example_managed_database_postgresql.id)
@@ -156,9 +159,12 @@ def get_managed_database_postgresql_sessions_output(limit: pulumi.Input[Optional
     # Use function to gather a list of the active sessions for a Managed PostgreSQL Database
     # Create a Managed PostgreSQL resource
     example_managed_database_postgresql = upcloud.ManagedDatabasePostgresql("example",
-        name="mysql-example1",
-        title="mysql-example1",
-        plan="1x1xCPU-2GB-25GB",
+        name="postgresql-example1",
+        title="postgresql-example1",
+        plan_compute="rdb.standard.2CPU-8GB",
+        plan_node_count=2,
+        plan_storage_gib=120,
+        plan_backups="regular",
         zone="fi-hel1")
     # Read the active sessions of the newly created service
     example = upcloud.get_managed_database_postgresql_sessions_output(service=example_managed_database_postgresql.id)

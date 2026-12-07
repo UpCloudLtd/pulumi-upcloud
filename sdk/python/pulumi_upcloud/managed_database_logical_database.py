@@ -184,7 +184,10 @@ class ManagedDatabaseLogicalDatabase(pulumi.CustomResource):
         # PostgreSQL managed database with additional logical database: example_db 
         example = upcloud.ManagedDatabasePostgresql("example",
             name="postgres",
-            plan="1x1xCPU-2GB-25GB",
+            plan_compute="rdb.standard.2CPU-8GB",
+            plan_node_count=2,
+            plan_storage_gib=120,
+            plan_backups="regular",
             title="postgres",
             zone="fi-hel1")
         example_db = upcloud.ManagedDatabaseLogicalDatabase("example_db",
@@ -193,7 +196,10 @@ class ManagedDatabaseLogicalDatabase(pulumi.CustomResource):
         # MySQL managed database with additional logical database: example2_db 
         example_managed_database_mysql = upcloud.ManagedDatabaseMysql("example",
             name="mysql",
-            plan="1x1xCPU-2GB-25GB",
+            plan_compute="rdb.standard.2CPU-8GB",
+            plan_node_count=2,
+            plan_storage_gib=120,
+            plan_backups="regular",
             title="mysql",
             zone="fi-hel1")
         example2_db = upcloud.ManagedDatabaseLogicalDatabase("example2_db",
@@ -227,7 +233,10 @@ class ManagedDatabaseLogicalDatabase(pulumi.CustomResource):
         # PostgreSQL managed database with additional logical database: example_db 
         example = upcloud.ManagedDatabasePostgresql("example",
             name="postgres",
-            plan="1x1xCPU-2GB-25GB",
+            plan_compute="rdb.standard.2CPU-8GB",
+            plan_node_count=2,
+            plan_storage_gib=120,
+            plan_backups="regular",
             title="postgres",
             zone="fi-hel1")
         example_db = upcloud.ManagedDatabaseLogicalDatabase("example_db",
@@ -236,7 +245,10 @@ class ManagedDatabaseLogicalDatabase(pulumi.CustomResource):
         # MySQL managed database with additional logical database: example2_db 
         example_managed_database_mysql = upcloud.ManagedDatabaseMysql("example",
             name="mysql",
-            plan="1x1xCPU-2GB-25GB",
+            plan_compute="rdb.standard.2CPU-8GB",
+            plan_node_count=2,
+            plan_storage_gib=120,
+            plan_backups="regular",
             title="mysql",
             zone="fi-hel1")
         example2_db = upcloud.ManagedDatabaseLogicalDatabase("example2_db",

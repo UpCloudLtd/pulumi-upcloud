@@ -16,6 +16,8 @@ import com.pulumi.upcloud.inputs.GetIpAddressesArgs;
 import com.pulumi.upcloud.inputs.GetIpAddressesPlainArgs;
 import com.pulumi.upcloud.inputs.GetKubernetesClusterArgs;
 import com.pulumi.upcloud.inputs.GetKubernetesClusterPlainArgs;
+import com.pulumi.upcloud.inputs.GetKubernetesKubeconfigArgs;
+import com.pulumi.upcloud.inputs.GetKubernetesKubeconfigPlainArgs;
 import com.pulumi.upcloud.inputs.GetManagedDatabaseMysqlSessionsArgs;
 import com.pulumi.upcloud.inputs.GetManagedDatabaseMysqlSessionsPlainArgs;
 import com.pulumi.upcloud.inputs.GetManagedDatabaseOpensearchIndicesArgs;
@@ -43,6 +45,7 @@ import com.pulumi.upcloud.inputs.GetZonesPlainArgs;
 import com.pulumi.upcloud.outputs.GetHostsResult;
 import com.pulumi.upcloud.outputs.GetIpAddressesResult;
 import com.pulumi.upcloud.outputs.GetKubernetesClusterResult;
+import com.pulumi.upcloud.outputs.GetKubernetesKubeconfigResult;
 import com.pulumi.upcloud.outputs.GetLoadBalancerDnsChallengeDomainResult;
 import com.pulumi.upcloud.outputs.GetManagedDatabaseMysqlSessionsResult;
 import com.pulumi.upcloud.outputs.GetManagedDatabaseOpensearchIndicesResult;
@@ -631,6 +634,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.upcloud.Router;
+     * import com.pulumi.upcloud.RouterArgs;
      * import com.pulumi.upcloud.Network;
      * import com.pulumi.upcloud.NetworkArgs;
      * import com.pulumi.upcloud.inputs.NetworkIpNetworkArgs;
@@ -638,8 +643,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.KubernetesClusterArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetKubernetesClusterArgs;
-     * import com.pulumi.kubernetes.Namespace;
-     * import com.pulumi.kubernetes.NamespaceArgs;
+     * import com.pulumi.kubernetes.NamespaceV1;
+     * import com.pulumi.kubernetes.NamespaceV1Args;
      * import com.pulumi.local.File;
      * import com.pulumi.local.FileArgs;
      * import java.util.ArrayList;
@@ -655,7 +660,11 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Create a network for the Kubernetes cluster
+     *         // Create a network and a router for the Kubernetes cluster
+     *         var exampleRouter = new Router("exampleRouter", RouterArgs.builder()
+     *             .name("example-router")
+     *             .build());
+     * 
      *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
      *             .ipNetwork(NetworkIpNetworkArgs.builder()
      *                 .address("172.16.1.0/24")
@@ -664,6 +673,7 @@ public final class UpcloudFunctions {
      *                 .build())
      *             .name("example-network")
      *             .zone("de-fra1")
+     *             .router(exampleRouter.id())
      *             .build());
      * 
      *         // Create a Kubernetes cluster
@@ -680,7 +690,7 @@ public final class UpcloudFunctions {
      *             .build());
      * 
      *         // Use the Kubernetes provider resources to interact with the cluster
-     *         var exampleNamespace = new Namespace("exampleNamespace", NamespaceArgs.builder()
+     *         var exampleNamespaceV1 = new NamespaceV1("exampleNamespaceV1", NamespaceV1Args.builder()
      *             .metadata(Arrays.asList(Map.of("name", "example-namespace")))
      *             .build());
      * 
@@ -711,6 +721,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.upcloud.Router;
+     * import com.pulumi.upcloud.RouterArgs;
      * import com.pulumi.upcloud.Network;
      * import com.pulumi.upcloud.NetworkArgs;
      * import com.pulumi.upcloud.inputs.NetworkIpNetworkArgs;
@@ -718,8 +730,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.KubernetesClusterArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetKubernetesClusterArgs;
-     * import com.pulumi.kubernetes.Namespace;
-     * import com.pulumi.kubernetes.NamespaceArgs;
+     * import com.pulumi.kubernetes.NamespaceV1;
+     * import com.pulumi.kubernetes.NamespaceV1Args;
      * import com.pulumi.local.File;
      * import com.pulumi.local.FileArgs;
      * import java.util.ArrayList;
@@ -735,7 +747,11 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Create a network for the Kubernetes cluster
+     *         // Create a network and a router for the Kubernetes cluster
+     *         var exampleRouter = new Router("exampleRouter", RouterArgs.builder()
+     *             .name("example-router")
+     *             .build());
+     * 
      *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
      *             .ipNetwork(NetworkIpNetworkArgs.builder()
      *                 .address("172.16.1.0/24")
@@ -744,6 +760,7 @@ public final class UpcloudFunctions {
      *                 .build())
      *             .name("example-network")
      *             .zone("de-fra1")
+     *             .router(exampleRouter.id())
      *             .build());
      * 
      *         // Create a Kubernetes cluster
@@ -760,7 +777,7 @@ public final class UpcloudFunctions {
      *             .build());
      * 
      *         // Use the Kubernetes provider resources to interact with the cluster
-     *         var exampleNamespace = new Namespace("exampleNamespace", NamespaceArgs.builder()
+     *         var exampleNamespaceV1 = new NamespaceV1("exampleNamespaceV1", NamespaceV1Args.builder()
      *             .metadata(Arrays.asList(Map.of("name", "example-namespace")))
      *             .build());
      * 
@@ -791,6 +808,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.upcloud.Router;
+     * import com.pulumi.upcloud.RouterArgs;
      * import com.pulumi.upcloud.Network;
      * import com.pulumi.upcloud.NetworkArgs;
      * import com.pulumi.upcloud.inputs.NetworkIpNetworkArgs;
@@ -798,8 +817,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.KubernetesClusterArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetKubernetesClusterArgs;
-     * import com.pulumi.kubernetes.Namespace;
-     * import com.pulumi.kubernetes.NamespaceArgs;
+     * import com.pulumi.kubernetes.NamespaceV1;
+     * import com.pulumi.kubernetes.NamespaceV1Args;
      * import com.pulumi.local.File;
      * import com.pulumi.local.FileArgs;
      * import java.util.ArrayList;
@@ -815,7 +834,11 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Create a network for the Kubernetes cluster
+     *         // Create a network and a router for the Kubernetes cluster
+     *         var exampleRouter = new Router("exampleRouter", RouterArgs.builder()
+     *             .name("example-router")
+     *             .build());
+     * 
      *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
      *             .ipNetwork(NetworkIpNetworkArgs.builder()
      *                 .address("172.16.1.0/24")
@@ -824,6 +847,7 @@ public final class UpcloudFunctions {
      *                 .build())
      *             .name("example-network")
      *             .zone("de-fra1")
+     *             .router(exampleRouter.id())
      *             .build());
      * 
      *         // Create a Kubernetes cluster
@@ -840,7 +864,7 @@ public final class UpcloudFunctions {
      *             .build());
      * 
      *         // Use the Kubernetes provider resources to interact with the cluster
-     *         var exampleNamespace = new Namespace("exampleNamespace", NamespaceArgs.builder()
+     *         var exampleNamespaceV1 = new NamespaceV1("exampleNamespaceV1", NamespaceV1Args.builder()
      *             .metadata(Arrays.asList(Map.of("name", "example-namespace")))
      *             .build());
      * 
@@ -871,6 +895,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.upcloud.Router;
+     * import com.pulumi.upcloud.RouterArgs;
      * import com.pulumi.upcloud.Network;
      * import com.pulumi.upcloud.NetworkArgs;
      * import com.pulumi.upcloud.inputs.NetworkIpNetworkArgs;
@@ -878,8 +904,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.KubernetesClusterArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetKubernetesClusterArgs;
-     * import com.pulumi.kubernetes.Namespace;
-     * import com.pulumi.kubernetes.NamespaceArgs;
+     * import com.pulumi.kubernetes.NamespaceV1;
+     * import com.pulumi.kubernetes.NamespaceV1Args;
      * import com.pulumi.local.File;
      * import com.pulumi.local.FileArgs;
      * import java.util.ArrayList;
@@ -895,7 +921,11 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Create a network for the Kubernetes cluster
+     *         // Create a network and a router for the Kubernetes cluster
+     *         var exampleRouter = new Router("exampleRouter", RouterArgs.builder()
+     *             .name("example-router")
+     *             .build());
+     * 
      *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
      *             .ipNetwork(NetworkIpNetworkArgs.builder()
      *                 .address("172.16.1.0/24")
@@ -904,6 +934,7 @@ public final class UpcloudFunctions {
      *                 .build())
      *             .name("example-network")
      *             .zone("de-fra1")
+     *             .router(exampleRouter.id())
      *             .build());
      * 
      *         // Create a Kubernetes cluster
@@ -920,7 +951,7 @@ public final class UpcloudFunctions {
      *             .build());
      * 
      *         // Use the Kubernetes provider resources to interact with the cluster
-     *         var exampleNamespace = new Namespace("exampleNamespace", NamespaceArgs.builder()
+     *         var exampleNamespaceV1 = new NamespaceV1("exampleNamespaceV1", NamespaceV1Args.builder()
      *             .metadata(Arrays.asList(Map.of("name", "example-namespace")))
      *             .build());
      * 
@@ -951,6 +982,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.upcloud.Router;
+     * import com.pulumi.upcloud.RouterArgs;
      * import com.pulumi.upcloud.Network;
      * import com.pulumi.upcloud.NetworkArgs;
      * import com.pulumi.upcloud.inputs.NetworkIpNetworkArgs;
@@ -958,8 +991,8 @@ public final class UpcloudFunctions {
      * import com.pulumi.upcloud.KubernetesClusterArgs;
      * import com.pulumi.upcloud.UpcloudFunctions;
      * import com.pulumi.upcloud.inputs.GetKubernetesClusterArgs;
-     * import com.pulumi.kubernetes.Namespace;
-     * import com.pulumi.kubernetes.NamespaceArgs;
+     * import com.pulumi.kubernetes.NamespaceV1;
+     * import com.pulumi.kubernetes.NamespaceV1Args;
      * import com.pulumi.local.File;
      * import com.pulumi.local.FileArgs;
      * import java.util.ArrayList;
@@ -975,7 +1008,11 @@ public final class UpcloudFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         // Create a network for the Kubernetes cluster
+     *         // Create a network and a router for the Kubernetes cluster
+     *         var exampleRouter = new Router("exampleRouter", RouterArgs.builder()
+     *             .name("example-router")
+     *             .build());
+     * 
      *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
      *             .ipNetwork(NetworkIpNetworkArgs.builder()
      *                 .address("172.16.1.0/24")
@@ -984,6 +1021,7 @@ public final class UpcloudFunctions {
      *                 .build())
      *             .name("example-network")
      *             .zone("de-fra1")
+     *             .router(exampleRouter.id())
      *             .build());
      * 
      *         // Create a Kubernetes cluster
@@ -1000,7 +1038,7 @@ public final class UpcloudFunctions {
      *             .build());
      * 
      *         // Use the Kubernetes provider resources to interact with the cluster
-     *         var exampleNamespace = new Namespace("exampleNamespace", NamespaceArgs.builder()
+     *         var exampleNamespaceV1 = new NamespaceV1("exampleNamespaceV1", NamespaceV1Args.builder()
      *             .metadata(Arrays.asList(Map.of("name", "example-namespace")))
      *             .build());
      * 
@@ -1018,6 +1056,246 @@ public final class UpcloudFunctions {
      */
     public static CompletableFuture<GetKubernetesClusterResult> getKubernetesClusterPlain(GetKubernetesClusterPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("upcloud:index/getKubernetesCluster:getKubernetesCluster", TypeShape.of(GetKubernetesClusterResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Kubeconfig of a [Managed Kubernetes](https://upcloud.com/products/managed-kubernetes) cluster. Returns the cluster level kubeconfig, or if `authentication` is defined, a kubeconfig for users authenticating through the OIDC authentication issuer configuration of that name. The OIDC kubeconfigs use the `kubelogin` (`kubectl oidc-login`) plugin, which needs to be installed on the client, and do not include any long-lived credentials. Please refer to Terraform documentation on sensitive data to keep the kubeconfig as safe as possible.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.upcloud.UpcloudFunctions;
+     * import com.pulumi.upcloud.inputs.GetKubernetesKubeconfigArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Get the cluster level kubeconfig
+     *         final var cluster = UpcloudFunctions.getKubernetesKubeconfig(GetKubernetesKubeconfigArgs.builder()
+     *             .cluster(example.get("id"))
+     *             .build());
+     * 
+     *         // Get the kubeconfig for users authenticating through the OIDC issuer "example-issuer" of the cluster
+     *         final var oidc = UpcloudFunctions.getKubernetesKubeconfig(GetKubernetesKubeconfigArgs.builder()
+     *             .cluster(example.get("id"))
+     *             .authentication("example-issuer")
+     *             .audience("example-client-id")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKubernetesKubeconfigResult> getKubernetesKubeconfig(GetKubernetesKubeconfigArgs args) {
+        return getKubernetesKubeconfig(args, InvokeOptions.Empty);
+    }
+    /**
+     * Kubeconfig of a [Managed Kubernetes](https://upcloud.com/products/managed-kubernetes) cluster. Returns the cluster level kubeconfig, or if `authentication` is defined, a kubeconfig for users authenticating through the OIDC authentication issuer configuration of that name. The OIDC kubeconfigs use the `kubelogin` (`kubectl oidc-login`) plugin, which needs to be installed on the client, and do not include any long-lived credentials. Please refer to Terraform documentation on sensitive data to keep the kubeconfig as safe as possible.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.upcloud.UpcloudFunctions;
+     * import com.pulumi.upcloud.inputs.GetKubernetesKubeconfigArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Get the cluster level kubeconfig
+     *         final var cluster = UpcloudFunctions.getKubernetesKubeconfig(GetKubernetesKubeconfigArgs.builder()
+     *             .cluster(example.get("id"))
+     *             .build());
+     * 
+     *         // Get the kubeconfig for users authenticating through the OIDC issuer "example-issuer" of the cluster
+     *         final var oidc = UpcloudFunctions.getKubernetesKubeconfig(GetKubernetesKubeconfigArgs.builder()
+     *             .cluster(example.get("id"))
+     *             .authentication("example-issuer")
+     *             .audience("example-client-id")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetKubernetesKubeconfigResult> getKubernetesKubeconfigPlain(GetKubernetesKubeconfigPlainArgs args) {
+        return getKubernetesKubeconfigPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Kubeconfig of a [Managed Kubernetes](https://upcloud.com/products/managed-kubernetes) cluster. Returns the cluster level kubeconfig, or if `authentication` is defined, a kubeconfig for users authenticating through the OIDC authentication issuer configuration of that name. The OIDC kubeconfigs use the `kubelogin` (`kubectl oidc-login`) plugin, which needs to be installed on the client, and do not include any long-lived credentials. Please refer to Terraform documentation on sensitive data to keep the kubeconfig as safe as possible.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.upcloud.UpcloudFunctions;
+     * import com.pulumi.upcloud.inputs.GetKubernetesKubeconfigArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Get the cluster level kubeconfig
+     *         final var cluster = UpcloudFunctions.getKubernetesKubeconfig(GetKubernetesKubeconfigArgs.builder()
+     *             .cluster(example.get("id"))
+     *             .build());
+     * 
+     *         // Get the kubeconfig for users authenticating through the OIDC issuer "example-issuer" of the cluster
+     *         final var oidc = UpcloudFunctions.getKubernetesKubeconfig(GetKubernetesKubeconfigArgs.builder()
+     *             .cluster(example.get("id"))
+     *             .authentication("example-issuer")
+     *             .audience("example-client-id")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKubernetesKubeconfigResult> getKubernetesKubeconfig(GetKubernetesKubeconfigArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("upcloud:index/getKubernetesKubeconfig:getKubernetesKubeconfig", TypeShape.of(GetKubernetesKubeconfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Kubeconfig of a [Managed Kubernetes](https://upcloud.com/products/managed-kubernetes) cluster. Returns the cluster level kubeconfig, or if `authentication` is defined, a kubeconfig for users authenticating through the OIDC authentication issuer configuration of that name. The OIDC kubeconfigs use the `kubelogin` (`kubectl oidc-login`) plugin, which needs to be installed on the client, and do not include any long-lived credentials. Please refer to Terraform documentation on sensitive data to keep the kubeconfig as safe as possible.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.upcloud.UpcloudFunctions;
+     * import com.pulumi.upcloud.inputs.GetKubernetesKubeconfigArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Get the cluster level kubeconfig
+     *         final var cluster = UpcloudFunctions.getKubernetesKubeconfig(GetKubernetesKubeconfigArgs.builder()
+     *             .cluster(example.get("id"))
+     *             .build());
+     * 
+     *         // Get the kubeconfig for users authenticating through the OIDC issuer "example-issuer" of the cluster
+     *         final var oidc = UpcloudFunctions.getKubernetesKubeconfig(GetKubernetesKubeconfigArgs.builder()
+     *             .cluster(example.get("id"))
+     *             .authentication("example-issuer")
+     *             .audience("example-client-id")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKubernetesKubeconfigResult> getKubernetesKubeconfig(GetKubernetesKubeconfigArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("upcloud:index/getKubernetesKubeconfig:getKubernetesKubeconfig", TypeShape.of(GetKubernetesKubeconfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Kubeconfig of a [Managed Kubernetes](https://upcloud.com/products/managed-kubernetes) cluster. Returns the cluster level kubeconfig, or if `authentication` is defined, a kubeconfig for users authenticating through the OIDC authentication issuer configuration of that name. The OIDC kubeconfigs use the `kubelogin` (`kubectl oidc-login`) plugin, which needs to be installed on the client, and do not include any long-lived credentials. Please refer to Terraform documentation on sensitive data to keep the kubeconfig as safe as possible.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.upcloud.UpcloudFunctions;
+     * import com.pulumi.upcloud.inputs.GetKubernetesKubeconfigArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Get the cluster level kubeconfig
+     *         final var cluster = UpcloudFunctions.getKubernetesKubeconfig(GetKubernetesKubeconfigArgs.builder()
+     *             .cluster(example.get("id"))
+     *             .build());
+     * 
+     *         // Get the kubeconfig for users authenticating through the OIDC issuer "example-issuer" of the cluster
+     *         final var oidc = UpcloudFunctions.getKubernetesKubeconfig(GetKubernetesKubeconfigArgs.builder()
+     *             .cluster(example.get("id"))
+     *             .authentication("example-issuer")
+     *             .audience("example-client-id")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetKubernetesKubeconfigResult> getKubernetesKubeconfigPlain(GetKubernetesKubeconfigPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("upcloud:index/getKubernetesKubeconfig:getKubernetesKubeconfig", TypeShape.of(GetKubernetesKubeconfigResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Returns DNS challenge domain to use when validating domain ownership using ACME challenge method.
@@ -1312,7 +1590,10 @@ public final class UpcloudFunctions {
      *         var exampleManagedDatabaseMysql = new ManagedDatabaseMysql("exampleManagedDatabaseMysql", ManagedDatabaseMysqlArgs.builder()
      *             .name("mysql-example1")
      *             .title("mysql-example1")
-     *             .plan("1x1xCPU-2GB-25GB")
+     *             .planCompute("rdb.standard.2CPU-8GB")
+     *             .planNodeCount(2)
+     *             .planStorageGib(120)
+     *             .planBackups("regular")
      *             .zone("fi-hel1")
      *             .build());
      * 
@@ -1364,7 +1645,10 @@ public final class UpcloudFunctions {
      *         var exampleManagedDatabaseMysql = new ManagedDatabaseMysql("exampleManagedDatabaseMysql", ManagedDatabaseMysqlArgs.builder()
      *             .name("mysql-example1")
      *             .title("mysql-example1")
-     *             .plan("1x1xCPU-2GB-25GB")
+     *             .planCompute("rdb.standard.2CPU-8GB")
+     *             .planNodeCount(2)
+     *             .planStorageGib(120)
+     *             .planBackups("regular")
      *             .zone("fi-hel1")
      *             .build());
      * 
@@ -1416,7 +1700,10 @@ public final class UpcloudFunctions {
      *         var exampleManagedDatabaseMysql = new ManagedDatabaseMysql("exampleManagedDatabaseMysql", ManagedDatabaseMysqlArgs.builder()
      *             .name("mysql-example1")
      *             .title("mysql-example1")
-     *             .plan("1x1xCPU-2GB-25GB")
+     *             .planCompute("rdb.standard.2CPU-8GB")
+     *             .planNodeCount(2)
+     *             .planStorageGib(120)
+     *             .planBackups("regular")
      *             .zone("fi-hel1")
      *             .build());
      * 
@@ -1468,7 +1755,10 @@ public final class UpcloudFunctions {
      *         var exampleManagedDatabaseMysql = new ManagedDatabaseMysql("exampleManagedDatabaseMysql", ManagedDatabaseMysqlArgs.builder()
      *             .name("mysql-example1")
      *             .title("mysql-example1")
-     *             .plan("1x1xCPU-2GB-25GB")
+     *             .planCompute("rdb.standard.2CPU-8GB")
+     *             .planNodeCount(2)
+     *             .planStorageGib(120)
+     *             .planBackups("regular")
      *             .zone("fi-hel1")
      *             .build());
      * 
@@ -1520,7 +1810,10 @@ public final class UpcloudFunctions {
      *         var exampleManagedDatabaseMysql = new ManagedDatabaseMysql("exampleManagedDatabaseMysql", ManagedDatabaseMysqlArgs.builder()
      *             .name("mysql-example1")
      *             .title("mysql-example1")
-     *             .plan("1x1xCPU-2GB-25GB")
+     *             .planCompute("rdb.standard.2CPU-8GB")
+     *             .planNodeCount(2)
+     *             .planStorageGib(120)
+     *             .planBackups("regular")
      *             .zone("fi-hel1")
      *             .build());
      * 
@@ -1855,9 +2148,12 @@ public final class UpcloudFunctions {
      *         // Use function to gather a list of the active sessions for a Managed PostgreSQL Database
      *         // Create a Managed PostgreSQL resource
      *         var exampleManagedDatabasePostgresql = new ManagedDatabasePostgresql("exampleManagedDatabasePostgresql", ManagedDatabasePostgresqlArgs.builder()
-     *             .name("mysql-example1")
-     *             .title("mysql-example1")
-     *             .plan("1x1xCPU-2GB-25GB")
+     *             .name("postgresql-example1")
+     *             .title("postgresql-example1")
+     *             .planCompute("rdb.standard.2CPU-8GB")
+     *             .planNodeCount(2)
+     *             .planStorageGib(120)
+     *             .planBackups("regular")
      *             .zone("fi-hel1")
      *             .build());
      * 
@@ -1907,9 +2203,12 @@ public final class UpcloudFunctions {
      *         // Use function to gather a list of the active sessions for a Managed PostgreSQL Database
      *         // Create a Managed PostgreSQL resource
      *         var exampleManagedDatabasePostgresql = new ManagedDatabasePostgresql("exampleManagedDatabasePostgresql", ManagedDatabasePostgresqlArgs.builder()
-     *             .name("mysql-example1")
-     *             .title("mysql-example1")
-     *             .plan("1x1xCPU-2GB-25GB")
+     *             .name("postgresql-example1")
+     *             .title("postgresql-example1")
+     *             .planCompute("rdb.standard.2CPU-8GB")
+     *             .planNodeCount(2)
+     *             .planStorageGib(120)
+     *             .planBackups("regular")
      *             .zone("fi-hel1")
      *             .build());
      * 
@@ -1959,9 +2258,12 @@ public final class UpcloudFunctions {
      *         // Use function to gather a list of the active sessions for a Managed PostgreSQL Database
      *         // Create a Managed PostgreSQL resource
      *         var exampleManagedDatabasePostgresql = new ManagedDatabasePostgresql("exampleManagedDatabasePostgresql", ManagedDatabasePostgresqlArgs.builder()
-     *             .name("mysql-example1")
-     *             .title("mysql-example1")
-     *             .plan("1x1xCPU-2GB-25GB")
+     *             .name("postgresql-example1")
+     *             .title("postgresql-example1")
+     *             .planCompute("rdb.standard.2CPU-8GB")
+     *             .planNodeCount(2)
+     *             .planStorageGib(120)
+     *             .planBackups("regular")
      *             .zone("fi-hel1")
      *             .build());
      * 
@@ -2011,9 +2313,12 @@ public final class UpcloudFunctions {
      *         // Use function to gather a list of the active sessions for a Managed PostgreSQL Database
      *         // Create a Managed PostgreSQL resource
      *         var exampleManagedDatabasePostgresql = new ManagedDatabasePostgresql("exampleManagedDatabasePostgresql", ManagedDatabasePostgresqlArgs.builder()
-     *             .name("mysql-example1")
-     *             .title("mysql-example1")
-     *             .plan("1x1xCPU-2GB-25GB")
+     *             .name("postgresql-example1")
+     *             .title("postgresql-example1")
+     *             .planCompute("rdb.standard.2CPU-8GB")
+     *             .planNodeCount(2)
+     *             .planStorageGib(120)
+     *             .planBackups("regular")
      *             .zone("fi-hel1")
      *             .build());
      * 
@@ -2063,9 +2368,12 @@ public final class UpcloudFunctions {
      *         // Use function to gather a list of the active sessions for a Managed PostgreSQL Database
      *         // Create a Managed PostgreSQL resource
      *         var exampleManagedDatabasePostgresql = new ManagedDatabasePostgresql("exampleManagedDatabasePostgresql", ManagedDatabasePostgresqlArgs.builder()
-     *             .name("mysql-example1")
-     *             .title("mysql-example1")
-     *             .plan("1x1xCPU-2GB-25GB")
+     *             .name("postgresql-example1")
+     *             .title("postgresql-example1")
+     *             .planCompute("rdb.standard.2CPU-8GB")
+     *             .planNodeCount(2)
+     *             .planStorageGib(120)
+     *             .planBackups("regular")
      *             .zone("fi-hel1")
      *             .build());
      * 

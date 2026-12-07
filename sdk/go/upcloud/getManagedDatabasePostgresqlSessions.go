@@ -30,10 +30,13 @@ import (
 //			// Use function to gather a list of the active sessions for a Managed PostgreSQL Database
 //			// Create a Managed PostgreSQL resource
 //			exampleManagedDatabasePostgresql, err := upcloud.NewManagedDatabasePostgresql(ctx, "example", &upcloud.ManagedDatabasePostgresqlArgs{
-//				Name:  pulumi.String("mysql-example1"),
-//				Title: pulumi.String("mysql-example1"),
-//				Plan:  pulumi.String("1x1xCPU-2GB-25GB"),
-//				Zone:  pulumi.String("fi-hel1"),
+//				Name:           pulumi.String("postgresql-example1"),
+//				Title:          pulumi.String("postgresql-example1"),
+//				PlanCompute:    pulumi.String("rdb.standard.2CPU-8GB"),
+//				PlanNodeCount:  pulumi.Int(2),
+//				PlanStorageGib: pulumi.Int(120),
+//				PlanBackups:    pulumi.String("regular"),
+//				Zone:           pulumi.String("fi-hel1"),
 //			})
 //			if err != nil {
 //				return err

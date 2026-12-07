@@ -23,8 +23,13 @@ namespace UpCloud.Pulumi.UpCloud
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     // Create a network for the Kubernetes cluster
-    ///     var example = new UpCloud.Network("example", new()
+    ///     // Create a network and a router for the Kubernetes cluster
+    ///     var example = new UpCloud.Router("example", new()
+    ///     {
+    ///         Name = "example-router",
+    ///     });
+    /// 
+    ///     var exampleNetwork = new UpCloud.Network("example", new()
     ///     {
     ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
     ///         {
@@ -34,12 +39,7 @@ namespace UpCloud.Pulumi.UpCloud
     ///         },
     ///         Name = "example-network",
     ///         Zone = "de-fra1",
-    ///     }, new CustomResourceOptions
-    ///     {
-    ///         IgnoreChanges =
-    ///         {
-    ///             "router",
-    ///         },
+    ///         Router = example.Id,
     ///     });
     /// 
     ///     // Create a Kubernetes cluster
@@ -50,7 +50,7 @@ namespace UpCloud.Pulumi.UpCloud
     ///             "0.0.0.0/0",
     ///         },
     ///         Name = "exampleapp",
-    ///         Network = example.Id,
+    ///         Network = exampleNetwork.Id,
     ///         Zone = "de-fra1",
     ///     });
     /// 
@@ -97,7 +97,7 @@ namespace UpCloud.Pulumi.UpCloud
     ///         Name = "example2-cluster",
     ///         Network = example2Network.Id,
     ///         Zone = "de-fra1",
-    ///         Plan = "prod-md",
+    ///         Plan = "prod-md-ha",
     ///         PrivateNodeGroups = true,
     ///     });
     /// 
@@ -186,7 +186,7 @@ namespace UpCloud.Pulumi.UpCloud
         public Output<string?> UpgradeStrategyType { get; private set; } = null!;
 
         /// <summary>
-        /// Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+        /// Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
         /// 
         ///     Note that when changing the cluster version, `UpgradeStrategy` will be taken into account.
         /// </summary>
@@ -313,7 +313,7 @@ namespace UpCloud.Pulumi.UpCloud
         public Input<string>? UpgradeStrategyType { get; set; }
 
         /// <summary>
-        /// Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+        /// Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
         /// 
         ///     Note that when changing the cluster version, `UpgradeStrategy` will be taken into account.
         /// </summary>
@@ -431,7 +431,7 @@ namespace UpCloud.Pulumi.UpCloud
         public Input<string>? UpgradeStrategyType { get; set; }
 
         /// <summary>
-        /// Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+        /// Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
         /// 
         ///     Note that when changing the cluster version, `UpgradeStrategy` will be taken into account.
         /// </summary>

@@ -30,17 +30,16 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.pulumi.upcloud.Router;
+ * import com.pulumi.upcloud.RouterArgs;
  * import com.pulumi.upcloud.Network;
  * import com.pulumi.upcloud.NetworkArgs;
  * import com.pulumi.upcloud.inputs.NetworkIpNetworkArgs;
  * import com.pulumi.upcloud.KubernetesCluster;
  * import com.pulumi.upcloud.KubernetesClusterArgs;
- * import com.pulumi.upcloud.Router;
- * import com.pulumi.upcloud.RouterArgs;
  * import com.pulumi.upcloud.Gateway;
  * import com.pulumi.upcloud.GatewayArgs;
  * import com.pulumi.upcloud.inputs.GatewayRouterArgs;
- * import com.pulumi.resources.CustomResourceOptions;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -54,8 +53,12 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         // Create a network for the Kubernetes cluster
- *         var example = new Network("example", NetworkArgs.builder()
+ *         // Create a network and a router for the Kubernetes cluster
+ *         var example = new Router("example", RouterArgs.builder()
+ *             .name("example-router")
+ *             .build());
+ * 
+ *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
  *             .ipNetwork(NetworkIpNetworkArgs.builder()
  *                 .address("172.16.1.0/24")
  *                 .dhcp(true)
@@ -63,15 +66,14 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .name("example-network")
  *             .zone("de-fra1")
- *             .build(), CustomResourceOptions.builder()
- *                 .ignoreChanges("router")
- *                 .build());
+ *             .router(example.id())
+ *             .build());
  * 
  *         // Create a Kubernetes cluster
  *         var exampleKubernetesCluster = new KubernetesCluster("exampleKubernetesCluster", KubernetesClusterArgs.builder()
  *             .controlPlaneIpFilters("0.0.0.0/0")
  *             .name("exampleapp")
- *             .network(example.id())
+ *             .network(exampleNetwork.id())
  *             .zone("de-fra1")
  *             .build());
  * 
@@ -106,7 +108,7 @@ import javax.annotation.Nullable;
  *             .name("example2-cluster")
  *             .network(example2Network.id())
  *             .zone("de-fra1")
- *             .plan("prod-md")
+ *             .plan("prod-md-ha")
  *             .privateNodeGroups(true)
  *             .build());
  * 
@@ -301,7 +303,7 @@ public class KubernetesCluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.upgradeStrategyType);
     }
     /**
-     * Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+     * Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
      * 
      *     Note that when changing the cluster version, `upgradeStrategy` will be taken into account.
      * 
@@ -310,7 +312,7 @@ public class KubernetesCluster extends com.pulumi.resources.CustomResource {
     private Output<String> version;
 
     /**
-     * @return Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+     * @return Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
      * 
      *     Note that when changing the cluster version, `upgradeStrategy` will be taken into account.
      * 

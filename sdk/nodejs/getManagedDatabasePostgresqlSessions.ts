@@ -18,9 +18,12 @@ import * as utilities from "./utilities";
  * // Use function to gather a list of the active sessions for a Managed PostgreSQL Database
  * // Create a Managed PostgreSQL resource
  * const exampleManagedDatabasePostgresql = new upcloud.ManagedDatabasePostgresql("example", {
- *     name: "mysql-example1",
- *     title: "mysql-example1",
- *     plan: "1x1xCPU-2GB-25GB",
+ *     name: "postgresql-example1",
+ *     title: "postgresql-example1",
+ *     planCompute: "rdb.standard.2CPU-8GB",
+ *     planNodeCount: 2,
+ *     planStorageGib: 120,
+ *     planBackups: "regular",
  *     zone: "fi-hel1",
  * });
  * // Read the active sessions of the newly created service
@@ -77,9 +80,12 @@ export interface GetManagedDatabasePostgresqlSessionsResult {
  * // Use function to gather a list of the active sessions for a Managed PostgreSQL Database
  * // Create a Managed PostgreSQL resource
  * const exampleManagedDatabasePostgresql = new upcloud.ManagedDatabasePostgresql("example", {
- *     name: "mysql-example1",
- *     title: "mysql-example1",
- *     plan: "1x1xCPU-2GB-25GB",
+ *     name: "postgresql-example1",
+ *     title: "postgresql-example1",
+ *     planCompute: "rdb.standard.2CPU-8GB",
+ *     planNodeCount: 2,
+ *     planStorageGib: 120,
+ *     planBackups: "regular",
  *     zone: "fi-hel1",
  * });
  * // Read the active sessions of the newly created service

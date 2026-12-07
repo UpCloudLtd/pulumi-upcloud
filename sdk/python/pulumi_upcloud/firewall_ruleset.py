@@ -30,12 +30,12 @@ class FirewallRulesetArgs:
         """
         The set of arguments for constructing a FirewallRuleset resource.
 
-        :param pulumi.Input[_builtins.bool] default_dns_rules_enabled: Whether default DNS rules are enabled.
+        :param pulumi.Input[_builtins.bool] default_dns_rules_enabled: Whether default DNS rules are enabled. Defaults to `false`.
         :param pulumi.Input[_builtins.str] description: Description of the firewall ruleset.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the ruleset is enabled.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Ruleset labels as key/value pairs.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the ruleset is enabled. Defaults to `true`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: User defined key-value pairs to classify the firewall ruleset.
         :param pulumi.Input[_builtins.str] name: Name of the firewall ruleset.
-        :param pulumi.Input[Sequence[pulumi.Input['FirewallRulesetRuleArgs']]] rules: Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+        :param pulumi.Input[Sequence[pulumi.Input['FirewallRulesetRuleArgs']]] rules: Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
         """
         if default_dns_rules_enabled is not None:
             pulumi.set(__self__, "default_dns_rules_enabled", default_dns_rules_enabled)
@@ -54,7 +54,7 @@ class FirewallRulesetArgs:
     @pulumi.getter(name="defaultDnsRulesEnabled")
     def default_dns_rules_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether default DNS rules are enabled.
+        Whether default DNS rules are enabled. Defaults to `false`.
         """
         return pulumi.get(self, "default_dns_rules_enabled")
 
@@ -78,7 +78,7 @@ class FirewallRulesetArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the ruleset is enabled.
+        Whether the ruleset is enabled. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
@@ -90,7 +90,7 @@ class FirewallRulesetArgs:
     @pulumi.getter
     def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Ruleset labels as key/value pairs.
+        User defined key-value pairs to classify the firewall ruleset.
         """
         return pulumi.get(self, "labels")
 
@@ -114,7 +114,7 @@ class FirewallRulesetArgs:
     @pulumi.getter
     def rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['FirewallRulesetRuleArgs']]]]:
         """
-        Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+        Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
         """
         return pulumi.get(self, "rules")
 
@@ -139,12 +139,12 @@ class _FirewallRulesetState:
         Input properties used for looking up and filtering FirewallRuleset resources.
 
         :param pulumi.Input[_builtins.str] created_at: Creation timestamp.
-        :param pulumi.Input[_builtins.bool] default_dns_rules_enabled: Whether default DNS rules are enabled.
+        :param pulumi.Input[_builtins.bool] default_dns_rules_enabled: Whether default DNS rules are enabled. Defaults to `false`.
         :param pulumi.Input[_builtins.str] description: Description of the firewall ruleset.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the ruleset is enabled.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Ruleset labels as key/value pairs.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the ruleset is enabled. Defaults to `true`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: User defined key-value pairs to classify the firewall ruleset.
         :param pulumi.Input[_builtins.str] name: Name of the firewall ruleset.
-        :param pulumi.Input[Sequence[pulumi.Input['FirewallRulesetRuleArgs']]] rules: Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+        :param pulumi.Input[Sequence[pulumi.Input['FirewallRulesetRuleArgs']]] rules: Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
         :param pulumi.Input[_builtins.str] updated_at: Last update timestamp.
         :param pulumi.Input[_builtins.int] version: Ruleset version.
         """
@@ -183,7 +183,7 @@ class _FirewallRulesetState:
     @pulumi.getter(name="defaultDnsRulesEnabled")
     def default_dns_rules_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether default DNS rules are enabled.
+        Whether default DNS rules are enabled. Defaults to `false`.
         """
         return pulumi.get(self, "default_dns_rules_enabled")
 
@@ -207,7 +207,7 @@ class _FirewallRulesetState:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the ruleset is enabled.
+        Whether the ruleset is enabled. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
@@ -219,7 +219,7 @@ class _FirewallRulesetState:
     @pulumi.getter
     def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Ruleset labels as key/value pairs.
+        User defined key-value pairs to classify the firewall ruleset.
         """
         return pulumi.get(self, "labels")
 
@@ -243,7 +243,7 @@ class _FirewallRulesetState:
     @pulumi.getter
     def rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['FirewallRulesetRuleArgs']]]]:
         """
-        Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+        Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
         """
         return pulumi.get(self, "rules")
 
@@ -312,12 +312,12 @@ class FirewallRuleset(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] default_dns_rules_enabled: Whether default DNS rules are enabled.
+        :param pulumi.Input[_builtins.bool] default_dns_rules_enabled: Whether default DNS rules are enabled. Defaults to `false`.
         :param pulumi.Input[_builtins.str] description: Description of the firewall ruleset.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the ruleset is enabled.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Ruleset labels as key/value pairs.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the ruleset is enabled. Defaults to `true`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: User defined key-value pairs to classify the firewall ruleset.
         :param pulumi.Input[_builtins.str] name: Name of the firewall ruleset.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['FirewallRulesetRuleArgs', 'FirewallRulesetRuleArgsDict', 'outputs.FirewallRulesetRule']]]] rules: Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['FirewallRulesetRuleArgs', 'FirewallRulesetRuleArgsDict', 'outputs.FirewallRulesetRule']]]] rules: Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
         """
         ...
     @overload
@@ -412,12 +412,12 @@ class FirewallRuleset(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: Creation timestamp.
-        :param pulumi.Input[_builtins.bool] default_dns_rules_enabled: Whether default DNS rules are enabled.
+        :param pulumi.Input[_builtins.bool] default_dns_rules_enabled: Whether default DNS rules are enabled. Defaults to `false`.
         :param pulumi.Input[_builtins.str] description: Description of the firewall ruleset.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the ruleset is enabled.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Ruleset labels as key/value pairs.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the ruleset is enabled. Defaults to `true`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: User defined key-value pairs to classify the firewall ruleset.
         :param pulumi.Input[_builtins.str] name: Name of the firewall ruleset.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['FirewallRulesetRuleArgs', 'FirewallRulesetRuleArgsDict', 'outputs.FirewallRulesetRule']]]] rules: Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['FirewallRulesetRuleArgs', 'FirewallRulesetRuleArgsDict', 'outputs.FirewallRulesetRule']]]] rules: Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
         :param pulumi.Input[_builtins.str] updated_at: Last update timestamp.
         :param pulumi.Input[_builtins.int] version: Ruleset version.
         """
@@ -472,13 +472,13 @@ class FirewallRuleset(pulumi.CustomResource):
     @pulumi.getter(name="defaultDnsRulesEnabled")
     def default_dns_rules_enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether default DNS rules are enabled.
+        Whether default DNS rules are enabled. Defaults to `false`.
         """
         return pulumi.get(self, "default_dns_rules_enabled")
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> pulumi.Output[_builtins.str]:
+    def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Description of the firewall ruleset.
         """
@@ -488,15 +488,15 @@ class FirewallRuleset(pulumi.CustomResource):
     @pulumi.getter
     def enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the ruleset is enabled.
+        Whether the ruleset is enabled. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
+    def labels(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        Ruleset labels as key/value pairs.
+        User defined key-value pairs to classify the firewall ruleset.
         """
         return pulumi.get(self, "labels")
 
@@ -512,7 +512,7 @@ class FirewallRuleset(pulumi.CustomResource):
     @pulumi.getter
     def rules(self) -> pulumi.Output[Sequence['outputs.FirewallRulesetRule']]:
         """
-        Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+        Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
         """
         return pulumi.get(self, "rules")
 

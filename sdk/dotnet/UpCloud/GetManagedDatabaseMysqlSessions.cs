@@ -31,7 +31,10 @@ namespace UpCloud.Pulumi.UpCloud
         ///     {
         ///         Name = "mysql-example1",
         ///         Title = "mysql-example1",
-        ///         Plan = "1x1xCPU-2GB-25GB",
+        ///         PlanCompute = "rdb.standard.2CPU-8GB",
+        ///         PlanNodeCount = 2,
+        ///         PlanStorageGib = 120,
+        ///         PlanBackups = "regular",
         ///         Zone = "fi-hel1",
         ///     });
         /// 
@@ -66,7 +69,10 @@ namespace UpCloud.Pulumi.UpCloud
         ///     {
         ///         Name = "mysql-example1",
         ///         Title = "mysql-example1",
-        ///         Plan = "1x1xCPU-2GB-25GB",
+        ///         PlanCompute = "rdb.standard.2CPU-8GB",
+        ///         PlanNodeCount = 2,
+        ///         PlanStorageGib = 120,
+        ///         PlanBackups = "regular",
         ///         Zone = "fi-hel1",
         ///     });
         /// 
@@ -101,7 +107,10 @@ namespace UpCloud.Pulumi.UpCloud
         ///     {
         ///         Name = "mysql-example1",
         ///         Title = "mysql-example1",
-        ///         Plan = "1x1xCPU-2GB-25GB",
+        ///         PlanCompute = "rdb.standard.2CPU-8GB",
+        ///         PlanNodeCount = 2,
+        ///         PlanStorageGib = 120,
+        ///         PlanBackups = "regular",
         ///         Zone = "fi-hel1",
         ///     });
         /// 

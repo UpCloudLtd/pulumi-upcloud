@@ -35,6 +35,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.pulumi.upcloud.Router;
+ * import com.pulumi.upcloud.RouterArgs;
  * import com.pulumi.upcloud.Network;
  * import com.pulumi.upcloud.NetworkArgs;
  * import com.pulumi.upcloud.inputs.NetworkIpNetworkArgs;
@@ -45,7 +47,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.inputs.KubernetesNodeGroupTaintArgs;
  * import com.pulumi.upcloud.inputs.KubernetesNodeGroupGpuPlanArgs;
  * import com.pulumi.upcloud.inputs.KubernetesNodeGroupCloudNativePlanArgs;
- * import com.pulumi.resources.CustomResourceOptions;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -59,25 +60,28 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         // Create a network for the Kubernetes cluster
- *         var example = new Network("example", NetworkArgs.builder()
+ *         // Create a network and a router for the Kubernetes cluster
+ *         var example = new Router("example", RouterArgs.builder()
+ *             .name("example-router")
+ *             .build());
+ * 
+ *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
  *             .ipNetwork(NetworkIpNetworkArgs.builder()
  *                 .address("172.16.1.0/24")
  *                 .dhcp(true)
  *                 .family("IPv4")
  *                 .build())
  *             .name("example-network")
- *             .zone("de-fra1")
- *             .build(), CustomResourceOptions.builder()
- *                 .ignoreChanges("router")
- *                 .build());
+ *             .zone("fi-hel2")
+ *             .router(example.id())
+ *             .build());
  * 
  *         // Create a Kubernetes cluster
  *         var exampleKubernetesCluster = new KubernetesCluster("exampleKubernetesCluster", KubernetesClusterArgs.builder()
  *             .controlPlaneIpFilters("0.0.0.0/0")
  *             .name("exampleapp")
- *             .network(example.id())
- *             .zone("de-fra1")
+ *             .network(exampleNetwork.id())
+ *             .zone("fi-hel2")
  *             .build());
  * 
  *         // Create a Kubernetes cluster node group
@@ -90,7 +94,7 @@ import javax.annotation.Nullable;
  *             .cluster(upcloudKubernetesCluster.get("example").get("id"))
  *             .nodeCount(2)
  *             .name("medium")
- *             .plan("2xCPU-4GB")
+ *             .plan("PREMIUM-2xCPU-4GB")
  *             .labels(Map.of("managedBy", "terraform"))
  *             .build());
  * 

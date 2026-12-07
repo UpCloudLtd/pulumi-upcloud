@@ -55,7 +55,7 @@ import (
 //				},
 //				Hostname: pulumi.String("terraform.example.tld"),
 //				Zone:     pulumi.String("de-fra1"),
-//				Plan:     pulumi.String("1xCPU-1GB"),
+//				Plan:     pulumi.String("PREMIUM-1xCPU-1GB"),
 //				Metadata: pulumi.Bool(true),
 //				Labels: pulumi.StringMap{
 //					"env":        pulumi.String("dev"),

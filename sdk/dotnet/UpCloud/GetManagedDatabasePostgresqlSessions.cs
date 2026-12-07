@@ -29,9 +29,12 @@ namespace UpCloud.Pulumi.UpCloud
         ///     // Create a Managed PostgreSQL resource
         ///     var exampleManagedDatabasePostgresql = new UpCloud.ManagedDatabasePostgresql("example", new()
         ///     {
-        ///         Name = "mysql-example1",
-        ///         Title = "mysql-example1",
-        ///         Plan = "1x1xCPU-2GB-25GB",
+        ///         Name = "postgresql-example1",
+        ///         Title = "postgresql-example1",
+        ///         PlanCompute = "rdb.standard.2CPU-8GB",
+        ///         PlanNodeCount = 2,
+        ///         PlanStorageGib = 120,
+        ///         PlanBackups = "regular",
         ///         Zone = "fi-hel1",
         ///     });
         /// 
@@ -64,9 +67,12 @@ namespace UpCloud.Pulumi.UpCloud
         ///     // Create a Managed PostgreSQL resource
         ///     var exampleManagedDatabasePostgresql = new UpCloud.ManagedDatabasePostgresql("example", new()
         ///     {
-        ///         Name = "mysql-example1",
-        ///         Title = "mysql-example1",
-        ///         Plan = "1x1xCPU-2GB-25GB",
+        ///         Name = "postgresql-example1",
+        ///         Title = "postgresql-example1",
+        ///         PlanCompute = "rdb.standard.2CPU-8GB",
+        ///         PlanNodeCount = 2,
+        ///         PlanStorageGib = 120,
+        ///         PlanBackups = "regular",
         ///         Zone = "fi-hel1",
         ///     });
         /// 
@@ -99,9 +105,12 @@ namespace UpCloud.Pulumi.UpCloud
         ///     // Create a Managed PostgreSQL resource
         ///     var exampleManagedDatabasePostgresql = new UpCloud.ManagedDatabasePostgresql("example", new()
         ///     {
-        ///         Name = "mysql-example1",
-        ///         Title = "mysql-example1",
-        ///         Plan = "1x1xCPU-2GB-25GB",
+        ///         Name = "postgresql-example1",
+        ///         Title = "postgresql-example1",
+        ///         PlanCompute = "rdb.standard.2CPU-8GB",
+        ///         PlanNodeCount = 2,
+        ///         PlanStorageGib = 120,
+        ///         PlanBackups = "regular",
         ///         Zone = "fi-hel1",
         ///     });
         /// 

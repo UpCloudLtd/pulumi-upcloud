@@ -47,7 +47,10 @@ import javax.annotation.Nullable;
  *         // PostgreSQL managed database with additional logical database: example_db 
  *         var example = new ManagedDatabasePostgresql("example", ManagedDatabasePostgresqlArgs.builder()
  *             .name("postgres")
- *             .plan("1x1xCPU-2GB-25GB")
+ *             .planCompute("rdb.standard.2CPU-8GB")
+ *             .planNodeCount(2)
+ *             .planStorageGib(120)
+ *             .planBackups("regular")
  *             .title("postgres")
  *             .zone("fi-hel1")
  *             .build());
@@ -60,7 +63,10 @@ import javax.annotation.Nullable;
  *         // MySQL managed database with additional logical database: example2_db 
  *         var exampleManagedDatabaseMysql = new ManagedDatabaseMysql("exampleManagedDatabaseMysql", ManagedDatabaseMysqlArgs.builder()
  *             .name("mysql")
- *             .plan("1x1xCPU-2GB-25GB")
+ *             .planCompute("rdb.standard.2CPU-8GB")
+ *             .planNodeCount(2)
+ *             .planStorageGib(120)
+ *             .planBackups("regular")
  *             .title("mysql")
  *             .zone("fi-hel1")
  *             .build());

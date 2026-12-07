@@ -113,7 +113,8 @@ def get_kubernetes_cluster(id: Optional[_builtins.str] = None,
     import pulumi_local as local
     import pulumi_upcloud as upcloud
 
-    # Create a network for the Kubernetes cluster
+    # Create a network and a router for the Kubernetes cluster
+    example_router = upcloud.Router("example", name="example-router")
     example_network = upcloud.Network("example",
         ip_network={
             "address": "172.16.1.0/24",
@@ -121,7 +122,8 @@ def get_kubernetes_cluster(id: Optional[_builtins.str] = None,
             "family": "IPv4",
         },
         name="example-network",
-        zone="de-fra1")
+        zone="de-fra1",
+        router=example_router.id)
     # Create a Kubernetes cluster
     example_kubernetes_cluster = upcloud.KubernetesCluster("example",
         control_plane_ip_filters=["0.0.0.0/0"],
@@ -131,7 +133,7 @@ def get_kubernetes_cluster(id: Optional[_builtins.str] = None,
     # Read the details of the newly created cluster
     example = upcloud.get_kubernetes_cluster_output(id=example_kubernetes_cluster.id)
     # Use the Kubernetes provider resources to interact with the cluster
-    example_namespace = kubernetes.Namespace("example", metadata=[{
+    example_namespace_v1 = kubernetes.NamespaceV1("example", metadata=[{
         name: example-namespace,
     }])
     # In addition, write the kubeconfig to a file to interact with the cluster with `kubectl` or other clients
@@ -166,7 +168,8 @@ def get_kubernetes_cluster_output(id: pulumi.Input[Optional[_builtins.str]] = No
     import pulumi_local as local
     import pulumi_upcloud as upcloud
 
-    # Create a network for the Kubernetes cluster
+    # Create a network and a router for the Kubernetes cluster
+    example_router = upcloud.Router("example", name="example-router")
     example_network = upcloud.Network("example",
         ip_network={
             "address": "172.16.1.0/24",
@@ -174,7 +177,8 @@ def get_kubernetes_cluster_output(id: pulumi.Input[Optional[_builtins.str]] = No
             "family": "IPv4",
         },
         name="example-network",
-        zone="de-fra1")
+        zone="de-fra1",
+        router=example_router.id)
     # Create a Kubernetes cluster
     example_kubernetes_cluster = upcloud.KubernetesCluster("example",
         control_plane_ip_filters=["0.0.0.0/0"],
@@ -184,7 +188,7 @@ def get_kubernetes_cluster_output(id: pulumi.Input[Optional[_builtins.str]] = No
     # Read the details of the newly created cluster
     example = upcloud.get_kubernetes_cluster_output(id=example_kubernetes_cluster.id)
     # Use the Kubernetes provider resources to interact with the cluster
-    example_namespace = kubernetes.Namespace("example", metadata=[{
+    example_namespace_v1 = kubernetes.NamespaceV1("example", metadata=[{
         name: example-namespace,
     }])
     # In addition, write the kubeconfig to a file to interact with the cluster with `kubectl` or other clients

@@ -48,10 +48,15 @@ public final class ManagedDatabaseMysqlProperties {
      */
     private @Nullable Integer backupMinute;
     /**
-     * @return The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
+     * @return The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
      * 
      */
     private @Nullable Integer binlogRetentionPeriod;
+    /**
+     * @return The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except utf8mb40900AiCi has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
+     * 
+     */
+    private @Nullable String collationServer;
     /**
      * @return The number of seconds that the mysqld server waits for a connect packet before responding with Bad handshake.
      * 
@@ -78,6 +83,11 @@ public final class ManagedDatabaseMysqlProperties {
      */
     private @Nullable Integer eqRangeIndexDiveLimit;
     /**
+     * @return Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+     * 
+     */
+    private @Nullable String eventScheduler;
+    /**
      * @return The maximum permitted result length in bytes for the GROUP_CONCAT() function.
      * 
      */
@@ -102,6 +112,11 @@ public final class ManagedDatabaseMysqlProperties {
      * 
      */
     private @Nullable Integer innodbFlushNeighbors;
+    /**
+     * @return The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodbFtTotalCacheSize controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+     * 
+     */
+    private @Nullable Integer innodbFtCacheSize;
     /**
      * @return Whether stopword processing is applied when creating or rebuilding an InnoDB FULLTEXT index. Enabled by default.
      * 
@@ -132,6 +147,16 @@ public final class ManagedDatabaseMysqlProperties {
      * 
      */
     private @Nullable String innodbFtServerStopwordTable;
+    /**
+     * @return The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+     * 
+     */
+    private @Nullable Integer innodbFtSortPllDegree;
+    /**
+     * @return The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+     * 
+     */
+    private @Nullable Integer innodbFtTotalCacheSize;
     /**
      * @return This option is used to specify your own InnoDB FULLTEXT index stopword list for specific InnoDB tables.
      * 
@@ -203,6 +228,11 @@ public final class ManagedDatabaseMysqlProperties {
      */
     private @Nullable Boolean innodbRollbackOnTimeout;
     /**
+     * @return The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+     * 
+     */
+    private @Nullable Integer innodbSortBufferSize;
+    /**
      * @return Defines the maximum number of threads permitted inside of InnoDB. Default is 0 (infinite concurrency - no limit).
      * 
      */
@@ -233,7 +263,7 @@ public final class ManagedDatabaseMysqlProperties {
      */
     private @Nullable String logOutput;
     /**
-     * @return The slowQueryLogs work as SQL statements that take more than longQueryTime seconds to execute.
+     * @return The slowQueryLogs work as SQL statements that take more than longQueryTime seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
      * 
      */
     private @Nullable Double longQueryTime;
@@ -333,6 +363,11 @@ public final class ManagedDatabaseMysqlProperties {
      */
     private @Nullable Integer relayLogSpaceLimit;
     /**
+     * @return The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service&#39;s own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
+     * 
+     */
+    private @Nullable Integer schemaDefinitionCache;
+    /**
      * @return Service logging. Store logs for the service so that they are available in the HTTP API and console.
      * 
      */
@@ -357,6 +392,11 @@ public final class ManagedDatabaseMysqlProperties {
      * 
      */
     private @Nullable Boolean sqlRequirePrimaryKey;
+    /**
+     * @return The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service&#39;s own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
+     * 
+     */
+    private @Nullable Integer tablespaceDefinitionCache;
     /**
      * @return Limits the size of internal in-memory tables. Also set max_heap_table_size. Default is 16777216 (16M).
      * 
@@ -422,11 +462,18 @@ public final class ManagedDatabaseMysqlProperties {
         return Optional.ofNullable(this.backupMinute);
     }
     /**
-     * @return The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
+     * @return The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
      * 
      */
     public Optional<Integer> binlogRetentionPeriod() {
         return Optional.ofNullable(this.binlogRetentionPeriod);
+    }
+    /**
+     * @return The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except utf8mb40900AiCi has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
+     * 
+     */
+    public Optional<String> collationServer() {
+        return Optional.ofNullable(this.collationServer);
     }
     /**
      * @return The number of seconds that the mysqld server waits for a connect packet before responding with Bad handshake.
@@ -464,6 +511,13 @@ public final class ManagedDatabaseMysqlProperties {
         return Optional.ofNullable(this.eqRangeIndexDiveLimit);
     }
     /**
+     * @return Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+     * 
+     */
+    public Optional<String> eventScheduler() {
+        return Optional.ofNullable(this.eventScheduler);
+    }
+    /**
      * @return The maximum permitted result length in bytes for the GROUP_CONCAT() function.
      * 
      */
@@ -497,6 +551,13 @@ public final class ManagedDatabaseMysqlProperties {
      */
     public Optional<Integer> innodbFlushNeighbors() {
         return Optional.ofNullable(this.innodbFlushNeighbors);
+    }
+    /**
+     * @return The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodbFtTotalCacheSize controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+     * 
+     */
+    public Optional<Integer> innodbFtCacheSize() {
+        return Optional.ofNullable(this.innodbFtCacheSize);
     }
     /**
      * @return Whether stopword processing is applied when creating or rebuilding an InnoDB FULLTEXT index. Enabled by default.
@@ -539,6 +600,20 @@ public final class ManagedDatabaseMysqlProperties {
      */
     public Optional<String> innodbFtServerStopwordTable() {
         return Optional.ofNullable(this.innodbFtServerStopwordTable);
+    }
+    /**
+     * @return The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+     * 
+     */
+    public Optional<Integer> innodbFtSortPllDegree() {
+        return Optional.ofNullable(this.innodbFtSortPllDegree);
+    }
+    /**
+     * @return The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+     * 
+     */
+    public Optional<Integer> innodbFtTotalCacheSize() {
+        return Optional.ofNullable(this.innodbFtTotalCacheSize);
     }
     /**
      * @return This option is used to specify your own InnoDB FULLTEXT index stopword list for specific InnoDB tables.
@@ -639,6 +714,13 @@ public final class ManagedDatabaseMysqlProperties {
         return Optional.ofNullable(this.innodbRollbackOnTimeout);
     }
     /**
+     * @return The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+     * 
+     */
+    public Optional<Integer> innodbSortBufferSize() {
+        return Optional.ofNullable(this.innodbSortBufferSize);
+    }
+    /**
      * @return Defines the maximum number of threads permitted inside of InnoDB. Default is 0 (infinite concurrency - no limit).
      * 
      */
@@ -681,7 +763,7 @@ public final class ManagedDatabaseMysqlProperties {
         return Optional.ofNullable(this.logOutput);
     }
     /**
-     * @return The slowQueryLogs work as SQL statements that take more than longQueryTime seconds to execute.
+     * @return The slowQueryLogs work as SQL statements that take more than longQueryTime seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
      * 
      */
     public Optional<Double> longQueryTime() {
@@ -821,6 +903,13 @@ public final class ManagedDatabaseMysqlProperties {
         return Optional.ofNullable(this.relayLogSpaceLimit);
     }
     /**
+     * @return The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service&#39;s own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
+     * 
+     */
+    public Optional<Integer> schemaDefinitionCache() {
+        return Optional.ofNullable(this.schemaDefinitionCache);
+    }
+    /**
      * @return Service logging. Store logs for the service so that they are available in the HTTP API and console.
      * 
      */
@@ -854,6 +943,13 @@ public final class ManagedDatabaseMysqlProperties {
      */
     public Optional<Boolean> sqlRequirePrimaryKey() {
         return Optional.ofNullable(this.sqlRequirePrimaryKey);
+    }
+    /**
+     * @return The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service&#39;s own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
+     * 
+     */
+    public Optional<Integer> tablespaceDefinitionCache() {
+        return Optional.ofNullable(this.tablespaceDefinitionCache);
     }
     /**
      * @return Limits the size of internal in-memory tables. Also set max_heap_table_size. Default is 16777216 (16M).
@@ -900,22 +996,27 @@ public final class ManagedDatabaseMysqlProperties {
         private @Nullable Integer backupHour;
         private @Nullable Integer backupMinute;
         private @Nullable Integer binlogRetentionPeriod;
+        private @Nullable String collationServer;
         private @Nullable Integer connectTimeout;
         private @Nullable String defaultTimeZone;
         private @Nullable Integer divPrecisionIncrement;
         private @Nullable Boolean endMarkersInJson;
         private @Nullable Integer eqRangeIndexDiveLimit;
+        private @Nullable String eventScheduler;
         private @Nullable Integer groupConcatMaxLen;
         private @Nullable Integer informationSchemaStatsExpiry;
         private @Nullable Boolean innodbAdaptiveHashIndex;
         private @Nullable Integer innodbChangeBufferMaxSize;
         private @Nullable Integer innodbFlushNeighbors;
+        private @Nullable Integer innodbFtCacheSize;
         private @Nullable Boolean innodbFtEnableStopword;
         private @Nullable Integer innodbFtMaxTokenSize;
         private @Nullable Integer innodbFtMinTokenSize;
         private @Nullable Integer innodbFtNumWordOptimize;
         private @Nullable Integer innodbFtResultCacheLimit;
         private @Nullable String innodbFtServerStopwordTable;
+        private @Nullable Integer innodbFtSortPllDegree;
+        private @Nullable Integer innodbFtTotalCacheSize;
         private @Nullable String innodbFtUserStopwordTable;
         private @Nullable Integer innodbIoCapacity;
         private @Nullable Integer innodbIoCapacityMax;
@@ -930,6 +1031,7 @@ public final class ManagedDatabaseMysqlProperties {
         private @Nullable Boolean innodbPrintAllDeadlocks;
         private @Nullable Integer innodbReadIoThreads;
         private @Nullable Boolean innodbRollbackOnTimeout;
+        private @Nullable Integer innodbSortBufferSize;
         private @Nullable Integer innodbThreadConcurrency;
         private @Nullable Integer innodbWriteIoThreads;
         private @Nullable Integer interactiveTimeout;
@@ -956,11 +1058,13 @@ public final class ManagedDatabaseMysqlProperties {
         private @Nullable Boolean publicAccess;
         private @Nullable Boolean publicAccessPrometheus;
         private @Nullable Integer relayLogSpaceLimit;
+        private @Nullable Integer schemaDefinitionCache;
         private @Nullable Boolean serviceLog;
         private @Nullable Boolean slowQueryLog;
         private @Nullable Integer sortBufferSize;
         private @Nullable String sqlMode;
         private @Nullable Boolean sqlRequirePrimaryKey;
+        private @Nullable Integer tablespaceDefinitionCache;
         private @Nullable Integer tmpTableSize;
         private @Nullable String version;
         private @Nullable Integer waitTimeout;
@@ -975,22 +1079,27 @@ public final class ManagedDatabaseMysqlProperties {
     	      this.backupHour = defaults.backupHour;
     	      this.backupMinute = defaults.backupMinute;
     	      this.binlogRetentionPeriod = defaults.binlogRetentionPeriod;
+    	      this.collationServer = defaults.collationServer;
     	      this.connectTimeout = defaults.connectTimeout;
     	      this.defaultTimeZone = defaults.defaultTimeZone;
     	      this.divPrecisionIncrement = defaults.divPrecisionIncrement;
     	      this.endMarkersInJson = defaults.endMarkersInJson;
     	      this.eqRangeIndexDiveLimit = defaults.eqRangeIndexDiveLimit;
+    	      this.eventScheduler = defaults.eventScheduler;
     	      this.groupConcatMaxLen = defaults.groupConcatMaxLen;
     	      this.informationSchemaStatsExpiry = defaults.informationSchemaStatsExpiry;
     	      this.innodbAdaptiveHashIndex = defaults.innodbAdaptiveHashIndex;
     	      this.innodbChangeBufferMaxSize = defaults.innodbChangeBufferMaxSize;
     	      this.innodbFlushNeighbors = defaults.innodbFlushNeighbors;
+    	      this.innodbFtCacheSize = defaults.innodbFtCacheSize;
     	      this.innodbFtEnableStopword = defaults.innodbFtEnableStopword;
     	      this.innodbFtMaxTokenSize = defaults.innodbFtMaxTokenSize;
     	      this.innodbFtMinTokenSize = defaults.innodbFtMinTokenSize;
     	      this.innodbFtNumWordOptimize = defaults.innodbFtNumWordOptimize;
     	      this.innodbFtResultCacheLimit = defaults.innodbFtResultCacheLimit;
     	      this.innodbFtServerStopwordTable = defaults.innodbFtServerStopwordTable;
+    	      this.innodbFtSortPllDegree = defaults.innodbFtSortPllDegree;
+    	      this.innodbFtTotalCacheSize = defaults.innodbFtTotalCacheSize;
     	      this.innodbFtUserStopwordTable = defaults.innodbFtUserStopwordTable;
     	      this.innodbIoCapacity = defaults.innodbIoCapacity;
     	      this.innodbIoCapacityMax = defaults.innodbIoCapacityMax;
@@ -1005,6 +1114,7 @@ public final class ManagedDatabaseMysqlProperties {
     	      this.innodbPrintAllDeadlocks = defaults.innodbPrintAllDeadlocks;
     	      this.innodbReadIoThreads = defaults.innodbReadIoThreads;
     	      this.innodbRollbackOnTimeout = defaults.innodbRollbackOnTimeout;
+    	      this.innodbSortBufferSize = defaults.innodbSortBufferSize;
     	      this.innodbThreadConcurrency = defaults.innodbThreadConcurrency;
     	      this.innodbWriteIoThreads = defaults.innodbWriteIoThreads;
     	      this.interactiveTimeout = defaults.interactiveTimeout;
@@ -1031,11 +1141,13 @@ public final class ManagedDatabaseMysqlProperties {
     	      this.publicAccess = defaults.publicAccess;
     	      this.publicAccessPrometheus = defaults.publicAccessPrometheus;
     	      this.relayLogSpaceLimit = defaults.relayLogSpaceLimit;
+    	      this.schemaDefinitionCache = defaults.schemaDefinitionCache;
     	      this.serviceLog = defaults.serviceLog;
     	      this.slowQueryLog = defaults.slowQueryLog;
     	      this.sortBufferSize = defaults.sortBufferSize;
     	      this.sqlMode = defaults.sqlMode;
     	      this.sqlRequirePrimaryKey = defaults.sqlRequirePrimaryKey;
+    	      this.tablespaceDefinitionCache = defaults.tablespaceDefinitionCache;
     	      this.tmpTableSize = defaults.tmpTableSize;
     	      this.version = defaults.version;
     	      this.waitTimeout = defaults.waitTimeout;
@@ -1085,6 +1197,12 @@ public final class ManagedDatabaseMysqlProperties {
             return this;
         }
         @CustomType.Setter
+        public Builder collationServer(@Nullable String collationServer) {
+
+            this.collationServer = collationServer;
+            return this;
+        }
+        @CustomType.Setter
         public Builder connectTimeout(@Nullable Integer connectTimeout) {
 
             this.connectTimeout = connectTimeout;
@@ -1115,6 +1233,12 @@ public final class ManagedDatabaseMysqlProperties {
             return this;
         }
         @CustomType.Setter
+        public Builder eventScheduler(@Nullable String eventScheduler) {
+
+            this.eventScheduler = eventScheduler;
+            return this;
+        }
+        @CustomType.Setter
         public Builder groupConcatMaxLen(@Nullable Integer groupConcatMaxLen) {
 
             this.groupConcatMaxLen = groupConcatMaxLen;
@@ -1142,6 +1266,12 @@ public final class ManagedDatabaseMysqlProperties {
         public Builder innodbFlushNeighbors(@Nullable Integer innodbFlushNeighbors) {
 
             this.innodbFlushNeighbors = innodbFlushNeighbors;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder innodbFtCacheSize(@Nullable Integer innodbFtCacheSize) {
+
+            this.innodbFtCacheSize = innodbFtCacheSize;
             return this;
         }
         @CustomType.Setter
@@ -1178,6 +1308,18 @@ public final class ManagedDatabaseMysqlProperties {
         public Builder innodbFtServerStopwordTable(@Nullable String innodbFtServerStopwordTable) {
 
             this.innodbFtServerStopwordTable = innodbFtServerStopwordTable;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder innodbFtSortPllDegree(@Nullable Integer innodbFtSortPllDegree) {
+
+            this.innodbFtSortPllDegree = innodbFtSortPllDegree;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder innodbFtTotalCacheSize(@Nullable Integer innodbFtTotalCacheSize) {
+
+            this.innodbFtTotalCacheSize = innodbFtTotalCacheSize;
             return this;
         }
         @CustomType.Setter
@@ -1262,6 +1404,12 @@ public final class ManagedDatabaseMysqlProperties {
         public Builder innodbRollbackOnTimeout(@Nullable Boolean innodbRollbackOnTimeout) {
 
             this.innodbRollbackOnTimeout = innodbRollbackOnTimeout;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder innodbSortBufferSize(@Nullable Integer innodbSortBufferSize) {
+
+            this.innodbSortBufferSize = innodbSortBufferSize;
             return this;
         }
         @CustomType.Setter
@@ -1424,6 +1572,12 @@ public final class ManagedDatabaseMysqlProperties {
             return this;
         }
         @CustomType.Setter
+        public Builder schemaDefinitionCache(@Nullable Integer schemaDefinitionCache) {
+
+            this.schemaDefinitionCache = schemaDefinitionCache;
+            return this;
+        }
+        @CustomType.Setter
         public Builder serviceLog(@Nullable Boolean serviceLog) {
 
             this.serviceLog = serviceLog;
@@ -1451,6 +1605,12 @@ public final class ManagedDatabaseMysqlProperties {
         public Builder sqlRequirePrimaryKey(@Nullable Boolean sqlRequirePrimaryKey) {
 
             this.sqlRequirePrimaryKey = sqlRequirePrimaryKey;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder tablespaceDefinitionCache(@Nullable Integer tablespaceDefinitionCache) {
+
+            this.tablespaceDefinitionCache = tablespaceDefinitionCache;
             return this;
         }
         @CustomType.Setter
@@ -1486,22 +1646,27 @@ public final class ManagedDatabaseMysqlProperties {
             _resultValue.backupHour = backupHour;
             _resultValue.backupMinute = backupMinute;
             _resultValue.binlogRetentionPeriod = binlogRetentionPeriod;
+            _resultValue.collationServer = collationServer;
             _resultValue.connectTimeout = connectTimeout;
             _resultValue.defaultTimeZone = defaultTimeZone;
             _resultValue.divPrecisionIncrement = divPrecisionIncrement;
             _resultValue.endMarkersInJson = endMarkersInJson;
             _resultValue.eqRangeIndexDiveLimit = eqRangeIndexDiveLimit;
+            _resultValue.eventScheduler = eventScheduler;
             _resultValue.groupConcatMaxLen = groupConcatMaxLen;
             _resultValue.informationSchemaStatsExpiry = informationSchemaStatsExpiry;
             _resultValue.innodbAdaptiveHashIndex = innodbAdaptiveHashIndex;
             _resultValue.innodbChangeBufferMaxSize = innodbChangeBufferMaxSize;
             _resultValue.innodbFlushNeighbors = innodbFlushNeighbors;
+            _resultValue.innodbFtCacheSize = innodbFtCacheSize;
             _resultValue.innodbFtEnableStopword = innodbFtEnableStopword;
             _resultValue.innodbFtMaxTokenSize = innodbFtMaxTokenSize;
             _resultValue.innodbFtMinTokenSize = innodbFtMinTokenSize;
             _resultValue.innodbFtNumWordOptimize = innodbFtNumWordOptimize;
             _resultValue.innodbFtResultCacheLimit = innodbFtResultCacheLimit;
             _resultValue.innodbFtServerStopwordTable = innodbFtServerStopwordTable;
+            _resultValue.innodbFtSortPllDegree = innodbFtSortPllDegree;
+            _resultValue.innodbFtTotalCacheSize = innodbFtTotalCacheSize;
             _resultValue.innodbFtUserStopwordTable = innodbFtUserStopwordTable;
             _resultValue.innodbIoCapacity = innodbIoCapacity;
             _resultValue.innodbIoCapacityMax = innodbIoCapacityMax;
@@ -1516,6 +1681,7 @@ public final class ManagedDatabaseMysqlProperties {
             _resultValue.innodbPrintAllDeadlocks = innodbPrintAllDeadlocks;
             _resultValue.innodbReadIoThreads = innodbReadIoThreads;
             _resultValue.innodbRollbackOnTimeout = innodbRollbackOnTimeout;
+            _resultValue.innodbSortBufferSize = innodbSortBufferSize;
             _resultValue.innodbThreadConcurrency = innodbThreadConcurrency;
             _resultValue.innodbWriteIoThreads = innodbWriteIoThreads;
             _resultValue.interactiveTimeout = interactiveTimeout;
@@ -1542,11 +1708,13 @@ public final class ManagedDatabaseMysqlProperties {
             _resultValue.publicAccess = publicAccess;
             _resultValue.publicAccessPrometheus = publicAccessPrometheus;
             _resultValue.relayLogSpaceLimit = relayLogSpaceLimit;
+            _resultValue.schemaDefinitionCache = schemaDefinitionCache;
             _resultValue.serviceLog = serviceLog;
             _resultValue.slowQueryLog = slowQueryLog;
             _resultValue.sortBufferSize = sortBufferSize;
             _resultValue.sqlMode = sqlMode;
             _resultValue.sqlRequirePrimaryKey = sqlRequirePrimaryKey;
+            _resultValue.tablespaceDefinitionCache = tablespaceDefinitionCache;
             _resultValue.tmpTableSize = tmpTableSize;
             _resultValue.version = version;
             _resultValue.waitTimeout = waitTimeout;

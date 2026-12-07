@@ -45,7 +45,7 @@ class KubernetesClusterArgs:
         :param pulumi.Input[_builtins.bool] private_node_groups: Enable private node groups. Private node groups requires a network that is routed through NAT gateway.
         :param pulumi.Input[_builtins.str] storage_encryption: Set default storage encryption strategy for all nodes in the cluster. Valid values are `data-at-rest` and `none`.
         :param pulumi.Input[_builtins.str] upgrade_strategy_type: The upgrade strategy to use when changing the cluster `version`. If not set, `manual` strategy will be used by default. When using `manual` strategy, you must replace the existing node-groups to update them.
-        :param pulumi.Input[_builtins.str] version: Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+        :param pulumi.Input[_builtins.str] version: Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
                
                    Note that when changing the cluster version, `upgrade_strategy` will be taken into account.
         """
@@ -193,7 +193,7 @@ class KubernetesClusterArgs:
     @pulumi.getter
     def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+        Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
 
             Note that when changing the cluster version, `upgrade_strategy` will be taken into account.
         """
@@ -238,7 +238,7 @@ class _KubernetesClusterState:
         :param pulumi.Input[_builtins.str] state: Operational state of the cluster.
         :param pulumi.Input[_builtins.str] storage_encryption: Set default storage encryption strategy for all nodes in the cluster. Valid values are `data-at-rest` and `none`.
         :param pulumi.Input[_builtins.str] upgrade_strategy_type: The upgrade strategy to use when changing the cluster `version`. If not set, `manual` strategy will be used by default. When using `manual` strategy, you must replace the existing node-groups to update them.
-        :param pulumi.Input[_builtins.str] version: Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+        :param pulumi.Input[_builtins.str] version: Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
                
                    Note that when changing the cluster version, `upgrade_strategy` will be taken into account.
         :param pulumi.Input[_builtins.str] zone: Zone in which the Kubernetes cluster will be hosted, e.g. `de-fra1`. You can list available zones with `upctl zone list`.
@@ -434,7 +434,7 @@ class _KubernetesClusterState:
     @pulumi.getter
     def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+        Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
 
             Note that when changing the cluster version, `upgrade_strategy` will be taken into account.
         """
@@ -484,8 +484,9 @@ class KubernetesCluster(pulumi.CustomResource):
         import pulumi
         import pulumi_upcloud as upcloud
 
-        # Create a network for the Kubernetes cluster
-        example = upcloud.Network("example",
+        # Create a network and a router for the Kubernetes cluster
+        example = upcloud.Router("example", name="example-router")
+        example_network = upcloud.Network("example",
             ip_network={
                 "address": "172.16.1.0/24",
                 "dhcp": True,
@@ -493,12 +494,12 @@ class KubernetesCluster(pulumi.CustomResource):
             },
             name="example-network",
             zone="de-fra1",
-            opts = pulumi.ResourceOptions(ignore_changes=["router"]))
+            router=example.id)
         # Create a Kubernetes cluster
         example_kubernetes_cluster = upcloud.KubernetesCluster("example",
             control_plane_ip_filters=["0.0.0.0/0"],
             name="exampleapp",
-            network=example.id,
+            network=example_network.id,
             zone="de-fra1")
         # Kubernetes cluster with private node groups requires a network that is routed through NAT gateway.
         example2 = upcloud.Router("example2", name="example2-router")
@@ -524,7 +525,7 @@ class KubernetesCluster(pulumi.CustomResource):
             name="example2-cluster",
             network=example2_network.id,
             zone="de-fra1",
-            plan="prod-md",
+            plan="prod-md-ha",
             private_node_groups=True)
         ```
 
@@ -540,7 +541,7 @@ class KubernetesCluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] private_node_groups: Enable private node groups. Private node groups requires a network that is routed through NAT gateway.
         :param pulumi.Input[_builtins.str] storage_encryption: Set default storage encryption strategy for all nodes in the cluster. Valid values are `data-at-rest` and `none`.
         :param pulumi.Input[_builtins.str] upgrade_strategy_type: The upgrade strategy to use when changing the cluster `version`. If not set, `manual` strategy will be used by default. When using `manual` strategy, you must replace the existing node-groups to update them.
-        :param pulumi.Input[_builtins.str] version: Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+        :param pulumi.Input[_builtins.str] version: Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
                
                    Note that when changing the cluster version, `upgrade_strategy` will be taken into account.
         :param pulumi.Input[_builtins.str] zone: Zone in which the Kubernetes cluster will be hosted, e.g. `de-fra1`. You can list available zones with `upctl zone list`.
@@ -560,8 +561,9 @@ class KubernetesCluster(pulumi.CustomResource):
         import pulumi
         import pulumi_upcloud as upcloud
 
-        # Create a network for the Kubernetes cluster
-        example = upcloud.Network("example",
+        # Create a network and a router for the Kubernetes cluster
+        example = upcloud.Router("example", name="example-router")
+        example_network = upcloud.Network("example",
             ip_network={
                 "address": "172.16.1.0/24",
                 "dhcp": True,
@@ -569,12 +571,12 @@ class KubernetesCluster(pulumi.CustomResource):
             },
             name="example-network",
             zone="de-fra1",
-            opts = pulumi.ResourceOptions(ignore_changes=["router"]))
+            router=example.id)
         # Create a Kubernetes cluster
         example_kubernetes_cluster = upcloud.KubernetesCluster("example",
             control_plane_ip_filters=["0.0.0.0/0"],
             name="exampleapp",
-            network=example.id,
+            network=example_network.id,
             zone="de-fra1")
         # Kubernetes cluster with private node groups requires a network that is routed through NAT gateway.
         example2 = upcloud.Router("example2", name="example2-router")
@@ -600,7 +602,7 @@ class KubernetesCluster(pulumi.CustomResource):
             name="example2-cluster",
             network=example2_network.id,
             zone="de-fra1",
-            plan="prod-md",
+            plan="prod-md-ha",
             private_node_groups=True)
         ```
 
@@ -706,7 +708,7 @@ class KubernetesCluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] state: Operational state of the cluster.
         :param pulumi.Input[_builtins.str] storage_encryption: Set default storage encryption strategy for all nodes in the cluster. Valid values are `data-at-rest` and `none`.
         :param pulumi.Input[_builtins.str] upgrade_strategy_type: The upgrade strategy to use when changing the cluster `version`. If not set, `manual` strategy will be used by default. When using `manual` strategy, you must replace the existing node-groups to update them.
-        :param pulumi.Input[_builtins.str] version: Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+        :param pulumi.Input[_builtins.str] version: Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
                
                    Note that when changing the cluster version, `upgrade_strategy` will be taken into account.
         :param pulumi.Input[_builtins.str] zone: Zone in which the Kubernetes cluster will be hosted, e.g. `de-fra1`. You can list available zones with `upctl zone list`.
@@ -876,7 +878,7 @@ class KubernetesCluster(pulumi.CustomResource):
     @pulumi.getter
     def version(self) -> pulumi.Output[_builtins.str]:
         """
-        Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+        Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
 
             Note that when changing the cluster version, `upgrade_strategy` will be taken into account.
         """

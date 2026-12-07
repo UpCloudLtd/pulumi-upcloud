@@ -39,9 +39,13 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// </summary>
         public readonly int? BackupMinute;
         /// <summary>
-        /// The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
+        /// The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
         /// </summary>
         public readonly int? BinlogRetentionPeriod;
+        /// <summary>
+        /// The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except Utf8mb40900AiCi has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
+        /// </summary>
+        public readonly string? CollationServer;
         /// <summary>
         /// The number of seconds that the mysqld server waits for a connect packet before responding with Bad handshake.
         /// </summary>
@@ -63,6 +67,10 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// </summary>
         public readonly int? EqRangeIndexDiveLimit;
         /// <summary>
+        /// Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+        /// </summary>
+        public readonly string? EventScheduler;
+        /// <summary>
         /// The maximum permitted result length in bytes for the GROUP_CONCAT() function.
         /// </summary>
         public readonly int? GroupConcatMaxLen;
@@ -82,6 +90,10 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent.
         /// </summary>
         public readonly int? InnodbFlushNeighbors;
+        /// <summary>
+        /// The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. InnodbFtTotalCacheSize controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+        /// </summary>
+        public readonly int? InnodbFtCacheSize;
         /// <summary>
         /// Whether stopword processing is applied when creating or rebuilding an InnoDB FULLTEXT index. Enabled by default.
         /// </summary>
@@ -106,6 +118,14 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// This option is used to specify your own InnoDB FULLTEXT index stopword list for all InnoDB tables.
         /// </summary>
         public readonly string? InnodbFtServerStopwordTable;
+        /// <summary>
+        /// The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+        /// </summary>
+        public readonly int? InnodbFtSortPllDegree;
+        /// <summary>
+        /// The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+        /// </summary>
+        public readonly int? InnodbFtTotalCacheSize;
         /// <summary>
         /// This option is used to specify your own InnoDB FULLTEXT index stopword list for specific InnoDB tables.
         /// </summary>
@@ -163,6 +183,10 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// </summary>
         public readonly bool? InnodbRollbackOnTimeout;
         /// <summary>
+        /// The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+        /// </summary>
+        public readonly int? InnodbSortBufferSize;
+        /// <summary>
         /// Defines the maximum number of threads permitted inside of InnoDB. Default is 0 (infinite concurrency - no limit).
         /// </summary>
         public readonly int? InnodbThreadConcurrency;
@@ -187,7 +211,7 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// </summary>
         public readonly string? LogOutput;
         /// <summary>
-        /// The SlowQueryLogs work as SQL statements that take more than LongQueryTime seconds to execute.
+        /// The SlowQueryLogs work as SQL statements that take more than LongQueryTime seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
         /// </summary>
         public readonly double? LongQueryTime;
         /// <summary>
@@ -267,6 +291,10 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// </summary>
         public readonly int? RelayLogSpaceLimit;
         /// <summary>
+        /// The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
+        /// </summary>
+        public readonly int? SchemaDefinitionCache;
+        /// <summary>
         /// Service logging. Store logs for the service so that they are available in the HTTP API and console.
         /// </summary>
         public readonly bool? ServiceLog;
@@ -286,6 +314,10 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// Require primary key to be defined for new tables or old tables modified with ALTER TABLE and fail if missing. It is recommended to always have primary keys because various functionality may break if any large table is missing them.
         /// </summary>
         public readonly bool? SqlRequirePrimaryKey;
+        /// <summary>
+        /// The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
+        /// </summary>
+        public readonly int? TablespaceDefinitionCache;
         /// <summary>
         /// Limits the size of internal in-memory tables. Also set max_heap_table_size. Default is 16777216 (16M).
         /// </summary>
@@ -319,6 +351,8 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
 
             int? binlogRetentionPeriod,
 
+            string? collationServer,
+
             int? connectTimeout,
 
             string? defaultTimeZone,
@@ -329,6 +363,8 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
 
             int? eqRangeIndexDiveLimit,
 
+            string? eventScheduler,
+
             int? groupConcatMaxLen,
 
             int? informationSchemaStatsExpiry,
@@ -338,6 +374,8 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
             int? innodbChangeBufferMaxSize,
 
             int? innodbFlushNeighbors,
+
+            int? innodbFtCacheSize,
 
             bool? innodbFtEnableStopword,
 
@@ -350,6 +388,10 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
             int? innodbFtResultCacheLimit,
 
             string? innodbFtServerStopwordTable,
+
+            int? innodbFtSortPllDegree,
+
+            int? innodbFtTotalCacheSize,
 
             string? innodbFtUserStopwordTable,
 
@@ -378,6 +420,8 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
             int? innodbReadIoThreads,
 
             bool? innodbRollbackOnTimeout,
+
+            int? innodbSortBufferSize,
 
             int? innodbThreadConcurrency,
 
@@ -431,6 +475,8 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
 
             int? relayLogSpaceLimit,
 
+            int? schemaDefinitionCache,
+
             bool? serviceLog,
 
             bool? slowQueryLog,
@@ -440,6 +486,8 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
             string? sqlMode,
 
             bool? sqlRequirePrimaryKey,
+
+            int? tablespaceDefinitionCache,
 
             int? tmpTableSize,
 
@@ -456,22 +504,27 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
             BackupHour = backupHour;
             BackupMinute = backupMinute;
             BinlogRetentionPeriod = binlogRetentionPeriod;
+            CollationServer = collationServer;
             ConnectTimeout = connectTimeout;
             DefaultTimeZone = defaultTimeZone;
             DivPrecisionIncrement = divPrecisionIncrement;
             EndMarkersInJson = endMarkersInJson;
             EqRangeIndexDiveLimit = eqRangeIndexDiveLimit;
+            EventScheduler = eventScheduler;
             GroupConcatMaxLen = groupConcatMaxLen;
             InformationSchemaStatsExpiry = informationSchemaStatsExpiry;
             InnodbAdaptiveHashIndex = innodbAdaptiveHashIndex;
             InnodbChangeBufferMaxSize = innodbChangeBufferMaxSize;
             InnodbFlushNeighbors = innodbFlushNeighbors;
+            InnodbFtCacheSize = innodbFtCacheSize;
             InnodbFtEnableStopword = innodbFtEnableStopword;
             InnodbFtMaxTokenSize = innodbFtMaxTokenSize;
             InnodbFtMinTokenSize = innodbFtMinTokenSize;
             InnodbFtNumWordOptimize = innodbFtNumWordOptimize;
             InnodbFtResultCacheLimit = innodbFtResultCacheLimit;
             InnodbFtServerStopwordTable = innodbFtServerStopwordTable;
+            InnodbFtSortPllDegree = innodbFtSortPllDegree;
+            InnodbFtTotalCacheSize = innodbFtTotalCacheSize;
             InnodbFtUserStopwordTable = innodbFtUserStopwordTable;
             InnodbIoCapacity = innodbIoCapacity;
             InnodbIoCapacityMax = innodbIoCapacityMax;
@@ -486,6 +539,7 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
             InnodbPrintAllDeadlocks = innodbPrintAllDeadlocks;
             InnodbReadIoThreads = innodbReadIoThreads;
             InnodbRollbackOnTimeout = innodbRollbackOnTimeout;
+            InnodbSortBufferSize = innodbSortBufferSize;
             InnodbThreadConcurrency = innodbThreadConcurrency;
             InnodbWriteIoThreads = innodbWriteIoThreads;
             InteractiveTimeout = interactiveTimeout;
@@ -512,11 +566,13 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
             PublicAccess = publicAccess;
             PublicAccessPrometheus = publicAccessPrometheus;
             RelayLogSpaceLimit = relayLogSpaceLimit;
+            SchemaDefinitionCache = schemaDefinitionCache;
             ServiceLog = serviceLog;
             SlowQueryLog = slowQueryLog;
             SortBufferSize = sortBufferSize;
             SqlMode = sqlMode;
             SqlRequirePrimaryKey = sqlRequirePrimaryKey;
+            TablespaceDefinitionCache = tablespaceDefinitionCache;
             TmpTableSize = tmpTableSize;
             Version = version;
             WaitTimeout = waitTimeout;

@@ -26,6 +26,12 @@ namespace UpCloud.Pulumi.UpCloud.Inputs
         public Input<string>? IamUrl { get; set; }
 
         /// <summary>
+        /// Mode of the endpoint (`Api` / `static-website`). `Api` endpoints provide S3, IAM and STS access, `static-website` endpoints serve static websites.
+        /// </summary>
+        [Input("mode")]
+        public Input<string>? Mode { get; set; }
+
+        /// <summary>
         /// URL for STS.
         /// </summary>
         [Input("stsUrl")]

@@ -470,6 +470,18 @@ namespace UpCloud.Pulumi.UpCloud.Inputs
         [Input("searchBackpressure")]
         public Input<Inputs.ManagedDatabaseOpensearchPropertiesSearchBackpressureGetArgs>? SearchBackpressure { get; set; }
 
+        /// <summary>
+        /// Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+        /// </summary>
+        [Input("searchCancelAfterTimeInterval")]
+        public Input<string>? SearchCancelAfterTimeInterval { get; set; }
+
+        /// <summary>
+        /// Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+        /// </summary>
+        [Input("searchDefaultSearchTimeout")]
+        public Input<string>? SearchDefaultSearchTimeout { get; set; }
+
         [Input("searchInsightsTopQueries")]
         public Input<Inputs.ManagedDatabaseOpensearchPropertiesSearchInsightsTopQueriesGetArgs>? SearchInsightsTopQueries { get; set; }
 

@@ -49,7 +49,7 @@ namespace UpCloud.Pulumi.UpCloud
     ///         },
     ///         Hostname = "terraform.example.tld",
     ///         Zone = "de-fra1",
-    ///         Plan = "1xCPU-1GB",
+    ///         Plan = "PREMIUM-1xCPU-1GB",
     ///         Metadata = true,
     ///     });
     /// 

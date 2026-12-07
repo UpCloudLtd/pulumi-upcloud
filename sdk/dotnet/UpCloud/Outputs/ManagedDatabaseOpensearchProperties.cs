@@ -285,6 +285,14 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// Search Backpressure Settings.
         /// </summary>
         public readonly Outputs.ManagedDatabaseOpensearchPropertiesSearchBackpressure? SearchBackpressure;
+        /// <summary>
+        /// Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+        /// </summary>
+        public readonly string? SearchCancelAfterTimeInterval;
+        /// <summary>
+        /// Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+        /// </summary>
+        public readonly string? SearchDefaultSearchTimeout;
         public readonly Outputs.ManagedDatabaseOpensearchPropertiesSearchInsightsTopQueries? SearchInsightsTopQueries;
         /// <summary>
         /// Maximum number of aggregation buckets allowed in a single response. OpenSearch default value is used when this is not defined.
@@ -493,6 +501,10 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
 
             Outputs.ManagedDatabaseOpensearchPropertiesSearchBackpressure? searchBackpressure,
 
+            string? searchCancelAfterTimeInterval,
+
+            string? searchDefaultSearchTimeout,
+
             Outputs.ManagedDatabaseOpensearchPropertiesSearchInsightsTopQueries? searchInsightsTopQueries,
 
             int? searchMaxBuckets,
@@ -597,6 +609,8 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
             Saml = saml;
             ScriptMaxCompilationsRate = scriptMaxCompilationsRate;
             SearchBackpressure = searchBackpressure;
+            SearchCancelAfterTimeInterval = searchCancelAfterTimeInterval;
+            SearchDefaultSearchTimeout = searchDefaultSearchTimeout;
             SearchInsightsTopQueries = searchInsightsTopQueries;
             SearchMaxBuckets = searchMaxBuckets;
             Segrep = segrep;

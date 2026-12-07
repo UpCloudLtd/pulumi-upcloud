@@ -47,7 +47,7 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// </summary>
         public readonly string Direction;
         /// <summary>
-        /// Whether the rule is enabled.
+        /// Whether the rule is enabled. Defaults to `True`.
         /// </summary>
         public readonly bool? Enabled;
         /// <summary>
@@ -63,7 +63,7 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// </summary>
         public readonly int? Position;
         /// <summary>
-        /// IP protocol.
+        /// IP protocol. Leave out or set `All` to match all protocols.
         /// </summary>
         public readonly string? Protocol;
         /// <summary>

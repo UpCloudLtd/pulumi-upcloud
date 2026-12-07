@@ -246,7 +246,7 @@ class FloatingIpAddress(pulumi.CustomResource):
             }],
             hostname="terraform.example.tld",
             zone="de-fra1",
-            plan="1xCPU-1GB",
+            plan="PREMIUM-1xCPU-1GB",
             metadata=True)
         my_new_floating_address = upcloud.FloatingIpAddress("my_new_floating_address", mac_address=example.network_interfaces[0].mac_address)
         ```
@@ -298,7 +298,7 @@ class FloatingIpAddress(pulumi.CustomResource):
             }],
             hostname="terraform.example.tld",
             zone="de-fra1",
-            plan="1xCPU-1GB",
+            plan="PREMIUM-1xCPU-1GB",
             metadata=True)
         my_new_floating_address = upcloud.FloatingIpAddress("my_new_floating_address", mac_address=example.network_interfaces[0].mac_address)
         ```

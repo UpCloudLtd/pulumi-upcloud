@@ -139,14 +139,14 @@ public final class FirewallRulesetRuleArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Whether the rule is enabled.
+     * Whether the rule is enabled. Defaults to `true`.
      * 
      */
     @Import(name="enabled")
     private @Nullable Output<Boolean> enabled;
 
     /**
-     * @return Whether the rule is enabled.
+     * @return Whether the rule is enabled. Defaults to `true`.
      * 
      */
     public Optional<Output<Boolean>> enabled() {
@@ -199,14 +199,14 @@ public final class FirewallRulesetRuleArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * IP protocol.
+     * IP protocol. Leave out or set `all` to match all protocols.
      * 
      */
     @Import(name="protocol")
     private @Nullable Output<String> protocol;
 
     /**
-     * @return IP protocol.
+     * @return IP protocol. Leave out or set `all` to match all protocols.
      * 
      */
     public Optional<Output<String>> protocol() {
@@ -498,7 +498,7 @@ public final class FirewallRulesetRuleArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param enabled Whether the rule is enabled.
+         * @param enabled Whether the rule is enabled. Defaults to `true`.
          * 
          * @return builder
          * 
@@ -509,7 +509,7 @@ public final class FirewallRulesetRuleArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param enabled Whether the rule is enabled.
+         * @param enabled Whether the rule is enabled. Defaults to `true`.
          * 
          * @return builder
          * 
@@ -582,7 +582,7 @@ public final class FirewallRulesetRuleArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param protocol IP protocol.
+         * @param protocol IP protocol. Leave out or set `all` to match all protocols.
          * 
          * @return builder
          * 
@@ -593,7 +593,7 @@ public final class FirewallRulesetRuleArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param protocol IP protocol.
+         * @param protocol IP protocol. Leave out or set `all` to match all protocols.
          * 
          * @return builder
          * 

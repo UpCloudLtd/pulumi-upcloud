@@ -55,7 +55,7 @@ public final class FirewallRulesetRule {
      */
     private String direction;
     /**
-     * @return Whether the rule is enabled.
+     * @return Whether the rule is enabled. Defaults to `true`.
      * 
      */
     private @Nullable Boolean enabled;
@@ -75,7 +75,7 @@ public final class FirewallRulesetRule {
      */
     private @Nullable Integer position;
     /**
-     * @return IP protocol.
+     * @return IP protocol. Leave out or set `all` to match all protocols.
      * 
      */
     private @Nullable String protocol;
@@ -163,7 +163,7 @@ public final class FirewallRulesetRule {
         return this.direction;
     }
     /**
-     * @return Whether the rule is enabled.
+     * @return Whether the rule is enabled. Defaults to `true`.
      * 
      */
     public Optional<Boolean> enabled() {
@@ -191,7 +191,7 @@ public final class FirewallRulesetRule {
         return Optional.ofNullable(this.position);
     }
     /**
-     * @return IP protocol.
+     * @return IP protocol. Leave out or set `all` to match all protocols.
      * 
      */
     public Optional<String> protocol() {

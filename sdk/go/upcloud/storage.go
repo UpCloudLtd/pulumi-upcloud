@@ -14,6 +14,134 @@ import (
 
 // Manages UpCloud [Block Storage](https://upcloud.com/products/block-storage) devices.
 //
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/UpCloudLtd/pulumi-upcloud/sdk/go/upcloud"
+//	"github.com/pulumi/pulumi-std/sdk/go/std"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			// Storage resource.
+//			_, err := upcloud.NewStorage(ctx, "example_storage", &upcloud.StorageArgs{
+//				Size:  pulumi.Int(10),
+//				Tier:  pulumi.String("maxiops"),
+//				Title: pulumi.String("My data collection"),
+//				Zone:  pulumi.String("fi-hel1"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Storage resource with the optional backup rule.
+//			// This storage resource will be backed up daily at 01:00 hours and each backup will be retained for 8 days.
+//			_, err = upcloud.NewStorage(ctx, "example_storage_backup", &upcloud.StorageArgs{
+//				BackupRule: &upcloud.StorageBackupRuleArgs{
+//					Interval:  pulumi.String("daily"),
+//					Time:      pulumi.String("0100"),
+//					Retention: pulumi.Int(8),
+//				},
+//				Size:  pulumi.Int(10),
+//				Tier:  pulumi.String("maxiops"),
+//				Title: pulumi.String("My data collection backup"),
+//				Zone:  pulumi.String("fi-hel1"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Storage resource with the optional import block.
+//			// This storage resource will have its content imported from an accessible website:
+//			_, err = upcloud.NewStorage(ctx, "example_storage_http_import", &upcloud.StorageArgs{
+//				Import: &upcloud.StorageImportArgs{
+//					Source:         pulumi.String("http_import"),
+//					SourceLocation: pulumi.String("http://dl-cdn.alpinelinux.org/alpine/v3.24/releases/x86/alpine-standard-3.24.4-x86.iso"),
+//				},
+//				Size:  pulumi.Int(10),
+//				Tier:  pulumi.String("maxiops"),
+//				Title: pulumi.String("My imported data"),
+//				Zone:  pulumi.String("fi-hel1"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			invokeFilesha256, err := std.Filesha256(ctx, map[string]string{
+//				"input": "/tmp/upload_image.img",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			// Storage resource with the optional import block.
+//			// This storage resource will have its content imported from a local file:
+//			_, err = upcloud.NewStorage(ctx, "example_storage_direct_upload", &upcloud.StorageArgs{
+//				Import: &upcloud.StorageImportArgs{
+//					Source:         pulumi.String("direct_upload"),
+//					SourceLocation: pulumi.String("/tmp/upload_image.img"),
+//					SourceHash:     invokeFilesha256.Result.(pulumi.String),
+//				},
+//				Size:  pulumi.Int(10),
+//				Tier:  pulumi.String("maxiops"),
+//				Title: pulumi.String("My imported data"),
+//				Zone:  pulumi.String("fi-hel1"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Storage resource with the optional clone block.
+//			// This storage resource will be cloned from the referenced storage ID.
+//			// The reference storage should either not be attached to a server or that server be stopped.
+//			// If the storage to clone is not the specified size the storage will be resized after cloning.
+//			_, err = upcloud.NewStorage(ctx, "example_storage_clone", &upcloud.StorageArgs{
+//				Clone: &upcloud.StorageCloneArgs{
+//					Id: pulumi.String("01f936c9-38b2-4a10-b1fe-ad43d3078246"),
+//				},
+//				Size:  pulumi.Int(20),
+//				Tier:  pulumi.String("maxiops"),
+//				Title: pulumi.String("My cloned data"),
+//				Zone:  pulumi.String("fi-hel1"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Storage resource with the creation of a server resource which will attach the created storage resource.
+//			exampleStorageAttached, err := upcloud.NewStorage(ctx, "example_storage_attached", &upcloud.StorageArgs{
+//				Size:  pulumi.Int(20),
+//				Tier:  pulumi.String("maxiops"),
+//				Title: pulumi.String("My storage"),
+//				Zone:  pulumi.String("fi-hel1"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = upcloud.NewServer(ctx, "example_server", &upcloud.ServerArgs{
+//				NetworkInterfaces: upcloud.ServerNetworkInterfaceArray{
+//					&upcloud.ServerNetworkInterfaceArgs{
+//						Type: pulumi.String("public"),
+//					},
+//				},
+//				StorageDevices: upcloud.ServerStorageDeviceArray{
+//					&upcloud.ServerStorageDeviceArgs{
+//						Storage: exampleStorageAttached.ID(),
+//					},
+//				},
+//				Zone:     pulumi.String("fi-hel1"),
+//				Plan:     pulumi.String("PREMIUM-1xCPU-1GB"),
+//				Hostname: pulumi.String("terraform.example.tld"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Import
 //
 // The `pulumi import` command can be used, for example:

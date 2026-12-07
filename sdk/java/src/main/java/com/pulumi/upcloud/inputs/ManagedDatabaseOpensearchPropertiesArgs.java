@@ -1060,6 +1060,36 @@ public final class ManagedDatabaseOpensearchPropertiesArgs extends com.pulumi.re
         return Optional.ofNullable(this.searchBackpressure);
     }
 
+    /**
+     * Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+     * 
+     */
+    @Import(name="searchCancelAfterTimeInterval")
+    private @Nullable Output<String> searchCancelAfterTimeInterval;
+
+    /**
+     * @return Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+     * 
+     */
+    public Optional<Output<String>> searchCancelAfterTimeInterval() {
+        return Optional.ofNullable(this.searchCancelAfterTimeInterval);
+    }
+
+    /**
+     * Soft timeout for search requests that don&#39;t set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+     * 
+     */
+    @Import(name="searchDefaultSearchTimeout")
+    private @Nullable Output<String> searchDefaultSearchTimeout;
+
+    /**
+     * @return Soft timeout for search requests that don&#39;t set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+     * 
+     */
+    public Optional<Output<String>> searchDefaultSearchTimeout() {
+        return Optional.ofNullable(this.searchDefaultSearchTimeout);
+    }
+
     @Import(name="searchInsightsTopQueries")
     private @Nullable Output<ManagedDatabaseOpensearchPropertiesSearchInsightsTopQueriesArgs> searchInsightsTopQueries;
 
@@ -1380,6 +1410,8 @@ public final class ManagedDatabaseOpensearchPropertiesArgs extends com.pulumi.re
         this.saml = $.saml;
         this.scriptMaxCompilationsRate = $.scriptMaxCompilationsRate;
         this.searchBackpressure = $.searchBackpressure;
+        this.searchCancelAfterTimeInterval = $.searchCancelAfterTimeInterval;
+        this.searchDefaultSearchTimeout = $.searchDefaultSearchTimeout;
         this.searchInsightsTopQueries = $.searchInsightsTopQueries;
         this.searchMaxBuckets = $.searchMaxBuckets;
         this.segrep = $.segrep;
@@ -2909,6 +2941,48 @@ public final class ManagedDatabaseOpensearchPropertiesArgs extends com.pulumi.re
          */
         public Builder searchBackpressure(ManagedDatabaseOpensearchPropertiesSearchBackpressureArgs searchBackpressure) {
             return searchBackpressure(Output.of(searchBackpressure));
+        }
+
+        /**
+         * @param searchCancelAfterTimeInterval Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder searchCancelAfterTimeInterval(@Nullable Output<String> searchCancelAfterTimeInterval) {
+            $.searchCancelAfterTimeInterval = searchCancelAfterTimeInterval;
+            return this;
+        }
+
+        /**
+         * @param searchCancelAfterTimeInterval Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder searchCancelAfterTimeInterval(String searchCancelAfterTimeInterval) {
+            return searchCancelAfterTimeInterval(Output.of(searchCancelAfterTimeInterval));
+        }
+
+        /**
+         * @param searchDefaultSearchTimeout Soft timeout for search requests that don&#39;t set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder searchDefaultSearchTimeout(@Nullable Output<String> searchDefaultSearchTimeout) {
+            $.searchDefaultSearchTimeout = searchDefaultSearchTimeout;
+            return this;
+        }
+
+        /**
+         * @param searchDefaultSearchTimeout Soft timeout for search requests that don&#39;t set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder searchDefaultSearchTimeout(String searchDefaultSearchTimeout) {
+            return searchDefaultSearchTimeout(Output.of(searchDefaultSearchTimeout));
         }
 
         public Builder searchInsightsTopQueries(@Nullable Output<ManagedDatabaseOpensearchPropertiesSearchInsightsTopQueriesArgs> searchInsightsTopQueries) {

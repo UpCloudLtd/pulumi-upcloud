@@ -26,7 +26,10 @@ namespace UpCloud.Pulumi.UpCloud
     ///     var example = new UpCloud.ManagedDatabasePostgresql("example", new()
     ///     {
     ///         Name = "postgres",
-    ///         Plan = "1x1xCPU-2GB-25GB",
+    ///         PlanCompute = "rdb.standard.2CPU-8GB",
+    ///         PlanNodeCount = 2,
+    ///         PlanStorageGib = 120,
+    ///         PlanBackups = "regular",
     ///         Title = "postgres",
     ///         Zone = "fi-hel1",
     ///     });

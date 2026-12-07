@@ -34,7 +34,7 @@ public final class ManagedDatabaseValkeyPropertiesMigration {
      */
     private @Nullable String ignoreRoles;
     /**
-     * @return The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+     * @return The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
      * 
      */
     private @Nullable String method;
@@ -89,7 +89,7 @@ public final class ManagedDatabaseValkeyPropertiesMigration {
         return Optional.ofNullable(this.ignoreRoles);
     }
     /**
-     * @return The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+     * @return The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
      * 
      */
     public Optional<String> method() {

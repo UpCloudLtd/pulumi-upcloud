@@ -215,7 +215,7 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+     * Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
      * 
      *     Note that when changing the cluster version, `upgradeStrategy` will be taken into account.
      * 
@@ -224,7 +224,7 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
     private @Nullable Output<String> version;
 
     /**
-     * @return Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+     * @return Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
      * 
      *     Note that when changing the cluster version, `upgradeStrategy` will be taken into account.
      * 
@@ -580,7 +580,7 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param version Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+         * @param version Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
          * 
          *     Note that when changing the cluster version, `upgradeStrategy` will be taken into account.
          * 
@@ -593,7 +593,7 @@ public final class KubernetesClusterState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param version Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+         * @param version Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
          * 
          *     Note that when changing the cluster version, `upgradeStrategy` will be taken into account.
          * 

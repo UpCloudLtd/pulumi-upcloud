@@ -29,15 +29,22 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			// Create a network for the Kubernetes cluster
+//			// Create a network and a router for the Kubernetes cluster
+//			exampleRouter, err := upcloud.NewRouter(ctx, "example", &upcloud.RouterArgs{
+//				Name: pulumi.String("example-router"),
+//			})
+//			if err != nil {
+//				return err
+//			}
 //			exampleNetwork, err := upcloud.NewNetwork(ctx, "example", &upcloud.NetworkArgs{
 //				IpNetwork: &upcloud.NetworkIpNetworkArgs{
 //					Address: pulumi.String("172.16.1.0/24"),
 //					Dhcp:    pulumi.Bool(true),
 //					Family:  pulumi.String("IPv4"),
 //				},
-//				Name: pulumi.String("example-network"),
-//				Zone: pulumi.String("de-fra1"),
+//				Name:   pulumi.String("example-network"),
+//				Zone:   pulumi.String("de-fra1"),
+//				Router: exampleRouter.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -59,7 +66,7 @@ import (
 //				Id: exampleKubernetesCluster.ID(),
 //			}, nil)
 //			// Use the Kubernetes provider resources to interact with the cluster
-//			_, err = kubernetes.NewNamespace(ctx, "example", &kubernetes.NamespaceArgs{
+//			_, err = kubernetes.NewNamespaceV1(ctx, "example", &kubernetes.NamespaceV1Args{
 //				Metadata: []map[string]string{
 //					{
 //						"name": "example-namespace",

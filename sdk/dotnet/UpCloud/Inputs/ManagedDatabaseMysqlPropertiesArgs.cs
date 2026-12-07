@@ -60,10 +60,16 @@ namespace UpCloud.Pulumi.UpCloud.Inputs
         public Input<int>? BackupMinute { get; set; }
 
         /// <summary>
-        /// The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
+        /// The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
         /// </summary>
         [Input("binlogRetentionPeriod")]
         public Input<int>? BinlogRetentionPeriod { get; set; }
+
+        /// <summary>
+        /// The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except Utf8mb40900AiCi has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
+        /// </summary>
+        [Input("collationServer")]
+        public Input<string>? CollationServer { get; set; }
 
         /// <summary>
         /// The number of seconds that the mysqld server waits for a connect packet before responding with Bad handshake.
@@ -96,6 +102,12 @@ namespace UpCloud.Pulumi.UpCloud.Inputs
         public Input<int>? EqRangeIndexDiveLimit { get; set; }
 
         /// <summary>
+        /// Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+        /// </summary>
+        [Input("eventScheduler")]
+        public Input<string>? EventScheduler { get; set; }
+
+        /// <summary>
         /// The maximum permitted result length in bytes for the GROUP_CONCAT() function.
         /// </summary>
         [Input("groupConcatMaxLen")]
@@ -124,6 +136,12 @@ namespace UpCloud.Pulumi.UpCloud.Inputs
         /// </summary>
         [Input("innodbFlushNeighbors")]
         public Input<int>? InnodbFlushNeighbors { get; set; }
+
+        /// <summary>
+        /// The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. InnodbFtTotalCacheSize controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+        /// </summary>
+        [Input("innodbFtCacheSize")]
+        public Input<int>? InnodbFtCacheSize { get; set; }
 
         /// <summary>
         /// Whether stopword processing is applied when creating or rebuilding an InnoDB FULLTEXT index. Enabled by default.
@@ -160,6 +178,18 @@ namespace UpCloud.Pulumi.UpCloud.Inputs
         /// </summary>
         [Input("innodbFtServerStopwordTable")]
         public Input<string>? InnodbFtServerStopwordTable { get; set; }
+
+        /// <summary>
+        /// The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+        /// </summary>
+        [Input("innodbFtSortPllDegree")]
+        public Input<int>? InnodbFtSortPllDegree { get; set; }
+
+        /// <summary>
+        /// The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+        /// </summary>
+        [Input("innodbFtTotalCacheSize")]
+        public Input<int>? InnodbFtTotalCacheSize { get; set; }
 
         /// <summary>
         /// This option is used to specify your own InnoDB FULLTEXT index stopword list for specific InnoDB tables.
@@ -246,6 +276,12 @@ namespace UpCloud.Pulumi.UpCloud.Inputs
         public Input<bool>? InnodbRollbackOnTimeout { get; set; }
 
         /// <summary>
+        /// The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+        /// </summary>
+        [Input("innodbSortBufferSize")]
+        public Input<int>? InnodbSortBufferSize { get; set; }
+
+        /// <summary>
         /// Defines the maximum number of threads permitted inside of InnoDB. Default is 0 (infinite concurrency - no limit).
         /// </summary>
         [Input("innodbThreadConcurrency")]
@@ -288,7 +324,7 @@ namespace UpCloud.Pulumi.UpCloud.Inputs
         public Input<string>? LogOutput { get; set; }
 
         /// <summary>
-        /// The SlowQueryLogs work as SQL statements that take more than LongQueryTime seconds to execute.
+        /// The SlowQueryLogs work as SQL statements that take more than LongQueryTime seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
         /// </summary>
         [Input("longQueryTime")]
         public Input<double>? LongQueryTime { get; set; }
@@ -408,6 +444,12 @@ namespace UpCloud.Pulumi.UpCloud.Inputs
         public Input<int>? RelayLogSpaceLimit { get; set; }
 
         /// <summary>
+        /// The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
+        /// </summary>
+        [Input("schemaDefinitionCache")]
+        public Input<int>? SchemaDefinitionCache { get; set; }
+
+        /// <summary>
         /// Service logging. Store logs for the service so that they are available in the HTTP API and console.
         /// </summary>
         [Input("serviceLog")]
@@ -436,6 +478,12 @@ namespace UpCloud.Pulumi.UpCloud.Inputs
         /// </summary>
         [Input("sqlRequirePrimaryKey")]
         public Input<bool>? SqlRequirePrimaryKey { get; set; }
+
+        /// <summary>
+        /// The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
+        /// </summary>
+        [Input("tablespaceDefinitionCache")]
+        public Input<int>? TablespaceDefinitionCache { get; set; }
 
         /// <summary>
         /// Limits the size of internal in-memory tables. Also set max_heap_table_size. Default is 16777216 (16M).

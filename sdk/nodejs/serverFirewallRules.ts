@@ -32,7 +32,7 @@ import * as utilities from "./utilities";
  *     firewall: true,
  *     hostname: "terraform.example.tld",
  *     zone: "de-fra1",
- *     plan: "1xCPU-1GB",
+ *     plan: "PREMIUM-1xCPU-1GB",
  *     metadata: true,
  * });
  * const exampleServerFirewallRules = new upcloud.ServerFirewallRules("example", {

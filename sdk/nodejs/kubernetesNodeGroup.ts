@@ -15,24 +15,24 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as upcloud from "@upcloud/pulumi-upcloud";
  *
- * // Create a network for the Kubernetes cluster
- * const example = new upcloud.Network("example", {
+ * // Create a network and a router for the Kubernetes cluster
+ * const example = new upcloud.Router("example", {name: "example-router"});
+ * const exampleNetwork = new upcloud.Network("example", {
  *     ipNetwork: {
  *         address: "172.16.1.0/24",
  *         dhcp: true,
  *         family: "IPv4",
  *     },
  *     name: "example-network",
- *     zone: "de-fra1",
- * }, {
- *     ignoreChanges: ["router"],
+ *     zone: "fi-hel2",
+ *     router: example.id,
  * });
  * // Create a Kubernetes cluster
  * const exampleKubernetesCluster = new upcloud.KubernetesCluster("example", {
  *     controlPlaneIpFilters: ["0.0.0.0/0"],
  *     name: "exampleapp",
- *     network: example.id,
- *     zone: "de-fra1",
+ *     network: exampleNetwork.id,
+ *     zone: "fi-hel2",
  * });
  * // Create a Kubernetes cluster node group
  * const group = new upcloud.KubernetesNodeGroup("group", {
@@ -44,7 +44,7 @@ import * as utilities from "./utilities";
  *     cluster: upcloudKubernetesCluster.example.id,
  *     nodeCount: 2,
  *     name: "medium",
- *     plan: "2xCPU-4GB",
+ *     plan: "PREMIUM-2xCPU-4GB",
  *     labels: {
  *         managedBy: "terraform",
  *     },

@@ -62,7 +62,7 @@ namespace UpCloud.Pulumi.UpCloud.Inputs
         public Input<string> Direction { get; set; } = null!;
 
         /// <summary>
-        /// Whether the rule is enabled.
+        /// Whether the rule is enabled. Defaults to `True`.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
@@ -86,7 +86,7 @@ namespace UpCloud.Pulumi.UpCloud.Inputs
         public Input<int>? Position { get; set; }
 
         /// <summary>
-        /// IP protocol.
+        /// IP protocol. Leave out or set `All` to match all protocols.
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }

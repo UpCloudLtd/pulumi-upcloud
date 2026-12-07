@@ -22,6 +22,11 @@ public final class ManagedObjectStorageEndpoint {
      */
     private @Nullable String iamUrl;
     /**
+     * @return Mode of the endpoint (`api` / `static-website`). `api` endpoints provide S3, IAM and STS access, `static-website` endpoints serve static websites.
+     * 
+     */
+    private @Nullable String mode;
+    /**
      * @return URL for STS.
      * 
      */
@@ -46,6 +51,13 @@ public final class ManagedObjectStorageEndpoint {
      */
     public Optional<String> iamUrl() {
         return Optional.ofNullable(this.iamUrl);
+    }
+    /**
+     * @return Mode of the endpoint (`api` / `static-website`). `api` endpoints provide S3, IAM and STS access, `static-website` endpoints serve static websites.
+     * 
+     */
+    public Optional<String> mode() {
+        return Optional.ofNullable(this.mode);
     }
     /**
      * @return URL for STS.
@@ -73,6 +85,7 @@ public final class ManagedObjectStorageEndpoint {
     public static final class Builder {
         private @Nullable String domainName;
         private @Nullable String iamUrl;
+        private @Nullable String mode;
         private @Nullable String stsUrl;
         private @Nullable String type;
         public Builder() {}
@@ -80,6 +93,7 @@ public final class ManagedObjectStorageEndpoint {
     	      Objects.requireNonNull(defaults);
     	      this.domainName = defaults.domainName;
     	      this.iamUrl = defaults.iamUrl;
+    	      this.mode = defaults.mode;
     	      this.stsUrl = defaults.stsUrl;
     	      this.type = defaults.type;
         }
@@ -94,6 +108,12 @@ public final class ManagedObjectStorageEndpoint {
         public Builder iamUrl(@Nullable String iamUrl) {
 
             this.iamUrl = iamUrl;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder mode(@Nullable String mode) {
+
+            this.mode = mode;
             return this;
         }
         @CustomType.Setter
@@ -112,6 +132,7 @@ public final class ManagedObjectStorageEndpoint {
             final var _resultValue = new ManagedObjectStorageEndpoint();
             _resultValue.domainName = domainName;
             _resultValue.iamUrl = iamUrl;
+            _resultValue.mode = mode;
             _resultValue.stsUrl = stsUrl;
             _resultValue.type = type;
             return _resultValue;
