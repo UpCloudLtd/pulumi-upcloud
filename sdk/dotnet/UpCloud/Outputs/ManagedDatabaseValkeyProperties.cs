@@ -79,7 +79,19 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// </summary>
         public readonly bool? ValkeyActivedefrag;
         /// <summary>
-        /// Valkey IO thread count. Set Valkey IO thread count. Changing this will cause a restart of the Valkey service.
+        /// Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `ValkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+        /// </summary>
+        public readonly int? ValkeyHotkeysSamplingPercentage;
+        /// <summary>
+        /// Hot key detection top-K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
+        /// </summary>
+        public readonly int? ValkeyHotkeysTopK;
+        /// <summary>
+        /// Hot key detection window. Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `ValkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+        /// </summary>
+        public readonly int? ValkeyHotkeysWindowSeconds;
+        /// <summary>
+        /// Valkey IO thread count. Set Valkey IO thread count. On Valkey 9.0 and later, changes are applied without a restart. On Valkey 8.1, changing this replaces the service nodes.
         /// </summary>
         public readonly int? ValkeyIoThreads;
         /// <summary>
@@ -94,6 +106,10 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// Valkey maxmemory-policy.
         /// </summary>
         public readonly string? ValkeyMaxmemoryPolicy;
+        /// <summary>
+        /// Valkey modules. Modules loaded by the service. `Json` is available on all versions, `Bloom` and `Search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+        /// </summary>
+        public readonly ImmutableArray<string> ValkeyModulesEnableds;
         /// <summary>
         /// Set notify-keyspace-events option.
         /// </summary>
@@ -157,6 +173,12 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
 
             bool? valkeyActivedefrag,
 
+            int? valkeyHotkeysSamplingPercentage,
+
+            int? valkeyHotkeysTopK,
+
+            int? valkeyHotkeysWindowSeconds,
+
             int? valkeyIoThreads,
 
             int? valkeyLfuDecayTime,
@@ -164,6 +186,8 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
             int? valkeyLfuLogFactor,
 
             string? valkeyMaxmemoryPolicy,
+
+            ImmutableArray<string> valkeyModulesEnableds,
 
             string? valkeyNotifyKeyspaceEvents,
 
@@ -195,10 +219,14 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
             ValkeyActiveDefragThresholdLower = valkeyActiveDefragThresholdLower;
             ValkeyActiveExpireEffort = valkeyActiveExpireEffort;
             ValkeyActivedefrag = valkeyActivedefrag;
+            ValkeyHotkeysSamplingPercentage = valkeyHotkeysSamplingPercentage;
+            ValkeyHotkeysTopK = valkeyHotkeysTopK;
+            ValkeyHotkeysWindowSeconds = valkeyHotkeysWindowSeconds;
             ValkeyIoThreads = valkeyIoThreads;
             ValkeyLfuDecayTime = valkeyLfuDecayTime;
             ValkeyLfuLogFactor = valkeyLfuLogFactor;
             ValkeyMaxmemoryPolicy = valkeyMaxmemoryPolicy;
+            ValkeyModulesEnableds = valkeyModulesEnableds;
             ValkeyNotifyKeyspaceEvents = valkeyNotifyKeyspaceEvents;
             ValkeyNumberOfDatabases = valkeyNumberOfDatabases;
             ValkeyPersistence = valkeyPersistence;

@@ -28,18 +28,23 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			// Create a network for the Kubernetes cluster
-//			example, err := upcloud.NewNetwork(ctx, "example", &upcloud.NetworkArgs{
+//			// Create a network and a router for the Kubernetes cluster
+//			example, err := upcloud.NewRouter(ctx, "example", &upcloud.RouterArgs{
+//				Name: pulumi.String("example-router"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleNetwork, err := upcloud.NewNetwork(ctx, "example", &upcloud.NetworkArgs{
 //				IpNetwork: &upcloud.NetworkIpNetworkArgs{
 //					Address: pulumi.String("172.16.1.0/24"),
 //					Dhcp:    pulumi.Bool(true),
 //					Family:  pulumi.String("IPv4"),
 //				},
-//				Name: pulumi.String("example-network"),
-//				Zone: pulumi.String("de-fra1"),
-//			}, pulumi.IgnoreChanges([]string{
-//				"router",
-//			}))
+//				Name:   pulumi.String("example-network"),
+//				Zone:   pulumi.String("fi-hel2"),
+//				Router: example.ID(),
+//			})
 //			if err != nil {
 //				return err
 //			}
@@ -49,8 +54,8 @@ import (
 //					pulumi.String("0.0.0.0/0"),
 //				},
 //				Name:    pulumi.String("exampleapp"),
-//				Network: example.ID(),
-//				Zone:    pulumi.String("de-fra1"),
+//				Network: exampleNetwork.ID(),
+//				Zone:    pulumi.String("fi-hel2"),
 //			})
 //			if err != nil {
 //				return err
@@ -67,7 +72,7 @@ import (
 //				Cluster:   pulumi.Any(upcloudKubernetesCluster.Example.Id),
 //				NodeCount: pulumi.Int(2),
 //				Name:      pulumi.String("medium"),
-//				Plan:      pulumi.String("2xCPU-4GB"),
+//				Plan:      pulumi.String("PREMIUM-2xCPU-4GB"),
 //				Labels: pulumi.StringMap{
 //					"managedBy": pulumi.String("terraform"),
 //				},

@@ -112,18 +112,33 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
     }
 
     /**
-     * The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
+     * The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
      * 
      */
     @Import(name="binlogRetentionPeriod")
     private @Nullable Output<Integer> binlogRetentionPeriod;
 
     /**
-     * @return The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
+     * @return The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
      * 
      */
     public Optional<Output<Integer>> binlogRetentionPeriod() {
         return Optional.ofNullable(this.binlogRetentionPeriod);
+    }
+
+    /**
+     * The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except utf8mb40900AiCi has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
+     * 
+     */
+    @Import(name="collationServer")
+    private @Nullable Output<String> collationServer;
+
+    /**
+     * @return The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except utf8mb40900AiCi has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
+     * 
+     */
+    public Optional<Output<String>> collationServer() {
+        return Optional.ofNullable(this.collationServer);
     }
 
     /**
@@ -202,6 +217,21 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
     }
 
     /**
+     * Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+     * 
+     */
+    @Import(name="eventScheduler")
+    private @Nullable Output<String> eventScheduler;
+
+    /**
+     * @return Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+     * 
+     */
+    public Optional<Output<String>> eventScheduler() {
+        return Optional.ofNullable(this.eventScheduler);
+    }
+
+    /**
      * The maximum permitted result length in bytes for the GROUP_CONCAT() function.
      * 
      */
@@ -274,6 +304,21 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
      */
     public Optional<Output<Integer>> innodbFlushNeighbors() {
         return Optional.ofNullable(this.innodbFlushNeighbors);
+    }
+
+    /**
+     * The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodbFtTotalCacheSize controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+     * 
+     */
+    @Import(name="innodbFtCacheSize")
+    private @Nullable Output<Integer> innodbFtCacheSize;
+
+    /**
+     * @return The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodbFtTotalCacheSize controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+     * 
+     */
+    public Optional<Output<Integer>> innodbFtCacheSize() {
+        return Optional.ofNullable(this.innodbFtCacheSize);
     }
 
     /**
@@ -364,6 +409,36 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
      */
     public Optional<Output<String>> innodbFtServerStopwordTable() {
         return Optional.ofNullable(this.innodbFtServerStopwordTable);
+    }
+
+    /**
+     * The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+     * 
+     */
+    @Import(name="innodbFtSortPllDegree")
+    private @Nullable Output<Integer> innodbFtSortPllDegree;
+
+    /**
+     * @return The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+     * 
+     */
+    public Optional<Output<Integer>> innodbFtSortPllDegree() {
+        return Optional.ofNullable(this.innodbFtSortPllDegree);
+    }
+
+    /**
+     * The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+     * 
+     */
+    @Import(name="innodbFtTotalCacheSize")
+    private @Nullable Output<Integer> innodbFtTotalCacheSize;
+
+    /**
+     * @return The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+     * 
+     */
+    public Optional<Output<Integer>> innodbFtTotalCacheSize() {
+        return Optional.ofNullable(this.innodbFtTotalCacheSize);
     }
 
     /**
@@ -577,6 +652,21 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
     }
 
     /**
+     * The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+     * 
+     */
+    @Import(name="innodbSortBufferSize")
+    private @Nullable Output<Integer> innodbSortBufferSize;
+
+    /**
+     * @return The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+     * 
+     */
+    public Optional<Output<Integer>> innodbSortBufferSize() {
+        return Optional.ofNullable(this.innodbSortBufferSize);
+    }
+
+    /**
      * Defines the maximum number of threads permitted inside of InnoDB. Default is 0 (infinite concurrency - no limit).
      * 
      */
@@ -667,14 +757,14 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
     }
 
     /**
-     * The slowQueryLogs work as SQL statements that take more than longQueryTime seconds to execute.
+     * The slowQueryLogs work as SQL statements that take more than longQueryTime seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
      * 
      */
     @Import(name="longQueryTime")
     private @Nullable Output<Double> longQueryTime;
 
     /**
-     * @return The slowQueryLogs work as SQL statements that take more than longQueryTime seconds to execute.
+     * @return The slowQueryLogs work as SQL statements that take more than longQueryTime seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
      * 
      */
     public Optional<Output<Double>> longQueryTime() {
@@ -967,6 +1057,21 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
     }
 
     /**
+     * The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service&#39;s own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
+     * 
+     */
+    @Import(name="schemaDefinitionCache")
+    private @Nullable Output<Integer> schemaDefinitionCache;
+
+    /**
+     * @return The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service&#39;s own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
+     * 
+     */
+    public Optional<Output<Integer>> schemaDefinitionCache() {
+        return Optional.ofNullable(this.schemaDefinitionCache);
+    }
+
+    /**
      * Service logging. Store logs for the service so that they are available in the HTTP API and console.
      * 
      */
@@ -1042,6 +1147,21 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
     }
 
     /**
+     * The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service&#39;s own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
+     * 
+     */
+    @Import(name="tablespaceDefinitionCache")
+    private @Nullable Output<Integer> tablespaceDefinitionCache;
+
+    /**
+     * @return The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service&#39;s own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
+     * 
+     */
+    public Optional<Output<Integer>> tablespaceDefinitionCache() {
+        return Optional.ofNullable(this.tablespaceDefinitionCache);
+    }
+
+    /**
      * Limits the size of internal in-memory tables. Also set max_heap_table_size. Default is 16777216 (16M).
      * 
      */
@@ -1111,22 +1231,27 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
         this.backupHour = $.backupHour;
         this.backupMinute = $.backupMinute;
         this.binlogRetentionPeriod = $.binlogRetentionPeriod;
+        this.collationServer = $.collationServer;
         this.connectTimeout = $.connectTimeout;
         this.defaultTimeZone = $.defaultTimeZone;
         this.divPrecisionIncrement = $.divPrecisionIncrement;
         this.endMarkersInJson = $.endMarkersInJson;
         this.eqRangeIndexDiveLimit = $.eqRangeIndexDiveLimit;
+        this.eventScheduler = $.eventScheduler;
         this.groupConcatMaxLen = $.groupConcatMaxLen;
         this.informationSchemaStatsExpiry = $.informationSchemaStatsExpiry;
         this.innodbAdaptiveHashIndex = $.innodbAdaptiveHashIndex;
         this.innodbChangeBufferMaxSize = $.innodbChangeBufferMaxSize;
         this.innodbFlushNeighbors = $.innodbFlushNeighbors;
+        this.innodbFtCacheSize = $.innodbFtCacheSize;
         this.innodbFtEnableStopword = $.innodbFtEnableStopword;
         this.innodbFtMaxTokenSize = $.innodbFtMaxTokenSize;
         this.innodbFtMinTokenSize = $.innodbFtMinTokenSize;
         this.innodbFtNumWordOptimize = $.innodbFtNumWordOptimize;
         this.innodbFtResultCacheLimit = $.innodbFtResultCacheLimit;
         this.innodbFtServerStopwordTable = $.innodbFtServerStopwordTable;
+        this.innodbFtSortPllDegree = $.innodbFtSortPllDegree;
+        this.innodbFtTotalCacheSize = $.innodbFtTotalCacheSize;
         this.innodbFtUserStopwordTable = $.innodbFtUserStopwordTable;
         this.innodbIoCapacity = $.innodbIoCapacity;
         this.innodbIoCapacityMax = $.innodbIoCapacityMax;
@@ -1141,6 +1266,7 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
         this.innodbPrintAllDeadlocks = $.innodbPrintAllDeadlocks;
         this.innodbReadIoThreads = $.innodbReadIoThreads;
         this.innodbRollbackOnTimeout = $.innodbRollbackOnTimeout;
+        this.innodbSortBufferSize = $.innodbSortBufferSize;
         this.innodbThreadConcurrency = $.innodbThreadConcurrency;
         this.innodbWriteIoThreads = $.innodbWriteIoThreads;
         this.interactiveTimeout = $.interactiveTimeout;
@@ -1167,11 +1293,13 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
         this.publicAccess = $.publicAccess;
         this.publicAccessPrometheus = $.publicAccessPrometheus;
         this.relayLogSpaceLimit = $.relayLogSpaceLimit;
+        this.schemaDefinitionCache = $.schemaDefinitionCache;
         this.serviceLog = $.serviceLog;
         this.slowQueryLog = $.slowQueryLog;
         this.sortBufferSize = $.sortBufferSize;
         this.sqlMode = $.sqlMode;
         this.sqlRequirePrimaryKey = $.sqlRequirePrimaryKey;
+        this.tablespaceDefinitionCache = $.tablespaceDefinitionCache;
         this.tmpTableSize = $.tmpTableSize;
         this.version = $.version;
         this.waitTimeout = $.waitTimeout;
@@ -1323,7 +1451,7 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param binlogRetentionPeriod The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
+         * @param binlogRetentionPeriod The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
          * 
          * @return builder
          * 
@@ -1334,13 +1462,34 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param binlogRetentionPeriod The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
+         * @param binlogRetentionPeriod The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
          * 
          * @return builder
          * 
          */
         public Builder binlogRetentionPeriod(Integer binlogRetentionPeriod) {
             return binlogRetentionPeriod(Output.of(binlogRetentionPeriod));
+        }
+
+        /**
+         * @param collationServer The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except utf8mb40900AiCi has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder collationServer(@Nullable Output<String> collationServer) {
+            $.collationServer = collationServer;
+            return this;
+        }
+
+        /**
+         * @param collationServer The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except utf8mb40900AiCi has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder collationServer(String collationServer) {
+            return collationServer(Output.of(collationServer));
         }
 
         /**
@@ -1449,6 +1598,27 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
         }
 
         /**
+         * @param eventScheduler Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder eventScheduler(@Nullable Output<String> eventScheduler) {
+            $.eventScheduler = eventScheduler;
+            return this;
+        }
+
+        /**
+         * @param eventScheduler Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder eventScheduler(String eventScheduler) {
+            return eventScheduler(Output.of(eventScheduler));
+        }
+
+        /**
          * @param groupConcatMaxLen The maximum permitted result length in bytes for the GROUP_CONCAT() function.
          * 
          * @return builder
@@ -1551,6 +1721,27 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
          */
         public Builder innodbFlushNeighbors(Integer innodbFlushNeighbors) {
             return innodbFlushNeighbors(Output.of(innodbFlushNeighbors));
+        }
+
+        /**
+         * @param innodbFtCacheSize The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodbFtTotalCacheSize controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder innodbFtCacheSize(@Nullable Output<Integer> innodbFtCacheSize) {
+            $.innodbFtCacheSize = innodbFtCacheSize;
+            return this;
+        }
+
+        /**
+         * @param innodbFtCacheSize The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodbFtTotalCacheSize controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder innodbFtCacheSize(Integer innodbFtCacheSize) {
+            return innodbFtCacheSize(Output.of(innodbFtCacheSize));
         }
 
         /**
@@ -1677,6 +1868,48 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
          */
         public Builder innodbFtServerStopwordTable(String innodbFtServerStopwordTable) {
             return innodbFtServerStopwordTable(Output.of(innodbFtServerStopwordTable));
+        }
+
+        /**
+         * @param innodbFtSortPllDegree The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder innodbFtSortPllDegree(@Nullable Output<Integer> innodbFtSortPllDegree) {
+            $.innodbFtSortPllDegree = innodbFtSortPllDegree;
+            return this;
+        }
+
+        /**
+         * @param innodbFtSortPllDegree The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder innodbFtSortPllDegree(Integer innodbFtSortPllDegree) {
+            return innodbFtSortPllDegree(Output.of(innodbFtSortPllDegree));
+        }
+
+        /**
+         * @param innodbFtTotalCacheSize The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder innodbFtTotalCacheSize(@Nullable Output<Integer> innodbFtTotalCacheSize) {
+            $.innodbFtTotalCacheSize = innodbFtTotalCacheSize;
+            return this;
+        }
+
+        /**
+         * @param innodbFtTotalCacheSize The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder innodbFtTotalCacheSize(Integer innodbFtTotalCacheSize) {
+            return innodbFtTotalCacheSize(Output.of(innodbFtTotalCacheSize));
         }
 
         /**
@@ -1974,6 +2207,27 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
         }
 
         /**
+         * @param innodbSortBufferSize The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder innodbSortBufferSize(@Nullable Output<Integer> innodbSortBufferSize) {
+            $.innodbSortBufferSize = innodbSortBufferSize;
+            return this;
+        }
+
+        /**
+         * @param innodbSortBufferSize The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder innodbSortBufferSize(Integer innodbSortBufferSize) {
+            return innodbSortBufferSize(Output.of(innodbSortBufferSize));
+        }
+
+        /**
          * @param innodbThreadConcurrency Defines the maximum number of threads permitted inside of InnoDB. Default is 0 (infinite concurrency - no limit).
          * 
          * @return builder
@@ -2110,7 +2364,7 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param longQueryTime The slowQueryLogs work as SQL statements that take more than longQueryTime seconds to execute.
+         * @param longQueryTime The slowQueryLogs work as SQL statements that take more than longQueryTime seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
          * 
          * @return builder
          * 
@@ -2121,7 +2375,7 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param longQueryTime The slowQueryLogs work as SQL statements that take more than longQueryTime seconds to execute.
+         * @param longQueryTime The slowQueryLogs work as SQL statements that take more than longQueryTime seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
          * 
          * @return builder
          * 
@@ -2530,6 +2784,27 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
         }
 
         /**
+         * @param schemaDefinitionCache The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service&#39;s own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder schemaDefinitionCache(@Nullable Output<Integer> schemaDefinitionCache) {
+            $.schemaDefinitionCache = schemaDefinitionCache;
+            return this;
+        }
+
+        /**
+         * @param schemaDefinitionCache The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service&#39;s own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder schemaDefinitionCache(Integer schemaDefinitionCache) {
+            return schemaDefinitionCache(Output.of(schemaDefinitionCache));
+        }
+
+        /**
          * @param serviceLog Service logging. Store logs for the service so that they are available in the HTTP API and console.
          * 
          * @return builder
@@ -2632,6 +2907,27 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
          */
         public Builder sqlRequirePrimaryKey(Boolean sqlRequirePrimaryKey) {
             return sqlRequirePrimaryKey(Output.of(sqlRequirePrimaryKey));
+        }
+
+        /**
+         * @param tablespaceDefinitionCache The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service&#39;s own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tablespaceDefinitionCache(@Nullable Output<Integer> tablespaceDefinitionCache) {
+            $.tablespaceDefinitionCache = tablespaceDefinitionCache;
+            return this;
+        }
+
+        /**
+         * @param tablespaceDefinitionCache The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service&#39;s own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tablespaceDefinitionCache(Integer tablespaceDefinitionCache) {
+            return tablespaceDefinitionCache(Output.of(tablespaceDefinitionCache));
         }
 
         /**

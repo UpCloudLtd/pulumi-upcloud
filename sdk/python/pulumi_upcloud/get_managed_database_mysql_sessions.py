@@ -116,7 +116,10 @@ def get_managed_database_mysql_sessions(limit: Optional[_builtins.int] = None,
     example_managed_database_mysql = upcloud.ManagedDatabaseMysql("example",
         name="mysql-example1",
         title="mysql-example1",
-        plan="1x1xCPU-2GB-25GB",
+        plan_compute="rdb.standard.2CPU-8GB",
+        plan_node_count=2,
+        plan_storage_gib=120,
+        plan_backups="regular",
         zone="fi-hel1")
     # Read the active sessions of the newly created service
     example = upcloud.get_managed_database_mysql_sessions_output(service=example_managed_database_mysql.id)
@@ -158,7 +161,10 @@ def get_managed_database_mysql_sessions_output(limit: pulumi.Input[Optional[Opti
     example_managed_database_mysql = upcloud.ManagedDatabaseMysql("example",
         name="mysql-example1",
         title="mysql-example1",
-        plan="1x1xCPU-2GB-25GB",
+        plan_compute="rdb.standard.2CPU-8GB",
+        plan_node_count=2,
+        plan_storage_gib=120,
+        plan_backups="regular",
         zone="fi-hel1")
     # Read the active sessions of the newly created service
     example = upcloud.get_managed_database_mysql_sessions_output(service=example_managed_database_mysql.id)

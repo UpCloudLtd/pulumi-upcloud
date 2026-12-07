@@ -20,14 +20,14 @@ public final class FirewallRulesetArgs extends com.pulumi.resources.ResourceArgs
     public static final FirewallRulesetArgs Empty = new FirewallRulesetArgs();
 
     /**
-     * Whether default DNS rules are enabled.
+     * Whether default DNS rules are enabled. Defaults to `false`.
      * 
      */
     @Import(name="defaultDnsRulesEnabled")
     private @Nullable Output<Boolean> defaultDnsRulesEnabled;
 
     /**
-     * @return Whether default DNS rules are enabled.
+     * @return Whether default DNS rules are enabled. Defaults to `false`.
      * 
      */
     public Optional<Output<Boolean>> defaultDnsRulesEnabled() {
@@ -50,14 +50,14 @@ public final class FirewallRulesetArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Whether the ruleset is enabled.
+     * Whether the ruleset is enabled. Defaults to `true`.
      * 
      */
     @Import(name="enabled")
     private @Nullable Output<Boolean> enabled;
 
     /**
-     * @return Whether the ruleset is enabled.
+     * @return Whether the ruleset is enabled. Defaults to `true`.
      * 
      */
     public Optional<Output<Boolean>> enabled() {
@@ -65,14 +65,14 @@ public final class FirewallRulesetArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Ruleset labels as key/value pairs.
+     * User defined key-value pairs to classify the firewall ruleset.
      * 
      */
     @Import(name="labels")
     private @Nullable Output<Map<String,String>> labels;
 
     /**
-     * @return Ruleset labels as key/value pairs.
+     * @return User defined key-value pairs to classify the firewall ruleset.
      * 
      */
     public Optional<Output<Map<String,String>>> labels() {
@@ -95,14 +95,14 @@ public final class FirewallRulesetArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+     * Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
      * 
      */
     @Import(name="rules")
     private @Nullable Output<List<FirewallRulesetRuleArgs>> rules;
 
     /**
-     * @return Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+     * @return Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
      * 
      */
     public Optional<Output<List<FirewallRulesetRuleArgs>>> rules() {
@@ -139,7 +139,7 @@ public final class FirewallRulesetArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param defaultDnsRulesEnabled Whether default DNS rules are enabled.
+         * @param defaultDnsRulesEnabled Whether default DNS rules are enabled. Defaults to `false`.
          * 
          * @return builder
          * 
@@ -150,7 +150,7 @@ public final class FirewallRulesetArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param defaultDnsRulesEnabled Whether default DNS rules are enabled.
+         * @param defaultDnsRulesEnabled Whether default DNS rules are enabled. Defaults to `false`.
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class FirewallRulesetArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param enabled Whether the ruleset is enabled.
+         * @param enabled Whether the ruleset is enabled. Defaults to `true`.
          * 
          * @return builder
          * 
@@ -192,7 +192,7 @@ public final class FirewallRulesetArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param enabled Whether the ruleset is enabled.
+         * @param enabled Whether the ruleset is enabled. Defaults to `true`.
          * 
          * @return builder
          * 
@@ -202,7 +202,7 @@ public final class FirewallRulesetArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param labels Ruleset labels as key/value pairs.
+         * @param labels User defined key-value pairs to classify the firewall ruleset.
          * 
          * @return builder
          * 
@@ -213,7 +213,7 @@ public final class FirewallRulesetArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param labels Ruleset labels as key/value pairs.
+         * @param labels User defined key-value pairs to classify the firewall ruleset.
          * 
          * @return builder
          * 
@@ -244,7 +244,7 @@ public final class FirewallRulesetArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param rules Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+         * @param rules Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
          * 
          * @return builder
          * 
@@ -255,7 +255,7 @@ public final class FirewallRulesetArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param rules Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+         * @param rules Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
          * 
          * @return builder
          * 
@@ -265,7 +265,7 @@ public final class FirewallRulesetArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param rules Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+         * @param rules Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
          * 
          * @return builder
          * 

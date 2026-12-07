@@ -60,6 +60,11 @@ export const getKubernetesCluster: typeof import("./getKubernetesCluster").getKu
 export const getKubernetesClusterOutput: typeof import("./getKubernetesCluster").getKubernetesClusterOutput = null as any;
 utilities.lazyLoad(exports, ["getKubernetesCluster","getKubernetesClusterOutput"], () => require("./getKubernetesCluster"));
 
+export { GetKubernetesKubeconfigArgs, GetKubernetesKubeconfigResult, GetKubernetesKubeconfigOutputArgs } from "./getKubernetesKubeconfig";
+export const getKubernetesKubeconfig: typeof import("./getKubernetesKubeconfig").getKubernetesKubeconfig = null as any;
+export const getKubernetesKubeconfigOutput: typeof import("./getKubernetesKubeconfig").getKubernetesKubeconfigOutput = null as any;
+utilities.lazyLoad(exports, ["getKubernetesKubeconfig","getKubernetesKubeconfigOutput"], () => require("./getKubernetesKubeconfig"));
+
 export { GetLoadBalancerDnsChallengeDomainResult } from "./getLoadBalancerDnsChallengeDomain";
 export const getLoadBalancerDnsChallengeDomain: typeof import("./getLoadBalancerDnsChallengeDomain").getLoadBalancerDnsChallengeDomain = null as any;
 export const getLoadBalancerDnsChallengeDomainOutput: typeof import("./getLoadBalancerDnsChallengeDomain").getLoadBalancerDnsChallengeDomainOutput = null as any;
@@ -129,6 +134,11 @@ export { KubernetesClusterArgs, KubernetesClusterState } from "./kubernetesClust
 export type KubernetesCluster = import("./kubernetesCluster").KubernetesCluster;
 export const KubernetesCluster: typeof import("./kubernetesCluster").KubernetesCluster = null as any;
 utilities.lazyLoad(exports, ["KubernetesCluster"], () => require("./kubernetesCluster"));
+
+export { KubernetesClusterAuthenticationArgs, KubernetesClusterAuthenticationState } from "./kubernetesClusterAuthentication";
+export type KubernetesClusterAuthentication = import("./kubernetesClusterAuthentication").KubernetesClusterAuthentication;
+export const KubernetesClusterAuthentication: typeof import("./kubernetesClusterAuthentication").KubernetesClusterAuthentication = null as any;
+utilities.lazyLoad(exports, ["KubernetesClusterAuthentication"], () => require("./kubernetesClusterAuthentication"));
 
 export { KubernetesNodeGroupArgs, KubernetesNodeGroupState } from "./kubernetesNodeGroup";
 export type KubernetesNodeGroup = import("./kubernetesNodeGroup").KubernetesNodeGroup;
@@ -355,6 +365,8 @@ const _module = {
                 return new GatewayConnectionTunnel(name, <any>undefined, { urn })
             case "upcloud:index/kubernetesCluster:KubernetesCluster":
                 return new KubernetesCluster(name, <any>undefined, { urn })
+            case "upcloud:index/kubernetesClusterAuthentication:KubernetesClusterAuthentication":
+                return new KubernetesClusterAuthentication(name, <any>undefined, { urn })
             case "upcloud:index/kubernetesNodeGroup:KubernetesNodeGroup":
                 return new KubernetesNodeGroup(name, <any>undefined, { urn })
             case "upcloud:index/loadbalancer:Loadbalancer":
@@ -445,6 +457,7 @@ pulumi.runtime.registerResourceModule("upcloud", "index/gateway", _module)
 pulumi.runtime.registerResourceModule("upcloud", "index/gatewayConnection", _module)
 pulumi.runtime.registerResourceModule("upcloud", "index/gatewayConnectionTunnel", _module)
 pulumi.runtime.registerResourceModule("upcloud", "index/kubernetesCluster", _module)
+pulumi.runtime.registerResourceModule("upcloud", "index/kubernetesClusterAuthentication", _module)
 pulumi.runtime.registerResourceModule("upcloud", "index/kubernetesNodeGroup", _module)
 pulumi.runtime.registerResourceModule("upcloud", "index/loadbalancer", _module)
 pulumi.runtime.registerResourceModule("upcloud", "index/loadbalancerBackend", _module)

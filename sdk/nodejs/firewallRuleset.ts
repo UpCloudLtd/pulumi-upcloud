@@ -71,27 +71,27 @@ export class FirewallRuleset extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
-     * Whether default DNS rules are enabled.
+     * Whether default DNS rules are enabled. Defaults to `false`.
      */
     declare public readonly defaultDnsRulesEnabled: pulumi.Output<boolean>;
     /**
      * Description of the firewall ruleset.
      */
-    declare public readonly description: pulumi.Output<string>;
+    declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * Whether the ruleset is enabled.
+     * Whether the ruleset is enabled. Defaults to `true`.
      */
     declare public readonly enabled: pulumi.Output<boolean>;
     /**
-     * Ruleset labels as key/value pairs.
+     * User defined key-value pairs to classify the firewall ruleset.
      */
-    declare public readonly labels: pulumi.Output<{[key: string]: string} | undefined>;
+    declare public readonly labels: pulumi.Output<{[key: string]: string}>;
     /**
      * Name of the firewall ruleset.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+     * Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
      */
     declare public readonly rules: pulumi.Output<outputs.FirewallRulesetRule[]>;
     /**
@@ -151,7 +151,7 @@ export interface FirewallRulesetState {
      */
     createdAt?: pulumi.Input<string | undefined>;
     /**
-     * Whether default DNS rules are enabled.
+     * Whether default DNS rules are enabled. Defaults to `false`.
      */
     defaultDnsRulesEnabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -159,11 +159,11 @@ export interface FirewallRulesetState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Whether the ruleset is enabled.
+     * Whether the ruleset is enabled. Defaults to `true`.
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Ruleset labels as key/value pairs.
+     * User defined key-value pairs to classify the firewall ruleset.
      */
     labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -171,7 +171,7 @@ export interface FirewallRulesetState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+     * Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
      */
     rules?: pulumi.Input<pulumi.Input<inputs.FirewallRulesetRule>[] | undefined>;
     /**
@@ -189,7 +189,7 @@ export interface FirewallRulesetState {
  */
 export interface FirewallRulesetArgs {
     /**
-     * Whether default DNS rules are enabled.
+     * Whether default DNS rules are enabled. Defaults to `false`.
      */
     defaultDnsRulesEnabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -197,11 +197,11 @@ export interface FirewallRulesetArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Whether the ruleset is enabled.
+     * Whether the ruleset is enabled. Defaults to `true`.
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Ruleset labels as key/value pairs.
+     * User defined key-value pairs to classify the firewall ruleset.
      */
     labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -209,7 +209,7 @@ export interface FirewallRulesetArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+     * Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
      */
     rules?: pulumi.Input<pulumi.Input<inputs.FirewallRulesetRule>[] | undefined>;
 }

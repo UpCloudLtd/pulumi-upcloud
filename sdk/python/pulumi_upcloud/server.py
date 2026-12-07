@@ -961,7 +961,7 @@ class Server(pulumi.CustomResource):
             }],
             hostname="terraform.example.tld",
             zone="de-fra1",
-            plan="1xCPU-1GB",
+            plan="PREMIUM-1xCPU-1GB",
             metadata=True,
             labels={
                 "env": "dev",
@@ -1051,7 +1051,7 @@ class Server(pulumi.CustomResource):
             }],
             hostname="terraform.example.tld",
             zone="de-fra1",
-            plan="1xCPU-1GB",
+            plan="PREMIUM-1xCPU-1GB",
             metadata=True,
             labels={
                 "env": "dev",

@@ -260,14 +260,59 @@ public final class ManagedDatabaseValkeyPropertiesArgs extends com.pulumi.resour
     }
 
     /**
-     * Valkey IO thread count. Set Valkey IO thread count. Changing this will cause a restart of the Valkey service.
+     * Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+     * 
+     */
+    @Import(name="valkeyHotkeysSamplingPercentage")
+    private @Nullable Output<Integer> valkeyHotkeysSamplingPercentage;
+
+    /**
+     * @return Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+     * 
+     */
+    public Optional<Output<Integer>> valkeyHotkeysSamplingPercentage() {
+        return Optional.ofNullable(this.valkeyHotkeysSamplingPercentage);
+    }
+
+    /**
+     * Hot key detection top-K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
+     * 
+     */
+    @Import(name="valkeyHotkeysTopK")
+    private @Nullable Output<Integer> valkeyHotkeysTopK;
+
+    /**
+     * @return Hot key detection top-K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
+     * 
+     */
+    public Optional<Output<Integer>> valkeyHotkeysTopK() {
+        return Optional.ofNullable(this.valkeyHotkeysTopK);
+    }
+
+    /**
+     * Hot key detection window. Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+     * 
+     */
+    @Import(name="valkeyHotkeysWindowSeconds")
+    private @Nullable Output<Integer> valkeyHotkeysWindowSeconds;
+
+    /**
+     * @return Hot key detection window. Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+     * 
+     */
+    public Optional<Output<Integer>> valkeyHotkeysWindowSeconds() {
+        return Optional.ofNullable(this.valkeyHotkeysWindowSeconds);
+    }
+
+    /**
+     * Valkey IO thread count. Set Valkey IO thread count. On Valkey 9.0 and later, changes are applied without a restart. On Valkey 8.1, changing this replaces the service nodes.
      * 
      */
     @Import(name="valkeyIoThreads")
     private @Nullable Output<Integer> valkeyIoThreads;
 
     /**
-     * @return Valkey IO thread count. Set Valkey IO thread count. Changing this will cause a restart of the Valkey service.
+     * @return Valkey IO thread count. Set Valkey IO thread count. On Valkey 9.0 and later, changes are applied without a restart. On Valkey 8.1, changing this replaces the service nodes.
      * 
      */
     public Optional<Output<Integer>> valkeyIoThreads() {
@@ -317,6 +362,21 @@ public final class ManagedDatabaseValkeyPropertiesArgs extends com.pulumi.resour
      */
     public Optional<Output<String>> valkeyMaxmemoryPolicy() {
         return Optional.ofNullable(this.valkeyMaxmemoryPolicy);
+    }
+
+    /**
+     * Valkey modules. Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+     * 
+     */
+    @Import(name="valkeyModulesEnableds")
+    private @Nullable Output<List<String>> valkeyModulesEnableds;
+
+    /**
+     * @return Valkey modules. Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+     * 
+     */
+    public Optional<Output<List<String>>> valkeyModulesEnableds() {
+        return Optional.ofNullable(this.valkeyModulesEnableds);
     }
 
     /**
@@ -443,10 +503,14 @@ public final class ManagedDatabaseValkeyPropertiesArgs extends com.pulumi.resour
         this.valkeyActiveDefragThresholdLower = $.valkeyActiveDefragThresholdLower;
         this.valkeyActiveExpireEffort = $.valkeyActiveExpireEffort;
         this.valkeyActivedefrag = $.valkeyActivedefrag;
+        this.valkeyHotkeysSamplingPercentage = $.valkeyHotkeysSamplingPercentage;
+        this.valkeyHotkeysTopK = $.valkeyHotkeysTopK;
+        this.valkeyHotkeysWindowSeconds = $.valkeyHotkeysWindowSeconds;
         this.valkeyIoThreads = $.valkeyIoThreads;
         this.valkeyLfuDecayTime = $.valkeyLfuDecayTime;
         this.valkeyLfuLogFactor = $.valkeyLfuLogFactor;
         this.valkeyMaxmemoryPolicy = $.valkeyMaxmemoryPolicy;
+        this.valkeyModulesEnableds = $.valkeyModulesEnableds;
         this.valkeyNotifyKeyspaceEvents = $.valkeyNotifyKeyspaceEvents;
         this.valkeyNumberOfDatabases = $.valkeyNumberOfDatabases;
         this.valkeyPersistence = $.valkeyPersistence;
@@ -821,7 +885,70 @@ public final class ManagedDatabaseValkeyPropertiesArgs extends com.pulumi.resour
         }
 
         /**
-         * @param valkeyIoThreads Valkey IO thread count. Set Valkey IO thread count. Changing this will cause a restart of the Valkey service.
+         * @param valkeyHotkeysSamplingPercentage Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyHotkeysSamplingPercentage(@Nullable Output<Integer> valkeyHotkeysSamplingPercentage) {
+            $.valkeyHotkeysSamplingPercentage = valkeyHotkeysSamplingPercentage;
+            return this;
+        }
+
+        /**
+         * @param valkeyHotkeysSamplingPercentage Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyHotkeysSamplingPercentage(Integer valkeyHotkeysSamplingPercentage) {
+            return valkeyHotkeysSamplingPercentage(Output.of(valkeyHotkeysSamplingPercentage));
+        }
+
+        /**
+         * @param valkeyHotkeysTopK Hot key detection top-K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyHotkeysTopK(@Nullable Output<Integer> valkeyHotkeysTopK) {
+            $.valkeyHotkeysTopK = valkeyHotkeysTopK;
+            return this;
+        }
+
+        /**
+         * @param valkeyHotkeysTopK Hot key detection top-K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyHotkeysTopK(Integer valkeyHotkeysTopK) {
+            return valkeyHotkeysTopK(Output.of(valkeyHotkeysTopK));
+        }
+
+        /**
+         * @param valkeyHotkeysWindowSeconds Hot key detection window. Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyHotkeysWindowSeconds(@Nullable Output<Integer> valkeyHotkeysWindowSeconds) {
+            $.valkeyHotkeysWindowSeconds = valkeyHotkeysWindowSeconds;
+            return this;
+        }
+
+        /**
+         * @param valkeyHotkeysWindowSeconds Hot key detection window. Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyHotkeysWindowSeconds(Integer valkeyHotkeysWindowSeconds) {
+            return valkeyHotkeysWindowSeconds(Output.of(valkeyHotkeysWindowSeconds));
+        }
+
+        /**
+         * @param valkeyIoThreads Valkey IO thread count. Set Valkey IO thread count. On Valkey 9.0 and later, changes are applied without a restart. On Valkey 8.1, changing this replaces the service nodes.
          * 
          * @return builder
          * 
@@ -832,7 +959,7 @@ public final class ManagedDatabaseValkeyPropertiesArgs extends com.pulumi.resour
         }
 
         /**
-         * @param valkeyIoThreads Valkey IO thread count. Set Valkey IO thread count. Changing this will cause a restart of the Valkey service.
+         * @param valkeyIoThreads Valkey IO thread count. Set Valkey IO thread count. On Valkey 9.0 and later, changes are applied without a restart. On Valkey 8.1, changing this replaces the service nodes.
          * 
          * @return builder
          * 
@@ -902,6 +1029,37 @@ public final class ManagedDatabaseValkeyPropertiesArgs extends com.pulumi.resour
          */
         public Builder valkeyMaxmemoryPolicy(String valkeyMaxmemoryPolicy) {
             return valkeyMaxmemoryPolicy(Output.of(valkeyMaxmemoryPolicy));
+        }
+
+        /**
+         * @param valkeyModulesEnableds Valkey modules. Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyModulesEnableds(@Nullable Output<List<String>> valkeyModulesEnableds) {
+            $.valkeyModulesEnableds = valkeyModulesEnableds;
+            return this;
+        }
+
+        /**
+         * @param valkeyModulesEnableds Valkey modules. Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyModulesEnableds(List<String> valkeyModulesEnableds) {
+            return valkeyModulesEnableds(Output.of(valkeyModulesEnableds));
+        }
+
+        /**
+         * @param valkeyModulesEnableds Valkey modules. Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyModulesEnableds(String... valkeyModulesEnableds) {
+            return valkeyModulesEnableds(List.of(valkeyModulesEnableds));
         }
 
         /**

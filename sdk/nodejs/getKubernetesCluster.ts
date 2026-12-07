@@ -15,7 +15,8 @@ import * as utilities from "./utilities";
  * import * as local from "@pulumi/local";
  * import * as upcloud from "@upcloud/pulumi-upcloud";
  *
- * // Create a network for the Kubernetes cluster
+ * // Create a network and a router for the Kubernetes cluster
+ * const exampleRouter = new upcloud.Router("example", {name: "example-router"});
  * const exampleNetwork = new upcloud.Network("example", {
  *     ipNetwork: {
  *         address: "172.16.1.0/24",
@@ -24,6 +25,7 @@ import * as utilities from "./utilities";
  *     },
  *     name: "example-network",
  *     zone: "de-fra1",
+ *     router: exampleRouter.id,
  * });
  * // Create a Kubernetes cluster
  * const exampleKubernetesCluster = new upcloud.KubernetesCluster("example", {
@@ -37,7 +39,7 @@ import * as utilities from "./utilities";
  *     id: exampleKubernetesCluster.id,
  * });
  * // Use the Kubernetes provider resources to interact with the cluster
- * const exampleNamespace = new kubernetes.index.Namespace("example", {metadata: [{
+ * const exampleNamespaceV1 = new kubernetes.index.NamespaceV1("example", {metadata: [{
  *     name: "example-namespace",
  * }]});
  * // In addition, write the kubeconfig to a file to interact with the cluster with `kubectl` or other clients
@@ -84,7 +86,8 @@ export interface GetKubernetesClusterResult {
  * import * as local from "@pulumi/local";
  * import * as upcloud from "@upcloud/pulumi-upcloud";
  *
- * // Create a network for the Kubernetes cluster
+ * // Create a network and a router for the Kubernetes cluster
+ * const exampleRouter = new upcloud.Router("example", {name: "example-router"});
  * const exampleNetwork = new upcloud.Network("example", {
  *     ipNetwork: {
  *         address: "172.16.1.0/24",
@@ -93,6 +96,7 @@ export interface GetKubernetesClusterResult {
  *     },
  *     name: "example-network",
  *     zone: "de-fra1",
+ *     router: exampleRouter.id,
  * });
  * // Create a Kubernetes cluster
  * const exampleKubernetesCluster = new upcloud.KubernetesCluster("example", {
@@ -106,7 +110,7 @@ export interface GetKubernetesClusterResult {
  *     id: exampleKubernetesCluster.id,
  * });
  * // Use the Kubernetes provider resources to interact with the cluster
- * const exampleNamespace = new kubernetes.index.Namespace("example", {metadata: [{
+ * const exampleNamespaceV1 = new kubernetes.index.NamespaceV1("example", {metadata: [{
  *     name: "example-namespace",
  * }]});
  * // In addition, write the kubeconfig to a file to interact with the cluster with `kubectl` or other clients

@@ -28,18 +28,23 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			// Create a network for the Kubernetes cluster
-//			example, err := upcloud.NewNetwork(ctx, "example", &upcloud.NetworkArgs{
+//			// Create a network and a router for the Kubernetes cluster
+//			example, err := upcloud.NewRouter(ctx, "example", &upcloud.RouterArgs{
+//				Name: pulumi.String("example-router"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleNetwork, err := upcloud.NewNetwork(ctx, "example", &upcloud.NetworkArgs{
 //				IpNetwork: &upcloud.NetworkIpNetworkArgs{
 //					Address: pulumi.String("172.16.1.0/24"),
 //					Dhcp:    pulumi.Bool(true),
 //					Family:  pulumi.String("IPv4"),
 //				},
-//				Name: pulumi.String("example-network"),
-//				Zone: pulumi.String("de-fra1"),
-//			}, pulumi.IgnoreChanges([]string{
-//				"router",
-//			}))
+//				Name:   pulumi.String("example-network"),
+//				Zone:   pulumi.String("de-fra1"),
+//				Router: example.ID(),
+//			})
 //			if err != nil {
 //				return err
 //			}
@@ -49,7 +54,7 @@ import (
 //					pulumi.String("0.0.0.0/0"),
 //				},
 //				Name:    pulumi.String("exampleapp"),
-//				Network: example.ID(),
+//				Network: exampleNetwork.ID(),
 //				Zone:    pulumi.String("de-fra1"),
 //			})
 //			if err != nil {
@@ -96,7 +101,7 @@ import (
 //				Name:              pulumi.String("example2-cluster"),
 //				Network:           example2Network.ID(),
 //				Zone:              pulumi.String("de-fra1"),
-//				Plan:              pulumi.String("prod-md"),
+//				Plan:              pulumi.String("prod-md-ha"),
 //				PrivateNodeGroups: pulumi.Bool(true),
 //			})
 //			if err != nil {
@@ -136,7 +141,7 @@ type KubernetesCluster struct {
 	StorageEncryption pulumi.StringPtrOutput `pulumi:"storageEncryption"`
 	// The upgrade strategy to use when changing the cluster `version`. If not set, `manual` strategy will be used by default. When using `manual` strategy, you must replace the existing node-groups to update them.
 	UpgradeStrategyType pulumi.StringPtrOutput `pulumi:"upgradeStrategyType"`
-	// Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+	// Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
 	//
 	//     Note that when changing the cluster version, `upgradeStrategy` will be taken into account.
 	Version pulumi.StringOutput `pulumi:"version"`
@@ -209,7 +214,7 @@ type kubernetesClusterState struct {
 	StorageEncryption *string `pulumi:"storageEncryption"`
 	// The upgrade strategy to use when changing the cluster `version`. If not set, `manual` strategy will be used by default. When using `manual` strategy, you must replace the existing node-groups to update them.
 	UpgradeStrategyType *string `pulumi:"upgradeStrategyType"`
-	// Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+	// Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
 	//
 	//     Note that when changing the cluster version, `upgradeStrategy` will be taken into account.
 	Version *string `pulumi:"version"`
@@ -244,7 +249,7 @@ type KubernetesClusterState struct {
 	StorageEncryption pulumi.StringPtrInput
 	// The upgrade strategy to use when changing the cluster `version`. If not set, `manual` strategy will be used by default. When using `manual` strategy, you must replace the existing node-groups to update them.
 	UpgradeStrategyType pulumi.StringPtrInput
-	// Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+	// Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
 	//
 	//     Note that when changing the cluster version, `upgradeStrategy` will be taken into account.
 	Version pulumi.StringPtrInput
@@ -281,7 +286,7 @@ type kubernetesClusterArgs struct {
 	StorageEncryption *string `pulumi:"storageEncryption"`
 	// The upgrade strategy to use when changing the cluster `version`. If not set, `manual` strategy will be used by default. When using `manual` strategy, you must replace the existing node-groups to update them.
 	UpgradeStrategyType *string `pulumi:"upgradeStrategyType"`
-	// Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+	// Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
 	//
 	//     Note that when changing the cluster version, `upgradeStrategy` will be taken into account.
 	Version *string `pulumi:"version"`
@@ -309,7 +314,7 @@ type KubernetesClusterArgs struct {
 	StorageEncryption pulumi.StringPtrInput
 	// The upgrade strategy to use when changing the cluster `version`. If not set, `manual` strategy will be used by default. When using `manual` strategy, you must replace the existing node-groups to update them.
 	UpgradeStrategyType pulumi.StringPtrInput
-	// Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+	// Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
 	//
 	//     Note that when changing the cluster version, `upgradeStrategy` will be taken into account.
 	Version pulumi.StringPtrInput
@@ -469,7 +474,7 @@ func (o KubernetesClusterOutput) UpgradeStrategyType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringPtrOutput { return v.UpgradeStrategyType }).(pulumi.StringPtrOutput)
 }
 
-// Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+// Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
 //
 //	Note that when changing the cluster version, `upgradeStrategy` will be taken into account.
 func (o KubernetesClusterOutput) Version() pulumi.StringOutput {

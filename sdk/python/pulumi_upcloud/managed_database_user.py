@@ -299,7 +299,10 @@ class ManagedDatabaseUser(pulumi.CustomResource):
 
         example = upcloud.ManagedDatabasePostgresql("example",
             name="postgres",
-            plan="1x1xCPU-2GB-25GB",
+            plan_compute="rdb.standard.2CPU-8GB",
+            plan_node_count=2,
+            plan_storage_gib=120,
+            plan_backups="regular",
             title="postgres",
             zone="fi-hel1")
         example_user = upcloud.ManagedDatabaseUser("example_user",
@@ -336,7 +339,10 @@ class ManagedDatabaseUser(pulumi.CustomResource):
 
         example = upcloud.ManagedDatabasePostgresql("example",
             name="postgres",
-            plan="1x1xCPU-2GB-25GB",
+            plan_compute="rdb.standard.2CPU-8GB",
+            plan_node_count=2,
+            plan_storage_gib=120,
+            plan_backups="regular",
             title="postgres",
             zone="fi-hel1")
         example_user = upcloud.ManagedDatabaseUser("example_user",

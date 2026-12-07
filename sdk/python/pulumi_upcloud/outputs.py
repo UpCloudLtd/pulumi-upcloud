@@ -24,6 +24,13 @@ __all__ = [
     'GatewayConnectionTunnelIpsecAuthPsk',
     'GatewayConnectionTunnelIpsecProperties',
     'GatewayRouter',
+    'KubernetesClusterAuthenticationClaimMappings',
+    'KubernetesClusterAuthenticationClaimMappingsExtra',
+    'KubernetesClusterAuthenticationClaimMappingsGroups',
+    'KubernetesClusterAuthenticationClaimMappingsUid',
+    'KubernetesClusterAuthenticationClaimMappingsUsername',
+    'KubernetesClusterAuthenticationClaimValidationRule',
+    'KubernetesClusterAuthenticationUserValidationRule',
     'KubernetesClusterKubeconfig',
     'KubernetesNodeGroupCloudNativePlan',
     'KubernetesNodeGroupCustomPlan',
@@ -298,10 +305,10 @@ class FirewallRulesetRule(dict):
         :param _builtins.str destination_address_start: Start of destination IP address range.
         :param _builtins.int destination_port_end: End of destination port range.
         :param _builtins.int destination_port_start: Start of destination port range.
-        :param _builtins.bool enabled: Whether the rule is enabled.
+        :param _builtins.bool enabled: Whether the rule is enabled. Defaults to `true`.
         :param _builtins.int icmp_type: ICMP type number.
         :param _builtins.int position: Rule position (1-based). Computed from the rule's index in the list.
-        :param _builtins.str protocol: IP protocol.
+        :param _builtins.str protocol: IP protocol. Leave out or set `all` to match all protocols.
         :param _builtins.str source_address_cidr: Source CIDR block.
         :param _builtins.str source_address_end: End of source IP address range.
         :param _builtins.str source_address_start: Start of source IP address range.
@@ -418,7 +425,7 @@ class FirewallRulesetRule(dict):
     @pulumi.getter
     def enabled(self) -> Optional[_builtins.bool]:
         """
-        Whether the rule is enabled.
+        Whether the rule is enabled. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
@@ -442,7 +449,7 @@ class FirewallRulesetRule(dict):
     @pulumi.getter
     def protocol(self) -> Optional[_builtins.str]:
         """
-        IP protocol.
+        IP protocol. Leave out or set `all` to match all protocols.
         """
         return pulumi.get(self, "protocol")
 
@@ -844,6 +851,325 @@ class GatewayRouter(dict):
         ID of the router attached to the gateway.
         """
         return pulumi.get(self, "id")
+
+
+@pulumi.output_type
+class KubernetesClusterAuthenticationClaimMappings(dict):
+    def __init__(__self__, *,
+                 username: 'outputs.KubernetesClusterAuthenticationClaimMappingsUsername',
+                 extras: Optional[Sequence['outputs.KubernetesClusterAuthenticationClaimMappingsExtra']] = None,
+                 groups: Optional['outputs.KubernetesClusterAuthenticationClaimMappingsGroups'] = None,
+                 uid: Optional['outputs.KubernetesClusterAuthenticationClaimMappingsUid'] = None):
+        """
+        :param 'KubernetesClusterAuthenticationClaimMappingsUsernameArgs' username: Mapping for the Kubernetes username. Use either `claim` with `prefix` or `expression`.
+        :param Sequence['KubernetesClusterAuthenticationClaimMappingsExtraArgs'] extras: Mappings for extra user attributes.
+        :param 'KubernetesClusterAuthenticationClaimMappingsGroupsArgs' groups: Mapping for the Kubernetes groups. Use either `claim` with `prefix` or `expression`.
+        :param 'KubernetesClusterAuthenticationClaimMappingsUidArgs' uid: Mapping for the Kubernetes user UID. Use either `claim` or `expression`.
+        """
+        pulumi.set(__self__, "username", username)
+        if extras is not None:
+            pulumi.set(__self__, "extras", extras)
+        if groups is not None:
+            pulumi.set(__self__, "groups", groups)
+        if uid is not None:
+            pulumi.set(__self__, "uid", uid)
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> 'outputs.KubernetesClusterAuthenticationClaimMappingsUsername':
+        """
+        Mapping for the Kubernetes username. Use either `claim` with `prefix` or `expression`.
+        """
+        return pulumi.get(self, "username")
+
+    @_builtins.property
+    @pulumi.getter
+    def extras(self) -> Optional[Sequence['outputs.KubernetesClusterAuthenticationClaimMappingsExtra']]:
+        """
+        Mappings for extra user attributes.
+        """
+        return pulumi.get(self, "extras")
+
+    @_builtins.property
+    @pulumi.getter
+    def groups(self) -> Optional['outputs.KubernetesClusterAuthenticationClaimMappingsGroups']:
+        """
+        Mapping for the Kubernetes groups. Use either `claim` with `prefix` or `expression`.
+        """
+        return pulumi.get(self, "groups")
+
+    @_builtins.property
+    @pulumi.getter
+    def uid(self) -> Optional['outputs.KubernetesClusterAuthenticationClaimMappingsUid']:
+        """
+        Mapping for the Kubernetes user UID. Use either `claim` or `expression`.
+        """
+        return pulumi.get(self, "uid")
+
+
+@pulumi.output_type
+class KubernetesClusterAuthenticationClaimMappingsExtra(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "valueExpression":
+            suggest = "value_expression"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in KubernetesClusterAuthenticationClaimMappingsExtra. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        KubernetesClusterAuthenticationClaimMappingsExtra.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        KubernetesClusterAuthenticationClaimMappingsExtra.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value_expression: _builtins.str):
+        """
+        :param _builtins.str key: Domain-prefixed, lowercase key for the extra attribute, e.g. `example.org/foo`.
+        :param _builtins.str value_expression: CEL expression producing the extra attribute value (string or string array), e.g. `claims.some_claim`.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value_expression", value_expression)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        Domain-prefixed, lowercase key for the extra attribute, e.g. `example.org/foo`.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter(name="valueExpression")
+    def value_expression(self) -> _builtins.str:
+        """
+        CEL expression producing the extra attribute value (string or string array), e.g. `claims.some_claim`.
+        """
+        return pulumi.get(self, "value_expression")
+
+
+@pulumi.output_type
+class KubernetesClusterAuthenticationClaimMappingsGroups(dict):
+    def __init__(__self__, *,
+                 claim: Optional[_builtins.str] = None,
+                 expression: Optional[_builtins.str] = None,
+                 prefix: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str claim: JWT claim to use, e.g. `email`. Requires `prefix`. Mutually exclusive with `expression`.
+        :param _builtins.str expression: CEL expression producing the attribute value, e.g. `claims.email`. Mutually exclusive with `claim` and `prefix`.
+        :param _builtins.str prefix: Prefix prepended to the claim's value, e.g. `oidc:`. Set to an empty string to not use a prefix. Mutually exclusive with `expression`.
+        """
+        if claim is not None:
+            pulumi.set(__self__, "claim", claim)
+        if expression is not None:
+            pulumi.set(__self__, "expression", expression)
+        if prefix is not None:
+            pulumi.set(__self__, "prefix", prefix)
+
+    @_builtins.property
+    @pulumi.getter
+    def claim(self) -> Optional[_builtins.str]:
+        """
+        JWT claim to use, e.g. `email`. Requires `prefix`. Mutually exclusive with `expression`.
+        """
+        return pulumi.get(self, "claim")
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> Optional[_builtins.str]:
+        """
+        CEL expression producing the attribute value, e.g. `claims.email`. Mutually exclusive with `claim` and `prefix`.
+        """
+        return pulumi.get(self, "expression")
+
+    @_builtins.property
+    @pulumi.getter
+    def prefix(self) -> Optional[_builtins.str]:
+        """
+        Prefix prepended to the claim's value, e.g. `oidc:`. Set to an empty string to not use a prefix. Mutually exclusive with `expression`.
+        """
+        return pulumi.get(self, "prefix")
+
+
+@pulumi.output_type
+class KubernetesClusterAuthenticationClaimMappingsUid(dict):
+    def __init__(__self__, *,
+                 claim: Optional[_builtins.str] = None,
+                 expression: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str claim: JWT claim to use. Mutually exclusive with `expression`.
+        :param _builtins.str expression: CEL expression producing the attribute value, e.g. `claims.sub`. Mutually exclusive with `claim`.
+        """
+        if claim is not None:
+            pulumi.set(__self__, "claim", claim)
+        if expression is not None:
+            pulumi.set(__self__, "expression", expression)
+
+    @_builtins.property
+    @pulumi.getter
+    def claim(self) -> Optional[_builtins.str]:
+        """
+        JWT claim to use. Mutually exclusive with `expression`.
+        """
+        return pulumi.get(self, "claim")
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> Optional[_builtins.str]:
+        """
+        CEL expression producing the attribute value, e.g. `claims.sub`. Mutually exclusive with `claim`.
+        """
+        return pulumi.get(self, "expression")
+
+
+@pulumi.output_type
+class KubernetesClusterAuthenticationClaimMappingsUsername(dict):
+    def __init__(__self__, *,
+                 claim: Optional[_builtins.str] = None,
+                 expression: Optional[_builtins.str] = None,
+                 prefix: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str claim: JWT claim to use, e.g. `email`. Requires `prefix`. Mutually exclusive with `expression`.
+        :param _builtins.str expression: CEL expression producing the attribute value, e.g. `claims.email`. Mutually exclusive with `claim` and `prefix`.
+        :param _builtins.str prefix: Prefix prepended to the claim's value, e.g. `oidc:`. Set to an empty string to not use a prefix. Mutually exclusive with `expression`.
+        """
+        if claim is not None:
+            pulumi.set(__self__, "claim", claim)
+        if expression is not None:
+            pulumi.set(__self__, "expression", expression)
+        if prefix is not None:
+            pulumi.set(__self__, "prefix", prefix)
+
+    @_builtins.property
+    @pulumi.getter
+    def claim(self) -> Optional[_builtins.str]:
+        """
+        JWT claim to use, e.g. `email`. Requires `prefix`. Mutually exclusive with `expression`.
+        """
+        return pulumi.get(self, "claim")
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> Optional[_builtins.str]:
+        """
+        CEL expression producing the attribute value, e.g. `claims.email`. Mutually exclusive with `claim` and `prefix`.
+        """
+        return pulumi.get(self, "expression")
+
+    @_builtins.property
+    @pulumi.getter
+    def prefix(self) -> Optional[_builtins.str]:
+        """
+        Prefix prepended to the claim's value, e.g. `oidc:`. Set to an empty string to not use a prefix. Mutually exclusive with `expression`.
+        """
+        return pulumi.get(self, "prefix")
+
+
+@pulumi.output_type
+class KubernetesClusterAuthenticationClaimValidationRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "requiredValue":
+            suggest = "required_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in KubernetesClusterAuthenticationClaimValidationRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        KubernetesClusterAuthenticationClaimValidationRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        KubernetesClusterAuthenticationClaimValidationRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 claim: Optional[_builtins.str] = None,
+                 expression: Optional[_builtins.str] = None,
+                 message: Optional[_builtins.str] = None,
+                 required_value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str claim: Name of the claim to validate. Mutually exclusive with `expression`.
+        :param _builtins.str expression: CEL expression that must evaluate to `true`, e.g. `claims.hd == 'upcloud.com'`. Mutually exclusive with `claim` and `required_value`.
+        :param _builtins.str message: Message to show when the validation fails.
+        :param _builtins.str required_value: Value that the claim must have, e.g. `upcloud.com`. Mutually exclusive with `expression`.
+        """
+        if claim is not None:
+            pulumi.set(__self__, "claim", claim)
+        if expression is not None:
+            pulumi.set(__self__, "expression", expression)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if required_value is not None:
+            pulumi.set(__self__, "required_value", required_value)
+
+    @_builtins.property
+    @pulumi.getter
+    def claim(self) -> Optional[_builtins.str]:
+        """
+        Name of the claim to validate. Mutually exclusive with `expression`.
+        """
+        return pulumi.get(self, "claim")
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> Optional[_builtins.str]:
+        """
+        CEL expression that must evaluate to `true`, e.g. `claims.hd == 'upcloud.com'`. Mutually exclusive with `claim` and `required_value`.
+        """
+        return pulumi.get(self, "expression")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
+        """
+        Message to show when the validation fails.
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter(name="requiredValue")
+    def required_value(self) -> Optional[_builtins.str]:
+        """
+        Value that the claim must have, e.g. `upcloud.com`. Mutually exclusive with `expression`.
+        """
+        return pulumi.get(self, "required_value")
+
+
+@pulumi.output_type
+class KubernetesClusterAuthenticationUserValidationRule(dict):
+    def __init__(__self__, *,
+                 expression: _builtins.str,
+                 message: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str expression: CEL expression that must evaluate to `true`, e.g. `!user.username.startsWith('system:')`.
+        :param _builtins.str message: Message to show when the validation fails.
+        """
+        pulumi.set(__self__, "expression", expression)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> _builtins.str:
+        """
+        CEL expression that must evaluate to `true`, e.g. `!user.username.startsWith('system:')`.
+        """
+        return pulumi.get(self, "expression")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
+        """
+        Message to show when the validation fails.
+        """
+        return pulumi.get(self, "message")
 
 
 @pulumi.output_type
@@ -3767,6 +4093,8 @@ class ManagedDatabaseMysqlProperties(dict):
             suggest = "backup_minute"
         elif key == "binlogRetentionPeriod":
             suggest = "binlog_retention_period"
+        elif key == "collationServer":
+            suggest = "collation_server"
         elif key == "connectTimeout":
             suggest = "connect_timeout"
         elif key == "defaultTimeZone":
@@ -3777,6 +4105,8 @@ class ManagedDatabaseMysqlProperties(dict):
             suggest = "end_markers_in_json"
         elif key == "eqRangeIndexDiveLimit":
             suggest = "eq_range_index_dive_limit"
+        elif key == "eventScheduler":
+            suggest = "event_scheduler"
         elif key == "groupConcatMaxLen":
             suggest = "group_concat_max_len"
         elif key == "informationSchemaStatsExpiry":
@@ -3787,6 +4117,8 @@ class ManagedDatabaseMysqlProperties(dict):
             suggest = "innodb_change_buffer_max_size"
         elif key == "innodbFlushNeighbors":
             suggest = "innodb_flush_neighbors"
+        elif key == "innodbFtCacheSize":
+            suggest = "innodb_ft_cache_size"
         elif key == "innodbFtEnableStopword":
             suggest = "innodb_ft_enable_stopword"
         elif key == "innodbFtMaxTokenSize":
@@ -3799,6 +4131,10 @@ class ManagedDatabaseMysqlProperties(dict):
             suggest = "innodb_ft_result_cache_limit"
         elif key == "innodbFtServerStopwordTable":
             suggest = "innodb_ft_server_stopword_table"
+        elif key == "innodbFtSortPllDegree":
+            suggest = "innodb_ft_sort_pll_degree"
+        elif key == "innodbFtTotalCacheSize":
+            suggest = "innodb_ft_total_cache_size"
         elif key == "innodbFtUserStopwordTable":
             suggest = "innodb_ft_user_stopword_table"
         elif key == "innodbIoCapacity":
@@ -3827,6 +4163,8 @@ class ManagedDatabaseMysqlProperties(dict):
             suggest = "innodb_read_io_threads"
         elif key == "innodbRollbackOnTimeout":
             suggest = "innodb_rollback_on_timeout"
+        elif key == "innodbSortBufferSize":
+            suggest = "innodb_sort_buffer_size"
         elif key == "innodbThreadConcurrency":
             suggest = "innodb_thread_concurrency"
         elif key == "innodbWriteIoThreads":
@@ -3877,6 +4215,8 @@ class ManagedDatabaseMysqlProperties(dict):
             suggest = "public_access_prometheus"
         elif key == "relayLogSpaceLimit":
             suggest = "relay_log_space_limit"
+        elif key == "schemaDefinitionCache":
+            suggest = "schema_definition_cache"
         elif key == "serviceLog":
             suggest = "service_log"
         elif key == "slowQueryLog":
@@ -3887,6 +4227,8 @@ class ManagedDatabaseMysqlProperties(dict):
             suggest = "sql_mode"
         elif key == "sqlRequirePrimaryKey":
             suggest = "sql_require_primary_key"
+        elif key == "tablespaceDefinitionCache":
+            suggest = "tablespace_definition_cache"
         elif key == "tmpTableSize":
             suggest = "tmp_table_size"
         elif key == "waitTimeout":
@@ -3913,22 +4255,27 @@ class ManagedDatabaseMysqlProperties(dict):
                  backup_hour: Optional[_builtins.int] = None,
                  backup_minute: Optional[_builtins.int] = None,
                  binlog_retention_period: Optional[_builtins.int] = None,
+                 collation_server: Optional[_builtins.str] = None,
                  connect_timeout: Optional[_builtins.int] = None,
                  default_time_zone: Optional[_builtins.str] = None,
                  div_precision_increment: Optional[_builtins.int] = None,
                  end_markers_in_json: Optional[_builtins.bool] = None,
                  eq_range_index_dive_limit: Optional[_builtins.int] = None,
+                 event_scheduler: Optional[_builtins.str] = None,
                  group_concat_max_len: Optional[_builtins.int] = None,
                  information_schema_stats_expiry: Optional[_builtins.int] = None,
                  innodb_adaptive_hash_index: Optional[_builtins.bool] = None,
                  innodb_change_buffer_max_size: Optional[_builtins.int] = None,
                  innodb_flush_neighbors: Optional[_builtins.int] = None,
+                 innodb_ft_cache_size: Optional[_builtins.int] = None,
                  innodb_ft_enable_stopword: Optional[_builtins.bool] = None,
                  innodb_ft_max_token_size: Optional[_builtins.int] = None,
                  innodb_ft_min_token_size: Optional[_builtins.int] = None,
                  innodb_ft_num_word_optimize: Optional[_builtins.int] = None,
                  innodb_ft_result_cache_limit: Optional[_builtins.int] = None,
                  innodb_ft_server_stopword_table: Optional[_builtins.str] = None,
+                 innodb_ft_sort_pll_degree: Optional[_builtins.int] = None,
+                 innodb_ft_total_cache_size: Optional[_builtins.int] = None,
                  innodb_ft_user_stopword_table: Optional[_builtins.str] = None,
                  innodb_io_capacity: Optional[_builtins.int] = None,
                  innodb_io_capacity_max: Optional[_builtins.int] = None,
@@ -3943,6 +4290,7 @@ class ManagedDatabaseMysqlProperties(dict):
                  innodb_print_all_deadlocks: Optional[_builtins.bool] = None,
                  innodb_read_io_threads: Optional[_builtins.int] = None,
                  innodb_rollback_on_timeout: Optional[_builtins.bool] = None,
+                 innodb_sort_buffer_size: Optional[_builtins.int] = None,
                  innodb_thread_concurrency: Optional[_builtins.int] = None,
                  innodb_write_io_threads: Optional[_builtins.int] = None,
                  interactive_timeout: Optional[_builtins.int] = None,
@@ -3969,11 +4317,13 @@ class ManagedDatabaseMysqlProperties(dict):
                  public_access: Optional[_builtins.bool] = None,
                  public_access_prometheus: Optional[_builtins.bool] = None,
                  relay_log_space_limit: Optional[_builtins.int] = None,
+                 schema_definition_cache: Optional[_builtins.int] = None,
                  service_log: Optional[_builtins.bool] = None,
                  slow_query_log: Optional[_builtins.bool] = None,
                  sort_buffer_size: Optional[_builtins.int] = None,
                  sql_mode: Optional[_builtins.str] = None,
                  sql_require_primary_key: Optional[_builtins.bool] = None,
+                 tablespace_definition_cache: Optional[_builtins.int] = None,
                  tmp_table_size: Optional[_builtins.int] = None,
                  version: Optional[_builtins.str] = None,
                  wait_timeout: Optional[_builtins.int] = None,
@@ -3985,23 +4335,28 @@ class ManagedDatabaseMysqlProperties(dict):
         :param _builtins.bool automatic_utility_network_ip_filter: Automatic utility network IP Filter. Automatically allow connections from servers in the utility network within the same zone.
         :param _builtins.int backup_hour: The hour of day (in UTC) when backup for the service is started. New backup is only started if previous backup has already completed.
         :param _builtins.int backup_minute: The minute of an hour when backup for the service is started. New backup is only started if previous backup has already completed.
-        :param _builtins.int binlog_retention_period: The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
+        :param _builtins.int binlog_retention_period: The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
+        :param _builtins.str collation_server: The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except utf8mb4_0900_ai_ci has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
         :param _builtins.int connect_timeout: The number of seconds that the mysqld server waits for a connect packet before responding with Bad handshake.
         :param _builtins.str default_time_zone: Default server time zone as an offset from UTC (from -12:00 to +12:00), a time zone name, or 'SYSTEM' to use the MySQL server default.
         :param _builtins.int div_precision_increment: Number of digits by which to increase the scale of the result of division operations performed with the / operator. Default is 4.
         :param _builtins.bool end_markers_in_json: Whether optimizer JSON output such as EXPLAIN FORMAT=JSON adds end markers that repeat a structure's key near its closing bracket, making large JSON structures easier to read.
         :param _builtins.int eq_range_index_dive_limit: The number of equality ranges in a query at or above which the optimizer switches from index dives to index statistics when estimating the number of qualifying rows. 0 means always use index dives. Default is 200.
+        :param _builtins.str event_scheduler: Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
         :param _builtins.int group_concat_max_len: The maximum permitted result length in bytes for the GROUP_CONCAT() function.
         :param _builtins.int information_schema_stats_expiry: The time, in seconds, before cached statistics expire.
         :param _builtins.bool innodb_adaptive_hash_index: Whether InnoDB adaptive hash indexing is enabled. The optimal setting is workload-dependent: it speeds up lookups for some workloads but its internal latch can become a contention point under high concurrency, in which case disabling it can improve throughput.
         :param _builtins.int innodb_change_buffer_max_size: Maximum size for the InnoDB change buffer, as a percentage of the total size of the buffer pool. Default is 25.
         :param _builtins.int innodb_flush_neighbors: Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent.
+        :param _builtins.int innodb_ft_cache_size: The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodb_ft_total_cache_size controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
         :param _builtins.bool innodb_ft_enable_stopword: Whether stopword processing is applied when creating or rebuilding an InnoDB FULLTEXT index. Enabled by default.
         :param _builtins.int innodb_ft_max_token_size: Maximum length of words that are stored in an InnoDB FULLTEXT index. Changing this parameter will lead to a restart of the MySQL service.
         :param _builtins.int innodb_ft_min_token_size: Minimum length of words that are stored in an InnoDB FULLTEXT index. Changing this parameter will lead to a restart of the MySQL service.
         :param _builtins.int innodb_ft_num_word_optimize: Number of words processed during each OPTIMIZE TABLE operation on an InnoDB FULLTEXT index. Default is 2000.
         :param _builtins.int innodb_ft_result_cache_limit: Maximum memory in bytes used per query for the InnoDB FULLTEXT search query result cache. Aiven sizes this automatically based on the service plan's memory; setting a value overrides the calculated default.
         :param _builtins.str innodb_ft_server_stopword_table: This option is used to specify your own InnoDB FULLTEXT index stopword list for all InnoDB tables.
+        :param _builtins.int innodb_ft_sort_pll_degree: The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+        :param _builtins.int innodb_ft_total_cache_size: The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
         :param _builtins.str innodb_ft_user_stopword_table: This option is used to specify your own InnoDB FULLTEXT index stopword list for specific InnoDB tables.
         :param _builtins.int innodb_io_capacity: The number of I/O operations per second (IOPS) available to InnoDB background tasks, such as flushing pages from the buffer pool and merging data from the change buffer. Set this to a value appropriate for the underlying storage; it must not exceed innodb_io_capacity_max.
         :param _builtins.int innodb_io_capacity_max: The maximum number of I/O operations per second (IOPS) that InnoDB background tasks may perform when flushing falls behind. Defaults to twice innodb_io_capacity (minimum 2000). This must be greater than or equal to innodb_io_capacity.
@@ -4016,13 +4371,14 @@ class ManagedDatabaseMysqlProperties(dict):
         :param _builtins.bool innodb_print_all_deadlocks: When enabled, information about all deadlocks in InnoDB user transactions is recorded in the error log. Disabled by default.
         :param _builtins.int innodb_read_io_threads: The number of I/O threads for read operations in InnoDB. Default is 4. Changing this parameter will lead to a restart of the MySQL service.
         :param _builtins.bool innodb_rollback_on_timeout: When enabled a transaction timeout causes InnoDB to abort and roll back the entire transaction. Changing this parameter will lead to a restart of the MySQL service.
+        :param _builtins.int innodb_sort_buffer_size: The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
         :param _builtins.int innodb_thread_concurrency: Defines the maximum number of threads permitted inside of InnoDB. Default is 0 (infinite concurrency - no limit).
         :param _builtins.int innodb_write_io_threads: The number of I/O threads for write operations in InnoDB. Default is 4. Changing this parameter will lead to a restart of the MySQL service.
         :param _builtins.int interactive_timeout: The number of seconds the server waits for activity on an interactive connection before closing it.
         :param _builtins.str internal_tmp_mem_storage_engine: The storage engine for in-memory internal temporary tables.
         :param Sequence[_builtins.str] ip_filters: IP filter. Allow incoming connections from CIDR address block, e.g. '10.20.0.0/16'.
         :param _builtins.str log_output: The slow log output destination when slow_query_log is ON. To enable MySQL AI Insights, choose INSIGHTS. To use MySQL AI Insights and the mysql.slow_log table at the same time, choose INSIGHTS,TABLE. To only use the mysql.slow_log table, choose TABLE. To silence slow logs, choose NONE.
-        :param _builtins.float long_query_time: The slow_query_logs work as SQL statements that take more than long_query_time seconds to execute.
+        :param _builtins.float long_query_time: The slow_query_logs work as SQL statements that take more than long_query_time seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
         :param _builtins.int lower_case_table_names: Sets how table and database names are stored and compared. 0 = case-sensitive (default), 1 = names stored lowercase, comparisons are case-insensitive. This option can only be set when creating the service and cannot be changed later. See https://dev.mysql.com/doc/refman/8.0/en/identifier-case-sensitivity.html for details.
         :param _builtins.int max_allowed_packet: Size of the largest message in bytes that can be received by the server. Default is 67108864 (64M). Statements and rows larger than this are rejected with a packet too large error.
         :param _builtins.int max_connections: The maximum permitted number of simultaneous client connections. Lower this to reserve memory for other work. The value cannot exceed the limit provided by your service plan. Upgrading the plan does not raise a value you have set explicitly, so increase it yourself after an upgrade.
@@ -4042,11 +4398,13 @@ class ManagedDatabaseMysqlProperties(dict):
         :param _builtins.bool public_access: Public Access. Allow access to the service from the public Internet.
         :param _builtins.bool public_access_prometheus: Prometheus Public Access. Allow access to Prometheus metrics from the public Internet.
         :param _builtins.int relay_log_space_limit: The maximum amount of space in bytes to use for all relay logs while replicating from an external migration source. When the limit is reached, the replication I/O thread stops fetching relay log events until the SQL thread has caught up. Raise this to give a large migration a bigger relay-log budget; ensure the service disk is sized accordingly. The setting applies only on the node replicating from the external source; standby nodes always use the Aiven-managed default (the smaller of 5 GiB and 30% of the service disk), which is also used when this option is left unset. Changing this parameter will lead to a restart of the MySQL service.
+        :param _builtins.int schema_definition_cache: The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
         :param _builtins.bool service_log: Service logging. Store logs for the service so that they are available in the HTTP API and console.
         :param _builtins.bool slow_query_log: Slow query log enables capturing of slow queries. Setting slow_query_log to false also truncates the mysql.slow_log table.
         :param _builtins.int sort_buffer_size: Sort buffer size in bytes for ORDER BY optimization. Default is 262144 (256K). Requests above 2% of the RAM provided by your service plan are rejected, because the buffer is allocated per session and its cost multiplies with the connection count.
         :param _builtins.str sql_mode: Global SQL mode. Set to empty to use MySQL server defaults. When creating a new service and not setting this field Aiven default SQL mode (strict, SQL standard compliant) will be assigned.
         :param _builtins.bool sql_require_primary_key: Require primary key to be defined for new tables or old tables modified with ALTER TABLE and fail if missing. It is recommended to always have primary keys because various functionality may break if any large table is missing them.
+        :param _builtins.int tablespace_definition_cache: The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
         :param _builtins.int tmp_table_size: Limits the size of internal in-memory tables. Also set max_heap_table_size. Default is 16777216 (16M).
         :param _builtins.str version: MySQL major version.
         :param _builtins.int wait_timeout: The number of seconds the server waits for activity on a noninteractive connection before closing it. Requests to set this below 30 are rejected, because a shorter timeout closes your own idle connections between statements.
@@ -4066,6 +4424,8 @@ class ManagedDatabaseMysqlProperties(dict):
             pulumi.set(__self__, "backup_minute", backup_minute)
         if binlog_retention_period is not None:
             pulumi.set(__self__, "binlog_retention_period", binlog_retention_period)
+        if collation_server is not None:
+            pulumi.set(__self__, "collation_server", collation_server)
         if connect_timeout is not None:
             pulumi.set(__self__, "connect_timeout", connect_timeout)
         if default_time_zone is not None:
@@ -4076,6 +4436,8 @@ class ManagedDatabaseMysqlProperties(dict):
             pulumi.set(__self__, "end_markers_in_json", end_markers_in_json)
         if eq_range_index_dive_limit is not None:
             pulumi.set(__self__, "eq_range_index_dive_limit", eq_range_index_dive_limit)
+        if event_scheduler is not None:
+            pulumi.set(__self__, "event_scheduler", event_scheduler)
         if group_concat_max_len is not None:
             pulumi.set(__self__, "group_concat_max_len", group_concat_max_len)
         if information_schema_stats_expiry is not None:
@@ -4086,6 +4448,8 @@ class ManagedDatabaseMysqlProperties(dict):
             pulumi.set(__self__, "innodb_change_buffer_max_size", innodb_change_buffer_max_size)
         if innodb_flush_neighbors is not None:
             pulumi.set(__self__, "innodb_flush_neighbors", innodb_flush_neighbors)
+        if innodb_ft_cache_size is not None:
+            pulumi.set(__self__, "innodb_ft_cache_size", innodb_ft_cache_size)
         if innodb_ft_enable_stopword is not None:
             pulumi.set(__self__, "innodb_ft_enable_stopword", innodb_ft_enable_stopword)
         if innodb_ft_max_token_size is not None:
@@ -4098,6 +4462,10 @@ class ManagedDatabaseMysqlProperties(dict):
             pulumi.set(__self__, "innodb_ft_result_cache_limit", innodb_ft_result_cache_limit)
         if innodb_ft_server_stopword_table is not None:
             pulumi.set(__self__, "innodb_ft_server_stopword_table", innodb_ft_server_stopword_table)
+        if innodb_ft_sort_pll_degree is not None:
+            pulumi.set(__self__, "innodb_ft_sort_pll_degree", innodb_ft_sort_pll_degree)
+        if innodb_ft_total_cache_size is not None:
+            pulumi.set(__self__, "innodb_ft_total_cache_size", innodb_ft_total_cache_size)
         if innodb_ft_user_stopword_table is not None:
             pulumi.set(__self__, "innodb_ft_user_stopword_table", innodb_ft_user_stopword_table)
         if innodb_io_capacity is not None:
@@ -4126,6 +4494,8 @@ class ManagedDatabaseMysqlProperties(dict):
             pulumi.set(__self__, "innodb_read_io_threads", innodb_read_io_threads)
         if innodb_rollback_on_timeout is not None:
             pulumi.set(__self__, "innodb_rollback_on_timeout", innodb_rollback_on_timeout)
+        if innodb_sort_buffer_size is not None:
+            pulumi.set(__self__, "innodb_sort_buffer_size", innodb_sort_buffer_size)
         if innodb_thread_concurrency is not None:
             pulumi.set(__self__, "innodb_thread_concurrency", innodb_thread_concurrency)
         if innodb_write_io_threads is not None:
@@ -4178,6 +4548,8 @@ class ManagedDatabaseMysqlProperties(dict):
             pulumi.set(__self__, "public_access_prometheus", public_access_prometheus)
         if relay_log_space_limit is not None:
             pulumi.set(__self__, "relay_log_space_limit", relay_log_space_limit)
+        if schema_definition_cache is not None:
+            pulumi.set(__self__, "schema_definition_cache", schema_definition_cache)
         if service_log is not None:
             pulumi.set(__self__, "service_log", service_log)
         if slow_query_log is not None:
@@ -4188,6 +4560,8 @@ class ManagedDatabaseMysqlProperties(dict):
             pulumi.set(__self__, "sql_mode", sql_mode)
         if sql_require_primary_key is not None:
             pulumi.set(__self__, "sql_require_primary_key", sql_require_primary_key)
+        if tablespace_definition_cache is not None:
+            pulumi.set(__self__, "tablespace_definition_cache", tablespace_definition_cache)
         if tmp_table_size is not None:
             pulumi.set(__self__, "tmp_table_size", tmp_table_size)
         if version is not None:
@@ -4249,9 +4623,17 @@ class ManagedDatabaseMysqlProperties(dict):
     @pulumi.getter(name="binlogRetentionPeriod")
     def binlog_retention_period(self) -> Optional[_builtins.int]:
         """
-        The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
+        The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
         """
         return pulumi.get(self, "binlog_retention_period")
+
+    @_builtins.property
+    @pulumi.getter(name="collationServer")
+    def collation_server(self) -> Optional[_builtins.str]:
+        """
+        The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except utf8mb4_0900_ai_ci has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
+        """
+        return pulumi.get(self, "collation_server")
 
     @_builtins.property
     @pulumi.getter(name="connectTimeout")
@@ -4294,6 +4676,14 @@ class ManagedDatabaseMysqlProperties(dict):
         return pulumi.get(self, "eq_range_index_dive_limit")
 
     @_builtins.property
+    @pulumi.getter(name="eventScheduler")
+    def event_scheduler(self) -> Optional[_builtins.str]:
+        """
+        Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+        """
+        return pulumi.get(self, "event_scheduler")
+
+    @_builtins.property
     @pulumi.getter(name="groupConcatMaxLen")
     def group_concat_max_len(self) -> Optional[_builtins.int]:
         """
@@ -4332,6 +4722,14 @@ class ManagedDatabaseMysqlProperties(dict):
         Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent.
         """
         return pulumi.get(self, "innodb_flush_neighbors")
+
+    @_builtins.property
+    @pulumi.getter(name="innodbFtCacheSize")
+    def innodb_ft_cache_size(self) -> Optional[_builtins.int]:
+        """
+        The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodb_ft_total_cache_size controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+        """
+        return pulumi.get(self, "innodb_ft_cache_size")
 
     @_builtins.property
     @pulumi.getter(name="innodbFtEnableStopword")
@@ -4380,6 +4778,22 @@ class ManagedDatabaseMysqlProperties(dict):
         This option is used to specify your own InnoDB FULLTEXT index stopword list for all InnoDB tables.
         """
         return pulumi.get(self, "innodb_ft_server_stopword_table")
+
+    @_builtins.property
+    @pulumi.getter(name="innodbFtSortPllDegree")
+    def innodb_ft_sort_pll_degree(self) -> Optional[_builtins.int]:
+        """
+        The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+        """
+        return pulumi.get(self, "innodb_ft_sort_pll_degree")
+
+    @_builtins.property
+    @pulumi.getter(name="innodbFtTotalCacheSize")
+    def innodb_ft_total_cache_size(self) -> Optional[_builtins.int]:
+        """
+        The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+        """
+        return pulumi.get(self, "innodb_ft_total_cache_size")
 
     @_builtins.property
     @pulumi.getter(name="innodbFtUserStopwordTable")
@@ -4494,6 +4908,14 @@ class ManagedDatabaseMysqlProperties(dict):
         return pulumi.get(self, "innodb_rollback_on_timeout")
 
     @_builtins.property
+    @pulumi.getter(name="innodbSortBufferSize")
+    def innodb_sort_buffer_size(self) -> Optional[_builtins.int]:
+        """
+        The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+        """
+        return pulumi.get(self, "innodb_sort_buffer_size")
+
+    @_builtins.property
     @pulumi.getter(name="innodbThreadConcurrency")
     def innodb_thread_concurrency(self) -> Optional[_builtins.int]:
         """
@@ -4545,7 +4967,7 @@ class ManagedDatabaseMysqlProperties(dict):
     @pulumi.getter(name="longQueryTime")
     def long_query_time(self) -> Optional[_builtins.float]:
         """
-        The slow_query_logs work as SQL statements that take more than long_query_time seconds to execute.
+        The slow_query_logs work as SQL statements that take more than long_query_time seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
         """
         return pulumi.get(self, "long_query_time")
 
@@ -4702,6 +5124,14 @@ class ManagedDatabaseMysqlProperties(dict):
         return pulumi.get(self, "relay_log_space_limit")
 
     @_builtins.property
+    @pulumi.getter(name="schemaDefinitionCache")
+    def schema_definition_cache(self) -> Optional[_builtins.int]:
+        """
+        The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
+        """
+        return pulumi.get(self, "schema_definition_cache")
+
+    @_builtins.property
     @pulumi.getter(name="serviceLog")
     def service_log(self) -> Optional[_builtins.bool]:
         """
@@ -4740,6 +5170,14 @@ class ManagedDatabaseMysqlProperties(dict):
         Require primary key to be defined for new tables or old tables modified with ALTER TABLE and fail if missing. It is recommended to always have primary keys because various functionality may break if any large table is missing them.
         """
         return pulumi.get(self, "sql_require_primary_key")
+
+    @_builtins.property
+    @pulumi.getter(name="tablespaceDefinitionCache")
+    def tablespace_definition_cache(self) -> Optional[_builtins.int]:
+        """
+        The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
+        """
+        return pulumi.get(self, "tablespace_definition_cache")
 
     @_builtins.property
     @pulumi.getter(name="tmpTableSize")
@@ -4817,7 +5255,7 @@ class ManagedDatabaseMysqlPropertiesMigration(dict):
         :param _builtins.str host: Hostname or IP address of the server where to migrate data from.
         :param _builtins.str ignore_dbs: Comma-separated list of databases, which should be ignored during migration (supported by MySQL and PostgreSQL only at the moment).
         :param _builtins.str ignore_roles: Comma-separated list of database roles, which should be ignored during migration (supported by PostgreSQL only at the moment).
-        :param _builtins.str method: The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+        :param _builtins.str method: The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
         :param _builtins.str password: Password for authentication with the server where to migrate data from.
         :param _builtins.int port: Port number of the server where to migrate data from.
         :param _builtins.bool reestablish_replication: Skip dump-restore part and start replication.
@@ -4891,7 +5329,7 @@ class ManagedDatabaseMysqlPropertiesMigration(dict):
     @pulumi.getter
     def method(self) -> Optional[_builtins.str]:
         """
-        The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+        The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
         """
         return pulumi.get(self, "method")
 
@@ -5284,6 +5722,10 @@ class ManagedDatabaseOpensearchProperties(dict):
             suggest = "script_max_compilations_rate"
         elif key == "searchBackpressure":
             suggest = "search_backpressure"
+        elif key == "searchCancelAfterTimeInterval":
+            suggest = "search_cancel_after_time_interval"
+        elif key == "searchDefaultSearchTimeout":
+            suggest = "search_default_search_timeout"
         elif key == "searchInsightsTopQueries":
             suggest = "search_insights_top_queries"
         elif key == "searchMaxBuckets":
@@ -5397,6 +5839,8 @@ class ManagedDatabaseOpensearchProperties(dict):
                  saml: Optional['outputs.ManagedDatabaseOpensearchPropertiesSaml'] = None,
                  script_max_compilations_rate: Optional[_builtins.str] = None,
                  search_backpressure: Optional['outputs.ManagedDatabaseOpensearchPropertiesSearchBackpressure'] = None,
+                 search_cancel_after_time_interval: Optional[_builtins.str] = None,
+                 search_default_search_timeout: Optional[_builtins.str] = None,
                  search_insights_top_queries: Optional['outputs.ManagedDatabaseOpensearchPropertiesSearchInsightsTopQueries'] = None,
                  search_max_buckets: Optional[_builtins.int] = None,
                  segrep: Optional['outputs.ManagedDatabaseOpensearchPropertiesSegrep'] = None,
@@ -5482,6 +5926,8 @@ class ManagedDatabaseOpensearchProperties(dict):
         :param 'ManagedDatabaseOpensearchPropertiesSamlArgs' saml: OpenSearch SAML configuration.
         :param _builtins.str script_max_compilations_rate: Script max compilation rate - circuit breaker to prevent/minimize OOMs. Script compilation circuit breaker limits the number of inline script compilations within a period of time. Default is use-context.
         :param 'ManagedDatabaseOpensearchPropertiesSearchBackpressureArgs' search_backpressure: Search Backpressure Settings.
+        :param _builtins.str search_cancel_after_time_interval: Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+        :param _builtins.str search_default_search_timeout: Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
         :param _builtins.int search_max_buckets: Maximum number of aggregation buckets allowed in a single response. OpenSearch default value is used when this is not defined.
         :param 'ManagedDatabaseOpensearchPropertiesSegrepArgs' segrep: Segment Replication Backpressure Settings.
         :param _builtins.bool service_log: Service logging. Store logs for the service so that they are available in the HTTP API and console.
@@ -5639,6 +6085,10 @@ class ManagedDatabaseOpensearchProperties(dict):
             pulumi.set(__self__, "script_max_compilations_rate", script_max_compilations_rate)
         if search_backpressure is not None:
             pulumi.set(__self__, "search_backpressure", search_backpressure)
+        if search_cancel_after_time_interval is not None:
+            pulumi.set(__self__, "search_cancel_after_time_interval", search_cancel_after_time_interval)
+        if search_default_search_timeout is not None:
+            pulumi.set(__self__, "search_default_search_timeout", search_default_search_timeout)
         if search_insights_top_queries is not None:
             pulumi.set(__self__, "search_insights_top_queries", search_insights_top_queries)
         if search_max_buckets is not None:
@@ -6224,6 +6674,22 @@ class ManagedDatabaseOpensearchProperties(dict):
         Search Backpressure Settings.
         """
         return pulumi.get(self, "search_backpressure")
+
+    @_builtins.property
+    @pulumi.getter(name="searchCancelAfterTimeInterval")
+    def search_cancel_after_time_interval(self) -> Optional[_builtins.str]:
+        """
+        Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+        """
+        return pulumi.get(self, "search_cancel_after_time_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="searchDefaultSearchTimeout")
+    def search_default_search_timeout(self) -> Optional[_builtins.str]:
+        """
+        Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+        """
+        return pulumi.get(self, "search_default_search_timeout")
 
     @_builtins.property
     @pulumi.getter(name="searchInsightsTopQueries")
@@ -9879,7 +10345,7 @@ class ManagedDatabasePostgresqlPropertiesMigration(dict):
         :param _builtins.str host: Hostname or IP address of the server where to migrate data from.
         :param _builtins.str ignore_dbs: Comma-separated list of databases, which should be ignored during migration (supported by MySQL and PostgreSQL only at the moment).
         :param _builtins.str ignore_roles: Comma-separated list of database roles, which should be ignored during migration (supported by PostgreSQL only at the moment).
-        :param _builtins.str method: The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+        :param _builtins.str method: The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
         :param _builtins.str password: Password for authentication with the server where to migrate data from.
         :param _builtins.int port: Port number of the server where to migrate data from.
         :param _builtins.bool ssl: The server where to migrate data from is secured with SSL.
@@ -9940,7 +10406,7 @@ class ManagedDatabasePostgresqlPropertiesMigration(dict):
     @pulumi.getter
     def method(self) -> Optional[_builtins.str]:
         """
-        The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+        The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
         """
         return pulumi.get(self, "method")
 
@@ -10798,6 +11264,12 @@ class ManagedDatabaseValkeyProperties(dict):
             suggest = "valkey_active_expire_effort"
         elif key == "valkeyActivedefrag":
             suggest = "valkey_activedefrag"
+        elif key == "valkeyHotkeysSamplingPercentage":
+            suggest = "valkey_hotkeys_sampling_percentage"
+        elif key == "valkeyHotkeysTopK":
+            suggest = "valkey_hotkeys_top_k"
+        elif key == "valkeyHotkeysWindowSeconds":
+            suggest = "valkey_hotkeys_window_seconds"
         elif key == "valkeyIoThreads":
             suggest = "valkey_io_threads"
         elif key == "valkeyLfuDecayTime":
@@ -10806,6 +11278,8 @@ class ManagedDatabaseValkeyProperties(dict):
             suggest = "valkey_lfu_log_factor"
         elif key == "valkeyMaxmemoryPolicy":
             suggest = "valkey_maxmemory_policy"
+        elif key == "valkeyModulesEnableds":
+            suggest = "valkey_modules_enableds"
         elif key == "valkeyNotifyKeyspaceEvents":
             suggest = "valkey_notify_keyspace_events"
         elif key == "valkeyNumberOfDatabases":
@@ -10849,10 +11323,14 @@ class ManagedDatabaseValkeyProperties(dict):
                  valkey_active_defrag_threshold_lower: Optional[_builtins.int] = None,
                  valkey_active_expire_effort: Optional[_builtins.int] = None,
                  valkey_activedefrag: Optional[_builtins.bool] = None,
+                 valkey_hotkeys_sampling_percentage: Optional[_builtins.int] = None,
+                 valkey_hotkeys_top_k: Optional[_builtins.int] = None,
+                 valkey_hotkeys_window_seconds: Optional[_builtins.int] = None,
                  valkey_io_threads: Optional[_builtins.int] = None,
                  valkey_lfu_decay_time: Optional[_builtins.int] = None,
                  valkey_lfu_log_factor: Optional[_builtins.int] = None,
                  valkey_maxmemory_policy: Optional[_builtins.str] = None,
+                 valkey_modules_enableds: Optional[Sequence[_builtins.str]] = None,
                  valkey_notify_keyspace_events: Optional[_builtins.str] = None,
                  valkey_number_of_databases: Optional[_builtins.int] = None,
                  valkey_persistence: Optional[_builtins.str] = None,
@@ -10877,10 +11355,14 @@ class ManagedDatabaseValkeyProperties(dict):
         :param _builtins.int valkey_active_defrag_threshold_lower: Active defrag minimum fragmentation percentage. Minimum percentage of fragmentation before active defragmentation starts. Only takes effect when `valkey_activedefrag` is enabled.
         :param _builtins.int valkey_active_expire_effort: Active expire effort. Valkey reclaims expired keys both when accessed and in the background. The background process scans for expired keys to free memory. Increasing the active-expire-effort setting (default 1, max 10) uses more CPU to reclaim expired keys faster, reducing memory usage but potentially increasing latency.
         :param _builtins.bool valkey_activedefrag: Active memory defragmentation. Enable active memory defragmentation. When enabled, Valkey relocates objects off sparsely-used memory pages to reduce fragmentation and return memory to the operating system. Defragmentation runs on the main thread and consumes CPU, so it may increase latency under load.
-        :param _builtins.int valkey_io_threads: Valkey IO thread count. Set Valkey IO thread count. Changing this will cause a restart of the Valkey service.
+        :param _builtins.int valkey_hotkeys_sampling_percentage: Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkey_hotkeys_top_k` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+        :param _builtins.int valkey_hotkeys_top_k: Hot key detection top-K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
+        :param _builtins.int valkey_hotkeys_window_seconds: Hot key detection window. Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkey_hotkeys_top_k` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+        :param _builtins.int valkey_io_threads: Valkey IO thread count. Set Valkey IO thread count. On Valkey 9.0 and later, changes are applied without a restart. On Valkey 8.1, changing this replaces the service nodes.
         :param _builtins.int valkey_lfu_decay_time: LFU maxmemory-policy counter decay time in minutes.
         :param _builtins.int valkey_lfu_log_factor: Counter logarithm factor for volatile-lfu and allkeys-lfu maxmemory-policies.
         :param _builtins.str valkey_maxmemory_policy: Valkey maxmemory-policy.
+        :param Sequence[_builtins.str] valkey_modules_enableds: Valkey modules. Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
         :param _builtins.str valkey_notify_keyspace_events: Set notify-keyspace-events option.
         :param _builtins.int valkey_number_of_databases: Number of Valkey databases. Set number of Valkey databases. Changing this will cause a restart of the Valkey service.
         :param _builtins.str valkey_persistence: Valkey persistence. Controls whether Valkey writes RDB dumps to disk. With `rdb`, RDB dumps are written for backups on the backup schedule and, if `frequent_snapshots` is enabled, every 10 minutes so the service can recover recent data after a restart. With `off`, no RDB dumps are written at all: backups and forking are unavailable, `frequent_snapshots` and `backup_hour`/`backup_minute` have no effect, and all data is lost if the service restarts or is powered off.
@@ -10921,6 +11403,12 @@ class ManagedDatabaseValkeyProperties(dict):
             pulumi.set(__self__, "valkey_active_expire_effort", valkey_active_expire_effort)
         if valkey_activedefrag is not None:
             pulumi.set(__self__, "valkey_activedefrag", valkey_activedefrag)
+        if valkey_hotkeys_sampling_percentage is not None:
+            pulumi.set(__self__, "valkey_hotkeys_sampling_percentage", valkey_hotkeys_sampling_percentage)
+        if valkey_hotkeys_top_k is not None:
+            pulumi.set(__self__, "valkey_hotkeys_top_k", valkey_hotkeys_top_k)
+        if valkey_hotkeys_window_seconds is not None:
+            pulumi.set(__self__, "valkey_hotkeys_window_seconds", valkey_hotkeys_window_seconds)
         if valkey_io_threads is not None:
             pulumi.set(__self__, "valkey_io_threads", valkey_io_threads)
         if valkey_lfu_decay_time is not None:
@@ -10929,6 +11417,8 @@ class ManagedDatabaseValkeyProperties(dict):
             pulumi.set(__self__, "valkey_lfu_log_factor", valkey_lfu_log_factor)
         if valkey_maxmemory_policy is not None:
             pulumi.set(__self__, "valkey_maxmemory_policy", valkey_maxmemory_policy)
+        if valkey_modules_enableds is not None:
+            pulumi.set(__self__, "valkey_modules_enableds", valkey_modules_enableds)
         if valkey_notify_keyspace_events is not None:
             pulumi.set(__self__, "valkey_notify_keyspace_events", valkey_notify_keyspace_events)
         if valkey_number_of_databases is not None:
@@ -11073,10 +11563,34 @@ class ManagedDatabaseValkeyProperties(dict):
         return pulumi.get(self, "valkey_activedefrag")
 
     @_builtins.property
+    @pulumi.getter(name="valkeyHotkeysSamplingPercentage")
+    def valkey_hotkeys_sampling_percentage(self) -> Optional[_builtins.int]:
+        """
+        Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkey_hotkeys_top_k` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+        """
+        return pulumi.get(self, "valkey_hotkeys_sampling_percentage")
+
+    @_builtins.property
+    @pulumi.getter(name="valkeyHotkeysTopK")
+    def valkey_hotkeys_top_k(self) -> Optional[_builtins.int]:
+        """
+        Hot key detection top-K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
+        """
+        return pulumi.get(self, "valkey_hotkeys_top_k")
+
+    @_builtins.property
+    @pulumi.getter(name="valkeyHotkeysWindowSeconds")
+    def valkey_hotkeys_window_seconds(self) -> Optional[_builtins.int]:
+        """
+        Hot key detection window. Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkey_hotkeys_top_k` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+        """
+        return pulumi.get(self, "valkey_hotkeys_window_seconds")
+
+    @_builtins.property
     @pulumi.getter(name="valkeyIoThreads")
     def valkey_io_threads(self) -> Optional[_builtins.int]:
         """
-        Valkey IO thread count. Set Valkey IO thread count. Changing this will cause a restart of the Valkey service.
+        Valkey IO thread count. Set Valkey IO thread count. On Valkey 9.0 and later, changes are applied without a restart. On Valkey 8.1, changing this replaces the service nodes.
         """
         return pulumi.get(self, "valkey_io_threads")
 
@@ -11103,6 +11617,14 @@ class ManagedDatabaseValkeyProperties(dict):
         Valkey maxmemory-policy.
         """
         return pulumi.get(self, "valkey_maxmemory_policy")
+
+    @_builtins.property
+    @pulumi.getter(name="valkeyModulesEnableds")
+    def valkey_modules_enableds(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Valkey modules. Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+        """
+        return pulumi.get(self, "valkey_modules_enableds")
 
     @_builtins.property
     @pulumi.getter(name="valkeyNotifyKeyspaceEvents")
@@ -11197,7 +11719,7 @@ class ManagedDatabaseValkeyPropertiesMigration(dict):
         :param _builtins.str host: Hostname or IP address of the server where to migrate data from.
         :param _builtins.str ignore_dbs: Comma-separated list of databases, which should be ignored during migration (supported by MySQL and PostgreSQL only at the moment).
         :param _builtins.str ignore_roles: Comma-separated list of database roles, which should be ignored during migration (supported by PostgreSQL only at the moment).
-        :param _builtins.str method: The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+        :param _builtins.str method: The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
         :param _builtins.str password: Password for authentication with the server where to migrate data from.
         :param _builtins.int port: Port number of the server where to migrate data from.
         :param _builtins.bool ssl: The server where to migrate data from is secured with SSL.
@@ -11258,7 +11780,7 @@ class ManagedDatabaseValkeyPropertiesMigration(dict):
     @pulumi.getter
     def method(self) -> Optional[_builtins.str]:
         """
-        The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+        The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
         """
         return pulumi.get(self, "method")
 
@@ -11321,11 +11843,13 @@ class ManagedObjectStorageEndpoint(dict):
     def __init__(__self__, *,
                  domain_name: Optional[_builtins.str] = None,
                  iam_url: Optional[_builtins.str] = None,
+                 mode: Optional[_builtins.str] = None,
                  sts_url: Optional[_builtins.str] = None,
                  type: Optional[_builtins.str] = None):
         """
         :param _builtins.str domain_name: Domain name of the endpoint.
         :param _builtins.str iam_url: URL for IAM.
+        :param _builtins.str mode: Mode of the endpoint (`api` / `static-website`). `api` endpoints provide S3, IAM and STS access, `static-website` endpoints serve static websites.
         :param _builtins.str sts_url: URL for STS.
         :param _builtins.str type: Type of the endpoint (`private` / `public`).
         """
@@ -11333,6 +11857,8 @@ class ManagedObjectStorageEndpoint(dict):
             pulumi.set(__self__, "domain_name", domain_name)
         if iam_url is not None:
             pulumi.set(__self__, "iam_url", iam_url)
+        if mode is not None:
+            pulumi.set(__self__, "mode", mode)
         if sts_url is not None:
             pulumi.set(__self__, "sts_url", sts_url)
         if type is not None:
@@ -11353,6 +11879,14 @@ class ManagedObjectStorageEndpoint(dict):
         URL for IAM.
         """
         return pulumi.get(self, "iam_url")
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> Optional[_builtins.str]:
+        """
+        Mode of the endpoint (`api` / `static-website`). `api` endpoints provide S3, IAM and STS access, `static-website` endpoints serve static websites.
+        """
+        return pulumi.get(self, "mode")
 
     @_builtins.property
     @pulumi.getter(name="stsUrl")

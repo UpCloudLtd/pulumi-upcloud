@@ -28,7 +28,7 @@ import * as utilities from "./utilities";
  *     }],
  *     hostname: "terraform.example.tld",
  *     zone: "de-fra1",
- *     plan: "1xCPU-1GB",
+ *     plan: "PREMIUM-1xCPU-1GB",
  *     metadata: true,
  * });
  * const myNewFloatingAddress = new upcloud.FloatingIpAddress("my_new_floating_address", {macAddress: example.networkInterfaces.apply(networkInterfaces => networkInterfaces?.[0]?.macAddress)});

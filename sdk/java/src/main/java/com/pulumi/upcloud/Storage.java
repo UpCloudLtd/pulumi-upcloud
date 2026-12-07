@@ -23,6 +23,126 @@ import javax.annotation.Nullable;
 /**
  * Manages UpCloud [Block Storage](https://upcloud.com/products/block-storage) devices.
  * 
+ * ## Example Usage
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.upcloud.Storage;
+ * import com.pulumi.upcloud.StorageArgs;
+ * import com.pulumi.upcloud.inputs.StorageBackupRuleArgs;
+ * import com.pulumi.upcloud.inputs.StorageImportArgs;
+ * import com.pulumi.std.StdFunctions;
+ * import com.pulumi.upcloud.inputs.StorageCloneArgs;
+ * import com.pulumi.upcloud.Server;
+ * import com.pulumi.upcloud.ServerArgs;
+ * import com.pulumi.upcloud.inputs.ServerNetworkInterfaceArgs;
+ * import com.pulumi.upcloud.inputs.ServerStorageDeviceArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         // Storage resource.
+ *         var exampleStorage = new Storage("exampleStorage", StorageArgs.builder()
+ *             .size(10)
+ *             .tier("maxiops")
+ *             .title("My data collection")
+ *             .zone("fi-hel1")
+ *             .build());
+ * 
+ *         // Storage resource with the optional backup rule. 
+ *         // This storage resource will be backed up daily at 01:00 hours and each backup will be retained for 8 days.
+ *         var exampleStorageBackup = new Storage("exampleStorageBackup", StorageArgs.builder()
+ *             .backupRule(StorageBackupRuleArgs.builder()
+ *                 .interval("daily")
+ *                 .time("0100")
+ *                 .retention(8)
+ *                 .build())
+ *             .size(10)
+ *             .tier("maxiops")
+ *             .title("My data collection backup")
+ *             .zone("fi-hel1")
+ *             .build());
+ * 
+ *         // Storage resource with the optional import block. 
+ *         // This storage resource will have its content imported from an accessible website:
+ *         var exampleStorageHttpImport = new Storage("exampleStorageHttpImport", StorageArgs.builder()
+ *             .import_(StorageImportArgs.builder()
+ *                 .source("http_import")
+ *                 .sourceLocation("http://dl-cdn.alpinelinux.org/alpine/v3.24/releases/x86/alpine-standard-3.24.4-x86.iso")
+ *                 .build())
+ *             .size(10)
+ *             .tier("maxiops")
+ *             .title("My imported data")
+ *             .zone("fi-hel1")
+ *             .build());
+ * 
+ *         // Storage resource with the optional import block. 
+ *         // This storage resource will have its content imported from a local file:
+ *         var exampleStorageDirectUpload = new Storage("exampleStorageDirectUpload", StorageArgs.builder()
+ *             .import_(StorageImportArgs.builder()
+ *                 .source("direct_upload")
+ *                 .sourceLocation("/tmp/upload_image.img")
+ *                 .sourceHash(StdFunctions.filesha256(Map.of("input", "/tmp/upload_image.img")).get("result"))
+ *                 .build())
+ *             .size(10)
+ *             .tier("maxiops")
+ *             .title("My imported data")
+ *             .zone("fi-hel1")
+ *             .build());
+ * 
+ *         // Storage resource with the optional clone block. 
+ *         // This storage resource will be cloned from the referenced storage ID. 
+ *         // The reference storage should either not be attached to a server or that server be stopped. 
+ *         // If the storage to clone is not the specified size the storage will be resized after cloning.
+ *         var exampleStorageClone = new Storage("exampleStorageClone", StorageArgs.builder()
+ *             .clone(StorageCloneArgs.builder()
+ *                 .id("01f936c9-38b2-4a10-b1fe-ad43d3078246")
+ *                 .build())
+ *             .size(20)
+ *             .tier("maxiops")
+ *             .title("My cloned data")
+ *             .zone("fi-hel1")
+ *             .build());
+ * 
+ *         // Storage resource with the creation of a server resource which will attach the created storage resource.
+ *         var exampleStorageAttached = new Storage("exampleStorageAttached", StorageArgs.builder()
+ *             .size(20)
+ *             .tier("maxiops")
+ *             .title("My storage")
+ *             .zone("fi-hel1")
+ *             .build());
+ * 
+ *         var exampleServer = new Server("exampleServer", ServerArgs.builder()
+ *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
+ *                 .type("public")
+ *                 .build())
+ *             .storageDevices(ServerStorageDeviceArgs.builder()
+ *                 .storage(exampleStorageAttached.id())
+ *                 .build())
+ *             .zone("fi-hel1")
+ *             .plan("PREMIUM-1xCPU-1GB")
+ *             .hostname("terraform.example.tld")
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ## Import
  * 
  * The `pulumi import` command can be used, for example:

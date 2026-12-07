@@ -93,14 +93,14 @@ public final class ManagedDatabaseMysqlPropertiesMigrationArgs extends com.pulum
     }
 
     /**
-     * The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+     * The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
      * 
      */
     @Import(name="method")
     private @Nullable Output<String> method;
 
     /**
-     * @return The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+     * @return The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
      * 
      */
     public Optional<Output<String>> method() {
@@ -322,7 +322,7 @@ public final class ManagedDatabaseMysqlPropertiesMigrationArgs extends com.pulum
         }
 
         /**
-         * @param method The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+         * @param method The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
          * 
          * @return builder
          * 
@@ -333,7 +333,7 @@ public final class ManagedDatabaseMysqlPropertiesMigrationArgs extends com.pulum
         }
 
         /**
-         * @param method The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+         * @param method The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
          * 
          * @return builder
          * 

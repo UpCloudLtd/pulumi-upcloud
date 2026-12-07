@@ -46,6 +46,21 @@ public final class ManagedObjectStorageEndpointArgs extends com.pulumi.resources
     }
 
     /**
+     * Mode of the endpoint (`api` / `static-website`). `api` endpoints provide S3, IAM and STS access, `static-website` endpoints serve static websites.
+     * 
+     */
+    @Import(name="mode")
+    private @Nullable Output<String> mode;
+
+    /**
+     * @return Mode of the endpoint (`api` / `static-website`). `api` endpoints provide S3, IAM and STS access, `static-website` endpoints serve static websites.
+     * 
+     */
+    public Optional<Output<String>> mode() {
+        return Optional.ofNullable(this.mode);
+    }
+
+    /**
      * URL for STS.
      * 
      */
@@ -80,6 +95,7 @@ public final class ManagedObjectStorageEndpointArgs extends com.pulumi.resources
     private ManagedObjectStorageEndpointArgs(ManagedObjectStorageEndpointArgs $) {
         this.domainName = $.domainName;
         this.iamUrl = $.iamUrl;
+        this.mode = $.mode;
         this.stsUrl = $.stsUrl;
         this.type = $.type;
     }
@@ -142,6 +158,27 @@ public final class ManagedObjectStorageEndpointArgs extends com.pulumi.resources
          */
         public Builder iamUrl(String iamUrl) {
             return iamUrl(Output.of(iamUrl));
+        }
+
+        /**
+         * @param mode Mode of the endpoint (`api` / `static-website`). `api` endpoints provide S3, IAM and STS access, `static-website` endpoints serve static websites.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder mode(@Nullable Output<String> mode) {
+            $.mode = mode;
+            return this;
+        }
+
+        /**
+         * @param mode Mode of the endpoint (`api` / `static-website`). `api` endpoints provide S3, IAM and STS access, `static-website` endpoints serve static websites.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder mode(String mode) {
+            return mode(Output.of(mode));
         }
 
         /**

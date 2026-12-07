@@ -17,6 +17,7 @@ from .gateway_connection_tunnel import *
 from .get_hosts import *
 from .get_ip_addresses import *
 from .get_kubernetes_cluster import *
+from .get_kubernetes_kubeconfig import *
 from .get_load_balancer_dns_challenge_domain import *
 from .get_managed_database_mysql_sessions import *
 from .get_managed_database_opensearch_indices import *
@@ -31,6 +32,7 @@ from .get_tags import *
 from .get_zone import *
 from .get_zones import *
 from .kubernetes_cluster import *
+from .kubernetes_cluster_authentication import *
 from .kubernetes_node_group import *
 from .loadbalancer import *
 from .loadbalancer_backend import *
@@ -153,6 +155,14 @@ _utilities.register(
   "fqn": "pulumi_upcloud",
   "classes": {
    "upcloud:index/kubernetesCluster:KubernetesCluster": "KubernetesCluster"
+  }
+ },
+ {
+  "pkg": "upcloud",
+  "mod": "index/kubernetesClusterAuthentication",
+  "fqn": "pulumi_upcloud",
+  "classes": {
+   "upcloud:index/kubernetesClusterAuthentication:KubernetesClusterAuthentication": "KubernetesClusterAuthentication"
   }
  },
  {

@@ -30,10 +30,13 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			// PostgreSQL managed database with additional logical database: example_db
 //			example, err := upcloud.NewManagedDatabasePostgresql(ctx, "example", &upcloud.ManagedDatabasePostgresqlArgs{
-//				Name:  pulumi.String("postgres"),
-//				Plan:  pulumi.String("1x1xCPU-2GB-25GB"),
-//				Title: pulumi.String("postgres"),
-//				Zone:  pulumi.String("fi-hel1"),
+//				Name:           pulumi.String("postgres"),
+//				PlanCompute:    pulumi.String("rdb.standard.2CPU-8GB"),
+//				PlanNodeCount:  pulumi.Int(2),
+//				PlanStorageGib: pulumi.Int(120),
+//				PlanBackups:    pulumi.String("regular"),
+//				Title:          pulumi.String("postgres"),
+//				Zone:           pulumi.String("fi-hel1"),
 //			})
 //			if err != nil {
 //				return err
@@ -47,10 +50,13 @@ import (
 //			}
 //			// MySQL managed database with additional logical database: example2_db
 //			exampleManagedDatabaseMysql, err := upcloud.NewManagedDatabaseMysql(ctx, "example", &upcloud.ManagedDatabaseMysqlArgs{
-//				Name:  pulumi.String("mysql"),
-//				Plan:  pulumi.String("1x1xCPU-2GB-25GB"),
-//				Title: pulumi.String("mysql"),
-//				Zone:  pulumi.String("fi-hel1"),
+//				Name:           pulumi.String("mysql"),
+//				PlanCompute:    pulumi.String("rdb.standard.2CPU-8GB"),
+//				PlanNodeCount:  pulumi.Int(2),
+//				PlanStorageGib: pulumi.Int(120),
+//				PlanBackups:    pulumi.String("regular"),
+//				Title:          pulumi.String("mysql"),
+//				Zone:           pulumi.String("fi-hel1"),
 //			})
 //			if err != nil {
 //				return err

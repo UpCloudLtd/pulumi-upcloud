@@ -80,14 +80,14 @@ public class FirewallRuleset extends com.pulumi.resources.CustomResource {
         return this.createdAt;
     }
     /**
-     * Whether default DNS rules are enabled.
+     * Whether default DNS rules are enabled. Defaults to `false`.
      * 
      */
     @Export(name="defaultDnsRulesEnabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> defaultDnsRulesEnabled;
 
     /**
-     * @return Whether default DNS rules are enabled.
+     * @return Whether default DNS rules are enabled. Defaults to `false`.
      * 
      */
     public Output<Boolean> defaultDnsRulesEnabled() {
@@ -98,42 +98,42 @@ public class FirewallRuleset extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
-    private Output<String> description;
+    private Output</* @Nullable */ String> description;
 
     /**
      * @return Description of the firewall ruleset.
      * 
      */
-    public Output<String> description() {
-        return this.description;
+    public Output<Optional<String>> description() {
+        return Codegen.optional(this.description);
     }
     /**
-     * Whether the ruleset is enabled.
+     * Whether the ruleset is enabled. Defaults to `true`.
      * 
      */
     @Export(name="enabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> enabled;
 
     /**
-     * @return Whether the ruleset is enabled.
+     * @return Whether the ruleset is enabled. Defaults to `true`.
      * 
      */
     public Output<Boolean> enabled() {
         return this.enabled;
     }
     /**
-     * Ruleset labels as key/value pairs.
+     * User defined key-value pairs to classify the firewall ruleset.
      * 
      */
     @Export(name="labels", refs={Map.class,String.class}, tree="[0,1,1]")
-    private Output</* @Nullable */ Map<String,String>> labels;
+    private Output<Map<String,String>> labels;
 
     /**
-     * @return Ruleset labels as key/value pairs.
+     * @return User defined key-value pairs to classify the firewall ruleset.
      * 
      */
-    public Output<Optional<Map<String,String>>> labels() {
-        return Codegen.optional(this.labels);
+    public Output<Map<String,String>> labels() {
+        return this.labels;
     }
     /**
      * Name of the firewall ruleset.
@@ -150,14 +150,14 @@ public class FirewallRuleset extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+     * Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
      * 
      */
     @Export(name="rules", refs={List.class,FirewallRulesetRule.class}, tree="[0,1]")
     private Output<List<FirewallRulesetRule>> rules;
 
     /**
-     * @return Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+     * @return Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
      * 
      */
     public Output<List<FirewallRulesetRule>> rules() {

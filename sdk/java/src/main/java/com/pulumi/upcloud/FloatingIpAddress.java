@@ -63,7 +63,7 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .hostname("terraform.example.tld")
  *             .zone("de-fra1")
- *             .plan("1xCPU-1GB")
+ *             .plan("PREMIUM-1xCPU-1GB")
  *             .metadata(true)
  *             .build());
  * 

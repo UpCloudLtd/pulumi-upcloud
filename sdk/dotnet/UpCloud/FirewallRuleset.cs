@@ -49,7 +49,7 @@ namespace UpCloud.Pulumi.UpCloud
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// Whether default DNS rules are enabled.
+        /// Whether default DNS rules are enabled. Defaults to `False`.
         /// </summary>
         [Output("defaultDnsRulesEnabled")]
         public Output<bool> DefaultDnsRulesEnabled { get; private set; } = null!;
@@ -58,19 +58,19 @@ namespace UpCloud.Pulumi.UpCloud
         /// Description of the firewall ruleset.
         /// </summary>
         [Output("description")]
-        public Output<string> Description { get; private set; } = null!;
+        public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the ruleset is enabled.
+        /// Whether the ruleset is enabled. Defaults to `True`.
         /// </summary>
         [Output("enabled")]
         public Output<bool> Enabled { get; private set; } = null!;
 
         /// <summary>
-        /// Ruleset labels as key/value pairs.
+        /// User defined key-value pairs to classify the firewall ruleset.
         /// </summary>
         [Output("labels")]
-        public Output<ImmutableDictionary<string, string>?> Labels { get; private set; } = null!;
+        public Output<ImmutableDictionary<string, string>> Labels { get; private set; } = null!;
 
         /// <summary>
         /// Name of the firewall ruleset.
@@ -79,7 +79,7 @@ namespace UpCloud.Pulumi.UpCloud
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+        /// Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `Rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
         /// </summary>
         [Output("rules")]
         public Output<ImmutableArray<Outputs.FirewallRulesetRule>> Rules { get; private set; } = null!;
@@ -144,7 +144,7 @@ namespace UpCloud.Pulumi.UpCloud
     public sealed class FirewallRulesetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether default DNS rules are enabled.
+        /// Whether default DNS rules are enabled. Defaults to `False`.
         /// </summary>
         [Input("defaultDnsRulesEnabled")]
         public Input<bool>? DefaultDnsRulesEnabled { get; set; }
@@ -156,7 +156,7 @@ namespace UpCloud.Pulumi.UpCloud
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Whether the ruleset is enabled.
+        /// Whether the ruleset is enabled. Defaults to `True`.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
@@ -165,7 +165,7 @@ namespace UpCloud.Pulumi.UpCloud
         private InputMap<string>? _labels;
 
         /// <summary>
-        /// Ruleset labels as key/value pairs.
+        /// User defined key-value pairs to classify the firewall ruleset.
         /// </summary>
         public InputMap<string> Labels
         {
@@ -183,7 +183,7 @@ namespace UpCloud.Pulumi.UpCloud
         private InputList<Inputs.FirewallRulesetRuleArgs>? _rules;
 
         /// <summary>
-        /// Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+        /// Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `Rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
         /// </summary>
         public InputList<Inputs.FirewallRulesetRuleArgs> Rules
         {
@@ -206,7 +206,7 @@ namespace UpCloud.Pulumi.UpCloud
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// Whether default DNS rules are enabled.
+        /// Whether default DNS rules are enabled. Defaults to `False`.
         /// </summary>
         [Input("defaultDnsRulesEnabled")]
         public Input<bool>? DefaultDnsRulesEnabled { get; set; }
@@ -218,7 +218,7 @@ namespace UpCloud.Pulumi.UpCloud
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Whether the ruleset is enabled.
+        /// Whether the ruleset is enabled. Defaults to `True`.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
@@ -227,7 +227,7 @@ namespace UpCloud.Pulumi.UpCloud
         private InputMap<string>? _labels;
 
         /// <summary>
-        /// Ruleset labels as key/value pairs.
+        /// User defined key-value pairs to classify the firewall ruleset.
         /// </summary>
         public InputMap<string> Labels
         {
@@ -245,7 +245,7 @@ namespace UpCloud.Pulumi.UpCloud
         private InputList<Inputs.FirewallRulesetRuleGetArgs>? _rules;
 
         /// <summary>
-        /// Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured.
+        /// Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out `Rules`, Terraform deletes all rules in the ruleset, also rules added outside Terraform.
         /// </summary>
         public InputList<Inputs.FirewallRulesetRuleGetArgs> Rules
         {

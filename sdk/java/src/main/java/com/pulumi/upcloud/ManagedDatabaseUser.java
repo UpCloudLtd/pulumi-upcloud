@@ -49,7 +49,10 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var example = new ManagedDatabasePostgresql("example", ManagedDatabasePostgresqlArgs.builder()
  *             .name("postgres")
- *             .plan("1x1xCPU-2GB-25GB")
+ *             .planCompute("rdb.standard.2CPU-8GB")
+ *             .planNodeCount(2)
+ *             .planStorageGib(120)
+ *             .planBackups("regular")
  *             .title("postgres")
  *             .zone("fi-hel1")
  *             .build());

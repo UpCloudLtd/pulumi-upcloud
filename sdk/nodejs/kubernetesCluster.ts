@@ -15,8 +15,9 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as upcloud from "@upcloud/pulumi-upcloud";
  *
- * // Create a network for the Kubernetes cluster
- * const example = new upcloud.Network("example", {
+ * // Create a network and a router for the Kubernetes cluster
+ * const example = new upcloud.Router("example", {name: "example-router"});
+ * const exampleNetwork = new upcloud.Network("example", {
  *     ipNetwork: {
  *         address: "172.16.1.0/24",
  *         dhcp: true,
@@ -24,14 +25,13 @@ import * as utilities from "./utilities";
  *     },
  *     name: "example-network",
  *     zone: "de-fra1",
- * }, {
- *     ignoreChanges: ["router"],
+ *     router: example.id,
  * });
  * // Create a Kubernetes cluster
  * const exampleKubernetesCluster = new upcloud.KubernetesCluster("example", {
  *     controlPlaneIpFilters: ["0.0.0.0/0"],
  *     name: "exampleapp",
- *     network: example.id,
+ *     network: exampleNetwork.id,
  *     zone: "de-fra1",
  * });
  * // Kubernetes cluster with private node groups requires a network that is routed through NAT gateway.
@@ -60,7 +60,7 @@ import * as utilities from "./utilities";
  *     name: "example2-cluster",
  *     network: example2Network.id,
  *     zone: "de-fra1",
- *     plan: "prod-md",
+ *     plan: "prod-md-ha",
  *     privateNodeGroups: true,
  * });
  * ```
@@ -157,7 +157,7 @@ export class KubernetesCluster extends pulumi.CustomResource {
      */
     declare public readonly upgradeStrategyType: pulumi.Output<string | undefined>;
     /**
-     * Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+     * Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
      *
      *     Note that when changing the cluster version, `upgradeStrategy` will be taken into account.
      */
@@ -284,7 +284,7 @@ export interface KubernetesClusterState {
      */
     upgradeStrategyType?: pulumi.Input<string | undefined>;
     /**
-     * Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+     * Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
      *
      *     Note that when changing the cluster version, `upgradeStrategy` will be taken into account.
      */
@@ -336,7 +336,7 @@ export interface KubernetesClusterArgs {
      */
     upgradeStrategyType?: pulumi.Input<string | undefined>;
     /**
-     * Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+     * Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
      *
      *     Note that when changing the cluster version, `upgradeStrategy` will be taken into account.
      */

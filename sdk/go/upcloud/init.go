@@ -39,6 +39,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &GatewayConnectionTunnel{}
 	case "upcloud:index/kubernetesCluster:KubernetesCluster":
 		r = &KubernetesCluster{}
+	case "upcloud:index/kubernetesClusterAuthentication:KubernetesClusterAuthentication":
+		r = &KubernetesClusterAuthentication{}
 	case "upcloud:index/kubernetesNodeGroup:KubernetesNodeGroup":
 		r = &KubernetesNodeGroup{}
 	case "upcloud:index/loadbalancer:Loadbalancer":
@@ -189,6 +191,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"upcloud",
 		"index/kubernetesCluster",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"upcloud",
+		"index/kubernetesClusterAuthentication",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

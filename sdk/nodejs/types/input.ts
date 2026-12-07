@@ -58,7 +58,7 @@ export interface FirewallRulesetRule {
      */
     direction: pulumi.Input<string>;
     /**
-     * Whether the rule is enabled.
+     * Whether the rule is enabled. Defaults to `true`.
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -74,7 +74,7 @@ export interface FirewallRulesetRule {
      */
     position?: pulumi.Input<number | undefined>;
     /**
-     * IP protocol.
+     * IP protocol. Leave out or set `all` to match all protocols.
      */
     protocol?: pulumi.Input<string | undefined>;
     /**
@@ -879,6 +879,107 @@ export interface GetTagsTagArgs {
      * A collection of servers that have been assigned the tag.
      */
     servers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface KubernetesClusterAuthenticationClaimMappings {
+    /**
+     * Mappings for extra user attributes.
+     */
+    extras?: pulumi.Input<pulumi.Input<inputs.KubernetesClusterAuthenticationClaimMappingsExtra>[] | undefined>;
+    /**
+     * Mapping for the Kubernetes groups. Use either `claim` with `prefix` or `expression`.
+     */
+    groups?: pulumi.Input<inputs.KubernetesClusterAuthenticationClaimMappingsGroups | undefined>;
+    /**
+     * Mapping for the Kubernetes user UID. Use either `claim` or `expression`.
+     */
+    uid?: pulumi.Input<inputs.KubernetesClusterAuthenticationClaimMappingsUid | undefined>;
+    /**
+     * Mapping for the Kubernetes username. Use either `claim` with `prefix` or `expression`.
+     */
+    username: pulumi.Input<inputs.KubernetesClusterAuthenticationClaimMappingsUsername>;
+}
+
+export interface KubernetesClusterAuthenticationClaimMappingsExtra {
+    /**
+     * Domain-prefixed, lowercase key for the extra attribute, e.g. `example.org/foo`.
+     */
+    key: pulumi.Input<string>;
+    /**
+     * CEL expression producing the extra attribute value (string or string array), e.g. `claims.some_claim`.
+     */
+    valueExpression: pulumi.Input<string>;
+}
+
+export interface KubernetesClusterAuthenticationClaimMappingsGroups {
+    /**
+     * JWT claim to use, e.g. `email`. Requires `prefix`. Mutually exclusive with `expression`.
+     */
+    claim?: pulumi.Input<string | undefined>;
+    /**
+     * CEL expression producing the attribute value, e.g. `claims.email`. Mutually exclusive with `claim` and `prefix`.
+     */
+    expression?: pulumi.Input<string | undefined>;
+    /**
+     * Prefix prepended to the claim's value, e.g. `oidc:`. Set to an empty string to not use a prefix. Mutually exclusive with `expression`.
+     */
+    prefix?: pulumi.Input<string | undefined>;
+}
+
+export interface KubernetesClusterAuthenticationClaimMappingsUid {
+    /**
+     * JWT claim to use. Mutually exclusive with `expression`.
+     */
+    claim?: pulumi.Input<string | undefined>;
+    /**
+     * CEL expression producing the attribute value, e.g. `claims.sub`. Mutually exclusive with `claim`.
+     */
+    expression?: pulumi.Input<string | undefined>;
+}
+
+export interface KubernetesClusterAuthenticationClaimMappingsUsername {
+    /**
+     * JWT claim to use, e.g. `email`. Requires `prefix`. Mutually exclusive with `expression`.
+     */
+    claim?: pulumi.Input<string | undefined>;
+    /**
+     * CEL expression producing the attribute value, e.g. `claims.email`. Mutually exclusive with `claim` and `prefix`.
+     */
+    expression?: pulumi.Input<string | undefined>;
+    /**
+     * Prefix prepended to the claim's value, e.g. `oidc:`. Set to an empty string to not use a prefix. Mutually exclusive with `expression`.
+     */
+    prefix?: pulumi.Input<string | undefined>;
+}
+
+export interface KubernetesClusterAuthenticationClaimValidationRule {
+    /**
+     * Name of the claim to validate. Mutually exclusive with `expression`.
+     */
+    claim?: pulumi.Input<string | undefined>;
+    /**
+     * CEL expression that must evaluate to `true`, e.g. `claims.hd == 'upcloud.com'`. Mutually exclusive with `claim` and `requiredValue`.
+     */
+    expression?: pulumi.Input<string | undefined>;
+    /**
+     * Message to show when the validation fails.
+     */
+    message?: pulumi.Input<string | undefined>;
+    /**
+     * Value that the claim must have, e.g. `upcloud.com`. Mutually exclusive with `expression`.
+     */
+    requiredValue?: pulumi.Input<string | undefined>;
+}
+
+export interface KubernetesClusterAuthenticationUserValidationRule {
+    /**
+     * CEL expression that must evaluate to `true`, e.g. `!user.username.startsWith('system:')`.
+     */
+    expression: pulumi.Input<string>;
+    /**
+     * Message to show when the validation fails.
+     */
+    message?: pulumi.Input<string | undefined>;
 }
 
 export interface KubernetesClusterKubeconfig {
@@ -1736,9 +1837,13 @@ export interface ManagedDatabaseMysqlProperties {
      */
     backupMinute?: pulumi.Input<number | undefined>;
     /**
-     * The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
+     * The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
      */
     binlogRetentionPeriod?: pulumi.Input<number | undefined>;
+    /**
+     * The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except utf8mb40900AiCi has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
+     */
+    collationServer?: pulumi.Input<string | undefined>;
     /**
      * The number of seconds that the mysqld server waits for a connect packet before responding with Bad handshake.
      */
@@ -1760,6 +1865,10 @@ export interface ManagedDatabaseMysqlProperties {
      */
     eqRangeIndexDiveLimit?: pulumi.Input<number | undefined>;
     /**
+     * Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+     */
+    eventScheduler?: pulumi.Input<string | undefined>;
+    /**
      * The maximum permitted result length in bytes for the GROUP_CONCAT() function.
      */
     groupConcatMaxLen?: pulumi.Input<number | undefined>;
@@ -1779,6 +1888,10 @@ export interface ManagedDatabaseMysqlProperties {
      * Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent.
      */
     innodbFlushNeighbors?: pulumi.Input<number | undefined>;
+    /**
+     * The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodbFtTotalCacheSize controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+     */
+    innodbFtCacheSize?: pulumi.Input<number | undefined>;
     /**
      * Whether stopword processing is applied when creating or rebuilding an InnoDB FULLTEXT index. Enabled by default.
      */
@@ -1803,6 +1916,14 @@ export interface ManagedDatabaseMysqlProperties {
      * This option is used to specify your own InnoDB FULLTEXT index stopword list for all InnoDB tables.
      */
     innodbFtServerStopwordTable?: pulumi.Input<string | undefined>;
+    /**
+     * The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+     */
+    innodbFtSortPllDegree?: pulumi.Input<number | undefined>;
+    /**
+     * The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+     */
+    innodbFtTotalCacheSize?: pulumi.Input<number | undefined>;
     /**
      * This option is used to specify your own InnoDB FULLTEXT index stopword list for specific InnoDB tables.
      */
@@ -1860,6 +1981,10 @@ export interface ManagedDatabaseMysqlProperties {
      */
     innodbRollbackOnTimeout?: pulumi.Input<boolean | undefined>;
     /**
+     * The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+     */
+    innodbSortBufferSize?: pulumi.Input<number | undefined>;
+    /**
      * Defines the maximum number of threads permitted inside of InnoDB. Default is 0 (infinite concurrency - no limit).
      */
     innodbThreadConcurrency?: pulumi.Input<number | undefined>;
@@ -1884,7 +2009,7 @@ export interface ManagedDatabaseMysqlProperties {
      */
     logOutput?: pulumi.Input<string | undefined>;
     /**
-     * The slowQueryLogs work as SQL statements that take more than longQueryTime seconds to execute.
+     * The slowQueryLogs work as SQL statements that take more than longQueryTime seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
      */
     longQueryTime?: pulumi.Input<number | undefined>;
     /**
@@ -1964,6 +2089,10 @@ export interface ManagedDatabaseMysqlProperties {
      */
     relayLogSpaceLimit?: pulumi.Input<number | undefined>;
     /**
+     * The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
+     */
+    schemaDefinitionCache?: pulumi.Input<number | undefined>;
+    /**
      * Service logging. Store logs for the service so that they are available in the HTTP API and console.
      */
     serviceLog?: pulumi.Input<boolean | undefined>;
@@ -1983,6 +2112,10 @@ export interface ManagedDatabaseMysqlProperties {
      * Require primary key to be defined for new tables or old tables modified with ALTER TABLE and fail if missing. It is recommended to always have primary keys because various functionality may break if any large table is missing them.
      */
     sqlRequirePrimaryKey?: pulumi.Input<boolean | undefined>;
+    /**
+     * The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
+     */
+    tablespaceDefinitionCache?: pulumi.Input<number | undefined>;
     /**
      * Limits the size of internal in-memory tables. Also set max_heap_table_size. Default is 16777216 (16M).
      */
@@ -2023,7 +2156,7 @@ export interface ManagedDatabaseMysqlPropertiesMigration {
      */
     ignoreRoles?: pulumi.Input<string | undefined>;
     /**
-     * The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+     * The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
      */
     method?: pulumi.Input<string | undefined>;
     /**
@@ -2388,6 +2521,14 @@ export interface ManagedDatabaseOpensearchProperties {
      * Search Backpressure Settings.
      */
     searchBackpressure?: pulumi.Input<inputs.ManagedDatabaseOpensearchPropertiesSearchBackpressure | undefined>;
+    /**
+     * Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+     */
+    searchCancelAfterTimeInterval?: pulumi.Input<string | undefined>;
+    /**
+     * Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+     */
+    searchDefaultSearchTimeout?: pulumi.Input<string | undefined>;
     searchInsightsTopQueries?: pulumi.Input<inputs.ManagedDatabaseOpensearchPropertiesSearchInsightsTopQueries | undefined>;
     /**
      * Maximum number of aggregation buckets allowed in a single response. OpenSearch default value is used when this is not defined.
@@ -3432,7 +3573,7 @@ export interface ManagedDatabasePostgresqlPropertiesMigration {
      */
     ignoreRoles?: pulumi.Input<string | undefined>;
     /**
-     * The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+     * The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
      */
     method?: pulumi.Input<string | undefined>;
     /**
@@ -3750,7 +3891,19 @@ export interface ManagedDatabaseValkeyProperties {
      */
     valkeyActivedefrag?: pulumi.Input<boolean | undefined>;
     /**
-     * Valkey IO thread count. Set Valkey IO thread count. Changing this will cause a restart of the Valkey service.
+     * Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+     */
+    valkeyHotkeysSamplingPercentage?: pulumi.Input<number | undefined>;
+    /**
+     * Hot key detection top-K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
+     */
+    valkeyHotkeysTopK?: pulumi.Input<number | undefined>;
+    /**
+     * Hot key detection window. Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+     */
+    valkeyHotkeysWindowSeconds?: pulumi.Input<number | undefined>;
+    /**
+     * Valkey IO thread count. Set Valkey IO thread count. On Valkey 9.0 and later, changes are applied without a restart. On Valkey 8.1, changing this replaces the service nodes.
      */
     valkeyIoThreads?: pulumi.Input<number | undefined>;
     /**
@@ -3765,6 +3918,10 @@ export interface ManagedDatabaseValkeyProperties {
      * Valkey maxmemory-policy.
      */
     valkeyMaxmemoryPolicy?: pulumi.Input<string | undefined>;
+    /**
+     * Valkey modules. Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+     */
+    valkeyModulesEnableds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Set notify-keyspace-events option.
      */
@@ -3813,7 +3970,7 @@ export interface ManagedDatabaseValkeyPropertiesMigration {
      */
     ignoreRoles?: pulumi.Input<string | undefined>;
     /**
-     * The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+     * The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
      */
     method?: pulumi.Input<string | undefined>;
     /**
@@ -3843,6 +4000,10 @@ export interface ManagedObjectStorageEndpoint {
      * URL for IAM.
      */
     iamUrl?: pulumi.Input<string | undefined>;
+    /**
+     * Mode of the endpoint (`api` / `static-website`). `api` endpoints provide S3, IAM and STS access, `static-website` endpoints serve static websites.
+     */
+    mode?: pulumi.Input<string | undefined>;
     /**
      * URL for STS.
      */

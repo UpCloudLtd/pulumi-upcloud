@@ -27,7 +27,12 @@ namespace UpCloud.Pulumi.UpCloud
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     // Create a network for the Kubernetes cluster
+        ///     // Create a network and a router for the Kubernetes cluster
+        ///     var exampleRouter = new UpCloud.Router("example", new()
+        ///     {
+        ///         Name = "example-router",
+        ///     });
+        /// 
         ///     var exampleNetwork = new UpCloud.Network("example", new()
         ///     {
         ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
@@ -38,6 +43,7 @@ namespace UpCloud.Pulumi.UpCloud
         ///         },
         ///         Name = "example-network",
         ///         Zone = "de-fra1",
+        ///         Router = exampleRouter.Id,
         ///     });
         /// 
         ///     // Create a Kubernetes cluster
@@ -59,7 +65,7 @@ namespace UpCloud.Pulumi.UpCloud
         ///     });
         /// 
         ///     // Use the Kubernetes provider resources to interact with the cluster
-        ///     var exampleNamespace = new Kubernetes.Namespace("example", new()
+        ///     var exampleNamespaceV1 = new Kubernetes.NamespaceV1("example", new()
         ///     {
         ///         Metadata = new[]
         ///         {
@@ -98,7 +104,12 @@ namespace UpCloud.Pulumi.UpCloud
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     // Create a network for the Kubernetes cluster
+        ///     // Create a network and a router for the Kubernetes cluster
+        ///     var exampleRouter = new UpCloud.Router("example", new()
+        ///     {
+        ///         Name = "example-router",
+        ///     });
+        /// 
         ///     var exampleNetwork = new UpCloud.Network("example", new()
         ///     {
         ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
@@ -109,6 +120,7 @@ namespace UpCloud.Pulumi.UpCloud
         ///         },
         ///         Name = "example-network",
         ///         Zone = "de-fra1",
+        ///         Router = exampleRouter.Id,
         ///     });
         /// 
         ///     // Create a Kubernetes cluster
@@ -130,7 +142,7 @@ namespace UpCloud.Pulumi.UpCloud
         ///     });
         /// 
         ///     // Use the Kubernetes provider resources to interact with the cluster
-        ///     var exampleNamespace = new Kubernetes.Namespace("example", new()
+        ///     var exampleNamespaceV1 = new Kubernetes.NamespaceV1("example", new()
         ///     {
         ///         Metadata = new[]
         ///         {
@@ -169,7 +181,12 @@ namespace UpCloud.Pulumi.UpCloud
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     // Create a network for the Kubernetes cluster
+        ///     // Create a network and a router for the Kubernetes cluster
+        ///     var exampleRouter = new UpCloud.Router("example", new()
+        ///     {
+        ///         Name = "example-router",
+        ///     });
+        /// 
         ///     var exampleNetwork = new UpCloud.Network("example", new()
         ///     {
         ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
@@ -180,6 +197,7 @@ namespace UpCloud.Pulumi.UpCloud
         ///         },
         ///         Name = "example-network",
         ///         Zone = "de-fra1",
+        ///         Router = exampleRouter.Id,
         ///     });
         /// 
         ///     // Create a Kubernetes cluster
@@ -201,7 +219,7 @@ namespace UpCloud.Pulumi.UpCloud
         ///     });
         /// 
         ///     // Use the Kubernetes provider resources to interact with the cluster
-        ///     var exampleNamespace = new Kubernetes.Namespace("example", new()
+        ///     var exampleNamespaceV1 = new Kubernetes.NamespaceV1("example", new()
         ///     {
         ///         Metadata = new[]
         ///         {

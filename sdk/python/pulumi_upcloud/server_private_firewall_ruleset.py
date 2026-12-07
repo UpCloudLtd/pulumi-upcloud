@@ -133,7 +133,8 @@ class ServerPrivateFirewallRuleset(pulumi.CustomResource):
             }],
             hostname="terraform.example.tld",
             zone="de-fra1",
-            plan="1xCPU-1GB",
+            plan="PREMIUM-1xCPU-1GB",
+            metadata=True,
             firewall_private=True,
             firewall_private_default_incoming_action="drop",
             firewall_private_default_outgoing_action="accept")
@@ -205,7 +206,8 @@ class ServerPrivateFirewallRuleset(pulumi.CustomResource):
             }],
             hostname="terraform.example.tld",
             zone="de-fra1",
-            plan="1xCPU-1GB",
+            plan="PREMIUM-1xCPU-1GB",
+            metadata=True,
             firewall_private=True,
             firewall_private_default_incoming_action="drop",
             firewall_private_default_outgoing_action="accept")

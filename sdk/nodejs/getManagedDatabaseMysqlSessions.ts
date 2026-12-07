@@ -20,7 +20,10 @@ import * as utilities from "./utilities";
  * const exampleManagedDatabaseMysql = new upcloud.ManagedDatabaseMysql("example", {
  *     name: "mysql-example1",
  *     title: "mysql-example1",
- *     plan: "1x1xCPU-2GB-25GB",
+ *     planCompute: "rdb.standard.2CPU-8GB",
+ *     planNodeCount: 2,
+ *     planStorageGib: 120,
+ *     planBackups: "regular",
  *     zone: "fi-hel1",
  * });
  * // Read the active sessions of the newly created service
@@ -79,7 +82,10 @@ export interface GetManagedDatabaseMysqlSessionsResult {
  * const exampleManagedDatabaseMysql = new upcloud.ManagedDatabaseMysql("example", {
  *     name: "mysql-example1",
  *     title: "mysql-example1",
- *     plan: "1x1xCPU-2GB-25GB",
+ *     planCompute: "rdb.standard.2CPU-8GB",
+ *     planNodeCount: 2,
+ *     planStorageGib: 120,
+ *     planBackups: "regular",
  *     zone: "fi-hel1",
  * });
  * // Read the active sessions of the newly created service

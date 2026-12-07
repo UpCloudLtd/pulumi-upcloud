@@ -116,7 +116,25 @@ namespace UpCloud.Pulumi.UpCloud.Inputs
         public Input<bool>? ValkeyActivedefrag { get; set; }
 
         /// <summary>
-        /// Valkey IO thread count. Set Valkey IO thread count. Changing this will cause a restart of the Valkey service.
+        /// Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `ValkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+        /// </summary>
+        [Input("valkeyHotkeysSamplingPercentage")]
+        public Input<int>? ValkeyHotkeysSamplingPercentage { get; set; }
+
+        /// <summary>
+        /// Hot key detection top-K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
+        /// </summary>
+        [Input("valkeyHotkeysTopK")]
+        public Input<int>? ValkeyHotkeysTopK { get; set; }
+
+        /// <summary>
+        /// Hot key detection window. Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `ValkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+        /// </summary>
+        [Input("valkeyHotkeysWindowSeconds")]
+        public Input<int>? ValkeyHotkeysWindowSeconds { get; set; }
+
+        /// <summary>
+        /// Valkey IO thread count. Set Valkey IO thread count. On Valkey 9.0 and later, changes are applied without a restart. On Valkey 8.1, changing this replaces the service nodes.
         /// </summary>
         [Input("valkeyIoThreads")]
         public Input<int>? ValkeyIoThreads { get; set; }
@@ -138,6 +156,18 @@ namespace UpCloud.Pulumi.UpCloud.Inputs
         /// </summary>
         [Input("valkeyMaxmemoryPolicy")]
         public Input<string>? ValkeyMaxmemoryPolicy { get; set; }
+
+        [Input("valkeyModulesEnableds")]
+        private InputList<string>? _valkeyModulesEnableds;
+
+        /// <summary>
+        /// Valkey modules. Modules loaded by the service. `Json` is available on all versions, `Bloom` and `Search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+        /// </summary>
+        public InputList<string> ValkeyModulesEnableds
+        {
+            get => _valkeyModulesEnableds ?? (_valkeyModulesEnableds = new InputList<string>());
+            set => _valkeyModulesEnableds = value;
+        }
 
         /// <summary>
         /// Set notify-keyspace-events option.

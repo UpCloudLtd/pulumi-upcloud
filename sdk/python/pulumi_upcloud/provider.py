@@ -34,7 +34,7 @@ class ProviderArgs:
         :param pulumi.Input[_builtins.int] retry_max: Maximum number of retries
         :param pulumi.Input[_builtins.int] retry_wait_max_sec: Maximum time to wait between retries
         :param pulumi.Input[_builtins.int] retry_wait_min_sec: Minimum time to wait between retries
-        :param pulumi.Input[_builtins.str] token: Token for authenticating to UpCloud API. Can also be configured using the `UPCLOUD_TOKEN` environment variable or using the system keyring. Use `upctl account login` command to save a token to the system keyring. (EXPERIMENTAL)
+        :param pulumi.Input[_builtins.str] token: Token for authenticating to UpCloud API. Can also be configured using the `UPCLOUD_TOKEN` environment variable or using the system keyring. Use `upctl account login` command to save a token to the system keyring.
         :param pulumi.Input[_builtins.str] username: UpCloud username with API access. Can also be configured using the `UPCLOUD_USERNAME` environment variable.
         """
         if password is not None:
@@ -116,7 +116,7 @@ class ProviderArgs:
     @pulumi.getter
     def token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Token for authenticating to UpCloud API. Can also be configured using the `UPCLOUD_TOKEN` environment variable or using the system keyring. Use `upctl account login` command to save a token to the system keyring. (EXPERIMENTAL)
+        Token for authenticating to UpCloud API. Can also be configured using the `UPCLOUD_TOKEN` environment variable or using the system keyring. Use `upctl account login` command to save a token to the system keyring.
         """
         return pulumi.get(self, "token")
 
@@ -165,7 +165,7 @@ class Provider(pulumi.ProviderResource):
         :param pulumi.Input[_builtins.int] retry_max: Maximum number of retries
         :param pulumi.Input[_builtins.int] retry_wait_max_sec: Maximum time to wait between retries
         :param pulumi.Input[_builtins.int] retry_wait_min_sec: Minimum time to wait between retries
-        :param pulumi.Input[_builtins.str] token: Token for authenticating to UpCloud API. Can also be configured using the `UPCLOUD_TOKEN` environment variable or using the system keyring. Use `upctl account login` command to save a token to the system keyring. (EXPERIMENTAL)
+        :param pulumi.Input[_builtins.str] token: Token for authenticating to UpCloud API. Can also be configured using the `UPCLOUD_TOKEN` environment variable or using the system keyring. Use `upctl account login` command to save a token to the system keyring.
         :param pulumi.Input[_builtins.str] username: UpCloud username with API access. Can also be configured using the `UPCLOUD_USERNAME` environment variable.
         """
         ...
@@ -237,7 +237,7 @@ class Provider(pulumi.ProviderResource):
     @pulumi.getter
     def token(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Token for authenticating to UpCloud API. Can also be configured using the `UPCLOUD_TOKEN` environment variable or using the system keyring. Use `upctl account login` command to save a token to the system keyring. (EXPERIMENTAL)
+        Token for authenticating to UpCloud API. Can also be configured using the `UPCLOUD_TOKEN` environment variable or using the system keyring. Use `upctl account login` command to save a token to the system keyring.
         """
         return pulumi.get(self, "token")
 

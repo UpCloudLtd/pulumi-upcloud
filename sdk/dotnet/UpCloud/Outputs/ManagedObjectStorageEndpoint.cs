@@ -23,6 +23,10 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// </summary>
         public readonly string? IamUrl;
         /// <summary>
+        /// Mode of the endpoint (`Api` / `static-website`). `Api` endpoints provide S3, IAM and STS access, `static-website` endpoints serve static websites.
+        /// </summary>
+        public readonly string? Mode;
+        /// <summary>
         /// URL for STS.
         /// </summary>
         public readonly string? StsUrl;
@@ -37,12 +41,15 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
 
             string? iamUrl,
 
+            string? mode,
+
             string? stsUrl,
 
             string? type)
         {
             DomainName = domainName;
             IamUrl = iamUrl;
+            Mode = mode;
             StsUrl = stsUrl;
             Type = type;
         }

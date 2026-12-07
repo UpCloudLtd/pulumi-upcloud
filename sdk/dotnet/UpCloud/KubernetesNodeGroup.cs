@@ -23,8 +23,13 @@ namespace UpCloud.Pulumi.UpCloud
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     // Create a network for the Kubernetes cluster
-    ///     var example = new UpCloud.Network("example", new()
+    ///     // Create a network and a router for the Kubernetes cluster
+    ///     var example = new UpCloud.Router("example", new()
+    ///     {
+    ///         Name = "example-router",
+    ///     });
+    /// 
+    ///     var exampleNetwork = new UpCloud.Network("example", new()
     ///     {
     ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
     ///         {
@@ -33,13 +38,8 @@ namespace UpCloud.Pulumi.UpCloud
     ///             Family = "IPv4",
     ///         },
     ///         Name = "example-network",
-    ///         Zone = "de-fra1",
-    ///     }, new CustomResourceOptions
-    ///     {
-    ///         IgnoreChanges =
-    ///         {
-    ///             "router",
-    ///         },
+    ///         Zone = "fi-hel2",
+    ///         Router = example.Id,
     ///     });
     /// 
     ///     // Create a Kubernetes cluster
@@ -50,8 +50,8 @@ namespace UpCloud.Pulumi.UpCloud
     ///             "0.0.0.0/0",
     ///         },
     ///         Name = "exampleapp",
-    ///         Network = example.Id,
-    ///         Zone = "de-fra1",
+    ///         Network = exampleNetwork.Id,
+    ///         Zone = "fi-hel2",
     ///     });
     /// 
     ///     // Create a Kubernetes cluster node group
@@ -69,7 +69,7 @@ namespace UpCloud.Pulumi.UpCloud
     ///         Cluster = upcloudKubernetesCluster.Example.Id,
     ///         NodeCount = 2,
     ///         Name = "medium",
-    ///         Plan = "2xCPU-4GB",
+    ///         Plan = "PREMIUM-2xCPU-4GB",
     ///         Labels = 
     ///         {
     ///             { "managedBy", "terraform" },

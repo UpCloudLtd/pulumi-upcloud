@@ -368,6 +368,16 @@ public final class ManagedDatabaseOpensearchProperties {
      * 
      */
     private @Nullable ManagedDatabaseOpensearchPropertiesSearchBackpressure searchBackpressure;
+    /**
+     * @return Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+     * 
+     */
+    private @Nullable String searchCancelAfterTimeInterval;
+    /**
+     * @return Soft timeout for search requests that don&#39;t set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+     * 
+     */
+    private @Nullable String searchDefaultSearchTimeout;
     private @Nullable ManagedDatabaseOpensearchPropertiesSearchInsightsTopQueries searchInsightsTopQueries;
     /**
      * @return Maximum number of aggregation buckets allowed in a single response. OpenSearch default value is used when this is not defined.
@@ -929,6 +939,20 @@ public final class ManagedDatabaseOpensearchProperties {
     public Optional<ManagedDatabaseOpensearchPropertiesSearchBackpressure> searchBackpressure() {
         return Optional.ofNullable(this.searchBackpressure);
     }
+    /**
+     * @return Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+     * 
+     */
+    public Optional<String> searchCancelAfterTimeInterval() {
+        return Optional.ofNullable(this.searchCancelAfterTimeInterval);
+    }
+    /**
+     * @return Soft timeout for search requests that don&#39;t set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+     * 
+     */
+    public Optional<String> searchDefaultSearchTimeout() {
+        return Optional.ofNullable(this.searchDefaultSearchTimeout);
+    }
     public Optional<ManagedDatabaseOpensearchPropertiesSearchInsightsTopQueries> searchInsightsTopQueries() {
         return Optional.ofNullable(this.searchInsightsTopQueries);
     }
@@ -1124,6 +1148,8 @@ public final class ManagedDatabaseOpensearchProperties {
         private @Nullable ManagedDatabaseOpensearchPropertiesSaml saml;
         private @Nullable String scriptMaxCompilationsRate;
         private @Nullable ManagedDatabaseOpensearchPropertiesSearchBackpressure searchBackpressure;
+        private @Nullable String searchCancelAfterTimeInterval;
+        private @Nullable String searchDefaultSearchTimeout;
         private @Nullable ManagedDatabaseOpensearchPropertiesSearchInsightsTopQueries searchInsightsTopQueries;
         private @Nullable Integer searchMaxBuckets;
         private @Nullable ManagedDatabaseOpensearchPropertiesSegrep segrep;
@@ -1214,6 +1240,8 @@ public final class ManagedDatabaseOpensearchProperties {
     	      this.saml = defaults.saml;
     	      this.scriptMaxCompilationsRate = defaults.scriptMaxCompilationsRate;
     	      this.searchBackpressure = defaults.searchBackpressure;
+    	      this.searchCancelAfterTimeInterval = defaults.searchCancelAfterTimeInterval;
+    	      this.searchDefaultSearchTimeout = defaults.searchDefaultSearchTimeout;
     	      this.searchInsightsTopQueries = defaults.searchInsightsTopQueries;
     	      this.searchMaxBuckets = defaults.searchMaxBuckets;
     	      this.segrep = defaults.segrep;
@@ -1672,6 +1700,18 @@ public final class ManagedDatabaseOpensearchProperties {
             return this;
         }
         @CustomType.Setter
+        public Builder searchCancelAfterTimeInterval(@Nullable String searchCancelAfterTimeInterval) {
+
+            this.searchCancelAfterTimeInterval = searchCancelAfterTimeInterval;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder searchDefaultSearchTimeout(@Nullable String searchDefaultSearchTimeout) {
+
+            this.searchDefaultSearchTimeout = searchDefaultSearchTimeout;
+            return this;
+        }
+        @CustomType.Setter
         public Builder searchInsightsTopQueries(@Nullable ManagedDatabaseOpensearchPropertiesSearchInsightsTopQueries searchInsightsTopQueries) {
 
             this.searchInsightsTopQueries = searchInsightsTopQueries;
@@ -1845,6 +1885,8 @@ public final class ManagedDatabaseOpensearchProperties {
             _resultValue.saml = saml;
             _resultValue.scriptMaxCompilationsRate = scriptMaxCompilationsRate;
             _resultValue.searchBackpressure = searchBackpressure;
+            _resultValue.searchCancelAfterTimeInterval = searchCancelAfterTimeInterval;
+            _resultValue.searchDefaultSearchTimeout = searchDefaultSearchTimeout;
             _resultValue.searchInsightsTopQueries = searchInsightsTopQueries;
             _resultValue.searchMaxBuckets = searchMaxBuckets;
             _resultValue.segrep = segrep;
