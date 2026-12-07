@@ -23,20 +23,18 @@ public final class GetZoneArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * @deprecated
-     * Contains the same value as `id`. Use `id` instead.
+     * @deprecated Contains the same value as `id`. Use `id` instead.
      * 
      */
-    @Deprecated /* Contains the same value as `id`. Use `id` instead. */
+    @Deprecated
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @deprecated
-     * Contains the same value as `id`. Use `id` instead.
+     * @deprecated Contains the same value as `id`. Use `id` instead.
      * 
      */
-    @Deprecated /* Contains the same value as `id`. Use `id` instead. */
+    @Deprecated
     public Optional<Output<String>> name() {
         return Optional.ofNullable(this.name);
     }
@@ -78,11 +76,10 @@ public final class GetZoneArgs extends com.pulumi.resources.InvokeArgs {
         /**
          * @return builder
          * 
-         * @deprecated
-         * Contains the same value as `id`. Use `id` instead.
+         * @deprecated Contains the same value as `id`. Use `id` instead.
          * 
          */
-        @Deprecated /* Contains the same value as `id`. Use `id` instead. */
+        @Deprecated
         public Builder name(@Nullable Output<String> name) {
             $.name = name;
             return this;
@@ -91,11 +88,10 @@ public final class GetZoneArgs extends com.pulumi.resources.InvokeArgs {
         /**
          * @return builder
          * 
-         * @deprecated
-         * Contains the same value as `id`. Use `id` instead.
+         * @deprecated Contains the same value as `id`. Use `id` instead.
          * 
          */
-        @Deprecated /* Contains the same value as `id`. Use `id` instead. */
+        @Deprecated
         public Builder name(String name) {
             return name(Output.of(name));
         }

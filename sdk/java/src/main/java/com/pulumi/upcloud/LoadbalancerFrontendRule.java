@@ -53,12 +53,12 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App {
- *     public static void main(String[] args) {
+ * public class App }{{@code
+ *     public static void main(String[] args) }{{@code
  *         Pulumi.run(App::stack);
- *     }
+ *     }}{@code
  * 
- *     public static void stack(Context ctx) {
+ *     public static void stack(Context ctx) }{{@code
  *         final var config = ctx.config();
  *         final var lbZone = config.get("lbZone").orElse("fi-hel2");
  *         var lbNetwork = new Network("lbNetwork", NetworkArgs.builder()
@@ -80,7 +80,7 @@ import javax.annotation.Nullable;
  *             .actions(LoadbalancerFrontendRuleActionsArgs.builder()
  *                 .httpRewritePaths(LoadbalancerFrontendRuleActionsHttpRewritePathArgs.builder()
  *                     .matchPattern("^/old/(.*)$")
- *                     .rewriteTo("/new/\\1")
+ *                     .rewriteTo("/new/}&#92;&#92;{@code 1")
  *                     .build())
  *                 .useBackends(LoadbalancerFrontendRuleActionsUseBackendArgs.builder()
  *                     .backendName(upcloudLoadbalancerBackend.get("lbBe1").get("name"))
@@ -123,8 +123,8 @@ import javax.annotation.Nullable;
  *             .name("lb-be-1-test")
  *             .build());
  * 
- *     }
- * }
+ *     }}{@code
+ * }}{@code
  * }
  * </pre>
  * 

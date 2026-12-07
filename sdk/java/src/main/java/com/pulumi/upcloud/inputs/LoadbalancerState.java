@@ -53,22 +53,20 @@ public final class LoadbalancerState extends com.pulumi.resources.ResourceArgs {
     /**
      * DNS name of the load balancer
      * 
-     * @deprecated
-     * Use &#39;networks&#39; to get network DNS name
+     * @deprecated Use &#39;networks&#39; to get network DNS name
      * 
      */
-    @Deprecated /* Use 'networks' to get network DNS name */
+    @Deprecated
     @Import(name="dnsName")
     private @Nullable Output<String> dnsName;
 
     /**
      * @return DNS name of the load balancer
      * 
-     * @deprecated
-     * Use &#39;networks&#39; to get network DNS name
+     * @deprecated Use &#39;networks&#39; to get network DNS name
      * 
      */
-    @Deprecated /* Use 'networks' to get network DNS name */
+    @Deprecated
     public Optional<Output<String>> dnsName() {
         return Optional.ofNullable(this.dnsName);
     }
@@ -166,22 +164,20 @@ public final class LoadbalancerState extends com.pulumi.resources.ResourceArgs {
     /**
      * Private network UUID where traffic will be routed. Must reside in load balancer zone.
      * 
-     * @deprecated
-     * Use &#39;networks&#39; to define networks attached to load balancer
+     * @deprecated Use &#39;networks&#39; to define networks attached to load balancer
      * 
      */
-    @Deprecated /* Use 'networks' to define networks attached to load balancer */
+    @Deprecated
     @Import(name="network")
     private @Nullable Output<String> network;
 
     /**
      * @return Private network UUID where traffic will be routed. Must reside in load balancer zone.
      * 
-     * @deprecated
-     * Use &#39;networks&#39; to define networks attached to load balancer
+     * @deprecated Use &#39;networks&#39; to define networks attached to load balancer
      * 
      */
-    @Deprecated /* Use 'networks' to define networks attached to load balancer */
+    @Deprecated
     public Optional<Output<String>> network() {
         return Optional.ofNullable(this.network);
     }
@@ -372,11 +368,10 @@ public final class LoadbalancerState extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated
-         * Use &#39;networks&#39; to get network DNS name
+         * @deprecated Use &#39;networks&#39; to get network DNS name
          * 
          */
-        @Deprecated /* Use 'networks' to get network DNS name */
+        @Deprecated
         public Builder dnsName(@Nullable Output<String> dnsName) {
             $.dnsName = dnsName;
             return this;
@@ -387,11 +382,10 @@ public final class LoadbalancerState extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated
-         * Use &#39;networks&#39; to get network DNS name
+         * @deprecated Use &#39;networks&#39; to get network DNS name
          * 
          */
-        @Deprecated /* Use 'networks' to get network DNS name */
+        @Deprecated
         public Builder dnsName(String dnsName) {
             return dnsName(Output.of(dnsName));
         }
@@ -547,11 +541,10 @@ public final class LoadbalancerState extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated
-         * Use &#39;networks&#39; to define networks attached to load balancer
+         * @deprecated Use &#39;networks&#39; to define networks attached to load balancer
          * 
          */
-        @Deprecated /* Use 'networks' to define networks attached to load balancer */
+        @Deprecated
         public Builder network(@Nullable Output<String> network) {
             $.network = network;
             return this;
@@ -562,11 +555,10 @@ public final class LoadbalancerState extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated
-         * Use &#39;networks&#39; to define networks attached to load balancer
+         * @deprecated Use &#39;networks&#39; to define networks attached to load balancer
          * 
          */
-        @Deprecated /* Use 'networks' to define networks attached to load balancer */
+        @Deprecated
         public Builder network(String network) {
             return network(Output.of(network));
         }

@@ -46,11 +46,10 @@ public final class LoadbalancerFrontendRuleMatchers {
     /**
      * @return Matches by HTTP header value. Header name must be provided.
      * 
-     * @deprecated
-     * Use `requestHeader` instead.
+     * @deprecated Use `requestHeader` instead.
      * 
      */
-    @Deprecated /* Use `requestHeader` instead. */
+    @Deprecated
     private @Nullable List<LoadbalancerFrontendRuleMatchersHeader> headers;
     /**
      * @return Matches by hostname. Header extracted from HTTP Headers or from TLS certificate in case of secured connection.
@@ -148,11 +147,10 @@ public final class LoadbalancerFrontendRuleMatchers {
     /**
      * @return Matches by HTTP header value. Header name must be provided.
      * 
-     * @deprecated
-     * Use `requestHeader` instead.
+     * @deprecated Use `requestHeader` instead.
      * 
      */
-    @Deprecated /* Use `requestHeader` instead. */
+    @Deprecated
     public List<LoadbalancerFrontendRuleMatchersHeader> headers() {
         return this.headers == null ? List.of() : this.headers;
     }

@@ -120,11 +120,10 @@ public class Loadbalancer extends com.pulumi.resources.CustomResource {
     /**
      * DNS name of the load balancer
      * 
-     * @deprecated
-     * Use &#39;networks&#39; to get network DNS name
+     * @deprecated Use &#39;networks&#39; to get network DNS name
      * 
      */
-    @Deprecated /* Use 'networks' to get network DNS name */
+    @Deprecated
     @Export(name="dnsName", refs={String.class}, tree="[0]")
     private Output<String> dnsName;
 
@@ -222,11 +221,10 @@ public class Loadbalancer extends com.pulumi.resources.CustomResource {
     /**
      * Private network UUID where traffic will be routed. Must reside in load balancer zone.
      * 
-     * @deprecated
-     * Use &#39;networks&#39; to define networks attached to load balancer
+     * @deprecated Use &#39;networks&#39; to define networks attached to load balancer
      * 
      */
-    @Deprecated /* Use 'networks' to define networks attached to load balancer */
+    @Deprecated
     @Export(name="network", refs={String.class}, tree="[0]")
     private Output<String> network;
 

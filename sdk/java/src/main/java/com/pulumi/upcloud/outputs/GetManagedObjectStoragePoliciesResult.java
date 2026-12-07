@@ -13,22 +13,20 @@ import java.util.Objects;
 @CustomType
 public final class GetManagedObjectStoragePoliciesResult {
     /**
-     * @deprecated
-     * Contains the same value as `serviceUuid`. Use `serviceUuid` instead.
+     * @deprecated Contains the same value as `serviceUuid`. Use `serviceUuid` instead.
      * 
      */
-    @Deprecated /* Contains the same value as `serviceUuid`. Use `serviceUuid` instead. */
+    @Deprecated
     private String id;
     private List<GetManagedObjectStoragePoliciesPolicy> policies;
     private String serviceUuid;
 
     private GetManagedObjectStoragePoliciesResult() {}
     /**
-     * @deprecated
-     * Contains the same value as `serviceUuid`. Use `serviceUuid` instead.
+     * @deprecated Contains the same value as `serviceUuid`. Use `serviceUuid` instead.
      * 
      */
-    @Deprecated /* Contains the same value as `serviceUuid`. Use `serviceUuid` instead. */
+    @Deprecated
     public String id() {
         return this.id;
     }

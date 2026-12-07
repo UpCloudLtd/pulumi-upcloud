@@ -88,11 +88,10 @@ public class ManagedDatabasePostgresql extends com.pulumi.resources.CustomResour
     /**
      * Additional disk space in GiB. Note that changes in additional disk space might require disk maintenance. This pending maintenance blocks some operations, such as version upgrades, until the maintenance is completed.
      * 
-     * @deprecated
-     * The additionalDiskSpaceGib attribute is deprecated for PostgreSQL and MySQL. Use planStorageGib to configure total storage per node.
+     * @deprecated The additionalDiskSpaceGib attribute is deprecated for PostgreSQL and MySQL. Use planStorageGib to configure total storage per node.
      * 
      */
-    @Deprecated /* The additionalDiskSpaceGib attribute is deprecated for PostgreSQL and MySQL. Use planStorageGib to configure total storage per node. */
+    @Deprecated
     @Export(name="additionalDiskSpaceGib", refs={Integer.class}, tree="[0]")
     private Output<Integer> additionalDiskSpaceGib;
 
@@ -232,11 +231,10 @@ public class ManagedDatabasePostgresql extends com.pulumi.resources.CustomResour
     /**
      * Service plan to use. This determines how much resources the instance will have. You can list available plans with `upctl database plans pg`.
      * 
-     * @deprecated
-     * The plan attribute is deprecated for PostgreSQL and MySQL. Use plan_compute, plan_node_count, plan_storage_gib, and planBackups instead.
+     * @deprecated The plan attribute is deprecated for PostgreSQL and MySQL. Use plan_compute, plan_node_count, plan_storage_gib, and planBackups instead.
      * 
      */
-    @Deprecated /* The plan attribute is deprecated for PostgreSQL and MySQL. Use plan_compute, plan_node_count, plan_storage_gib, and planBackups instead. */
+    @Deprecated
     @Export(name="plan", refs={String.class}, tree="[0]")
     private Output<String> plan;
 

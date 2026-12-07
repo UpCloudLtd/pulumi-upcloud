@@ -22,20 +22,18 @@ public final class GetZonePlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * @deprecated
-     * Contains the same value as `id`. Use `id` instead.
+     * @deprecated Contains the same value as `id`. Use `id` instead.
      * 
      */
-    @Deprecated /* Contains the same value as `id`. Use `id` instead. */
+    @Deprecated
     @Import(name="name")
     private @Nullable String name;
 
     /**
-     * @deprecated
-     * Contains the same value as `id`. Use `id` instead.
+     * @deprecated Contains the same value as `id`. Use `id` instead.
      * 
      */
-    @Deprecated /* Contains the same value as `id`. Use `id` instead. */
+    @Deprecated
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
@@ -73,11 +71,10 @@ public final class GetZonePlainArgs extends com.pulumi.resources.InvokeArgs {
         /**
          * @return builder
          * 
-         * @deprecated
-         * Contains the same value as `id`. Use `id` instead.
+         * @deprecated Contains the same value as `id`. Use `id` instead.
          * 
          */
-        @Deprecated /* Contains the same value as `id`. Use `id` instead. */
+        @Deprecated
         public Builder name(@Nullable String name) {
             $.name = name;
             return this;
