@@ -37,8 +37,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.ManagedDatabaseValkey;
  * import com.pulumi.upcloud.ManagedDatabaseValkeyArgs;
  * import com.pulumi.upcloud.inputs.ManagedDatabaseValkeyPropertiesArgs;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -60,13 +60,13 @@ import javax.annotation.Nullable;
  * 
  *         // Service with custom properties
  *         var example2 = new ManagedDatabaseValkey("example2", ManagedDatabaseValkeyArgs.builder()
+ *             .properties(ManagedDatabaseValkeyPropertiesArgs.builder()
+ *                 .publicAccess(false)
+ *                 .build())
  *             .name("valkey-2")
  *             .title("valkey-example-2")
  *             .plan("1x1xCPU-2GB")
  *             .zone("fi-hel1")
- *             .properties(ManagedDatabaseValkeyPropertiesArgs.builder()
- *                 .publicAccess(false)
- *                 .build())
  *             .build());
  * 
  *     }

@@ -15,21 +15,15 @@ import * as utilities from "./utilities";
  *
  * // Attach an SDN private firewall ruleset to a server
  * const example = new upcloud.Network("example", {
- *     name: "terraform-example-private-network",
- *     zone: "de-fra1",
  *     ipNetwork: {
  *         address: "172.24.1.0/24",
  *         dhcp: true,
  *         family: "IPv4",
  *     },
+ *     name: "terraform-example-private-network",
+ *     zone: "de-fra1",
  * });
  * const exampleServer = new upcloud.Server("example", {
- *     hostname: "terraform.example.tld",
- *     zone: "de-fra1",
- *     plan: "1xCPU-1GB",
- *     firewallPrivate: true,
- *     firewallPrivateDefaultIncomingAction: "drop",
- *     firewallPrivateDefaultOutgoingAction: "accept",
  *     template: {
  *         storage: "Ubuntu Server 24.04 LTS (Noble Numbat)",
  *     },
@@ -37,6 +31,12 @@ import * as utilities from "./utilities";
  *         type: "private",
  *         network: example.id,
  *     }],
+ *     hostname: "terraform.example.tld",
+ *     zone: "de-fra1",
+ *     plan: "1xCPU-1GB",
+ *     firewallPrivate: true,
+ *     firewallPrivateDefaultIncomingAction: "drop",
+ *     firewallPrivateDefaultOutgoingAction: "accept",
  * });
  * const exampleFirewallRuleset = new upcloud.FirewallRuleset("example", {
  *     name: "example-private-ruleset",
@@ -80,6 +80,17 @@ export class ServerPrivateFirewallRuleset extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: ServerPrivateFirewallRulesetState, opts?: pulumi.CustomResourceOptions): ServerPrivateFirewallRuleset {
         return new ServerPrivateFirewallRuleset(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing ServerPrivateFirewallRuleset resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ServerPrivateFirewallRulesetState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("upcloud:index/serverPrivateFirewallRuleset:ServerPrivateFirewallRuleset", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -143,11 +154,11 @@ export interface ServerPrivateFirewallRulesetState {
     /**
      * The UUID of the firewall ruleset to attach.
      */
-    rulesetId?: pulumi.Input<string>;
+    rulesetId?: pulumi.Input<string | undefined>;
     /**
      * The UUID of the server to attach the firewall ruleset to.
      */
-    serverId?: pulumi.Input<string>;
+    serverId?: pulumi.Input<string | undefined>;
 }
 
 /**

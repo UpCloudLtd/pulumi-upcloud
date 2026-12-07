@@ -31,58 +31,52 @@ public final class GetStorageArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * @deprecated
-     * Use exact title or UUID to limit the number of matching storages. Note that if you have multiple storages with the same title, you should use UUID to select the storage.
+     * @deprecated Use exact title or UUID to limit the number of matching storages. Note that if you have multiple storages with the same title, you should use UUID to select the storage.
      * 
      */
-    @Deprecated /* Use exact title or UUID to limit the number of matching storages. Note that if you have multiple storages with the same title, you should use UUID to select the storage. */
+    @Deprecated
     @Import(name="mostRecent")
     private @Nullable Output<Boolean> mostRecent;
 
     /**
-     * @deprecated
-     * Use exact title or UUID to limit the number of matching storages. Note that if you have multiple storages with the same title, you should use UUID to select the storage.
+     * @deprecated Use exact title or UUID to limit the number of matching storages. Note that if you have multiple storages with the same title, you should use UUID to select the storage.
      * 
      */
-    @Deprecated /* Use exact title or UUID to limit the number of matching storages. Note that if you have multiple storages with the same title, you should use UUID to select the storage. */
+    @Deprecated
     public Optional<Output<Boolean>> mostRecent() {
         return Optional.ofNullable(this.mostRecent);
     }
 
     /**
-     * @deprecated
-     * Contains the same value as `title`. Use `title` instead.
+     * @deprecated Contains the same value as `title`. Use `title` instead.
      * 
      */
-    @Deprecated /* Contains the same value as `title`. Use `title` instead. */
+    @Deprecated
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @deprecated
-     * Contains the same value as `title`. Use `title` instead.
+     * @deprecated Contains the same value as `title`. Use `title` instead.
      * 
      */
-    @Deprecated /* Contains the same value as `title`. Use `title` instead. */
+    @Deprecated
     public Optional<Output<String>> name() {
         return Optional.ofNullable(this.name);
     }
 
     /**
-     * @deprecated
-     * Use exact title or UUID instead.
+     * @deprecated Use exact title or UUID instead.
      * 
      */
-    @Deprecated /* Use exact title or UUID instead. */
+    @Deprecated
     @Import(name="nameRegex")
     private @Nullable Output<String> nameRegex;
 
     /**
-     * @deprecated
-     * Use exact title or UUID instead.
+     * @deprecated Use exact title or UUID instead.
      * 
      */
-    @Deprecated /* Use exact title or UUID instead. */
+    @Deprecated
     public Optional<Output<String>> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
@@ -160,11 +154,10 @@ public final class GetStorageArgs extends com.pulumi.resources.InvokeArgs {
         /**
          * @return builder
          * 
-         * @deprecated
-         * Use exact title or UUID to limit the number of matching storages. Note that if you have multiple storages with the same title, you should use UUID to select the storage.
+         * @deprecated Use exact title or UUID to limit the number of matching storages. Note that if you have multiple storages with the same title, you should use UUID to select the storage.
          * 
          */
-        @Deprecated /* Use exact title or UUID to limit the number of matching storages. Note that if you have multiple storages with the same title, you should use UUID to select the storage. */
+        @Deprecated
         public Builder mostRecent(@Nullable Output<Boolean> mostRecent) {
             $.mostRecent = mostRecent;
             return this;
@@ -173,11 +166,10 @@ public final class GetStorageArgs extends com.pulumi.resources.InvokeArgs {
         /**
          * @return builder
          * 
-         * @deprecated
-         * Use exact title or UUID to limit the number of matching storages. Note that if you have multiple storages with the same title, you should use UUID to select the storage.
+         * @deprecated Use exact title or UUID to limit the number of matching storages. Note that if you have multiple storages with the same title, you should use UUID to select the storage.
          * 
          */
-        @Deprecated /* Use exact title or UUID to limit the number of matching storages. Note that if you have multiple storages with the same title, you should use UUID to select the storage. */
+        @Deprecated
         public Builder mostRecent(Boolean mostRecent) {
             return mostRecent(Output.of(mostRecent));
         }
@@ -185,11 +177,10 @@ public final class GetStorageArgs extends com.pulumi.resources.InvokeArgs {
         /**
          * @return builder
          * 
-         * @deprecated
-         * Contains the same value as `title`. Use `title` instead.
+         * @deprecated Contains the same value as `title`. Use `title` instead.
          * 
          */
-        @Deprecated /* Contains the same value as `title`. Use `title` instead. */
+        @Deprecated
         public Builder name(@Nullable Output<String> name) {
             $.name = name;
             return this;
@@ -198,11 +189,10 @@ public final class GetStorageArgs extends com.pulumi.resources.InvokeArgs {
         /**
          * @return builder
          * 
-         * @deprecated
-         * Contains the same value as `title`. Use `title` instead.
+         * @deprecated Contains the same value as `title`. Use `title` instead.
          * 
          */
-        @Deprecated /* Contains the same value as `title`. Use `title` instead. */
+        @Deprecated
         public Builder name(String name) {
             return name(Output.of(name));
         }
@@ -210,11 +200,10 @@ public final class GetStorageArgs extends com.pulumi.resources.InvokeArgs {
         /**
          * @return builder
          * 
-         * @deprecated
-         * Use exact title or UUID instead.
+         * @deprecated Use exact title or UUID instead.
          * 
          */
-        @Deprecated /* Use exact title or UUID instead. */
+        @Deprecated
         public Builder nameRegex(@Nullable Output<String> nameRegex) {
             $.nameRegex = nameRegex;
             return this;
@@ -223,11 +212,10 @@ public final class GetStorageArgs extends com.pulumi.resources.InvokeArgs {
         /**
          * @return builder
          * 
-         * @deprecated
-         * Use exact title or UUID instead.
+         * @deprecated Use exact title or UUID instead.
          * 
          */
-        @Deprecated /* Use exact title or UUID instead. */
+        @Deprecated
         public Builder nameRegex(String nameRegex) {
             return nameRegex(Output.of(nameRegex));
         }

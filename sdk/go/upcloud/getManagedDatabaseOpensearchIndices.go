@@ -27,17 +27,17 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			// Use data source to gather a list of the indices for a Managed OpenSearch Database
+//			// Use function to gather a list of the indices for a Managed OpenSearch Database
 //			// Create a Managed OpenSearch resource
 //			exampleManagedDatabaseOpensearch, err := upcloud.NewManagedDatabaseOpensearch(ctx, "example", &upcloud.ManagedDatabaseOpensearchArgs{
-//				Name:  pulumi.String("opensearch-example"),
-//				Title: pulumi.String("opensearch-example"),
-//				Plan:  pulumi.String("1x2xCPU-4GB-80GB-1D"),
-//				Zone:  pulumi.String("fi-hel1"),
 //				Properties: &upcloud.ManagedDatabaseOpensearchPropertiesArgs{
 //					AutomaticUtilityNetworkIpFilter: pulumi.Bool(false),
 //					PublicAccess:                    pulumi.Bool(false),
 //				},
+//				Name:  pulumi.String("opensearch-example"),
+//				Title: pulumi.String("opensearch-example"),
+//				Plan:  pulumi.String("1x2xCPU-4GB-80GB-1D"),
+//				Zone:  pulumi.String("fi-hel1"),
 //			})
 //			if err != nil {
 //				return err
@@ -76,12 +76,8 @@ type GetManagedDatabaseOpensearchIndicesResult struct {
 }
 
 func GetManagedDatabaseOpensearchIndicesOutput(ctx *pulumi.Context, args GetManagedDatabaseOpensearchIndicesOutputArgs, opts ...pulumi.InvokeOption) GetManagedDatabaseOpensearchIndicesResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetManagedDatabaseOpensearchIndicesResultOutput, error) {
-			args := v.(GetManagedDatabaseOpensearchIndicesArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("upcloud:index/getManagedDatabaseOpensearchIndices:getManagedDatabaseOpensearchIndices", args, GetManagedDatabaseOpensearchIndicesResultOutput{}, options).(GetManagedDatabaseOpensearchIndicesResultOutput), nil
-		}).(GetManagedDatabaseOpensearchIndicesResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("upcloud:index/getManagedDatabaseOpensearchIndices:getManagedDatabaseOpensearchIndices", args, GetManagedDatabaseOpensearchIndicesResultOutput{}, options).(GetManagedDatabaseOpensearchIndicesResultOutput)
 }
 
 // A collection of arguments for invoking getManagedDatabaseOpensearchIndices.

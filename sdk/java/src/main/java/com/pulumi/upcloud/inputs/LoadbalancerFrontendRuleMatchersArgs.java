@@ -81,22 +81,20 @@ public final class LoadbalancerFrontendRuleMatchersArgs extends com.pulumi.resou
     /**
      * Matches by HTTP header value. Header name must be provided.
      * 
-     * @deprecated
-     * Use `requestHeader` instead.
+     * @deprecated Use `requestHeader` instead.
      * 
      */
-    @Deprecated /* Use `requestHeader` instead. */
+    @Deprecated
     @Import(name="headers")
     private @Nullable Output<List<LoadbalancerFrontendRuleMatchersHeaderArgs>> headers;
 
     /**
      * @return Matches by HTTP header value. Header name must be provided.
      * 
-     * @deprecated
-     * Use `requestHeader` instead.
+     * @deprecated Use `requestHeader` instead.
      * 
      */
-    @Deprecated /* Use `requestHeader` instead. */
+    @Deprecated
     public Optional<Output<List<LoadbalancerFrontendRuleMatchersHeaderArgs>>> headers() {
         return Optional.ofNullable(this.headers);
     }
@@ -450,11 +448,10 @@ public final class LoadbalancerFrontendRuleMatchersArgs extends com.pulumi.resou
          * 
          * @return builder
          * 
-         * @deprecated
-         * Use `requestHeader` instead.
+         * @deprecated Use `requestHeader` instead.
          * 
          */
-        @Deprecated /* Use `requestHeader` instead. */
+        @Deprecated
         public Builder headers(@Nullable Output<List<LoadbalancerFrontendRuleMatchersHeaderArgs>> headers) {
             $.headers = headers;
             return this;
@@ -465,11 +462,10 @@ public final class LoadbalancerFrontendRuleMatchersArgs extends com.pulumi.resou
          * 
          * @return builder
          * 
-         * @deprecated
-         * Use `requestHeader` instead.
+         * @deprecated Use `requestHeader` instead.
          * 
          */
-        @Deprecated /* Use `requestHeader` instead. */
+        @Deprecated
         public Builder headers(List<LoadbalancerFrontendRuleMatchersHeaderArgs> headers) {
             return headers(Output.of(headers));
         }
@@ -479,11 +475,10 @@ public final class LoadbalancerFrontendRuleMatchersArgs extends com.pulumi.resou
          * 
          * @return builder
          * 
-         * @deprecated
-         * Use `requestHeader` instead.
+         * @deprecated Use `requestHeader` instead.
          * 
          */
-        @Deprecated /* Use `requestHeader` instead. */
+        @Deprecated
         public Builder headers(LoadbalancerFrontendRuleMatchersHeaderArgs... headers) {
             return headers(List.of(headers));
         }

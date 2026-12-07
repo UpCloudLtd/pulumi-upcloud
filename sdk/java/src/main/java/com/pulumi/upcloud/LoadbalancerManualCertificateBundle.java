@@ -30,8 +30,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.LoadbalancerManualCertificateBundle;
  * import com.pulumi.upcloud.LoadbalancerManualCertificateBundleArgs;
  * import com.pulumi.std.StdFunctions;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -44,12 +44,12 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
- *         final var certificatePath = config.get("certificatePath");
- *         final var privateKeyPath = config.get("privateKeyPath");
+ *         final var certificatePath = config.require("certificatePath");
+ *         final var privateKeyPath = config.require("privateKeyPath");
  *         var lbCbM1 = new LoadbalancerManualCertificateBundle("lbCbM1", LoadbalancerManualCertificateBundleArgs.builder()
  *             .name("lb-cb-m1-test")
- *             .certificate(StdFunctions.base64encode(Map.of("input", StdFunctions.file(Map.of("input", certificatePath)).result())).result())
- *             .privateKey(StdFunctions.base64encode(Map.of("input", StdFunctions.file(Map.of("input", privateKeyPath)).result())).result())
+ *             .certificate(StdFunctions.base64encode(Map.of("input", StdFunctions.file(Map.of("input", certificatePath)).get("result"))).get("result"))
+ *             .privateKey(StdFunctions.base64encode(Map.of("input", StdFunctions.file(Map.of("input", privateKeyPath)).get("result"))).get("result"))
  *             .build());
  * 
  *     }

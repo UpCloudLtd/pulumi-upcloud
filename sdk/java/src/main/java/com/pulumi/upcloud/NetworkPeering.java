@@ -38,8 +38,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.inputs.NetworkPeeringNetworkArgs;
  * import com.pulumi.upcloud.inputs.NetworkPeeringPeerNetworkArgs;
  * import com.pulumi.codegen.internal.KeyedValue;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -57,25 +57,25 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var example = new Network("example", NetworkArgs.builder()
- *             .name("network-peering-example-net")
- *             .zone("nl-ams1")
- *             .router(exampleUpcloudRouter.id())
  *             .ipNetwork(NetworkIpNetworkArgs.builder()
  *                 .address("10.0.0.0/24")
  *                 .dhcp(true)
  *                 .family("IPv4")
  *                 .build())
+ *             .name("network-peering-example-net")
+ *             .zone("nl-ams1")
+ *             .router(exampleUpcloudRouter.get("id"))
  *             .build());
  * 
  *         for (var i = 0; i < 1; i++) {
  *             new NetworkPeering("thisNetworkPeering-" + i, NetworkPeeringArgs.builder()
- *                 .name("network-peering-example-peering")
  *                 .network(NetworkPeeringNetworkArgs.builder()
  *                     .uuid(example.id())
  *                     .build())
  *                 .peerNetwork(NetworkPeeringPeerNetworkArgs.builder()
  *                     .uuid("0305723a-e5cb-4ef6-985d-e36ed44d133a")
  *                     .build())
+ *                 .name("network-peering-example-peering")
  *                 .build());
  * 
  *         

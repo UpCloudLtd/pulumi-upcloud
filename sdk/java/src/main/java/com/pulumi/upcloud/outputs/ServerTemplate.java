@@ -24,6 +24,14 @@ public final class ServerTemplate {
      * 
      */
     private @Nullable String addressPosition;
+    /**
+     * @return The criteria to backup the storage.
+     * 
+     *     Please keep in mind that it&#39;s not possible to have a storage with `backupRule` attached to a server with `simpleBackup` specified. Such configurations will throw errors during execution.
+     *     
+     *     Also, due to how UpCloud API works with simple backups and how Terraform orders the update operations, it is advised to never switch between `simpleBackup` on the server and individual storages `backupRules` in one apply. If you want to switch from using server simple backup to per-storage defined backup rules,  please first remove `simpleBackup` block from a server, run `terraform apply`, then add `backupRule` to desired storages and run `terraform apply` again.
+     * 
+     */
     private @Nullable ServerTemplateBackupRule backupRule;
     /**
      * @return If set to true, the backup taken before the partition and filesystem resize attempt will be deleted immediately after success.
@@ -84,6 +92,14 @@ public final class ServerTemplate {
     public Optional<String> addressPosition() {
         return Optional.ofNullable(this.addressPosition);
     }
+    /**
+     * @return The criteria to backup the storage.
+     * 
+     *     Please keep in mind that it&#39;s not possible to have a storage with `backupRule` attached to a server with `simpleBackup` specified. Such configurations will throw errors during execution.
+     *     
+     *     Also, due to how UpCloud API works with simple backups and how Terraform orders the update operations, it is advised to never switch between `simpleBackup` on the server and individual storages `backupRules` in one apply. If you want to switch from using server simple backup to per-storage defined backup rules,  please first remove `simpleBackup` block from a server, run `terraform apply`, then add `backupRule` to desired storages and run `terraform apply` again.
+     * 
+     */
     public Optional<ServerTemplateBackupRule> backupRule() {
         return Optional.ofNullable(this.backupRule);
     }

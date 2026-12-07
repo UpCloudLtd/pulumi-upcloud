@@ -37,8 +37,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.ManagedDatabaseMysql;
  * import com.pulumi.upcloud.ManagedDatabaseMysqlArgs;
  * import com.pulumi.upcloud.inputs.ManagedDatabaseMysqlPropertiesArgs;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -76,13 +76,6 @@ import javax.annotation.Nullable;
  *         // Service with custom properties
  *         // Note that this basically sets strict mode off which is not normally recommended
  *         var example3 = new ManagedDatabaseMysql("example3", ManagedDatabaseMysqlArgs.builder()
- *             .name("mysql-3")
- *             .title("mysql-3-example-3")
- *             .planCompute("rdb.standard.2CPU-8GB")
- *             .planNodeCount(2)
- *             .planStorageGib(120)
- *             .planBackups("regular")
- *             .zone("fi-hel1")
  *             .properties(ManagedDatabaseMysqlPropertiesArgs.builder()
  *                 .sqlMode("NO_ENGINE_SUBSTITUTION")
  *                 .waitTimeout(300)
@@ -91,6 +84,13 @@ import javax.annotation.Nullable;
  *                 .adminUsername("admin")
  *                 .adminPassword("<ADMIN_PASSWORD>")
  *                 .build())
+ *             .name("mysql-3")
+ *             .title("mysql-3-example-3")
+ *             .planCompute("rdb.standard.2CPU-8GB")
+ *             .planNodeCount(2)
+ *             .planStorageGib(120)
+ *             .planBackups("regular")
+ *             .zone("fi-hel1")
  *             .build());
  * 
  *     }
@@ -104,11 +104,10 @@ public class ManagedDatabaseMysql extends com.pulumi.resources.CustomResource {
     /**
      * Additional disk space in GiB. Note that changes in additional disk space might require disk maintenance. This pending maintenance blocks some operations, such as version upgrades, until the maintenance is completed.
      * 
-     * @deprecated
-     * The additionalDiskSpaceGib attribute is deprecated for PostgreSQL and MySQL. Use planStorageGib to configure total storage per node.
+     * @deprecated The additionalDiskSpaceGib attribute is deprecated for PostgreSQL and MySQL. Use planStorageGib to configure total storage per node.
      * 
      */
-    @Deprecated /* The additionalDiskSpaceGib attribute is deprecated for PostgreSQL and MySQL. Use planStorageGib to configure total storage per node. */
+    @Deprecated
     @Export(name="additionalDiskSpaceGib", refs={Integer.class}, tree="[0]")
     private Output<Integer> additionalDiskSpaceGib;
 
@@ -248,11 +247,10 @@ public class ManagedDatabaseMysql extends com.pulumi.resources.CustomResource {
     /**
      * Service plan to use. This determines how much resources the instance will have. You can list available plans with `upctl database plans mysql`.
      * 
-     * @deprecated
-     * The plan attribute is deprecated for PostgreSQL and MySQL. Use plan_compute, plan_node_count, plan_storage_gib, and planBackups instead.
+     * @deprecated The plan attribute is deprecated for PostgreSQL and MySQL. Use plan_compute, plan_node_count, plan_storage_gib, and planBackups instead.
      * 
      */
-    @Deprecated /* The plan attribute is deprecated for PostgreSQL and MySQL. Use plan_compute, plan_node_count, plan_storage_gib, and planBackups instead. */
+    @Deprecated
     @Export(name="plan", refs={String.class}, tree="[0]")
     private Output<String> plan;
 

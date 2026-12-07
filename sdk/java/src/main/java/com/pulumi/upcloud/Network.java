@@ -35,8 +35,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.Network;
  * import com.pulumi.upcloud.NetworkArgs;
  * import com.pulumi.upcloud.inputs.NetworkIpNetworkArgs;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -54,9 +54,6 @@ import javax.annotation.Nullable;
  * 
  *         // SDN network with a router
  *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
- *             .name("example_private_net")
- *             .zone("nl-ams1")
- *             .router(exampleRouter.id())
  *             .ipNetwork(NetworkIpNetworkArgs.builder()
  *                 .address("10.0.0.0/24")
  *                 .dhcp(true)
@@ -64,6 +61,9 @@ import javax.annotation.Nullable;
  *                 .family("IPv4")
  *                 .gateway("10.0.0.1")
  *                 .build())
+ *             .name("example_private_net")
+ *             .zone("nl-ams1")
+ *             .router(exampleRouter.id())
  *             .build());
  * 
  *     }

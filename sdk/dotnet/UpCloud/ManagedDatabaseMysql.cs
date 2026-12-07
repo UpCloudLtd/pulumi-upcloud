@@ -52,13 +52,6 @@ namespace UpCloud.Pulumi.UpCloud
     ///     // Note that this basically sets strict mode off which is not normally recommended
     ///     var example3 = new UpCloud.ManagedDatabaseMysql("example_3", new()
     ///     {
-    ///         Name = "mysql-3",
-    ///         Title = "mysql-3-example-3",
-    ///         PlanCompute = "rdb.standard.2CPU-8GB",
-    ///         PlanNodeCount = 2,
-    ///         PlanStorageGib = 120,
-    ///         PlanBackups = "regular",
-    ///         Zone = "fi-hel1",
     ///         Properties = new UpCloud.Inputs.ManagedDatabaseMysqlPropertiesArgs
     ///         {
     ///             SqlMode = "NO_ENGINE_SUBSTITUTION",
@@ -68,6 +61,13 @@ namespace UpCloud.Pulumi.UpCloud
     ///             AdminUsername = "admin",
     ///             AdminPassword = "&lt;ADMIN_PASSWORD&gt;",
     ///         },
+    ///         Name = "mysql-3",
+    ///         Title = "mysql-3-example-3",
+    ///         PlanCompute = "rdb.standard.2CPU-8GB",
+    ///         PlanNodeCount = 2,
+    ///         PlanStorageGib = 120,
+    ///         PlanBackups = "regular",
+    ///         Zone = "fi-hel1",
     ///     });
     /// 
     /// });

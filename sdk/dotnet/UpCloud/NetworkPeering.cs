@@ -31,15 +31,15 @@ namespace UpCloud.Pulumi.UpCloud
     /// 
     ///     var example = new UpCloud.Network("example", new()
     ///     {
-    ///         Name = "network-peering-example-net",
-    ///         Zone = "nl-ams1",
-    ///         Router = exampleUpcloudRouter.Id,
     ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
     ///         {
     ///             Address = "10.0.0.0/24",
     ///             Dhcp = true,
     ///             Family = "IPv4",
     ///         },
+    ///         Name = "network-peering-example-net",
+    ///         Zone = "nl-ams1",
+    ///         Router = exampleUpcloudRouter.Id,
     ///     });
     /// 
     ///     var thisNetworkPeering = new List&lt;UpCloud.NetworkPeering&gt;();
@@ -48,7 +48,6 @@ namespace UpCloud.Pulumi.UpCloud
     ///         var range = new { Value = rangeIndex };
     ///         thisNetworkPeering.Add(new UpCloud.NetworkPeering($"this-{range.Value}", new()
     ///         {
-    ///             Name = "network-peering-example-peering",
     ///             Network = new UpCloud.Inputs.NetworkPeeringNetworkArgs
     ///             {
     ///                 Uuid = example.Id,
@@ -57,6 +56,7 @@ namespace UpCloud.Pulumi.UpCloud
     ///             {
     ///                 Uuid = "0305723a-e5cb-4ef6-985d-e36ed44d133a",
     ///             },
+    ///             Name = "network-peering-example-peering",
     ///         }));
     ///     }
     /// });

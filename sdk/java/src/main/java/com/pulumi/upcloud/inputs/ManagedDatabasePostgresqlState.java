@@ -26,22 +26,20 @@ public final class ManagedDatabasePostgresqlState extends com.pulumi.resources.R
     /**
      * Additional disk space in GiB. Note that changes in additional disk space might require disk maintenance. This pending maintenance blocks some operations, such as version upgrades, until the maintenance is completed.
      * 
-     * @deprecated
-     * The additionalDiskSpaceGib attribute is deprecated for PostgreSQL and MySQL. Use planStorageGib to configure total storage per node.
+     * @deprecated The additionalDiskSpaceGib attribute is deprecated for PostgreSQL and MySQL. Use planStorageGib to configure total storage per node.
      * 
      */
-    @Deprecated /* The additionalDiskSpaceGib attribute is deprecated for PostgreSQL and MySQL. Use planStorageGib to configure total storage per node. */
+    @Deprecated
     @Import(name="additionalDiskSpaceGib")
     private @Nullable Output<Integer> additionalDiskSpaceGib;
 
     /**
      * @return Additional disk space in GiB. Note that changes in additional disk space might require disk maintenance. This pending maintenance blocks some operations, such as version upgrades, until the maintenance is completed.
      * 
-     * @deprecated
-     * The additionalDiskSpaceGib attribute is deprecated for PostgreSQL and MySQL. Use planStorageGib to configure total storage per node.
+     * @deprecated The additionalDiskSpaceGib attribute is deprecated for PostgreSQL and MySQL. Use planStorageGib to configure total storage per node.
      * 
      */
-    @Deprecated /* The additionalDiskSpaceGib attribute is deprecated for PostgreSQL and MySQL. Use planStorageGib to configure total storage per node. */
+    @Deprecated
     public Optional<Output<Integer>> additionalDiskSpaceGib() {
         return Optional.ofNullable(this.additionalDiskSpaceGib);
     }
@@ -184,22 +182,20 @@ public final class ManagedDatabasePostgresqlState extends com.pulumi.resources.R
     /**
      * Service plan to use. This determines how much resources the instance will have. You can list available plans with `upctl database plans pg`.
      * 
-     * @deprecated
-     * The plan attribute is deprecated for PostgreSQL and MySQL. Use plan_compute, plan_node_count, plan_storage_gib, and planBackups instead.
+     * @deprecated The plan attribute is deprecated for PostgreSQL and MySQL. Use plan_compute, plan_node_count, plan_storage_gib, and planBackups instead.
      * 
      */
-    @Deprecated /* The plan attribute is deprecated for PostgreSQL and MySQL. Use plan_compute, plan_node_count, plan_storage_gib, and planBackups instead. */
+    @Deprecated
     @Import(name="plan")
     private @Nullable Output<String> plan;
 
     /**
      * @return Service plan to use. This determines how much resources the instance will have. You can list available plans with `upctl database plans pg`.
      * 
-     * @deprecated
-     * The plan attribute is deprecated for PostgreSQL and MySQL. Use plan_compute, plan_node_count, plan_storage_gib, and planBackups instead.
+     * @deprecated The plan attribute is deprecated for PostgreSQL and MySQL. Use plan_compute, plan_node_count, plan_storage_gib, and planBackups instead.
      * 
      */
-    @Deprecated /* The plan attribute is deprecated for PostgreSQL and MySQL. Use plan_compute, plan_node_count, plan_storage_gib, and planBackups instead. */
+    @Deprecated
     public Optional<Output<String>> plan() {
         return Optional.ofNullable(this.plan);
     }
@@ -531,11 +527,10 @@ public final class ManagedDatabasePostgresqlState extends com.pulumi.resources.R
          * 
          * @return builder
          * 
-         * @deprecated
-         * The additionalDiskSpaceGib attribute is deprecated for PostgreSQL and MySQL. Use planStorageGib to configure total storage per node.
+         * @deprecated The additionalDiskSpaceGib attribute is deprecated for PostgreSQL and MySQL. Use planStorageGib to configure total storage per node.
          * 
          */
-        @Deprecated /* The additionalDiskSpaceGib attribute is deprecated for PostgreSQL and MySQL. Use planStorageGib to configure total storage per node. */
+        @Deprecated
         public Builder additionalDiskSpaceGib(@Nullable Output<Integer> additionalDiskSpaceGib) {
             $.additionalDiskSpaceGib = additionalDiskSpaceGib;
             return this;
@@ -546,11 +541,10 @@ public final class ManagedDatabasePostgresqlState extends com.pulumi.resources.R
          * 
          * @return builder
          * 
-         * @deprecated
-         * The additionalDiskSpaceGib attribute is deprecated for PostgreSQL and MySQL. Use planStorageGib to configure total storage per node.
+         * @deprecated The additionalDiskSpaceGib attribute is deprecated for PostgreSQL and MySQL. Use planStorageGib to configure total storage per node.
          * 
          */
-        @Deprecated /* The additionalDiskSpaceGib attribute is deprecated for PostgreSQL and MySQL. Use planStorageGib to configure total storage per node. */
+        @Deprecated
         public Builder additionalDiskSpaceGib(Integer additionalDiskSpaceGib) {
             return additionalDiskSpaceGib(Output.of(additionalDiskSpaceGib));
         }
@@ -779,11 +773,10 @@ public final class ManagedDatabasePostgresqlState extends com.pulumi.resources.R
          * 
          * @return builder
          * 
-         * @deprecated
-         * The plan attribute is deprecated for PostgreSQL and MySQL. Use plan_compute, plan_node_count, plan_storage_gib, and planBackups instead.
+         * @deprecated The plan attribute is deprecated for PostgreSQL and MySQL. Use plan_compute, plan_node_count, plan_storage_gib, and planBackups instead.
          * 
          */
-        @Deprecated /* The plan attribute is deprecated for PostgreSQL and MySQL. Use plan_compute, plan_node_count, plan_storage_gib, and planBackups instead. */
+        @Deprecated
         public Builder plan(@Nullable Output<String> plan) {
             $.plan = plan;
             return this;
@@ -794,11 +787,10 @@ public final class ManagedDatabasePostgresqlState extends com.pulumi.resources.R
          * 
          * @return builder
          * 
-         * @deprecated
-         * The plan attribute is deprecated for PostgreSQL and MySQL. Use plan_compute, plan_node_count, plan_storage_gib, and planBackups instead.
+         * @deprecated The plan attribute is deprecated for PostgreSQL and MySQL. Use plan_compute, plan_node_count, plan_storage_gib, and planBackups instead.
          * 
          */
-        @Deprecated /* The plan attribute is deprecated for PostgreSQL and MySQL. Use plan_compute, plan_node_count, plan_storage_gib, and planBackups instead. */
+        @Deprecated
         public Builder plan(String plan) {
             return plan(Output.of(plan));
         }

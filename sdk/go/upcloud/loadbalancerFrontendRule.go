@@ -35,21 +35,18 @@ import (
 //				lbZone = param
 //			}
 //			_, err := upcloud.NewNetwork(ctx, "lb_network", &upcloud.NetworkArgs{
-//				Name: pulumi.String("lb-test-net"),
-//				Zone: pulumi.String(lbZone),
 //				IpNetwork: &upcloud.NetworkIpNetworkArgs{
 //					Address: pulumi.String("10.0.0.0/24"),
 //					Dhcp:    pulumi.Bool(true),
 //					Family:  pulumi.String("IPv4"),
 //				},
+//				Name: pulumi.String("lb-test-net"),
+//				Zone: pulumi.String(lbZone),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = upcloud.NewLoadbalancerFrontendRule(ctx, "lb_fe_1_r1", &upcloud.LoadbalancerFrontendRuleArgs{
-//				Frontend: pulumi.Any(upcloudLoadbalancerFrontend.LbFe1.Id),
-//				Name:     pulumi.String("lb-fe-1-r1-test"),
-//				Priority: pulumi.Int(10),
 //				Matchers: &upcloud.LoadbalancerFrontendRuleMatchersArgs{
 //					SrcIps: upcloud.LoadbalancerFrontendRuleMatchersSrcIpArray{
 //						&upcloud.LoadbalancerFrontendRuleMatchersSrcIpArgs{
@@ -70,6 +67,9 @@ import (
 //						},
 //					},
 //				},
+//				Frontend: pulumi.Any(upcloudLoadbalancerFrontend.LbFe1.Id),
+//				Name:     pulumi.String("lb-fe-1-r1-test"),
+//				Priority: pulumi.Int(10),
 //			})
 //			if err != nil {
 //				return err
@@ -85,10 +85,6 @@ import (
 //				return err
 //			}
 //			_, err = upcloud.NewLoadbalancer(ctx, "lb", &upcloud.LoadbalancerArgs{
-//				ConfiguredStatus: pulumi.String("started"),
-//				Name:             pulumi.String("lb-test"),
-//				Plan:             pulumi.String("development"),
-//				Zone:             pulumi.String(lbZone),
 //				Networks: upcloud.LoadbalancerNetworkArray{
 //					&upcloud.LoadbalancerNetworkArgs{
 //						Type:   pulumi.String("public"),
@@ -102,6 +98,10 @@ import (
 //						Network: pulumi.Any(upcloudNetwork.LbNetwork.Id),
 //					},
 //				},
+//				ConfiguredStatus: pulumi.String("started"),
+//				Name:             pulumi.String("lb-test"),
+//				Plan:             pulumi.String("development"),
+//				Zone:             pulumi.String(lbZone),
 //			})
 //			if err != nil {
 //				return err
@@ -202,6 +202,12 @@ type LoadbalancerFrontendRuleState struct {
 
 func (LoadbalancerFrontendRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*loadbalancerFrontendRuleState)(nil)).Elem()
+}
+
+// LoadbalancerFrontendRuleExists checks whether an existing LoadbalancerFrontendRule resource with the given ID exists.
+func LoadbalancerFrontendRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LoadbalancerFrontendRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("upcloud:index/loadbalancerFrontendRule:LoadbalancerFrontendRule", id, state, "", opts...)
 }
 
 type loadbalancerFrontendRuleArgs struct {

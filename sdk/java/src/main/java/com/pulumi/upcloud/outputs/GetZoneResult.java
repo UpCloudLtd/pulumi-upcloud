@@ -14,11 +14,10 @@ public final class GetZoneResult {
     private String description;
     private String id;
     /**
-     * @deprecated
-     * Contains the same value as `id`. Use `id` instead.
+     * @deprecated Contains the same value as `id`. Use `id` instead.
      * 
      */
-    @Deprecated /* Contains the same value as `id`. Use `id` instead. */
+    @Deprecated
     private String name;
     private String parentZone;
     private Boolean public_;
@@ -31,11 +30,10 @@ public final class GetZoneResult {
         return this.id;
     }
     /**
-     * @deprecated
-     * Contains the same value as `id`. Use `id` instead.
+     * @deprecated Contains the same value as `id`. Use `id` instead.
      * 
      */
-    @Deprecated /* Contains the same value as `id`. Use `id` instead. */
+    @Deprecated
     public String name() {
         return this.name;
     }

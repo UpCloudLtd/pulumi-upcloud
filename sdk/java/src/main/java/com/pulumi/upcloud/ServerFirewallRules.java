@@ -37,8 +37,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.ServerFirewallRules;
  * import com.pulumi.upcloud.ServerFirewallRulesArgs;
  * import com.pulumi.upcloud.inputs.ServerFirewallRulesFirewallRuleArgs;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -54,11 +54,6 @@ import javax.annotation.Nullable;
  *         // The list of firewall rules applied to the server can be expanded by providing additional server_firewall_rules blocks.
  *         // Note: upcloud_firewall_rules configures public firewall rules on the server.
  *         var example = new Server("example", ServerArgs.builder()
- *             .firewall(true)
- *             .hostname("terraform.example.tld")
- *             .zone("de-fra1")
- *             .plan("1xCPU-1GB")
- *             .metadata(true)
  *             .login(ServerLoginArgs.builder()
  *                 .passwordDelivery("none")
  *                 .build())
@@ -68,10 +63,14 @@ import javax.annotation.Nullable;
  *             .networkInterfaces(ServerNetworkInterfaceArgs.builder()
  *                 .type("utility")
  *                 .build())
+ *             .firewall(true)
+ *             .hostname("terraform.example.tld")
+ *             .zone("de-fra1")
+ *             .plan("1xCPU-1GB")
+ *             .metadata(true)
  *             .build());
  * 
  *         var exampleServerFirewallRules = new ServerFirewallRules("exampleServerFirewallRules", ServerFirewallRulesArgs.builder()
- *             .serverId(example.id())
  *             .firewallRules(ServerFirewallRulesFirewallRuleArgs.builder()
  *                 .action("accept")
  *                 .comment("Allow SSH from this network")
@@ -83,6 +82,7 @@ import javax.annotation.Nullable;
  *                 .sourceAddressEnd("192.168.1.255")
  *                 .sourceAddressStart("192.168.1.1")
  *                 .build())
+ *             .serverId(example.id())
  *             .build());
  * 
  *     }

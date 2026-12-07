@@ -32,22 +32,19 @@ namespace UpCloud.Pulumi.UpCloud
     ///     // Create network for the Managed Object Storage
     ///     var thisNetwork = new UpCloud.Network("this", new()
     ///     {
-    ///         Name = "object-storage-example-net",
-    ///         Zone = "fi-hel1",
     ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
     ///         {
     ///             Address = "172.16.2.0/24",
     ///             Dhcp = true,
     ///             Family = "IPv4",
     ///         },
+    ///         Name = "object-storage-example-net",
+    ///         Zone = "fi-hel1",
     ///         Router = @this.Id,
     ///     });
     /// 
     ///     var thisManagedObjectStorage = new UpCloud.ManagedObjectStorage("this", new()
     ///     {
-    ///         Name = "example",
-    ///         Region = "europe-1",
-    ///         ConfiguredStatus = "started",
     ///         Networks = new[]
     ///         {
     ///             new UpCloud.Inputs.ManagedObjectStorageNetworkArgs
@@ -58,6 +55,9 @@ namespace UpCloud.Pulumi.UpCloud
     ///                 Uuid = thisNetwork.Id,
     ///             },
     ///         },
+    ///         Name = "example",
+    ///         Region = "europe-1",
+    ///         ConfiguredStatus = "started",
     ///         Labels = 
     ///         {
     ///             { "managed-by", "terraform" },

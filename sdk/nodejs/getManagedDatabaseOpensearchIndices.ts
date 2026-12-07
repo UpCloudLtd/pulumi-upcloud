@@ -15,17 +15,17 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as upcloud from "@upcloud/pulumi-upcloud";
  *
- * // Use data source to gather a list of the indices for a Managed OpenSearch Database
+ * // Use function to gather a list of the indices for a Managed OpenSearch Database
  * // Create a Managed OpenSearch resource
  * const exampleManagedDatabaseOpensearch = new upcloud.ManagedDatabaseOpensearch("example", {
- *     name: "opensearch-example",
- *     title: "opensearch-example",
- *     plan: "1x2xCPU-4GB-80GB-1D",
- *     zone: "fi-hel1",
  *     properties: {
  *         automaticUtilityNetworkIpFilter: false,
  *         publicAccess: false,
  *     },
+ *     name: "opensearch-example",
+ *     title: "opensearch-example",
+ *     plan: "1x2xCPU-4GB-80GB-1D",
+ *     zone: "fi-hel1",
  * });
  * // Read the available indices of the newly created service
  * const example = upcloud.getManagedDatabaseOpensearchIndicesOutput({
@@ -69,17 +69,17 @@ export interface GetManagedDatabaseOpensearchIndicesResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as upcloud from "@upcloud/pulumi-upcloud";
  *
- * // Use data source to gather a list of the indices for a Managed OpenSearch Database
+ * // Use function to gather a list of the indices for a Managed OpenSearch Database
  * // Create a Managed OpenSearch resource
  * const exampleManagedDatabaseOpensearch = new upcloud.ManagedDatabaseOpensearch("example", {
- *     name: "opensearch-example",
- *     title: "opensearch-example",
- *     plan: "1x2xCPU-4GB-80GB-1D",
- *     zone: "fi-hel1",
  *     properties: {
  *         automaticUtilityNetworkIpFilter: false,
  *         publicAccess: false,
  *     },
+ *     name: "opensearch-example",
+ *     title: "opensearch-example",
+ *     plan: "1x2xCPU-4GB-80GB-1D",
+ *     zone: "fi-hel1",
  * });
  * // Read the available indices of the newly created service
  * const example = upcloud.getManagedDatabaseOpensearchIndicesOutput({
@@ -99,6 +99,6 @@ export function getManagedDatabaseOpensearchIndicesOutput(args: GetManagedDataba
  * A collection of arguments for invoking getManagedDatabaseOpensearchIndices.
  */
 export interface GetManagedDatabaseOpensearchIndicesOutputArgs {
-    indices?: pulumi.Input<pulumi.Input<inputs.GetManagedDatabaseOpensearchIndicesIndexArgs>[]>;
+    indices?: pulumi.Input<pulumi.Input<inputs.GetManagedDatabaseOpensearchIndicesIndexArgs>[] | undefined>;
     service: pulumi.Input<string>;
 }

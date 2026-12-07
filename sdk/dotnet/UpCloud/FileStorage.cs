@@ -26,28 +26,18 @@ namespace UpCloud.Pulumi.UpCloud
     ///     // Create network for the File Storage
     ///     var @this = new UpCloud.Network("this", new()
     ///     {
-    ///         Name = "file-storage-net-test",
-    ///         Zone = "fi-hel2",
     ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
     ///         {
     ///             Address = "172.16.8.0/24",
     ///             Dhcp = true,
     ///             Family = "IPv4",
     ///         },
+    ///         Name = "file-storage-net-test",
+    ///         Zone = "fi-hel2",
     ///     });
     /// 
     ///     var example = new UpCloud.FileStorage("example", new()
     ///     {
-    ///         Name = "example-file-storage-test",
-    ///         Size = 250,
-    ///         Zone = "fi-hel2",
-    ///         ConfiguredStatus = "stopped",
-    ///         Encrypt = true,
-    ///         Labels = 
-    ///         {
-    ///             { "environment", "staging" },
-    ///             { "customer", "example-customer" },
-    ///         },
     ///         Networks = new[]
     ///         {
     ///             new UpCloud.Inputs.FileStorageNetworkArgs
@@ -57,6 +47,16 @@ namespace UpCloud.Pulumi.UpCloud
     ///                 Uuid = @this.Id,
     ///                 IpAddress = "172.16.8.11",
     ///             },
+    ///         },
+    ///         Name = "example-file-storage-test",
+    ///         Size = 250,
+    ///         Zone = "fi-hel2",
+    ///         ConfiguredStatus = "stopped",
+    ///         Encrypt = true,
+    ///         Labels = 
+    ///         {
+    ///             { "environment", "staging" },
+    ///             { "customer", "example-customer" },
     ///         },
     ///     });
     /// 

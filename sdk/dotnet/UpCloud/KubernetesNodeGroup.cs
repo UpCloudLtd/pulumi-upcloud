@@ -26,14 +26,14 @@ namespace UpCloud.Pulumi.UpCloud
     ///     // Create a network for the Kubernetes cluster
     ///     var example = new UpCloud.Network("example", new()
     ///     {
-    ///         Name = "example-network",
-    ///         Zone = "de-fra1",
     ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
     ///         {
     ///             Address = "172.16.1.0/24",
     ///             Dhcp = true,
     ///             Family = "IPv4",
     ///         },
+    ///         Name = "example-network",
+    ///         Zone = "de-fra1",
     ///     }, new CustomResourceOptions
     ///     {
     ///         IgnoreChanges =
@@ -57,14 +57,6 @@ namespace UpCloud.Pulumi.UpCloud
     ///     // Create a Kubernetes cluster node group
     ///     var @group = new UpCloud.KubernetesNodeGroup("group", new()
     ///     {
-    ///         Cluster = upcloudKubernetesCluster.Example.Id,
-    ///         NodeCount = 2,
-    ///         Name = "medium",
-    ///         Plan = "2xCPU-4GB",
-    ///         Labels = 
-    ///         {
-    ///             { "managedBy", "terraform" },
-    ///         },
     ///         Taints = new[]
     ///         {
     ///             new UpCloud.Inputs.KubernetesNodeGroupTaintArgs
@@ -74,19 +66,27 @@ namespace UpCloud.Pulumi.UpCloud
     ///                 Value = "taintValue",
     ///             },
     ///         },
+    ///         Cluster = upcloudKubernetesCluster.Example.Id,
+    ///         NodeCount = 2,
+    ///         Name = "medium",
+    ///         Plan = "2xCPU-4GB",
+    ///         Labels = 
+    ///         {
+    ///             { "managedBy", "terraform" },
+    ///         },
     ///     });
     /// 
     ///     // Create a Kubernetes cluster node group with a GPU plan, with a custom storage size
     ///     var groupGpu = new UpCloud.KubernetesNodeGroup("group_gpu", new()
     ///     {
-    ///         Cluster = upcloudKubernetesCluster.Example.Id,
-    ///         NodeCount = 2,
-    ///         Name = "gpu-workers",
-    ///         Plan = "GPU-8xCPU-64GB-1xL40S",
     ///         GpuPlan = new UpCloud.Inputs.KubernetesNodeGroupGpuPlanArgs
     ///         {
     ///             StorageSize = 250,
     ///         },
+    ///         Cluster = upcloudKubernetesCluster.Example.Id,
+    ///         NodeCount = 2,
+    ///         Name = "gpu-workers",
+    ///         Plan = "GPU-8xCPU-64GB-1xL40S",
     ///         Labels = 
     ///         {
     ///             { "gpu", "NVIDIA-L40S" },
@@ -96,15 +96,15 @@ namespace UpCloud.Pulumi.UpCloud
     ///     // Create a Kubernetes cluster node group with a Cloud Native plan, with a custom storage size and tier
     ///     var groupCloudNative = new UpCloud.KubernetesNodeGroup("group_cloud_native", new()
     ///     {
-    ///         Cluster = upcloudKubernetesCluster.Example.Id,
-    ///         NodeCount = 4,
-    ///         Name = "cloud-native-workers",
-    ///         Plan = "CLOUDNATIVE-4xCPU-8GB",
     ///         CloudNativePlan = new UpCloud.Inputs.KubernetesNodeGroupCloudNativePlanArgs
     ///         {
     ///             StorageSize = 100,
     ///             StorageTier = "standard",
     ///         },
+    ///         Cluster = upcloudKubernetesCluster.Example.Id,
+    ///         NodeCount = 4,
+    ///         Name = "cloud-native-workers",
+    ///         Plan = "CLOUDNATIVE-4xCPU-8GB",
     ///     });
     /// 
     /// });

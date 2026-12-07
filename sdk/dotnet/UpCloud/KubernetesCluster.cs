@@ -26,14 +26,14 @@ namespace UpCloud.Pulumi.UpCloud
     ///     // Create a network for the Kubernetes cluster
     ///     var example = new UpCloud.Network("example", new()
     ///     {
-    ///         Name = "example-network",
-    ///         Zone = "de-fra1",
     ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
     ///         {
     ///             Address = "172.16.1.0/24",
     ///             Dhcp = true,
     ///             Family = "IPv4",
     ///         },
+    ///         Name = "example-network",
+    ///         Zone = "de-fra1",
     ///     }, new CustomResourceOptions
     ///     {
     ///         IgnoreChanges =
@@ -62,22 +62,20 @@ namespace UpCloud.Pulumi.UpCloud
     /// 
     ///     var example2Gateway = new UpCloud.Gateway("example2", new()
     ///     {
+    ///         Router = new UpCloud.Inputs.GatewayRouterArgs
+    ///         {
+    ///             Id = example2.Id,
+    ///         },
     ///         Name = "example2-nat-gateway",
     ///         Zone = "de-fra1",
     ///         Features = new[]
     ///         {
     ///             "nat",
     ///         },
-    ///         Router = new UpCloud.Inputs.GatewayRouterArgs
-    ///         {
-    ///             Id = example2.Id,
-    ///         },
     ///     });
     /// 
     ///     var example2Network = new UpCloud.Network("example2", new()
     ///     {
-    ///         Name = "example2-network",
-    ///         Zone = "de-fra1",
     ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
     ///         {
     ///             Address = "10.10.0.0/24",
@@ -85,6 +83,8 @@ namespace UpCloud.Pulumi.UpCloud
     ///             Family = "IPv4",
     ///             DhcpDefaultRoute = true,
     ///         },
+    ///         Name = "example2-network",
+    ///         Zone = "de-fra1",
     ///         Router = example2.Id,
     ///     });
     /// 
@@ -113,6 +113,9 @@ namespace UpCloud.Pulumi.UpCloud
         [Output("controlPlaneIpFilters")]
         public Output<ImmutableArray<string>> ControlPlaneIpFilters { get; private set; } = null!;
 
+        /// <summary>
+        /// Fetch the cluster kubeconfig and connection details into the `Kubeconfig` attribute. Note that this stores the cluster credentials in the Terraform state. Consider using the `upcloud.KubernetesCluster` ephemeral resource instead to keep the credentials out of the state. Defaults to `False`.
+        /// </summary>
         [Output("fetchKubeconfig")]
         public Output<bool> FetchKubeconfig { get; private set; } = null!;
 
@@ -255,6 +258,9 @@ namespace UpCloud.Pulumi.UpCloud
             set => _controlPlaneIpFilters = value;
         }
 
+        /// <summary>
+        /// Fetch the cluster kubeconfig and connection details into the `Kubeconfig` attribute. Note that this stores the cluster credentials in the Terraform state. Consider using the `upcloud.KubernetesCluster` ephemeral resource instead to keep the credentials out of the state. Defaults to `False`.
+        /// </summary>
         [Input("fetchKubeconfig")]
         public Input<bool>? FetchKubeconfig { get; set; }
 
@@ -340,6 +346,9 @@ namespace UpCloud.Pulumi.UpCloud
             set => _controlPlaneIpFilters = value;
         }
 
+        /// <summary>
+        /// Fetch the cluster kubeconfig and connection details into the `Kubeconfig` attribute. Note that this stores the cluster credentials in the Terraform state. Consider using the `upcloud.KubernetesCluster` ephemeral resource instead to keep the credentials out of the state. Defaults to `False`.
+        /// </summary>
         [Input("fetchKubeconfig")]
         public Input<bool>? FetchKubeconfig { get; set; }
 

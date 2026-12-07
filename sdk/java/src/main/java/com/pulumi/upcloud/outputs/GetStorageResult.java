@@ -20,25 +20,22 @@ public final class GetStorageResult {
     private String id;
     private Map<String,String> labels;
     /**
-     * @deprecated
-     * Use exact title or UUID to limit the number of matching storages. Note that if you have multiple storages with the same title, you should use UUID to select the storage.
+     * @deprecated Use exact title or UUID to limit the number of matching storages. Note that if you have multiple storages with the same title, you should use UUID to select the storage.
      * 
      */
-    @Deprecated /* Use exact title or UUID to limit the number of matching storages. Note that if you have multiple storages with the same title, you should use UUID to select the storage. */
+    @Deprecated
     private @Nullable Boolean mostRecent;
     /**
-     * @deprecated
-     * Contains the same value as `title`. Use `title` instead.
+     * @deprecated Contains the same value as `title`. Use `title` instead.
      * 
      */
-    @Deprecated /* Contains the same value as `title`. Use `title` instead. */
+    @Deprecated
     private @Nullable String name;
     /**
-     * @deprecated
-     * Use exact title or UUID instead.
+     * @deprecated Use exact title or UUID instead.
      * 
      */
-    @Deprecated /* Use exact title or UUID instead. */
+    @Deprecated
     private @Nullable String nameRegex;
     private Integer size;
     private String state;
@@ -62,29 +59,26 @@ public final class GetStorageResult {
         return this.labels;
     }
     /**
-     * @deprecated
-     * Use exact title or UUID to limit the number of matching storages. Note that if you have multiple storages with the same title, you should use UUID to select the storage.
+     * @deprecated Use exact title or UUID to limit the number of matching storages. Note that if you have multiple storages with the same title, you should use UUID to select the storage.
      * 
      */
-    @Deprecated /* Use exact title or UUID to limit the number of matching storages. Note that if you have multiple storages with the same title, you should use UUID to select the storage. */
+    @Deprecated
     public Optional<Boolean> mostRecent() {
         return Optional.ofNullable(this.mostRecent);
     }
     /**
-     * @deprecated
-     * Contains the same value as `title`. Use `title` instead.
+     * @deprecated Contains the same value as `title`. Use `title` instead.
      * 
      */
-    @Deprecated /* Contains the same value as `title`. Use `title` instead. */
+    @Deprecated
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @deprecated
-     * Use exact title or UUID instead.
+     * @deprecated Use exact title or UUID instead.
      * 
      */
-    @Deprecated /* Use exact title or UUID instead. */
+    @Deprecated
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }

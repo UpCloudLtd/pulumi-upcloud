@@ -27,21 +27,18 @@ namespace UpCloud.Pulumi.UpCloud
     ///     var lbZone = config.Get("lbZone") ?? "fi-hel2";
     ///     var lbNetwork = new UpCloud.Network("lb_network", new()
     ///     {
-    ///         Name = "lb-test-net",
-    ///         Zone = lbZone,
     ///         IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs
     ///         {
     ///             Address = "10.0.0.0/24",
     ///             Dhcp = true,
     ///             Family = "IPv4",
     ///         },
+    ///         Name = "lb-test-net",
+    ///         Zone = lbZone,
     ///     });
     /// 
     ///     var lbFe1R1 = new UpCloud.LoadbalancerFrontendRule("lb_fe_1_r1", new()
     ///     {
-    ///         Frontend = upcloudLoadbalancerFrontend.LbFe1.Id,
-    ///         Name = "lb-fe-1-r1-test",
-    ///         Priority = 10,
     ///         Matchers = new UpCloud.Inputs.LoadbalancerFrontendRuleMatchersArgs
     ///         {
     ///             SrcIps = new[]
@@ -70,6 +67,9 @@ namespace UpCloud.Pulumi.UpCloud
     ///                 },
     ///             },
     ///         },
+    ///         Frontend = upcloudLoadbalancerFrontend.LbFe1.Id,
+    ///         Name = "lb-fe-1-r1-test",
+    ///         Priority = 10,
     ///     });
     /// 
     ///     var lbFe1 = new UpCloud.LoadbalancerFrontend("lb_fe_1", new()
@@ -83,10 +83,6 @@ namespace UpCloud.Pulumi.UpCloud
     /// 
     ///     var lb = new UpCloud.Loadbalancer("lb", new()
     ///     {
-    ///         ConfiguredStatus = "started",
-    ///         Name = "lb-test",
-    ///         Plan = "development",
-    ///         Zone = lbZone,
     ///         Networks = new[]
     ///         {
     ///             new UpCloud.Inputs.LoadbalancerNetworkArgs
@@ -103,6 +99,10 @@ namespace UpCloud.Pulumi.UpCloud
     ///                 Network = upcloudNetwork.LbNetwork.Id,
     ///             },
     ///         },
+    ///         ConfiguredStatus = "started",
+    ///         Name = "lb-test",
+    ///         Plan = "development",
+    ///         Zone = lbZone,
     ///     });
     /// 
     ///     var lbBe1 = new UpCloud.LoadbalancerBackend("lb_be_1", new()

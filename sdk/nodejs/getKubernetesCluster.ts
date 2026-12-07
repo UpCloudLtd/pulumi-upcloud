@@ -5,6 +5,8 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
+ * Managed Kubernetes cluster details. Please refer to Terraform documentation on sensitive data to keep the credential data as safe as possible.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -15,13 +17,13 @@ import * as utilities from "./utilities";
  *
  * // Create a network for the Kubernetes cluster
  * const exampleNetwork = new upcloud.Network("example", {
- *     name: "example-network",
- *     zone: "de-fra1",
  *     ipNetwork: {
  *         address: "172.16.1.0/24",
  *         dhcp: true,
  *         family: "IPv4",
  *     },
+ *     name: "example-network",
+ *     zone: "de-fra1",
  * });
  * // Create a Kubernetes cluster
  * const exampleKubernetesCluster = new upcloud.KubernetesCluster("example", {
@@ -72,6 +74,8 @@ export interface GetKubernetesClusterResult {
     readonly name: string;
 }
 /**
+ * Managed Kubernetes cluster details. Please refer to Terraform documentation on sensitive data to keep the credential data as safe as possible.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -82,13 +86,13 @@ export interface GetKubernetesClusterResult {
  *
  * // Create a network for the Kubernetes cluster
  * const exampleNetwork = new upcloud.Network("example", {
- *     name: "example-network",
- *     zone: "de-fra1",
  *     ipNetwork: {
  *         address: "172.16.1.0/24",
  *         dhcp: true,
  *         family: "IPv4",
  *     },
+ *     name: "example-network",
+ *     zone: "de-fra1",
  * });
  * // Create a Kubernetes cluster
  * const exampleKubernetesCluster = new upcloud.KubernetesCluster("example", {

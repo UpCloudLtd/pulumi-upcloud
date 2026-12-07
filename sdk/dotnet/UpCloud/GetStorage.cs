@@ -41,8 +41,10 @@ namespace UpCloud.Pulumi.UpCloud
         /// 
         ///     var example = new UpCloud.Server("example", new()
         ///     {
-        ///         Hostname = "debian.example.tld",
-        ///         Zone = "fi-hel1",
+        ///         Template = new UpCloud.Inputs.ServerTemplateArgs
+        ///         {
+        ///             Storage = appImage.Apply(getStorageResult =&gt; getStorageResult.Id),
+        ///         },
         ///         NetworkInterfaces = new[]
         ///         {
         ///             new UpCloud.Inputs.ServerNetworkInterfaceArgs
@@ -50,10 +52,8 @@ namespace UpCloud.Pulumi.UpCloud
         ///                 Type = "public",
         ///             },
         ///         },
-        ///         Template = new UpCloud.Inputs.ServerTemplateArgs
-        ///         {
-        ///             Storage = appImage.Apply(getStorageResult =&gt; getStorageResult.Id),
-        ///         },
+        ///         Hostname = "debian.example.tld",
+        ///         Zone = "fi-hel1",
         ///     });
         /// 
         ///     // Build only new servers with your latest custom image 
@@ -61,8 +61,10 @@ namespace UpCloud.Pulumi.UpCloud
         ///     // Use the lifecycle meta-argument to ignore changes in server's template triggered by new image version
         ///     var example2 = new UpCloud.Server("example2", new()
         ///     {
-        ///         Hostname = "debian.example2.tld",
-        ///         Zone = "fi-hel1",
+        ///         Template = new UpCloud.Inputs.ServerTemplateArgs
+        ///         {
+        ///             Storage = appImage.Apply(getStorageResult =&gt; getStorageResult.Id),
+        ///         },
         ///         NetworkInterfaces = new[]
         ///         {
         ///             new UpCloud.Inputs.ServerNetworkInterfaceArgs
@@ -70,15 +72,13 @@ namespace UpCloud.Pulumi.UpCloud
         ///                 Type = "public",
         ///             },
         ///         },
-        ///         Template = new UpCloud.Inputs.ServerTemplateArgs
-        ///         {
-        ///             Storage = appImage.Apply(getStorageResult =&gt; getStorageResult.Id),
-        ///         },
+        ///         Hostname = "debian.example2.tld",
+        ///         Zone = "fi-hel1",
         ///     }, new CustomResourceOptions
         ///     {
         ///         IgnoreChanges =
         ///         {
-        ///             "template.Storage",
+        ///             "template.storage",
         ///         },
         ///     });
         /// 
@@ -117,8 +117,10 @@ namespace UpCloud.Pulumi.UpCloud
         /// 
         ///     var example = new UpCloud.Server("example", new()
         ///     {
-        ///         Hostname = "debian.example.tld",
-        ///         Zone = "fi-hel1",
+        ///         Template = new UpCloud.Inputs.ServerTemplateArgs
+        ///         {
+        ///             Storage = appImage.Apply(getStorageResult =&gt; getStorageResult.Id),
+        ///         },
         ///         NetworkInterfaces = new[]
         ///         {
         ///             new UpCloud.Inputs.ServerNetworkInterfaceArgs
@@ -126,10 +128,8 @@ namespace UpCloud.Pulumi.UpCloud
         ///                 Type = "public",
         ///             },
         ///         },
-        ///         Template = new UpCloud.Inputs.ServerTemplateArgs
-        ///         {
-        ///             Storage = appImage.Apply(getStorageResult =&gt; getStorageResult.Id),
-        ///         },
+        ///         Hostname = "debian.example.tld",
+        ///         Zone = "fi-hel1",
         ///     });
         /// 
         ///     // Build only new servers with your latest custom image 
@@ -137,8 +137,10 @@ namespace UpCloud.Pulumi.UpCloud
         ///     // Use the lifecycle meta-argument to ignore changes in server's template triggered by new image version
         ///     var example2 = new UpCloud.Server("example2", new()
         ///     {
-        ///         Hostname = "debian.example2.tld",
-        ///         Zone = "fi-hel1",
+        ///         Template = new UpCloud.Inputs.ServerTemplateArgs
+        ///         {
+        ///             Storage = appImage.Apply(getStorageResult =&gt; getStorageResult.Id),
+        ///         },
         ///         NetworkInterfaces = new[]
         ///         {
         ///             new UpCloud.Inputs.ServerNetworkInterfaceArgs
@@ -146,15 +148,13 @@ namespace UpCloud.Pulumi.UpCloud
         ///                 Type = "public",
         ///             },
         ///         },
-        ///         Template = new UpCloud.Inputs.ServerTemplateArgs
-        ///         {
-        ///             Storage = appImage.Apply(getStorageResult =&gt; getStorageResult.Id),
-        ///         },
+        ///         Hostname = "debian.example2.tld",
+        ///         Zone = "fi-hel1",
         ///     }, new CustomResourceOptions
         ///     {
         ///         IgnoreChanges =
         ///         {
-        ///             "template.Storage",
+        ///             "template.storage",
         ///         },
         ///     });
         /// 
@@ -193,8 +193,10 @@ namespace UpCloud.Pulumi.UpCloud
         /// 
         ///     var example = new UpCloud.Server("example", new()
         ///     {
-        ///         Hostname = "debian.example.tld",
-        ///         Zone = "fi-hel1",
+        ///         Template = new UpCloud.Inputs.ServerTemplateArgs
+        ///         {
+        ///             Storage = appImage.Apply(getStorageResult =&gt; getStorageResult.Id),
+        ///         },
         ///         NetworkInterfaces = new[]
         ///         {
         ///             new UpCloud.Inputs.ServerNetworkInterfaceArgs
@@ -202,10 +204,8 @@ namespace UpCloud.Pulumi.UpCloud
         ///                 Type = "public",
         ///             },
         ///         },
-        ///         Template = new UpCloud.Inputs.ServerTemplateArgs
-        ///         {
-        ///             Storage = appImage.Apply(getStorageResult =&gt; getStorageResult.Id),
-        ///         },
+        ///         Hostname = "debian.example.tld",
+        ///         Zone = "fi-hel1",
         ///     });
         /// 
         ///     // Build only new servers with your latest custom image 
@@ -213,8 +213,10 @@ namespace UpCloud.Pulumi.UpCloud
         ///     // Use the lifecycle meta-argument to ignore changes in server's template triggered by new image version
         ///     var example2 = new UpCloud.Server("example2", new()
         ///     {
-        ///         Hostname = "debian.example2.tld",
-        ///         Zone = "fi-hel1",
+        ///         Template = new UpCloud.Inputs.ServerTemplateArgs
+        ///         {
+        ///             Storage = appImage.Apply(getStorageResult =&gt; getStorageResult.Id),
+        ///         },
         ///         NetworkInterfaces = new[]
         ///         {
         ///             new UpCloud.Inputs.ServerNetworkInterfaceArgs
@@ -222,15 +224,13 @@ namespace UpCloud.Pulumi.UpCloud
         ///                 Type = "public",
         ///             },
         ///         },
-        ///         Template = new UpCloud.Inputs.ServerTemplateArgs
-        ///         {
-        ///             Storage = appImage.Apply(getStorageResult =&gt; getStorageResult.Id),
-        ///         },
+        ///         Hostname = "debian.example2.tld",
+        ///         Zone = "fi-hel1",
         ///     }, new CustomResourceOptions
         ///     {
         ///         IgnoreChanges =
         ///         {
-        ///             "template.Storage",
+        ///             "template.storage",
         ///         },
         ///     });
         /// 

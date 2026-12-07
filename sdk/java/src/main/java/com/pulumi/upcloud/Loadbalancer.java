@@ -37,8 +37,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.Loadbalancer;
  * import com.pulumi.upcloud.LoadbalancerArgs;
  * import com.pulumi.upcloud.inputs.LoadbalancerNetworkArgs;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -53,32 +53,32 @@ import javax.annotation.Nullable;
  *         final var config = ctx.config();
  *         final var lbZone = config.get("lbZone").orElse("fi-hel2");
  *         var lbNetwork = new Network("lbNetwork", NetworkArgs.builder()
- *             .name("lb-test-net")
- *             .zone(lbZone)
  *             .ipNetwork(NetworkIpNetworkArgs.builder()
  *                 .address("10.0.0.0/24")
  *                 .dhcp(true)
  *                 .family("IPv4")
  *                 .build())
+ *             .name("lb-test-net")
+ *             .zone(lbZone)
  *             .build());
  * 
  *         var lb = new Loadbalancer("lb", LoadbalancerArgs.builder()
- *             .configuredStatus("started")
- *             .name("lb-test")
- *             .plan("development")
- *             .zone(lbZone)
  *             .networks(            
  *                 LoadbalancerNetworkArgs.builder()
  *                     .name("Private-Net")
  *                     .type("private")
  *                     .family("IPv4")
- *                     .network(upcloudNetwork.lbNetwork().id())
+ *                     .network(upcloudNetwork.get("lbNetwork").get("id"))
  *                     .build(),
  *                 LoadbalancerNetworkArgs.builder()
  *                     .name("Public-Net")
  *                     .type("public")
  *                     .family("IPv4")
  *                     .build())
+ *             .configuredStatus("started")
+ *             .name("lb-test")
+ *             .plan("development")
+ *             .zone(lbZone)
  *             .build());
  * 
  *     }
@@ -120,11 +120,10 @@ public class Loadbalancer extends com.pulumi.resources.CustomResource {
     /**
      * DNS name of the load balancer
      * 
-     * @deprecated
-     * Use &#39;networks&#39; to get network DNS name
+     * @deprecated Use &#39;networks&#39; to get network DNS name
      * 
      */
-    @Deprecated /* Use 'networks' to get network DNS name */
+    @Deprecated
     @Export(name="dnsName", refs={String.class}, tree="[0]")
     private Output<String> dnsName;
 
@@ -222,11 +221,10 @@ public class Loadbalancer extends com.pulumi.resources.CustomResource {
     /**
      * Private network UUID where traffic will be routed. Must reside in load balancer zone.
      * 
-     * @deprecated
-     * Use &#39;networks&#39; to define networks attached to load balancer
+     * @deprecated Use &#39;networks&#39; to define networks attached to load balancer
      * 
      */
-    @Deprecated /* Use 'networks' to define networks attached to load balancer */
+    @Deprecated
     @Export(name="network", refs={String.class}, tree="[0]")
     private Output<String> network;
 

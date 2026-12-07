@@ -21,6 +21,8 @@ import (
 //
 // import (
 //
+//	"fmt"
+//
 //	"github.com/UpCloudLtd/pulumi-upcloud/sdk/go/upcloud"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
@@ -36,14 +38,14 @@ import (
 //				return err
 //			}
 //			example, err := upcloud.NewNetwork(ctx, "example", &upcloud.NetworkArgs{
-//				Name:   pulumi.String("network-peering-example-net"),
-//				Zone:   pulumi.String("nl-ams1"),
-//				Router: pulumi.Any(exampleUpcloudRouter.Id),
 //				IpNetwork: &upcloud.NetworkIpNetworkArgs{
 //					Address: pulumi.String("10.0.0.0/24"),
 //					Dhcp:    pulumi.Bool(true),
 //					Family:  pulumi.String("IPv4"),
 //				},
+//				Name:   pulumi.String("network-peering-example-net"),
+//				Zone:   pulumi.String("nl-ams1"),
+//				Router: pulumi.Any(exampleUpcloudRouter.Id),
 //			})
 //			if err != nil {
 //				return err
@@ -51,15 +53,14 @@ import (
 //			var thisNetworkPeering []*upcloud.NetworkPeering
 //			for index := 0; index < 1; index++ {
 //				key0 := index
-//				_ := index
 //				__res, err := upcloud.NewNetworkPeering(ctx, fmt.Sprintf("this-%v", key0), &upcloud.NetworkPeeringArgs{
-//					Name: pulumi.String("network-peering-example-peering"),
 //					Network: &upcloud.NetworkPeeringNetworkArgs{
 //						Uuid: example.ID(),
 //					},
 //					PeerNetwork: &upcloud.NetworkPeeringPeerNetworkArgs{
 //						Uuid: pulumi.String("0305723a-e5cb-4ef6-985d-e36ed44d133a"),
 //					},
+//					Name: pulumi.String("network-peering-example-peering"),
 //				})
 //				if err != nil {
 //					return err
@@ -149,6 +150,12 @@ type NetworkPeeringState struct {
 
 func (NetworkPeeringState) ElementType() reflect.Type {
 	return reflect.TypeOf((*networkPeeringState)(nil)).Elem()
+}
+
+// NetworkPeeringExists checks whether an existing NetworkPeering resource with the given ID exists.
+func NetworkPeeringExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NetworkPeeringState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("upcloud:index/networkPeering:NetworkPeering", id, state, "", opts...)
 }
 
 type networkPeeringArgs struct {

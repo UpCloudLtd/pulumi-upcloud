@@ -31,8 +31,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.UpcloudFunctions;
  * import com.pulumi.upcloud.ManagedObjectStorageCustomDomain;
  * import com.pulumi.upcloud.ManagedObjectStorageCustomDomainArgs;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -45,14 +45,14 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var thisManagedObjectStorage = new ManagedObjectStorage("thisManagedObjectStorage", ManagedObjectStorageArgs.builder()
- *             .name("object-storage-custom-domain-example")
- *             .region("europe-1")
- *             .configuredStatus("started")
  *             .networks(ManagedObjectStorageNetworkArgs.builder()
  *                 .family("IPv4")
  *                 .name("public")
  *                 .type("public")
  *                 .build())
+ *             .name("object-storage-custom-domain-example")
+ *             .region("europe-1")
+ *             .configuredStatus("started")
  *             .build());
  * 
  *         final var this = UpcloudFunctions.getLoadBalancerDnsChallengeDomain(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);

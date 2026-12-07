@@ -33,11 +33,6 @@ import (
 //			// The list of firewall rules applied to the server can be expanded by providing additional server_firewall_rules blocks.
 //			// Note: upcloud_firewall_rules configures public firewall rules on the server.
 //			example, err := upcloud.NewServer(ctx, "example", &upcloud.ServerArgs{
-//				Firewall: pulumi.Bool(true),
-//				Hostname: pulumi.String("terraform.example.tld"),
-//				Zone:     pulumi.String("de-fra1"),
-//				Plan:     pulumi.String("1xCPU-1GB"),
-//				Metadata: pulumi.Bool(true),
 //				Login: &upcloud.ServerLoginArgs{
 //					PasswordDelivery: pulumi.String("none"),
 //				},
@@ -49,12 +44,16 @@ import (
 //						Type: pulumi.String("utility"),
 //					},
 //				},
+//				Firewall: pulumi.Bool(true),
+//				Hostname: pulumi.String("terraform.example.tld"),
+//				Zone:     pulumi.String("de-fra1"),
+//				Plan:     pulumi.String("1xCPU-1GB"),
+//				Metadata: pulumi.Bool(true),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = upcloud.NewServerFirewallRules(ctx, "example", &upcloud.ServerFirewallRulesArgs{
-//				ServerId: example.ID(),
 //				FirewallRules: upcloud.ServerFirewallRulesFirewallRuleArray{
 //					&upcloud.ServerFirewallRulesFirewallRuleArgs{
 //						Action:               pulumi.String("accept"),
@@ -68,6 +67,7 @@ import (
 //						SourceAddressStart:   pulumi.String("192.168.1.1"),
 //					},
 //				},
+//				ServerId: example.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -166,6 +166,12 @@ type ServerFirewallRulesState struct {
 
 func (ServerFirewallRulesState) ElementType() reflect.Type {
 	return reflect.TypeOf((*serverFirewallRulesState)(nil)).Elem()
+}
+
+// ServerFirewallRulesExists checks whether an existing ServerFirewallRules resource with the given ID exists.
+func ServerFirewallRulesExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ServerFirewallRulesState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("upcloud:index/serverFirewallRules:ServerFirewallRules", id, state, "", opts...)
 }
 
 type serverFirewallRulesArgs struct {

@@ -46,8 +46,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.inputs.KubernetesNodeGroupGpuPlanArgs;
  * import com.pulumi.upcloud.inputs.KubernetesNodeGroupCloudNativePlanArgs;
  * import com.pulumi.resources.CustomResourceOptions;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -61,13 +61,13 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         // Create a network for the Kubernetes cluster
  *         var example = new Network("example", NetworkArgs.builder()
- *             .name("example-network")
- *             .zone("de-fra1")
  *             .ipNetwork(NetworkIpNetworkArgs.builder()
  *                 .address("172.16.1.0/24")
  *                 .dhcp(true)
  *                 .family("IPv4")
  *                 .build())
+ *             .name("example-network")
+ *             .zone("de-fra1")
  *             .build(), CustomResourceOptions.builder()
  *                 .ignoreChanges("router")
  *                 .build());
@@ -82,40 +82,40 @@ import javax.annotation.Nullable;
  * 
  *         // Create a Kubernetes cluster node group
  *         var group = new KubernetesNodeGroup("group", KubernetesNodeGroupArgs.builder()
- *             .cluster(upcloudKubernetesCluster.example().id())
- *             .nodeCount(2)
- *             .name("medium")
- *             .plan("2xCPU-4GB")
- *             .labels(Map.of("managedBy", "terraform"))
  *             .taints(KubernetesNodeGroupTaintArgs.builder()
  *                 .effect("NoExecute")
  *                 .key("taintKey")
  *                 .value("taintValue")
  *                 .build())
+ *             .cluster(upcloudKubernetesCluster.get("example").get("id"))
+ *             .nodeCount(2)
+ *             .name("medium")
+ *             .plan("2xCPU-4GB")
+ *             .labels(Map.of("managedBy", "terraform"))
  *             .build());
  * 
  *         // Create a Kubernetes cluster node group with a GPU plan, with a custom storage size
  *         var groupGpu = new KubernetesNodeGroup("groupGpu", KubernetesNodeGroupArgs.builder()
- *             .cluster(upcloudKubernetesCluster.example().id())
- *             .nodeCount(2)
- *             .name("gpu-workers")
- *             .plan("GPU-8xCPU-64GB-1xL40S")
  *             .gpuPlan(KubernetesNodeGroupGpuPlanArgs.builder()
  *                 .storageSize(250)
  *                 .build())
+ *             .cluster(upcloudKubernetesCluster.get("example").get("id"))
+ *             .nodeCount(2)
+ *             .name("gpu-workers")
+ *             .plan("GPU-8xCPU-64GB-1xL40S")
  *             .labels(Map.of("gpu", "NVIDIA-L40S"))
  *             .build());
  * 
  *         // Create a Kubernetes cluster node group with a Cloud Native plan, with a custom storage size and tier
  *         var groupCloudNative = new KubernetesNodeGroup("groupCloudNative", KubernetesNodeGroupArgs.builder()
- *             .cluster(upcloudKubernetesCluster.example().id())
- *             .nodeCount(4)
- *             .name("cloud-native-workers")
- *             .plan("CLOUDNATIVE-4xCPU-8GB")
  *             .cloudNativePlan(KubernetesNodeGroupCloudNativePlanArgs.builder()
  *                 .storageSize(100)
  *                 .storageTier("standard")
  *                 .build())
+ *             .cluster(upcloudKubernetesCluster.get("example").get("id"))
+ *             .nodeCount(4)
+ *             .name("cloud-native-workers")
+ *             .plan("CLOUDNATIVE-4xCPU-8GB")
  *             .build());
  * 
  *     }

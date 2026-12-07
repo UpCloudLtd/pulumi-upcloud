@@ -34,9 +34,25 @@ import javax.annotation.Nullable;
  */
 @ResourceType(type="upcloud:index/storage:Storage")
 public class Storage extends com.pulumi.resources.CustomResource {
+    /**
+     * The criteria to backup the storage.
+     * 
+     *     Please keep in mind that it&#39;s not possible to have a storage with `backupRule` attached to a server with `simpleBackup` specified. Such configurations will throw errors during execution.
+     *     
+     *     Also, due to how UpCloud API works with simple backups and how Terraform orders the update operations, it is advised to never switch between `simpleBackup` on the server and individual storages `backupRules` in one apply. If you want to switch from using server simple backup to per-storage defined backup rules,  please first remove `simpleBackup` block from a server, run `terraform apply`, then add `backupRule` to desired storages and run `terraform apply` again.
+     * 
+     */
     @Export(name="backupRule", refs={StorageBackupRule.class}, tree="[0]")
     private Output</* @Nullable */ StorageBackupRule> backupRule;
 
+    /**
+     * @return The criteria to backup the storage.
+     * 
+     *     Please keep in mind that it&#39;s not possible to have a storage with `backupRule` attached to a server with `simpleBackup` specified. Such configurations will throw errors during execution.
+     *     
+     *     Also, due to how UpCloud API works with simple backups and how Terraform orders the update operations, it is advised to never switch between `simpleBackup` on the server and individual storages `backupRules` in one apply. If you want to switch from using server simple backup to per-storage defined backup rules,  please first remove `simpleBackup` block from a server, run `terraform apply`, then add `backupRule` to desired storages and run `terraform apply` again.
+     * 
+     */
     public Output<Optional<StorageBackupRule>> backupRule() {
         return Codegen.optional(this.backupRule);
     }
