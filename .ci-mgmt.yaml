@@ -14,3 +14,7 @@ upstream-provider-repo: terraform-provider-upcloud
 pulumiConvert: 1
 github-app:
     enabled: false
+license:
+    ignore:
+        # Upstream declares Apache-2.0, but its license notice is not recognized.
+        - github.com/oapi-codegen/nullable
