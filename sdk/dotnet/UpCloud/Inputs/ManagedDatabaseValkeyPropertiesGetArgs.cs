@@ -116,6 +116,12 @@ namespace UpCloud.Pulumi.UpCloud.Inputs
         public Input<bool>? ValkeyActivedefrag { get; set; }
 
         /// <summary>
+        /// Forkless save. Take RDB snapshots without the `Fork` system call, avoiding the copy-on-write memory spike and the fork pause. Requires Valkey 9.2 or later and no modules in `ValkeyModulesEnabled`. Changing it replaces the service nodes.
+        /// </summary>
+        [Input("valkeyForklessSave")]
+        public Input<bool>? ValkeyForklessSave { get; set; }
+
+        /// <summary>
         /// Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `ValkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
         /// </summary>
         [Input("valkeyHotkeysSamplingPercentage")]
@@ -198,6 +204,12 @@ namespace UpCloud.Pulumi.UpCloud.Inputs
         /// </summary>
         [Input("valkeySsl")]
         public Input<bool>? ValkeySsl { get; set; }
+
+        /// <summary>
+        /// Valkey TLS certificate authority. Select the certificate authority used by the Valkey TLS endpoint.
+        /// </summary>
+        [Input("valkeySslCa")]
+        public Input<string>? ValkeySslCa { get; set; }
 
         /// <summary>
         /// Valkey idle connection timeout in seconds.

@@ -560,6 +560,9 @@
                                 "migration": {
                                     "maxItemsOne": true
                                 },
+                                "pg_cron": {
+                                    "maxItemsOne": true
+                                },
                                 "pgaudit": {
                                     "maxItemsOne": true,
                                     "elem": {

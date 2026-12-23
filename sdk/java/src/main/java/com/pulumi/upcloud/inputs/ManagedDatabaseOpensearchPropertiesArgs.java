@@ -95,14 +95,14 @@ public final class ManagedDatabaseOpensearchPropertiesArgs extends com.pulumi.re
     }
 
     /**
-     * The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+     * The limit of how much total remote data can be referenced. Controls the ratio of remote data to local disk cache for file caching in remote store configurations. This setting determines how much remote data is cached locally to improve performance. Higher values cache more data locally but consume more disk space.
      * 
      */
     @Import(name="clusterFilecacheRemoteDataRatio")
     private @Nullable Output<Integer> clusterFilecacheRemoteDataRatio;
 
     /**
-     * @return The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+     * @return The limit of how much total remote data can be referenced. Controls the ratio of remote data to local disk cache for file caching in remote store configurations. This setting determines how much remote data is cached locally to improve performance. Higher values cache more data locally but consume more disk space.
      * 
      */
     public Optional<Output<Integer>> clusterFilecacheRemoteDataRatio() {
@@ -304,14 +304,14 @@ public final class ManagedDatabaseOpensearchPropertiesArgs extends com.pulumi.re
     }
 
     /**
-     * Enable searchable snapshots.
+     * (DEPRECATED) Enable searchable snapshots.
      * 
      */
     @Import(name="enableSearchableSnapshots")
     private @Nullable Output<Boolean> enableSearchableSnapshots;
 
     /**
-     * @return Enable searchable snapshots.
+     * @return (DEPRECATED) Enable searchable snapshots.
      * 
      */
     public Optional<Output<Boolean>> enableSearchableSnapshots() {
@@ -784,6 +784,21 @@ public final class ManagedDatabaseOpensearchPropertiesArgs extends com.pulumi.re
     }
 
     /**
+     * plugins.ml_commons.connector.vertexai_enabled. Enable or disable the Vertex AI (google_cloud) connector for externally hosted models. Requires version 3.10 or later. Defaults to false.
+     * 
+     */
+    @Import(name="mlCommonsConnectorVertexaiEnabled")
+    private @Nullable Output<Boolean> mlCommonsConnectorVertexaiEnabled;
+
+    /**
+     * @return plugins.ml_commons.connector.vertexai_enabled. Enable or disable the Vertex AI (google_cloud) connector for externally hosted models. Requires version 3.10 or later. Defaults to false.
+     * 
+     */
+    public Optional<Output<Boolean>> mlCommonsConnectorVertexaiEnabled() {
+        return Optional.ofNullable(this.mlCommonsConnectorVertexaiEnabled);
+    }
+
+    /**
      * plugins.ml_commons.max_model_on_node. Maximum number of ML models that can be deployed on a single ML node. Defaults to 10.
      * 
      */
@@ -889,14 +904,14 @@ public final class ManagedDatabaseOpensearchPropertiesArgs extends com.pulumi.re
     }
 
     /**
-     * The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 5gb. Requires restarting all OpenSearch nodes.
+     * The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. Requires restarting all OpenSearch nodes.
      * 
      */
     @Import(name="nodeSearchCacheSize")
     private @Nullable Output<String> nodeSearchCacheSize;
 
     /**
-     * @return The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 5gb. Requires restarting all OpenSearch nodes.
+     * @return The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. Requires restarting all OpenSearch nodes.
      * 
      */
     public Optional<Output<String>> nodeSearchCacheSize() {
@@ -1391,6 +1406,7 @@ public final class ManagedDatabaseOpensearchPropertiesArgs extends com.pulumi.re
         this.knnMemoryCircuitBreakerEnabled = $.knnMemoryCircuitBreakerEnabled;
         this.knnMemoryCircuitBreakerLimit = $.knnMemoryCircuitBreakerLimit;
         this.mlCommonsConnectorAccessControlEnabled = $.mlCommonsConnectorAccessControlEnabled;
+        this.mlCommonsConnectorVertexaiEnabled = $.mlCommonsConnectorVertexaiEnabled;
         this.mlCommonsMaxModelOnNode = $.mlCommonsMaxModelOnNode;
         this.mlCommonsModelAccessControlEnabled = $.mlCommonsModelAccessControlEnabled;
         this.mlCommonsModelAutoDeployEnable = $.mlCommonsModelAutoDeployEnable;
@@ -1534,7 +1550,7 @@ public final class ManagedDatabaseOpensearchPropertiesArgs extends com.pulumi.re
         }
 
         /**
-         * @param clusterFilecacheRemoteDataRatio The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+         * @param clusterFilecacheRemoteDataRatio The limit of how much total remote data can be referenced. Controls the ratio of remote data to local disk cache for file caching in remote store configurations. This setting determines how much remote data is cached locally to improve performance. Higher values cache more data locally but consume more disk space.
          * 
          * @return builder
          * 
@@ -1545,7 +1561,7 @@ public final class ManagedDatabaseOpensearchPropertiesArgs extends com.pulumi.re
         }
 
         /**
-         * @param clusterFilecacheRemoteDataRatio The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+         * @param clusterFilecacheRemoteDataRatio The limit of how much total remote data can be referenced. Controls the ratio of remote data to local disk cache for file caching in remote store configurations. This setting determines how much remote data is cached locally to improve performance. Higher values cache more data locally but consume more disk space.
          * 
          * @return builder
          * 
@@ -1845,7 +1861,7 @@ public final class ManagedDatabaseOpensearchPropertiesArgs extends com.pulumi.re
         }
 
         /**
-         * @param enableSearchableSnapshots Enable searchable snapshots.
+         * @param enableSearchableSnapshots (DEPRECATED) Enable searchable snapshots.
          * 
          * @return builder
          * 
@@ -1856,7 +1872,7 @@ public final class ManagedDatabaseOpensearchPropertiesArgs extends com.pulumi.re
         }
 
         /**
-         * @param enableSearchableSnapshots Enable searchable snapshots.
+         * @param enableSearchableSnapshots (DEPRECATED) Enable searchable snapshots.
          * 
          * @return builder
          * 
@@ -2537,6 +2553,27 @@ public final class ManagedDatabaseOpensearchPropertiesArgs extends com.pulumi.re
         }
 
         /**
+         * @param mlCommonsConnectorVertexaiEnabled plugins.ml_commons.connector.vertexai_enabled. Enable or disable the Vertex AI (google_cloud) connector for externally hosted models. Requires version 3.10 or later. Defaults to false.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder mlCommonsConnectorVertexaiEnabled(@Nullable Output<Boolean> mlCommonsConnectorVertexaiEnabled) {
+            $.mlCommonsConnectorVertexaiEnabled = mlCommonsConnectorVertexaiEnabled;
+            return this;
+        }
+
+        /**
+         * @param mlCommonsConnectorVertexaiEnabled plugins.ml_commons.connector.vertexai_enabled. Enable or disable the Vertex AI (google_cloud) connector for externally hosted models. Requires version 3.10 or later. Defaults to false.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder mlCommonsConnectorVertexaiEnabled(Boolean mlCommonsConnectorVertexaiEnabled) {
+            return mlCommonsConnectorVertexaiEnabled(Output.of(mlCommonsConnectorVertexaiEnabled));
+        }
+
+        /**
          * @param mlCommonsMaxModelOnNode plugins.ml_commons.max_model_on_node. Maximum number of ML models that can be deployed on a single ML node. Defaults to 10.
          * 
          * @return builder
@@ -2694,7 +2731,7 @@ public final class ManagedDatabaseOpensearchPropertiesArgs extends com.pulumi.re
         }
 
         /**
-         * @param nodeSearchCacheSize The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 5gb. Requires restarting all OpenSearch nodes.
+         * @param nodeSearchCacheSize The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. Requires restarting all OpenSearch nodes.
          * 
          * @return builder
          * 
@@ -2705,7 +2742,7 @@ public final class ManagedDatabaseOpensearchPropertiesArgs extends com.pulumi.re
         }
 
         /**
-         * @param nodeSearchCacheSize The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 5gb. Requires restarting all OpenSearch nodes.
+         * @param nodeSearchCacheSize The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. Requires restarting all OpenSearch nodes.
          * 
          * @return builder
          * 

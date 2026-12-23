@@ -51,7 +51,7 @@ public final class ManagedDatabaseOpensearchProperties {
      */
     private @Nullable Boolean automaticUtilityNetworkIpFilter;
     /**
-     * @return The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+     * @return The limit of how much total remote data can be referenced. Controls the ratio of remote data to local disk cache for file caching in remote store configurations. This setting determines how much remote data is cached locally to improve performance. Higher values cache more data locally but consume more disk space.
      * 
      */
     private @Nullable Integer clusterFilecacheRemoteDataRatio;
@@ -118,7 +118,7 @@ public final class ManagedDatabaseOpensearchProperties {
      */
     private @Nullable Boolean enableRemoteBackedStorage;
     /**
-     * @return Enable searchable snapshots.
+     * @return (DEPRECATED) Enable searchable snapshots.
      * 
      */
     private @Nullable Boolean enableSearchableSnapshots;
@@ -278,6 +278,11 @@ public final class ManagedDatabaseOpensearchProperties {
      */
     private @Nullable Boolean mlCommonsConnectorAccessControlEnabled;
     /**
+     * @return plugins.ml_commons.connector.vertexai_enabled. Enable or disable the Vertex AI (google_cloud) connector for externally hosted models. Requires version 3.10 or later. Defaults to false.
+     * 
+     */
+    private @Nullable Boolean mlCommonsConnectorVertexaiEnabled;
+    /**
      * @return plugins.ml_commons.max_model_on_node. Maximum number of ML models that can be deployed on a single ML node. Defaults to 10.
      * 
      */
@@ -313,7 +318,7 @@ public final class ManagedDatabaseOpensearchProperties {
      */
     private @Nullable List<String> mlCommonsTrustedConnectorEndpointsRegexes;
     /**
-     * @return The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 5gb. Requires restarting all OpenSearch nodes.
+     * @return The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. Requires restarting all OpenSearch nodes.
      * 
      */
     private @Nullable String nodeSearchCacheSize;
@@ -490,7 +495,7 @@ public final class ManagedDatabaseOpensearchProperties {
         return Optional.ofNullable(this.automaticUtilityNetworkIpFilter);
     }
     /**
-     * @return The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+     * @return The limit of how much total remote data can be referenced. Controls the ratio of remote data to local disk cache for file caching in remote store configurations. This setting determines how much remote data is cached locally to improve performance. Higher values cache more data locally but consume more disk space.
      * 
      */
     public Optional<Integer> clusterFilecacheRemoteDataRatio() {
@@ -587,7 +592,7 @@ public final class ManagedDatabaseOpensearchProperties {
         return Optional.ofNullable(this.enableRemoteBackedStorage);
     }
     /**
-     * @return Enable searchable snapshots.
+     * @return (DEPRECATED) Enable searchable snapshots.
      * 
      */
     public Optional<Boolean> enableSearchableSnapshots() {
@@ -811,6 +816,13 @@ public final class ManagedDatabaseOpensearchProperties {
         return Optional.ofNullable(this.mlCommonsConnectorAccessControlEnabled);
     }
     /**
+     * @return plugins.ml_commons.connector.vertexai_enabled. Enable or disable the Vertex AI (google_cloud) connector for externally hosted models. Requires version 3.10 or later. Defaults to false.
+     * 
+     */
+    public Optional<Boolean> mlCommonsConnectorVertexaiEnabled() {
+        return Optional.ofNullable(this.mlCommonsConnectorVertexaiEnabled);
+    }
+    /**
      * @return plugins.ml_commons.max_model_on_node. Maximum number of ML models that can be deployed on a single ML node. Defaults to 10.
      * 
      */
@@ -860,7 +872,7 @@ public final class ManagedDatabaseOpensearchProperties {
         return this.mlCommonsTrustedConnectorEndpointsRegexes == null ? List.of() : this.mlCommonsTrustedConnectorEndpointsRegexes;
     }
     /**
-     * @return The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 5gb. Requires restarting all OpenSearch nodes.
+     * @return The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. Requires restarting all OpenSearch nodes.
      * 
      */
     public Optional<String> nodeSearchCacheSize() {
@@ -1129,6 +1141,7 @@ public final class ManagedDatabaseOpensearchProperties {
         private @Nullable Boolean knnMemoryCircuitBreakerEnabled;
         private @Nullable Integer knnMemoryCircuitBreakerLimit;
         private @Nullable Boolean mlCommonsConnectorAccessControlEnabled;
+        private @Nullable Boolean mlCommonsConnectorVertexaiEnabled;
         private @Nullable Integer mlCommonsMaxModelOnNode;
         private @Nullable Boolean mlCommonsModelAccessControlEnabled;
         private @Nullable Boolean mlCommonsModelAutoDeployEnable;
@@ -1221,6 +1234,7 @@ public final class ManagedDatabaseOpensearchProperties {
     	      this.knnMemoryCircuitBreakerEnabled = defaults.knnMemoryCircuitBreakerEnabled;
     	      this.knnMemoryCircuitBreakerLimit = defaults.knnMemoryCircuitBreakerLimit;
     	      this.mlCommonsConnectorAccessControlEnabled = defaults.mlCommonsConnectorAccessControlEnabled;
+    	      this.mlCommonsConnectorVertexaiEnabled = defaults.mlCommonsConnectorVertexaiEnabled;
     	      this.mlCommonsMaxModelOnNode = defaults.mlCommonsMaxModelOnNode;
     	      this.mlCommonsModelAccessControlEnabled = defaults.mlCommonsModelAccessControlEnabled;
     	      this.mlCommonsModelAutoDeployEnable = defaults.mlCommonsModelAutoDeployEnable;
@@ -1580,6 +1594,12 @@ public final class ManagedDatabaseOpensearchProperties {
             return this;
         }
         @CustomType.Setter
+        public Builder mlCommonsConnectorVertexaiEnabled(@Nullable Boolean mlCommonsConnectorVertexaiEnabled) {
+
+            this.mlCommonsConnectorVertexaiEnabled = mlCommonsConnectorVertexaiEnabled;
+            return this;
+        }
+        @CustomType.Setter
         public Builder mlCommonsMaxModelOnNode(@Nullable Integer mlCommonsMaxModelOnNode) {
 
             this.mlCommonsMaxModelOnNode = mlCommonsMaxModelOnNode;
@@ -1866,6 +1886,7 @@ public final class ManagedDatabaseOpensearchProperties {
             _resultValue.knnMemoryCircuitBreakerEnabled = knnMemoryCircuitBreakerEnabled;
             _resultValue.knnMemoryCircuitBreakerLimit = knnMemoryCircuitBreakerLimit;
             _resultValue.mlCommonsConnectorAccessControlEnabled = mlCommonsConnectorAccessControlEnabled;
+            _resultValue.mlCommonsConnectorVertexaiEnabled = mlCommonsConnectorVertexaiEnabled;
             _resultValue.mlCommonsMaxModelOnNode = mlCommonsMaxModelOnNode;
             _resultValue.mlCommonsModelAccessControlEnabled = mlCommonsModelAccessControlEnabled;
             _resultValue.mlCommonsModelAutoDeployEnable = mlCommonsModelAutoDeployEnable;

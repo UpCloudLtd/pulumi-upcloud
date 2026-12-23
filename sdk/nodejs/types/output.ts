@@ -1715,6 +1715,10 @@ export interface ManagedDatabaseMysqlProperties {
      */
     innodbChangeBufferMaxSize: number;
     /**
+     * Which changes to secondary indexes InnoDB buffers and applies later: none, inserts, deletes, changes, purges or all. Buffering speeds up bulk loads and write-heavy workloads on tables whose secondary indexes are larger than the buffer pool. Default is all on MySQL 8.0 and none on MySQL 8.4.
+     */
+    innodbChangeBuffering: string;
+    /**
      * Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent.
      */
     innodbFlushNeighbors: number;
@@ -2097,7 +2101,7 @@ export interface ManagedDatabaseOpensearchProperties {
      */
     automaticUtilityNetworkIpFilter: boolean;
     /**
-     * The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+     * The limit of how much total remote data can be referenced. Controls the ratio of remote data to local disk cache for file caching in remote store configurations. This setting determines how much remote data is cached locally to improve performance. Higher values cache more data locally but consume more disk space.
      */
     clusterFilecacheRemoteDataRatio: number;
     /**
@@ -2151,7 +2155,7 @@ export interface ManagedDatabaseOpensearchProperties {
      */
     enableRemoteBackedStorage: boolean;
     /**
-     * Enable searchable snapshots.
+     * (DEPRECATED) Enable searchable snapshots.
      */
     enableSearchableSnapshots: boolean;
     /**
@@ -2279,6 +2283,10 @@ export interface ManagedDatabaseOpensearchProperties {
      */
     mlCommonsConnectorAccessControlEnabled: boolean;
     /**
+     * plugins.ml_commons.connector.vertexai_enabled. Enable or disable the Vertex AI (google_cloud) connector for externally hosted models. Requires version 3.10 or later. Defaults to false.
+     */
+    mlCommonsConnectorVertexaiEnabled: boolean;
+    /**
      * plugins.ml_commons.max_model_on_node. Maximum number of ML models that can be deployed on a single ML node. Defaults to 10.
      */
     mlCommonsMaxModelOnNode: number;
@@ -2307,7 +2315,7 @@ export interface ManagedDatabaseOpensearchProperties {
      */
     mlCommonsTrustedConnectorEndpointsRegexes: string[];
     /**
-     * The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 5gb. Requires restarting all OpenSearch nodes.
+     * The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. Requires restarting all OpenSearch nodes.
      */
     nodeSearchCacheSize: string;
     /**
@@ -3252,7 +3260,7 @@ export interface ManagedDatabasePostgresqlProperties {
      */
     maxWalSenders: number;
     /**
-     * Sets the maximum number of background processes that the system can support. The default is `8`. Changing this parameter causes a service restart.
+     * Sets the maximum number of background processes that the system can support. The default is `8` (`10 + number of CPU cores` on pgLake services). Changing this parameter causes a service restart.
      */
     maxWorkerProcesses: number;
     /**
@@ -3267,6 +3275,10 @@ export interface ManagedDatabasePostgresqlProperties {
      * Chooses the algorithm for encrypting passwords.
      */
     passwordEncryption: string;
+    /**
+     * pg_cron extension configuration values. System-wide settings for the pgCron extension.
+     */
+    pgCron?: outputs.ManagedDatabasePostgresqlPropertiesPgCron;
     /**
      * Sets the time interval in seconds to run pg_partman's scheduled tasks. The default is `3600`.
      */
@@ -3422,6 +3434,13 @@ export interface ManagedDatabasePostgresqlPropertiesMigration {
      * User name for authentication with the server where to migrate data from.
      */
     username: string;
+}
+
+export interface ManagedDatabasePostgresqlPropertiesPgCron {
+    /**
+     * Maximum number of pgCron jobs that can run concurrently. Only applied to services with the granite service architecture; legacy services accept the value but do not apply it. When omitted, PostgreSQL applies the pgCron default for the active scheduler mode. Must not exceed maxWorkerProcesses minus one. Changing this parameter causes a service restart.
+     */
+    maxRunningJobs: number;
 }
 
 export interface ManagedDatabasePostgresqlPropertiesPgaudit {
@@ -3721,6 +3740,10 @@ export interface ManagedDatabaseValkeyProperties {
      */
     valkeyActivedefrag: boolean;
     /**
+     * Forkless save. Take RDB snapshots without the `fork` system call, avoiding the copy-on-write memory spike and the fork pause. Requires Valkey 9.2 or later and no modules in `valkeyModulesEnabled`. Changing it replaces the service nodes.
+     */
+    valkeyForklessSave: boolean;
+    /**
      * Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
      */
     valkeyHotkeysSamplingPercentage: number;
@@ -3772,6 +3795,10 @@ export interface ManagedDatabaseValkeyProperties {
      * Require SSL to access Valkey.
      */
     valkeySsl: boolean;
+    /**
+     * Valkey TLS certificate authority. Select the certificate authority used by the Valkey TLS endpoint.
+     */
+    valkeySslCa: string;
     /**
      * Valkey idle connection timeout in seconds.
      */

@@ -8970,6 +8970,8 @@ type ManagedDatabaseMysqlProperties struct {
 	InnodbAdaptiveHashIndex *bool `pulumi:"innodbAdaptiveHashIndex"`
 	// Maximum size for the InnoDB change buffer, as a percentage of the total size of the buffer pool. Default is 25.
 	InnodbChangeBufferMaxSize *int `pulumi:"innodbChangeBufferMaxSize"`
+	// Which changes to secondary indexes InnoDB buffers and applies later: none, inserts, deletes, changes, purges or all. Buffering speeds up bulk loads and write-heavy workloads on tables whose secondary indexes are larger than the buffer pool. Default is all on MySQL 8.0 and none on MySQL 8.4.
+	InnodbChangeBuffering *string `pulumi:"innodbChangeBuffering"`
 	// Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent.
 	InnodbFlushNeighbors *int `pulumi:"innodbFlushNeighbors"`
 	// The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodbFtTotalCacheSize controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
@@ -9144,6 +9146,8 @@ type ManagedDatabaseMysqlPropertiesArgs struct {
 	InnodbAdaptiveHashIndex pulumi.BoolPtrInput `pulumi:"innodbAdaptiveHashIndex"`
 	// Maximum size for the InnoDB change buffer, as a percentage of the total size of the buffer pool. Default is 25.
 	InnodbChangeBufferMaxSize pulumi.IntPtrInput `pulumi:"innodbChangeBufferMaxSize"`
+	// Which changes to secondary indexes InnoDB buffers and applies later: none, inserts, deletes, changes, purges or all. Buffering speeds up bulk loads and write-heavy workloads on tables whose secondary indexes are larger than the buffer pool. Default is all on MySQL 8.0 and none on MySQL 8.4.
+	InnodbChangeBuffering pulumi.StringPtrInput `pulumi:"innodbChangeBuffering"`
 	// Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent.
 	InnodbFlushNeighbors pulumi.IntPtrInput `pulumi:"innodbFlushNeighbors"`
 	// The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodbFtTotalCacheSize controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
@@ -9435,6 +9439,11 @@ func (o ManagedDatabaseMysqlPropertiesOutput) InnodbAdaptiveHashIndex() pulumi.B
 // Maximum size for the InnoDB change buffer, as a percentage of the total size of the buffer pool. Default is 25.
 func (o ManagedDatabaseMysqlPropertiesOutput) InnodbChangeBufferMaxSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *int { return v.InnodbChangeBufferMaxSize }).(pulumi.IntPtrOutput)
+}
+
+// Which changes to secondary indexes InnoDB buffers and applies later: none, inserts, deletes, changes, purges or all. Buffering speeds up bulk loads and write-heavy workloads on tables whose secondary indexes are larger than the buffer pool. Default is all on MySQL 8.0 and none on MySQL 8.4.
+func (o ManagedDatabaseMysqlPropertiesOutput) InnodbChangeBuffering() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseMysqlProperties) *string { return v.InnodbChangeBuffering }).(pulumi.StringPtrOutput)
 }
 
 // Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent.
@@ -9951,6 +9960,16 @@ func (o ManagedDatabaseMysqlPropertiesPtrOutput) InnodbChangeBufferMaxSize() pul
 		}
 		return v.InnodbChangeBufferMaxSize
 	}).(pulumi.IntPtrOutput)
+}
+
+// Which changes to secondary indexes InnoDB buffers and applies later: none, inserts, deletes, changes, purges or all. Buffering speeds up bulk loads and write-heavy workloads on tables whose secondary indexes are larger than the buffer pool. Default is all on MySQL 8.0 and none on MySQL 8.4.
+func (o ManagedDatabaseMysqlPropertiesPtrOutput) InnodbChangeBuffering() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseMysqlProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.InnodbChangeBuffering
+	}).(pulumi.StringPtrOutput)
 }
 
 // Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent.
@@ -11437,7 +11456,7 @@ type ManagedDatabaseOpensearchProperties struct {
 	AuthFailureListeners *ManagedDatabaseOpensearchPropertiesAuthFailureListeners `pulumi:"authFailureListeners"`
 	// Automatic utility network IP Filter. Automatically allow connections from servers in the utility network within the same zone.
 	AutomaticUtilityNetworkIpFilter *bool `pulumi:"automaticUtilityNetworkIpFilter"`
-	// The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+	// The limit of how much total remote data can be referenced. Controls the ratio of remote data to local disk cache for file caching in remote store configurations. This setting determines how much remote data is cached locally to improve performance. Higher values cache more data locally but consume more disk space.
 	ClusterFilecacheRemoteDataRatio *int `pulumi:"clusterFilecacheRemoteDataRatio"`
 	// Controls the number of shards allowed in the cluster per data node.
 	ClusterMaxShardsPerNode *int                                                   `pulumi:"clusterMaxShardsPerNode"`
@@ -11465,7 +11484,7 @@ type ManagedDatabaseOpensearchProperties struct {
 	EmailSenderUsername *string `pulumi:"emailSenderUsername"`
 	// Enable remote-backed storage.
 	EnableRemoteBackedStorage *bool `pulumi:"enableRemoteBackedStorage"`
-	// Enable searchable snapshots.
+	// (DEPRECATED) Enable searchable snapshots.
 	EnableSearchableSnapshots *bool `pulumi:"enableSearchableSnapshots"`
 	// Enable/Disable security audit.
 	EnableSecurityAudit *bool `pulumi:"enableSecurityAudit"`
@@ -11529,6 +11548,8 @@ type ManagedDatabaseOpensearchProperties struct {
 	KnnMemoryCircuitBreakerLimit *int `pulumi:"knnMemoryCircuitBreakerLimit"`
 	// plugins.ml_commons.connector_access_control_enabled. When set to true, the setting allows admins to control access and permissions to the connector API using backend_roles. Defaults to false.
 	MlCommonsConnectorAccessControlEnabled *bool `pulumi:"mlCommonsConnectorAccessControlEnabled"`
+	// plugins.ml_commons.connector.vertexai_enabled. Enable or disable the Vertex AI (google_cloud) connector for externally hosted models. Requires version 3.10 or later. Defaults to false.
+	MlCommonsConnectorVertexaiEnabled *bool `pulumi:"mlCommonsConnectorVertexaiEnabled"`
 	// plugins.ml_commons.max_model_on_node. Maximum number of ML models that can be deployed on a single ML node. Defaults to 10.
 	MlCommonsMaxModelOnNode *int `pulumi:"mlCommonsMaxModelOnNode"`
 	// plugins.ml_commons.model_access_control.enabled. Enable or disable model access control for ML Commons. When enabled, access to ML models is controlled by security permissions. Defaults to false.
@@ -11543,7 +11564,7 @@ type ManagedDatabaseOpensearchProperties struct {
 	MlCommonsOnlyRunOnMlNode *bool `pulumi:"mlCommonsOnlyRunOnMlNode"`
 	// plugins.ml_commons.trusted_connector_endpoints_regex. Adds the trusted endpoints to the cluster settings. Supports Java regex expressions.
 	MlCommonsTrustedConnectorEndpointsRegexes []string `pulumi:"mlCommonsTrustedConnectorEndpointsRegexes"`
-	// The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 5gb. Requires restarting all OpenSearch nodes.
+	// The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. Requires restarting all OpenSearch nodes.
 	NodeSearchCacheSize *string `pulumi:"nodeSearchCacheSize"`
 	// OpenSearch OpenID Connect Configuration.
 	Openid *ManagedDatabaseOpensearchPropertiesOpenid `pulumi:"openid"`
@@ -11625,7 +11646,7 @@ type ManagedDatabaseOpensearchPropertiesArgs struct {
 	AuthFailureListeners ManagedDatabaseOpensearchPropertiesAuthFailureListenersPtrInput `pulumi:"authFailureListeners"`
 	// Automatic utility network IP Filter. Automatically allow connections from servers in the utility network within the same zone.
 	AutomaticUtilityNetworkIpFilter pulumi.BoolPtrInput `pulumi:"automaticUtilityNetworkIpFilter"`
-	// The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+	// The limit of how much total remote data can be referenced. Controls the ratio of remote data to local disk cache for file caching in remote store configurations. This setting determines how much remote data is cached locally to improve performance. Higher values cache more data locally but consume more disk space.
 	ClusterFilecacheRemoteDataRatio pulumi.IntPtrInput `pulumi:"clusterFilecacheRemoteDataRatio"`
 	// Controls the number of shards allowed in the cluster per data node.
 	ClusterMaxShardsPerNode pulumi.IntPtrInput                                            `pulumi:"clusterMaxShardsPerNode"`
@@ -11653,7 +11674,7 @@ type ManagedDatabaseOpensearchPropertiesArgs struct {
 	EmailSenderUsername pulumi.StringPtrInput `pulumi:"emailSenderUsername"`
 	// Enable remote-backed storage.
 	EnableRemoteBackedStorage pulumi.BoolPtrInput `pulumi:"enableRemoteBackedStorage"`
-	// Enable searchable snapshots.
+	// (DEPRECATED) Enable searchable snapshots.
 	EnableSearchableSnapshots pulumi.BoolPtrInput `pulumi:"enableSearchableSnapshots"`
 	// Enable/Disable security audit.
 	EnableSecurityAudit pulumi.BoolPtrInput `pulumi:"enableSecurityAudit"`
@@ -11717,6 +11738,8 @@ type ManagedDatabaseOpensearchPropertiesArgs struct {
 	KnnMemoryCircuitBreakerLimit pulumi.IntPtrInput `pulumi:"knnMemoryCircuitBreakerLimit"`
 	// plugins.ml_commons.connector_access_control_enabled. When set to true, the setting allows admins to control access and permissions to the connector API using backend_roles. Defaults to false.
 	MlCommonsConnectorAccessControlEnabled pulumi.BoolPtrInput `pulumi:"mlCommonsConnectorAccessControlEnabled"`
+	// plugins.ml_commons.connector.vertexai_enabled. Enable or disable the Vertex AI (google_cloud) connector for externally hosted models. Requires version 3.10 or later. Defaults to false.
+	MlCommonsConnectorVertexaiEnabled pulumi.BoolPtrInput `pulumi:"mlCommonsConnectorVertexaiEnabled"`
 	// plugins.ml_commons.max_model_on_node. Maximum number of ML models that can be deployed on a single ML node. Defaults to 10.
 	MlCommonsMaxModelOnNode pulumi.IntPtrInput `pulumi:"mlCommonsMaxModelOnNode"`
 	// plugins.ml_commons.model_access_control.enabled. Enable or disable model access control for ML Commons. When enabled, access to ML models is controlled by security permissions. Defaults to false.
@@ -11731,7 +11754,7 @@ type ManagedDatabaseOpensearchPropertiesArgs struct {
 	MlCommonsOnlyRunOnMlNode pulumi.BoolPtrInput `pulumi:"mlCommonsOnlyRunOnMlNode"`
 	// plugins.ml_commons.trusted_connector_endpoints_regex. Adds the trusted endpoints to the cluster settings. Supports Java regex expressions.
 	MlCommonsTrustedConnectorEndpointsRegexes pulumi.StringArrayInput `pulumi:"mlCommonsTrustedConnectorEndpointsRegexes"`
-	// The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 5gb. Requires restarting all OpenSearch nodes.
+	// The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. Requires restarting all OpenSearch nodes.
 	NodeSearchCacheSize pulumi.StringPtrInput `pulumi:"nodeSearchCacheSize"`
 	// OpenSearch OpenID Connect Configuration.
 	Openid ManagedDatabaseOpensearchPropertiesOpenidPtrInput `pulumi:"openid"`
@@ -11892,7 +11915,7 @@ func (o ManagedDatabaseOpensearchPropertiesOutput) AutomaticUtilityNetworkIpFilt
 	return o.ApplyT(func(v ManagedDatabaseOpensearchProperties) *bool { return v.AutomaticUtilityNetworkIpFilter }).(pulumi.BoolPtrOutput)
 }
 
-// The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+// The limit of how much total remote data can be referenced. Controls the ratio of remote data to local disk cache for file caching in remote store configurations. This setting determines how much remote data is cached locally to improve performance. Higher values cache more data locally but consume more disk space.
 func (o ManagedDatabaseOpensearchPropertiesOutput) ClusterFilecacheRemoteDataRatio() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ManagedDatabaseOpensearchProperties) *int { return v.ClusterFilecacheRemoteDataRatio }).(pulumi.IntPtrOutput)
 }
@@ -11975,7 +11998,7 @@ func (o ManagedDatabaseOpensearchPropertiesOutput) EnableRemoteBackedStorage() p
 	return o.ApplyT(func(v ManagedDatabaseOpensearchProperties) *bool { return v.EnableRemoteBackedStorage }).(pulumi.BoolPtrOutput)
 }
 
-// Enable searchable snapshots.
+// (DEPRECATED) Enable searchable snapshots.
 func (o ManagedDatabaseOpensearchPropertiesOutput) EnableSearchableSnapshots() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ManagedDatabaseOpensearchProperties) *bool { return v.EnableSearchableSnapshots }).(pulumi.BoolPtrOutput)
 }
@@ -12139,6 +12162,11 @@ func (o ManagedDatabaseOpensearchPropertiesOutput) MlCommonsConnectorAccessContr
 	return o.ApplyT(func(v ManagedDatabaseOpensearchProperties) *bool { return v.MlCommonsConnectorAccessControlEnabled }).(pulumi.BoolPtrOutput)
 }
 
+// plugins.ml_commons.connector.vertexai_enabled. Enable or disable the Vertex AI (google_cloud) connector for externally hosted models. Requires version 3.10 or later. Defaults to false.
+func (o ManagedDatabaseOpensearchPropertiesOutput) MlCommonsConnectorVertexaiEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseOpensearchProperties) *bool { return v.MlCommonsConnectorVertexaiEnabled }).(pulumi.BoolPtrOutput)
+}
+
 // plugins.ml_commons.max_model_on_node. Maximum number of ML models that can be deployed on a single ML node. Defaults to 10.
 func (o ManagedDatabaseOpensearchPropertiesOutput) MlCommonsMaxModelOnNode() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ManagedDatabaseOpensearchProperties) *int { return v.MlCommonsMaxModelOnNode }).(pulumi.IntPtrOutput)
@@ -12176,7 +12204,7 @@ func (o ManagedDatabaseOpensearchPropertiesOutput) MlCommonsTrustedConnectorEndp
 	}).(pulumi.StringArrayOutput)
 }
 
-// The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 5gb. Requires restarting all OpenSearch nodes.
+// The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. Requires restarting all OpenSearch nodes.
 func (o ManagedDatabaseOpensearchPropertiesOutput) NodeSearchCacheSize() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ManagedDatabaseOpensearchProperties) *string { return v.NodeSearchCacheSize }).(pulumi.StringPtrOutput)
 }
@@ -12407,7 +12435,7 @@ func (o ManagedDatabaseOpensearchPropertiesPtrOutput) AutomaticUtilityNetworkIpF
 	}).(pulumi.BoolPtrOutput)
 }
 
-// The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+// The limit of how much total remote data can be referenced. Controls the ratio of remote data to local disk cache for file caching in remote store configurations. This setting determines how much remote data is cached locally to improve performance. Higher values cache more data locally but consume more disk space.
 func (o ManagedDatabaseOpensearchPropertiesPtrOutput) ClusterFilecacheRemoteDataRatio() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ManagedDatabaseOpensearchProperties) *int {
 		if v == nil {
@@ -12555,7 +12583,7 @@ func (o ManagedDatabaseOpensearchPropertiesPtrOutput) EnableRemoteBackedStorage(
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Enable searchable snapshots.
+// (DEPRECATED) Enable searchable snapshots.
 func (o ManagedDatabaseOpensearchPropertiesPtrOutput) EnableSearchableSnapshots() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ManagedDatabaseOpensearchProperties) *bool {
 		if v == nil {
@@ -12875,6 +12903,16 @@ func (o ManagedDatabaseOpensearchPropertiesPtrOutput) MlCommonsConnectorAccessCo
 	}).(pulumi.BoolPtrOutput)
 }
 
+// plugins.ml_commons.connector.vertexai_enabled. Enable or disable the Vertex AI (google_cloud) connector for externally hosted models. Requires version 3.10 or later. Defaults to false.
+func (o ManagedDatabaseOpensearchPropertiesPtrOutput) MlCommonsConnectorVertexaiEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseOpensearchProperties) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.MlCommonsConnectorVertexaiEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
 // plugins.ml_commons.max_model_on_node. Maximum number of ML models that can be deployed on a single ML node. Defaults to 10.
 func (o ManagedDatabaseOpensearchPropertiesPtrOutput) MlCommonsMaxModelOnNode() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ManagedDatabaseOpensearchProperties) *int {
@@ -12945,7 +12983,7 @@ func (o ManagedDatabaseOpensearchPropertiesPtrOutput) MlCommonsTrustedConnectorE
 	}).(pulumi.StringArrayOutput)
 }
 
-// The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 5gb. Requires restarting all OpenSearch nodes.
+// The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. Requires restarting all OpenSearch nodes.
 func (o ManagedDatabaseOpensearchPropertiesPtrOutput) NodeSearchCacheSize() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ManagedDatabaseOpensearchProperties) *string {
 		if v == nil {
@@ -19353,7 +19391,7 @@ type ManagedDatabasePostgresqlProperties struct {
 	MaxSyncWorkersPerSubscription *int `pulumi:"maxSyncWorkersPerSubscription"`
 	// PostgreSQL maximum WAL senders. The default is `20`. Changing this parameter causes a service restart.
 	MaxWalSenders *int `pulumi:"maxWalSenders"`
-	// Sets the maximum number of background processes that the system can support. The default is `8`. Changing this parameter causes a service restart.
+	// Sets the maximum number of background processes that the system can support. The default is `8` (`10 + number of CPU cores` on pgLake services). Changing this parameter causes a service restart.
 	MaxWorkerProcesses *int `pulumi:"maxWorkerProcesses"`
 	// Migrate data from existing server.
 	Migration *ManagedDatabasePostgresqlPropertiesMigration `pulumi:"migration"`
@@ -19361,6 +19399,8 @@ type ManagedDatabasePostgresqlProperties struct {
 	NodeCount *int `pulumi:"nodeCount"`
 	// Chooses the algorithm for encrypting passwords.
 	PasswordEncryption *string `pulumi:"passwordEncryption"`
+	// pg_cron extension configuration values. System-wide settings for the pgCron extension.
+	PgCron *ManagedDatabasePostgresqlPropertiesPgCron `pulumi:"pgCron"`
 	// Sets the time interval in seconds to run pg_partman's scheduled tasks. The default is `3600`.
 	PgPartmanBgwInterval *int `pulumi:"pgPartmanBgwInterval"`
 	// Controls which role to use for pg_partman's scheduled background tasks.
@@ -19535,7 +19575,7 @@ type ManagedDatabasePostgresqlPropertiesArgs struct {
 	MaxSyncWorkersPerSubscription pulumi.IntPtrInput `pulumi:"maxSyncWorkersPerSubscription"`
 	// PostgreSQL maximum WAL senders. The default is `20`. Changing this parameter causes a service restart.
 	MaxWalSenders pulumi.IntPtrInput `pulumi:"maxWalSenders"`
-	// Sets the maximum number of background processes that the system can support. The default is `8`. Changing this parameter causes a service restart.
+	// Sets the maximum number of background processes that the system can support. The default is `8` (`10 + number of CPU cores` on pgLake services). Changing this parameter causes a service restart.
 	MaxWorkerProcesses pulumi.IntPtrInput `pulumi:"maxWorkerProcesses"`
 	// Migrate data from existing server.
 	Migration ManagedDatabasePostgresqlPropertiesMigrationPtrInput `pulumi:"migration"`
@@ -19543,6 +19583,8 @@ type ManagedDatabasePostgresqlPropertiesArgs struct {
 	NodeCount pulumi.IntPtrInput `pulumi:"nodeCount"`
 	// Chooses the algorithm for encrypting passwords.
 	PasswordEncryption pulumi.StringPtrInput `pulumi:"passwordEncryption"`
+	// pg_cron extension configuration values. System-wide settings for the pgCron extension.
+	PgCron ManagedDatabasePostgresqlPropertiesPgCronPtrInput `pulumi:"pgCron"`
 	// Sets the time interval in seconds to run pg_partman's scheduled tasks. The default is `3600`.
 	PgPartmanBgwInterval pulumi.IntPtrInput `pulumi:"pgPartmanBgwInterval"`
 	// Controls which role to use for pg_partman's scheduled background tasks.
@@ -19935,7 +19977,7 @@ func (o ManagedDatabasePostgresqlPropertiesOutput) MaxWalSenders() pulumi.IntPtr
 	return o.ApplyT(func(v ManagedDatabasePostgresqlProperties) *int { return v.MaxWalSenders }).(pulumi.IntPtrOutput)
 }
 
-// Sets the maximum number of background processes that the system can support. The default is `8`. Changing this parameter causes a service restart.
+// Sets the maximum number of background processes that the system can support. The default is `8` (`10 + number of CPU cores` on pgLake services). Changing this parameter causes a service restart.
 func (o ManagedDatabasePostgresqlPropertiesOutput) MaxWorkerProcesses() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ManagedDatabasePostgresqlProperties) *int { return v.MaxWorkerProcesses }).(pulumi.IntPtrOutput)
 }
@@ -19955,6 +19997,13 @@ func (o ManagedDatabasePostgresqlPropertiesOutput) NodeCount() pulumi.IntPtrOutp
 // Chooses the algorithm for encrypting passwords.
 func (o ManagedDatabasePostgresqlPropertiesOutput) PasswordEncryption() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ManagedDatabasePostgresqlProperties) *string { return v.PasswordEncryption }).(pulumi.StringPtrOutput)
+}
+
+// pg_cron extension configuration values. System-wide settings for the pgCron extension.
+func (o ManagedDatabasePostgresqlPropertiesOutput) PgCron() ManagedDatabasePostgresqlPropertiesPgCronPtrOutput {
+	return o.ApplyT(func(v ManagedDatabasePostgresqlProperties) *ManagedDatabasePostgresqlPropertiesPgCron {
+		return v.PgCron
+	}).(ManagedDatabasePostgresqlPropertiesPgCronPtrOutput)
 }
 
 // Sets the time interval in seconds to run pg_partman's scheduled tasks. The default is `3600`.
@@ -20644,7 +20693,7 @@ func (o ManagedDatabasePostgresqlPropertiesPtrOutput) MaxWalSenders() pulumi.Int
 	}).(pulumi.IntPtrOutput)
 }
 
-// Sets the maximum number of background processes that the system can support. The default is `8`. Changing this parameter causes a service restart.
+// Sets the maximum number of background processes that the system can support. The default is `8` (`10 + number of CPU cores` on pgLake services). Changing this parameter causes a service restart.
 func (o ManagedDatabasePostgresqlPropertiesPtrOutput) MaxWorkerProcesses() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ManagedDatabasePostgresqlProperties) *int {
 		if v == nil {
@@ -20682,6 +20731,16 @@ func (o ManagedDatabasePostgresqlPropertiesPtrOutput) PasswordEncryption() pulum
 		}
 		return v.PasswordEncryption
 	}).(pulumi.StringPtrOutput)
+}
+
+// pg_cron extension configuration values. System-wide settings for the pgCron extension.
+func (o ManagedDatabasePostgresqlPropertiesPtrOutput) PgCron() ManagedDatabasePostgresqlPropertiesPgCronPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabasePostgresqlProperties) *ManagedDatabasePostgresqlPropertiesPgCron {
+		if v == nil {
+			return nil
+		}
+		return v.PgCron
+	}).(ManagedDatabasePostgresqlPropertiesPgCronPtrOutput)
 }
 
 // Sets the time interval in seconds to run pg_partman's scheduled tasks. The default is `3600`.
@@ -21261,6 +21320,143 @@ func (o ManagedDatabasePostgresqlPropertiesMigrationPtrOutput) Username() pulumi
 		}
 		return v.Username
 	}).(pulumi.StringPtrOutput)
+}
+
+type ManagedDatabasePostgresqlPropertiesPgCron struct {
+	// Maximum number of pgCron jobs that can run concurrently. Only applied to services with the granite service architecture; legacy services accept the value but do not apply it. When omitted, PostgreSQL applies the pgCron default for the active scheduler mode. Must not exceed maxWorkerProcesses minus one. Changing this parameter causes a service restart.
+	MaxRunningJobs *int `pulumi:"maxRunningJobs"`
+}
+
+// ManagedDatabasePostgresqlPropertiesPgCronInput is an input type that accepts ManagedDatabasePostgresqlPropertiesPgCronArgs and ManagedDatabasePostgresqlPropertiesPgCronOutput values.
+// You can construct a concrete instance of `ManagedDatabasePostgresqlPropertiesPgCronInput` via:
+//
+//	ManagedDatabasePostgresqlPropertiesPgCronArgs{...}
+type ManagedDatabasePostgresqlPropertiesPgCronInput interface {
+	pulumi.Input
+
+	ToManagedDatabasePostgresqlPropertiesPgCronOutput() ManagedDatabasePostgresqlPropertiesPgCronOutput
+	ToManagedDatabasePostgresqlPropertiesPgCronOutputWithContext(context.Context) ManagedDatabasePostgresqlPropertiesPgCronOutput
+}
+
+type ManagedDatabasePostgresqlPropertiesPgCronArgs struct {
+	// Maximum number of pgCron jobs that can run concurrently. Only applied to services with the granite service architecture; legacy services accept the value but do not apply it. When omitted, PostgreSQL applies the pgCron default for the active scheduler mode. Must not exceed maxWorkerProcesses minus one. Changing this parameter causes a service restart.
+	MaxRunningJobs pulumi.IntPtrInput `pulumi:"maxRunningJobs"`
+}
+
+func (ManagedDatabasePostgresqlPropertiesPgCronArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ManagedDatabasePostgresqlPropertiesPgCron)(nil)).Elem()
+}
+
+func (i ManagedDatabasePostgresqlPropertiesPgCronArgs) ToManagedDatabasePostgresqlPropertiesPgCronOutput() ManagedDatabasePostgresqlPropertiesPgCronOutput {
+	return i.ToManagedDatabasePostgresqlPropertiesPgCronOutputWithContext(context.Background())
+}
+
+func (i ManagedDatabasePostgresqlPropertiesPgCronArgs) ToManagedDatabasePostgresqlPropertiesPgCronOutputWithContext(ctx context.Context) ManagedDatabasePostgresqlPropertiesPgCronOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ManagedDatabasePostgresqlPropertiesPgCronOutput)
+}
+
+func (i ManagedDatabasePostgresqlPropertiesPgCronArgs) ToManagedDatabasePostgresqlPropertiesPgCronPtrOutput() ManagedDatabasePostgresqlPropertiesPgCronPtrOutput {
+	return i.ToManagedDatabasePostgresqlPropertiesPgCronPtrOutputWithContext(context.Background())
+}
+
+func (i ManagedDatabasePostgresqlPropertiesPgCronArgs) ToManagedDatabasePostgresqlPropertiesPgCronPtrOutputWithContext(ctx context.Context) ManagedDatabasePostgresqlPropertiesPgCronPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ManagedDatabasePostgresqlPropertiesPgCronOutput).ToManagedDatabasePostgresqlPropertiesPgCronPtrOutputWithContext(ctx)
+}
+
+// ManagedDatabasePostgresqlPropertiesPgCronPtrInput is an input type that accepts ManagedDatabasePostgresqlPropertiesPgCronArgs, ManagedDatabasePostgresqlPropertiesPgCronPtr and ManagedDatabasePostgresqlPropertiesPgCronPtrOutput values.
+// You can construct a concrete instance of `ManagedDatabasePostgresqlPropertiesPgCronPtrInput` via:
+//
+//	        ManagedDatabasePostgresqlPropertiesPgCronArgs{...}
+//
+//	or:
+//
+//	        nil
+type ManagedDatabasePostgresqlPropertiesPgCronPtrInput interface {
+	pulumi.Input
+
+	ToManagedDatabasePostgresqlPropertiesPgCronPtrOutput() ManagedDatabasePostgresqlPropertiesPgCronPtrOutput
+	ToManagedDatabasePostgresqlPropertiesPgCronPtrOutputWithContext(context.Context) ManagedDatabasePostgresqlPropertiesPgCronPtrOutput
+}
+
+type managedDatabasePostgresqlPropertiesPgCronPtrType ManagedDatabasePostgresqlPropertiesPgCronArgs
+
+func ManagedDatabasePostgresqlPropertiesPgCronPtr(v *ManagedDatabasePostgresqlPropertiesPgCronArgs) ManagedDatabasePostgresqlPropertiesPgCronPtrInput {
+	return (*managedDatabasePostgresqlPropertiesPgCronPtrType)(v)
+}
+
+func (*managedDatabasePostgresqlPropertiesPgCronPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ManagedDatabasePostgresqlPropertiesPgCron)(nil)).Elem()
+}
+
+func (i *managedDatabasePostgresqlPropertiesPgCronPtrType) ToManagedDatabasePostgresqlPropertiesPgCronPtrOutput() ManagedDatabasePostgresqlPropertiesPgCronPtrOutput {
+	return i.ToManagedDatabasePostgresqlPropertiesPgCronPtrOutputWithContext(context.Background())
+}
+
+func (i *managedDatabasePostgresqlPropertiesPgCronPtrType) ToManagedDatabasePostgresqlPropertiesPgCronPtrOutputWithContext(ctx context.Context) ManagedDatabasePostgresqlPropertiesPgCronPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ManagedDatabasePostgresqlPropertiesPgCronPtrOutput)
+}
+
+type ManagedDatabasePostgresqlPropertiesPgCronOutput struct{ *pulumi.OutputState }
+
+func (ManagedDatabasePostgresqlPropertiesPgCronOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ManagedDatabasePostgresqlPropertiesPgCron)(nil)).Elem()
+}
+
+func (o ManagedDatabasePostgresqlPropertiesPgCronOutput) ToManagedDatabasePostgresqlPropertiesPgCronOutput() ManagedDatabasePostgresqlPropertiesPgCronOutput {
+	return o
+}
+
+func (o ManagedDatabasePostgresqlPropertiesPgCronOutput) ToManagedDatabasePostgresqlPropertiesPgCronOutputWithContext(ctx context.Context) ManagedDatabasePostgresqlPropertiesPgCronOutput {
+	return o
+}
+
+func (o ManagedDatabasePostgresqlPropertiesPgCronOutput) ToManagedDatabasePostgresqlPropertiesPgCronPtrOutput() ManagedDatabasePostgresqlPropertiesPgCronPtrOutput {
+	return o.ToManagedDatabasePostgresqlPropertiesPgCronPtrOutputWithContext(context.Background())
+}
+
+func (o ManagedDatabasePostgresqlPropertiesPgCronOutput) ToManagedDatabasePostgresqlPropertiesPgCronPtrOutputWithContext(ctx context.Context) ManagedDatabasePostgresqlPropertiesPgCronPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ManagedDatabasePostgresqlPropertiesPgCron) *ManagedDatabasePostgresqlPropertiesPgCron {
+		return &v
+	}).(ManagedDatabasePostgresqlPropertiesPgCronPtrOutput)
+}
+
+// Maximum number of pgCron jobs that can run concurrently. Only applied to services with the granite service architecture; legacy services accept the value but do not apply it. When omitted, PostgreSQL applies the pgCron default for the active scheduler mode. Must not exceed maxWorkerProcesses minus one. Changing this parameter causes a service restart.
+func (o ManagedDatabasePostgresqlPropertiesPgCronOutput) MaxRunningJobs() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ManagedDatabasePostgresqlPropertiesPgCron) *int { return v.MaxRunningJobs }).(pulumi.IntPtrOutput)
+}
+
+type ManagedDatabasePostgresqlPropertiesPgCronPtrOutput struct{ *pulumi.OutputState }
+
+func (ManagedDatabasePostgresqlPropertiesPgCronPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ManagedDatabasePostgresqlPropertiesPgCron)(nil)).Elem()
+}
+
+func (o ManagedDatabasePostgresqlPropertiesPgCronPtrOutput) ToManagedDatabasePostgresqlPropertiesPgCronPtrOutput() ManagedDatabasePostgresqlPropertiesPgCronPtrOutput {
+	return o
+}
+
+func (o ManagedDatabasePostgresqlPropertiesPgCronPtrOutput) ToManagedDatabasePostgresqlPropertiesPgCronPtrOutputWithContext(ctx context.Context) ManagedDatabasePostgresqlPropertiesPgCronPtrOutput {
+	return o
+}
+
+func (o ManagedDatabasePostgresqlPropertiesPgCronPtrOutput) Elem() ManagedDatabasePostgresqlPropertiesPgCronOutput {
+	return o.ApplyT(func(v *ManagedDatabasePostgresqlPropertiesPgCron) ManagedDatabasePostgresqlPropertiesPgCron {
+		if v != nil {
+			return *v
+		}
+		var ret ManagedDatabasePostgresqlPropertiesPgCron
+		return ret
+	}).(ManagedDatabasePostgresqlPropertiesPgCronOutput)
+}
+
+// Maximum number of pgCron jobs that can run concurrently. Only applied to services with the granite service architecture; legacy services accept the value but do not apply it. When omitted, PostgreSQL applies the pgCron default for the active scheduler mode. Must not exceed maxWorkerProcesses minus one. Changing this parameter causes a service restart.
+func (o ManagedDatabasePostgresqlPropertiesPgCronPtrOutput) MaxRunningJobs() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabasePostgresqlPropertiesPgCron) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MaxRunningJobs
+	}).(pulumi.IntPtrOutput)
 }
 
 type ManagedDatabasePostgresqlPropertiesPgaudit struct {
@@ -23272,6 +23468,8 @@ type ManagedDatabaseValkeyProperties struct {
 	ValkeyActiveExpireEffort *int `pulumi:"valkeyActiveExpireEffort"`
 	// Active memory defragmentation. Enable active memory defragmentation. When enabled, Valkey relocates objects off sparsely-used memory pages to reduce fragmentation and return memory to the operating system. Defragmentation runs on the main thread and consumes CPU, so it may increase latency under load.
 	ValkeyActivedefrag *bool `pulumi:"valkeyActivedefrag"`
+	// Forkless save. Take RDB snapshots without the `fork` system call, avoiding the copy-on-write memory spike and the fork pause. Requires Valkey 9.2 or later and no modules in `valkeyModulesEnabled`. Changing it replaces the service nodes.
+	ValkeyForklessSave *bool `pulumi:"valkeyForklessSave"`
 	// Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
 	ValkeyHotkeysSamplingPercentage *int `pulumi:"valkeyHotkeysSamplingPercentage"`
 	// Hot key detection top-K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
@@ -23298,6 +23496,8 @@ type ManagedDatabaseValkeyProperties struct {
 	ValkeyPubsubClientOutputBufferLimit *int `pulumi:"valkeyPubsubClientOutputBufferLimit"`
 	// Require SSL to access Valkey.
 	ValkeySsl *bool `pulumi:"valkeySsl"`
+	// Valkey TLS certificate authority. Select the certificate authority used by the Valkey TLS endpoint.
+	ValkeySslCa *string `pulumi:"valkeySslCa"`
 	// Valkey idle connection timeout in seconds.
 	ValkeyTimeout *int `pulumi:"valkeyTimeout"`
 	// Valkey major version.
@@ -23348,6 +23548,8 @@ type ManagedDatabaseValkeyPropertiesArgs struct {
 	ValkeyActiveExpireEffort pulumi.IntPtrInput `pulumi:"valkeyActiveExpireEffort"`
 	// Active memory defragmentation. Enable active memory defragmentation. When enabled, Valkey relocates objects off sparsely-used memory pages to reduce fragmentation and return memory to the operating system. Defragmentation runs on the main thread and consumes CPU, so it may increase latency under load.
 	ValkeyActivedefrag pulumi.BoolPtrInput `pulumi:"valkeyActivedefrag"`
+	// Forkless save. Take RDB snapshots without the `fork` system call, avoiding the copy-on-write memory spike and the fork pause. Requires Valkey 9.2 or later and no modules in `valkeyModulesEnabled`. Changing it replaces the service nodes.
+	ValkeyForklessSave pulumi.BoolPtrInput `pulumi:"valkeyForklessSave"`
 	// Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
 	ValkeyHotkeysSamplingPercentage pulumi.IntPtrInput `pulumi:"valkeyHotkeysSamplingPercentage"`
 	// Hot key detection top-K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
@@ -23374,6 +23576,8 @@ type ManagedDatabaseValkeyPropertiesArgs struct {
 	ValkeyPubsubClientOutputBufferLimit pulumi.IntPtrInput `pulumi:"valkeyPubsubClientOutputBufferLimit"`
 	// Require SSL to access Valkey.
 	ValkeySsl pulumi.BoolPtrInput `pulumi:"valkeySsl"`
+	// Valkey TLS certificate authority. Select the certificate authority used by the Valkey TLS endpoint.
+	ValkeySslCa pulumi.StringPtrInput `pulumi:"valkeySslCa"`
 	// Valkey idle connection timeout in seconds.
 	ValkeyTimeout pulumi.IntPtrInput `pulumi:"valkeyTimeout"`
 	// Valkey major version.
@@ -23537,6 +23741,11 @@ func (o ManagedDatabaseValkeyPropertiesOutput) ValkeyActivedefrag() pulumi.BoolP
 	return o.ApplyT(func(v ManagedDatabaseValkeyProperties) *bool { return v.ValkeyActivedefrag }).(pulumi.BoolPtrOutput)
 }
 
+// Forkless save. Take RDB snapshots without the `fork` system call, avoiding the copy-on-write memory spike and the fork pause. Requires Valkey 9.2 or later and no modules in `valkeyModulesEnabled`. Changing it replaces the service nodes.
+func (o ManagedDatabaseValkeyPropertiesOutput) ValkeyForklessSave() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseValkeyProperties) *bool { return v.ValkeyForklessSave }).(pulumi.BoolPtrOutput)
+}
+
 // Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
 func (o ManagedDatabaseValkeyPropertiesOutput) ValkeyHotkeysSamplingPercentage() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ManagedDatabaseValkeyProperties) *int { return v.ValkeyHotkeysSamplingPercentage }).(pulumi.IntPtrOutput)
@@ -23600,6 +23809,11 @@ func (o ManagedDatabaseValkeyPropertiesOutput) ValkeyPubsubClientOutputBufferLim
 // Require SSL to access Valkey.
 func (o ManagedDatabaseValkeyPropertiesOutput) ValkeySsl() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ManagedDatabaseValkeyProperties) *bool { return v.ValkeySsl }).(pulumi.BoolPtrOutput)
+}
+
+// Valkey TLS certificate authority. Select the certificate authority used by the Valkey TLS endpoint.
+func (o ManagedDatabaseValkeyPropertiesOutput) ValkeySslCa() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseValkeyProperties) *string { return v.ValkeySslCa }).(pulumi.StringPtrOutput)
 }
 
 // Valkey idle connection timeout in seconds.
@@ -23796,6 +24010,16 @@ func (o ManagedDatabaseValkeyPropertiesPtrOutput) ValkeyActivedefrag() pulumi.Bo
 	}).(pulumi.BoolPtrOutput)
 }
 
+// Forkless save. Take RDB snapshots without the `fork` system call, avoiding the copy-on-write memory spike and the fork pause. Requires Valkey 9.2 or later and no modules in `valkeyModulesEnabled`. Changing it replaces the service nodes.
+func (o ManagedDatabaseValkeyPropertiesPtrOutput) ValkeyForklessSave() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseValkeyProperties) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ValkeyForklessSave
+	}).(pulumi.BoolPtrOutput)
+}
+
 // Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
 func (o ManagedDatabaseValkeyPropertiesPtrOutput) ValkeyHotkeysSamplingPercentage() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ManagedDatabaseValkeyProperties) *int {
@@ -23924,6 +24148,16 @@ func (o ManagedDatabaseValkeyPropertiesPtrOutput) ValkeySsl() pulumi.BoolPtrOutp
 		}
 		return v.ValkeySsl
 	}).(pulumi.BoolPtrOutput)
+}
+
+// Valkey TLS certificate authority. Select the certificate authority used by the Valkey TLS endpoint.
+func (o ManagedDatabaseValkeyPropertiesPtrOutput) ValkeySslCa() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseValkeyProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ValkeySslCa
+	}).(pulumi.StringPtrOutput)
 }
 
 // Valkey idle connection timeout in seconds.
@@ -30513,6 +30747,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ManagedDatabasePostgresqlPropertiesPtrInput)(nil)).Elem(), ManagedDatabasePostgresqlPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ManagedDatabasePostgresqlPropertiesMigrationInput)(nil)).Elem(), ManagedDatabasePostgresqlPropertiesMigrationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ManagedDatabasePostgresqlPropertiesMigrationPtrInput)(nil)).Elem(), ManagedDatabasePostgresqlPropertiesMigrationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ManagedDatabasePostgresqlPropertiesPgCronInput)(nil)).Elem(), ManagedDatabasePostgresqlPropertiesPgCronArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ManagedDatabasePostgresqlPropertiesPgCronPtrInput)(nil)).Elem(), ManagedDatabasePostgresqlPropertiesPgCronArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ManagedDatabasePostgresqlPropertiesPgauditInput)(nil)).Elem(), ManagedDatabasePostgresqlPropertiesPgauditArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ManagedDatabasePostgresqlPropertiesPgauditPtrInput)(nil)).Elem(), ManagedDatabasePostgresqlPropertiesPgauditArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ManagedDatabasePostgresqlPropertiesPgbouncerInput)(nil)).Elem(), ManagedDatabasePostgresqlPropertiesPgbouncerArgs{})
@@ -30814,6 +31050,8 @@ func init() {
 	pulumi.RegisterOutputType(ManagedDatabasePostgresqlPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(ManagedDatabasePostgresqlPropertiesMigrationOutput{})
 	pulumi.RegisterOutputType(ManagedDatabasePostgresqlPropertiesMigrationPtrOutput{})
+	pulumi.RegisterOutputType(ManagedDatabasePostgresqlPropertiesPgCronOutput{})
+	pulumi.RegisterOutputType(ManagedDatabasePostgresqlPropertiesPgCronPtrOutput{})
 	pulumi.RegisterOutputType(ManagedDatabasePostgresqlPropertiesPgauditOutput{})
 	pulumi.RegisterOutputType(ManagedDatabasePostgresqlPropertiesPgauditPtrOutput{})
 	pulumi.RegisterOutputType(ManagedDatabasePostgresqlPropertiesPgbouncerOutput{})

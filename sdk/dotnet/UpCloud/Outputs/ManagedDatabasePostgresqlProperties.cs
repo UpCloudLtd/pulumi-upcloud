@@ -219,7 +219,7 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// </summary>
         public readonly int? MaxWalSenders;
         /// <summary>
-        /// Sets the maximum number of background processes that the system can support. The default is `8`. Changing this parameter causes a service restart.
+        /// Sets the maximum number of background processes that the system can support. The default is `8` (`10 + number of CPU cores` on PgLake services). Changing this parameter causes a service restart.
         /// </summary>
         public readonly int? MaxWorkerProcesses;
         /// <summary>
@@ -234,6 +234,10 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// Chooses the algorithm for encrypting passwords.
         /// </summary>
         public readonly string? PasswordEncryption;
+        /// <summary>
+        /// pg_cron extension configuration values. System-wide settings for the PgCron extension.
+        /// </summary>
+        public readonly Outputs.ManagedDatabasePostgresqlPropertiesPgCron? PgCron;
         /// <summary>
         /// Sets the time interval in seconds to run pg_partman's scheduled tasks. The default is `3600`.
         /// </summary>
@@ -463,6 +467,8 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
 
             string? passwordEncryption,
 
+            Outputs.ManagedDatabasePostgresqlPropertiesPgCron? pgCron,
+
             int? pgPartmanBgwInterval,
 
             string? pgPartmanBgwRole,
@@ -576,6 +582,7 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
             Migration = migration;
             NodeCount = nodeCount;
             PasswordEncryption = passwordEncryption;
+            PgCron = pgCron;
             PgPartmanBgwInterval = pgPartmanBgwInterval;
             PgPartmanBgwRole = pgPartmanBgwRole;
             PgStatMonitorEnable = pgStatMonitorEnable;

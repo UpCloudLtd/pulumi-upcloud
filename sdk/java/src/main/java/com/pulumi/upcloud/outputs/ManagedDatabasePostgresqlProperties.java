@@ -5,6 +5,7 @@ package com.pulumi.upcloud.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.upcloud.outputs.ManagedDatabasePostgresqlPropertiesMigration;
+import com.pulumi.upcloud.outputs.ManagedDatabasePostgresqlPropertiesPgCron;
 import com.pulumi.upcloud.outputs.ManagedDatabasePostgresqlPropertiesPgaudit;
 import com.pulumi.upcloud.outputs.ManagedDatabasePostgresqlPropertiesPgbouncer;
 import com.pulumi.upcloud.outputs.ManagedDatabasePostgresqlPropertiesPglookout;
@@ -276,7 +277,7 @@ public final class ManagedDatabasePostgresqlProperties {
      */
     private @Nullable Integer maxWalSenders;
     /**
-     * @return Sets the maximum number of background processes that the system can support. The default is `8`. Changing this parameter causes a service restart.
+     * @return Sets the maximum number of background processes that the system can support. The default is `8` (`10 + number of CPU cores` on pgLake services). Changing this parameter causes a service restart.
      * 
      */
     private @Nullable Integer maxWorkerProcesses;
@@ -295,6 +296,11 @@ public final class ManagedDatabasePostgresqlProperties {
      * 
      */
     private @Nullable String passwordEncryption;
+    /**
+     * @return pg_cron extension configuration values. System-wide settings for the pgCron extension.
+     * 
+     */
+    private @Nullable ManagedDatabasePostgresqlPropertiesPgCron pgCron;
     /**
      * @return Sets the time interval in seconds to run pg_partman&#39;s scheduled tasks. The default is `3600`.
      * 
@@ -800,7 +806,7 @@ public final class ManagedDatabasePostgresqlProperties {
         return Optional.ofNullable(this.maxWalSenders);
     }
     /**
-     * @return Sets the maximum number of background processes that the system can support. The default is `8`. Changing this parameter causes a service restart.
+     * @return Sets the maximum number of background processes that the system can support. The default is `8` (`10 + number of CPU cores` on pgLake services). Changing this parameter causes a service restart.
      * 
      */
     public Optional<Integer> maxWorkerProcesses() {
@@ -826,6 +832,13 @@ public final class ManagedDatabasePostgresqlProperties {
      */
     public Optional<String> passwordEncryption() {
         return Optional.ofNullable(this.passwordEncryption);
+    }
+    /**
+     * @return pg_cron extension configuration values. System-wide settings for the pgCron extension.
+     * 
+     */
+    public Optional<ManagedDatabasePostgresqlPropertiesPgCron> pgCron() {
+        return Optional.ofNullable(this.pgCron);
     }
     /**
      * @return Sets the time interval in seconds to run pg_partman&#39;s scheduled tasks. The default is `3600`.
@@ -1095,6 +1108,7 @@ public final class ManagedDatabasePostgresqlProperties {
         private @Nullable ManagedDatabasePostgresqlPropertiesMigration migration;
         private @Nullable Integer nodeCount;
         private @Nullable String passwordEncryption;
+        private @Nullable ManagedDatabasePostgresqlPropertiesPgCron pgCron;
         private @Nullable Integer pgPartmanBgwInterval;
         private @Nullable String pgPartmanBgwRole;
         private @Nullable Boolean pgStatMonitorEnable;
@@ -1182,6 +1196,7 @@ public final class ManagedDatabasePostgresqlProperties {
     	      this.migration = defaults.migration;
     	      this.nodeCount = defaults.nodeCount;
     	      this.passwordEncryption = defaults.passwordEncryption;
+    	      this.pgCron = defaults.pgCron;
     	      this.pgPartmanBgwInterval = defaults.pgPartmanBgwInterval;
     	      this.pgPartmanBgwRole = defaults.pgPartmanBgwRole;
     	      this.pgStatMonitorEnable = defaults.pgStatMonitorEnable;
@@ -1547,6 +1562,12 @@ public final class ManagedDatabasePostgresqlProperties {
             return this;
         }
         @CustomType.Setter
+        public Builder pgCron(@Nullable ManagedDatabasePostgresqlPropertiesPgCron pgCron) {
+
+            this.pgCron = pgCron;
+            return this;
+        }
+        @CustomType.Setter
         public Builder pgPartmanBgwInterval(@Nullable Integer pgPartmanBgwInterval) {
 
             this.pgPartmanBgwInterval = pgPartmanBgwInterval;
@@ -1777,6 +1798,7 @@ public final class ManagedDatabasePostgresqlProperties {
             _resultValue.migration = migration;
             _resultValue.nodeCount = nodeCount;
             _resultValue.passwordEncryption = passwordEncryption;
+            _resultValue.pgCron = pgCron;
             _resultValue.pgPartmanBgwInterval = pgPartmanBgwInterval;
             _resultValue.pgPartmanBgwRole = pgPartmanBgwRole;
             _resultValue.pgStatMonitorEnable = pgStatMonitorEnable;

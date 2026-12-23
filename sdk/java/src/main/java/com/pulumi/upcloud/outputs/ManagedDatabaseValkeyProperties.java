@@ -96,6 +96,11 @@ public final class ManagedDatabaseValkeyProperties {
      */
     private @Nullable Boolean valkeyActivedefrag;
     /**
+     * @return Forkless save. Take RDB snapshots without the `fork` system call, avoiding the copy-on-write memory spike and the fork pause. Requires Valkey 9.2 or later and no modules in `valkeyModulesEnabled`. Changing it replaces the service nodes.
+     * 
+     */
+    private @Nullable Boolean valkeyForklessSave;
+    /**
      * @return Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
      * 
      */
@@ -160,6 +165,11 @@ public final class ManagedDatabaseValkeyProperties {
      * 
      */
     private @Nullable Boolean valkeySsl;
+    /**
+     * @return Valkey TLS certificate authority. Select the certificate authority used by the Valkey TLS endpoint.
+     * 
+     */
+    private @Nullable String valkeySslCa;
     /**
      * @return Valkey idle connection timeout in seconds.
      * 
@@ -285,6 +295,13 @@ public final class ManagedDatabaseValkeyProperties {
         return Optional.ofNullable(this.valkeyActivedefrag);
     }
     /**
+     * @return Forkless save. Take RDB snapshots without the `fork` system call, avoiding the copy-on-write memory spike and the fork pause. Requires Valkey 9.2 or later and no modules in `valkeyModulesEnabled`. Changing it replaces the service nodes.
+     * 
+     */
+    public Optional<Boolean> valkeyForklessSave() {
+        return Optional.ofNullable(this.valkeyForklessSave);
+    }
+    /**
      * @return Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
      * 
      */
@@ -376,6 +393,13 @@ public final class ManagedDatabaseValkeyProperties {
         return Optional.ofNullable(this.valkeySsl);
     }
     /**
+     * @return Valkey TLS certificate authority. Select the certificate authority used by the Valkey TLS endpoint.
+     * 
+     */
+    public Optional<String> valkeySslCa() {
+        return Optional.ofNullable(this.valkeySslCa);
+    }
+    /**
      * @return Valkey idle connection timeout in seconds.
      * 
      */
@@ -415,6 +439,7 @@ public final class ManagedDatabaseValkeyProperties {
         private @Nullable Integer valkeyActiveDefragThresholdLower;
         private @Nullable Integer valkeyActiveExpireEffort;
         private @Nullable Boolean valkeyActivedefrag;
+        private @Nullable Boolean valkeyForklessSave;
         private @Nullable Integer valkeyHotkeysSamplingPercentage;
         private @Nullable Integer valkeyHotkeysTopK;
         private @Nullable Integer valkeyHotkeysWindowSeconds;
@@ -428,6 +453,7 @@ public final class ManagedDatabaseValkeyProperties {
         private @Nullable String valkeyPersistence;
         private @Nullable Integer valkeyPubsubClientOutputBufferLimit;
         private @Nullable Boolean valkeySsl;
+        private @Nullable String valkeySslCa;
         private @Nullable Integer valkeyTimeout;
         private @Nullable String valkeyVersion;
         public Builder() {}
@@ -449,6 +475,7 @@ public final class ManagedDatabaseValkeyProperties {
     	      this.valkeyActiveDefragThresholdLower = defaults.valkeyActiveDefragThresholdLower;
     	      this.valkeyActiveExpireEffort = defaults.valkeyActiveExpireEffort;
     	      this.valkeyActivedefrag = defaults.valkeyActivedefrag;
+    	      this.valkeyForklessSave = defaults.valkeyForklessSave;
     	      this.valkeyHotkeysSamplingPercentage = defaults.valkeyHotkeysSamplingPercentage;
     	      this.valkeyHotkeysTopK = defaults.valkeyHotkeysTopK;
     	      this.valkeyHotkeysWindowSeconds = defaults.valkeyHotkeysWindowSeconds;
@@ -462,6 +489,7 @@ public final class ManagedDatabaseValkeyProperties {
     	      this.valkeyPersistence = defaults.valkeyPersistence;
     	      this.valkeyPubsubClientOutputBufferLimit = defaults.valkeyPubsubClientOutputBufferLimit;
     	      this.valkeySsl = defaults.valkeySsl;
+    	      this.valkeySslCa = defaults.valkeySslCa;
     	      this.valkeyTimeout = defaults.valkeyTimeout;
     	      this.valkeyVersion = defaults.valkeyVersion;
         }
@@ -566,6 +594,12 @@ public final class ManagedDatabaseValkeyProperties {
             return this;
         }
         @CustomType.Setter
+        public Builder valkeyForklessSave(@Nullable Boolean valkeyForklessSave) {
+
+            this.valkeyForklessSave = valkeyForklessSave;
+            return this;
+        }
+        @CustomType.Setter
         public Builder valkeyHotkeysSamplingPercentage(@Nullable Integer valkeyHotkeysSamplingPercentage) {
 
             this.valkeyHotkeysSamplingPercentage = valkeyHotkeysSamplingPercentage;
@@ -647,6 +681,12 @@ public final class ManagedDatabaseValkeyProperties {
             return this;
         }
         @CustomType.Setter
+        public Builder valkeySslCa(@Nullable String valkeySslCa) {
+
+            this.valkeySslCa = valkeySslCa;
+            return this;
+        }
+        @CustomType.Setter
         public Builder valkeyTimeout(@Nullable Integer valkeyTimeout) {
 
             this.valkeyTimeout = valkeyTimeout;
@@ -676,6 +716,7 @@ public final class ManagedDatabaseValkeyProperties {
             _resultValue.valkeyActiveDefragThresholdLower = valkeyActiveDefragThresholdLower;
             _resultValue.valkeyActiveExpireEffort = valkeyActiveExpireEffort;
             _resultValue.valkeyActivedefrag = valkeyActivedefrag;
+            _resultValue.valkeyForklessSave = valkeyForklessSave;
             _resultValue.valkeyHotkeysSamplingPercentage = valkeyHotkeysSamplingPercentage;
             _resultValue.valkeyHotkeysTopK = valkeyHotkeysTopK;
             _resultValue.valkeyHotkeysWindowSeconds = valkeyHotkeysWindowSeconds;
@@ -689,6 +730,7 @@ public final class ManagedDatabaseValkeyProperties {
             _resultValue.valkeyPersistence = valkeyPersistence;
             _resultValue.valkeyPubsubClientOutputBufferLimit = valkeyPubsubClientOutputBufferLimit;
             _resultValue.valkeySsl = valkeySsl;
+            _resultValue.valkeySslCa = valkeySslCa;
             _resultValue.valkeyTimeout = valkeyTimeout;
             _resultValue.valkeyVersion = valkeyVersion;
             return _resultValue;

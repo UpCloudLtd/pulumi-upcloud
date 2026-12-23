@@ -215,6 +215,8 @@ __all__ = [
     'ManagedDatabasePostgresqlPropertiesArgsDict',
     'ManagedDatabasePostgresqlPropertiesMigrationArgs',
     'ManagedDatabasePostgresqlPropertiesMigrationArgsDict',
+    'ManagedDatabasePostgresqlPropertiesPgCronArgs',
+    'ManagedDatabasePostgresqlPropertiesPgCronArgsDict',
     'ManagedDatabasePostgresqlPropertiesPgauditArgs',
     'ManagedDatabasePostgresqlPropertiesPgauditArgsDict',
     'ManagedDatabasePostgresqlPropertiesPgbouncerArgs',
@@ -5567,6 +5569,10 @@ class ManagedDatabaseMysqlPropertiesArgsDict(TypedDict):
     """
     Maximum size for the InnoDB change buffer, as a percentage of the total size of the buffer pool. Default is 25.
     """
+    innodb_change_buffering: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Which changes to secondary indexes InnoDB buffers and applies later: none, inserts, deletes, changes, purges or all. Buffering speeds up bulk loads and write-heavy workloads on tables whose secondary indexes are larger than the buffer pool. Default is all on MySQL 8.0 and none on MySQL 8.4.
+    """
     innodb_flush_neighbors: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent.
@@ -5837,6 +5843,7 @@ class ManagedDatabaseMysqlPropertiesArgs:
                  information_schema_stats_expiry: pulumi.Input[Optional[_builtins.int]] = None,
                  innodb_adaptive_hash_index: pulumi.Input[Optional[_builtins.bool]] = None,
                  innodb_change_buffer_max_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 innodb_change_buffering: pulumi.Input[Optional[_builtins.str]] = None,
                  innodb_flush_neighbors: pulumi.Input[Optional[_builtins.int]] = None,
                  innodb_ft_cache_size: pulumi.Input[Optional[_builtins.int]] = None,
                  innodb_ft_enable_stopword: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -5918,6 +5925,7 @@ class ManagedDatabaseMysqlPropertiesArgs:
         :param pulumi.Input[_builtins.int] information_schema_stats_expiry: The time, in seconds, before cached statistics expire.
         :param pulumi.Input[_builtins.bool] innodb_adaptive_hash_index: Whether InnoDB adaptive hash indexing is enabled. The optimal setting is workload-dependent: it speeds up lookups for some workloads but its internal latch can become a contention point under high concurrency, in which case disabling it can improve throughput.
         :param pulumi.Input[_builtins.int] innodb_change_buffer_max_size: Maximum size for the InnoDB change buffer, as a percentage of the total size of the buffer pool. Default is 25.
+        :param pulumi.Input[_builtins.str] innodb_change_buffering: Which changes to secondary indexes InnoDB buffers and applies later: none, inserts, deletes, changes, purges or all. Buffering speeds up bulk loads and write-heavy workloads on tables whose secondary indexes are larger than the buffer pool. Default is all on MySQL 8.0 and none on MySQL 8.4.
         :param pulumi.Input[_builtins.int] innodb_flush_neighbors: Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent.
         :param pulumi.Input[_builtins.int] innodb_ft_cache_size: The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodb_ft_total_cache_size controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
         :param pulumi.Input[_builtins.bool] innodb_ft_enable_stopword: Whether stopword processing is applied when creating or rebuilding an InnoDB FULLTEXT index. Enabled by default.
@@ -6017,6 +6025,8 @@ class ManagedDatabaseMysqlPropertiesArgs:
             pulumi.set(__self__, "innodb_adaptive_hash_index", innodb_adaptive_hash_index)
         if innodb_change_buffer_max_size is not None:
             pulumi.set(__self__, "innodb_change_buffer_max_size", innodb_change_buffer_max_size)
+        if innodb_change_buffering is not None:
+            pulumi.set(__self__, "innodb_change_buffering", innodb_change_buffering)
         if innodb_flush_neighbors is not None:
             pulumi.set(__self__, "innodb_flush_neighbors", innodb_flush_neighbors)
         if innodb_ft_cache_size is not None:
@@ -6357,6 +6367,18 @@ class ManagedDatabaseMysqlPropertiesArgs:
     @innodb_change_buffer_max_size.setter
     def innodb_change_buffer_max_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "innodb_change_buffer_max_size", value)
+
+    @_builtins.property
+    @pulumi.getter(name="innodbChangeBuffering")
+    def innodb_change_buffering(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Which changes to secondary indexes InnoDB buffers and applies later: none, inserts, deletes, changes, purges or all. Buffering speeds up bulk loads and write-heavy workloads on tables whose secondary indexes are larger than the buffer pool. Default is all on MySQL 8.0 and none on MySQL 8.4.
+        """
+        return pulumi.get(self, "innodb_change_buffering")
+
+    @innodb_change_buffering.setter
+    def innodb_change_buffering(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "innodb_change_buffering", value)
 
     @_builtins.property
     @pulumi.getter(name="innodbFlushNeighbors")
@@ -7663,7 +7685,7 @@ class ManagedDatabaseOpensearchPropertiesArgsDict(TypedDict):
     """
     cluster_filecache_remote_data_ratio: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+    The limit of how much total remote data can be referenced. Controls the ratio of remote data to local disk cache for file caching in remote store configurations. This setting determines how much remote data is cached locally to improve performance. Higher values cache more data locally but consume more disk space.
     """
     cluster_max_shards_per_node: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -7717,7 +7739,7 @@ class ManagedDatabaseOpensearchPropertiesArgsDict(TypedDict):
     """
     enable_searchable_snapshots: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Enable searchable snapshots.
+    (DEPRECATED) Enable searchable snapshots.
     """
     enable_security_audit: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -7843,6 +7865,10 @@ class ManagedDatabaseOpensearchPropertiesArgsDict(TypedDict):
     """
     plugins.ml_commons.connector_access_control_enabled. When set to true, the setting allows admins to control access and permissions to the connector API using backend_roles. Defaults to false.
     """
+    ml_commons_connector_vertexai_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    plugins.ml_commons.connector.vertexai_enabled. Enable or disable the Vertex AI (google_cloud) connector for externally hosted models. Requires version 3.10 or later. Defaults to false.
+    """
     ml_commons_max_model_on_node: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     plugins.ml_commons.max_model_on_node. Maximum number of ML models that can be deployed on a single ML node. Defaults to 10.
@@ -7873,7 +7899,7 @@ class ManagedDatabaseOpensearchPropertiesArgsDict(TypedDict):
     """
     node_search_cache_size: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 5gb. Requires restarting all OpenSearch nodes.
+    The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. Requires restarting all OpenSearch nodes.
     """
     openid: NotRequired[pulumi.Input[Optional['ManagedDatabaseOpensearchPropertiesOpenidArgsDict']]]
     """
@@ -8044,6 +8070,7 @@ class ManagedDatabaseOpensearchPropertiesArgs:
                  knn_memory_circuit_breaker_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  knn_memory_circuit_breaker_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  ml_commons_connector_access_control_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ml_commons_connector_vertexai_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  ml_commons_max_model_on_node: pulumi.Input[Optional[_builtins.int]] = None,
                  ml_commons_model_access_control_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  ml_commons_model_auto_deploy_enable: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -8087,7 +8114,7 @@ class ManagedDatabaseOpensearchPropertiesArgs:
         :param pulumi.Input[_builtins.bool] action_destructive_requires_name: Require explicit index names when deleting.
         :param pulumi.Input['ManagedDatabaseOpensearchPropertiesAuthFailureListenersArgs'] auth_failure_listeners: Opensearch Security Plugin Settings.
         :param pulumi.Input[_builtins.bool] automatic_utility_network_ip_filter: Automatic utility network IP Filter. Automatically allow connections from servers in the utility network within the same zone.
-        :param pulumi.Input[_builtins.int] cluster_filecache_remote_data_ratio: The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+        :param pulumi.Input[_builtins.int] cluster_filecache_remote_data_ratio: The limit of how much total remote data can be referenced. Controls the ratio of remote data to local disk cache for file caching in remote store configurations. This setting determines how much remote data is cached locally to improve performance. Higher values cache more data locally but consume more disk space.
         :param pulumi.Input[_builtins.int] cluster_max_shards_per_node: Controls the number of shards allowed in the cluster per data node.
         :param pulumi.Input[_builtins.bool] cluster_routing_allocation_balance_prefer_primary: When set to true, OpenSearch attempts to evenly distribute the primary shards between the cluster nodes. Enabling this setting does not always guarantee an equal number of primary shards on each node, especially in the event of a failover. Changing this setting to false after it was set to true does not invoke redistribution of primary shards. Default is false.
         :param pulumi.Input[_builtins.int] cluster_routing_allocation_node_concurrent_recoveries: Concurrent incoming/outgoing shard recoveries per node. How many concurrent incoming/outgoing shard recoveries (normally replicas) are allowed to happen on a node. Defaults to node cpu count * 2.
@@ -8100,7 +8127,7 @@ class ManagedDatabaseOpensearchPropertiesArgs:
         :param pulumi.Input[_builtins.str] email_sender_password: Sender password for Opensearch alerts to authenticate with SMTP server. Sender password for Opensearch alerts to authenticate with SMTP server.
         :param pulumi.Input[_builtins.str] email_sender_username: Sender username for Opensearch alerts.
         :param pulumi.Input[_builtins.bool] enable_remote_backed_storage: Enable remote-backed storage.
-        :param pulumi.Input[_builtins.bool] enable_searchable_snapshots: Enable searchable snapshots.
+        :param pulumi.Input[_builtins.bool] enable_searchable_snapshots: (DEPRECATED) Enable searchable snapshots.
         :param pulumi.Input[_builtins.bool] enable_security_audit: Enable/Disable security audit.
         :param pulumi.Input[_builtins.bool] enable_snapshot_api: Enable/Disable snapshot API. Enable/Disable snapshot API for custom repositories, this requires security management to be enabled.
         :param pulumi.Input[_builtins.int] http_max_content_length: Maximum content length for HTTP requests to the OpenSearch HTTP API, in bytes.
@@ -8132,6 +8159,7 @@ class ManagedDatabaseOpensearchPropertiesArgs:
         :param pulumi.Input[_builtins.bool] knn_memory_circuit_breaker_enabled: Enable or disable KNN memory circuit breaker. Defaults to true.
         :param pulumi.Input[_builtins.int] knn_memory_circuit_breaker_limit: Maximum amount of memory in percentage that can be used for the KNN index. Defaults to 50% of the JVM heap size. 0 is used to set it to null which can be used to invalidate caches.
         :param pulumi.Input[_builtins.bool] ml_commons_connector_access_control_enabled: plugins.ml_commons.connector_access_control_enabled. When set to true, the setting allows admins to control access and permissions to the connector API using backend_roles. Defaults to false.
+        :param pulumi.Input[_builtins.bool] ml_commons_connector_vertexai_enabled: plugins.ml_commons.connector.vertexai_enabled. Enable or disable the Vertex AI (google_cloud) connector for externally hosted models. Requires version 3.10 or later. Defaults to false.
         :param pulumi.Input[_builtins.int] ml_commons_max_model_on_node: plugins.ml_commons.max_model_on_node. Maximum number of ML models that can be deployed on a single ML node. Defaults to 10.
         :param pulumi.Input[_builtins.bool] ml_commons_model_access_control_enabled: plugins.ml_commons.model_access_control.enabled. Enable or disable model access control for ML Commons. When enabled, access to ML models is controlled by security permissions. Defaults to false.
         :param pulumi.Input[_builtins.bool] ml_commons_model_auto_deploy_enable: plugins.ml_commons.model_auto_deploy.enable. For externally hosted models only: automatically deploy a model on its first predict request instead of requiring an explicit deploy call first. Defaults to true.
@@ -8139,7 +8167,7 @@ class ManagedDatabaseOpensearchPropertiesArgs:
         :param pulumi.Input[_builtins.int] ml_commons_native_memory_threshold: plugins.ml_commons.native_memory_threshold. Native memory threshold percentage for ML Commons. Controls the maximum percentage of native memory that can be used by ML Commons operations. Defaults to 90%.
         :param pulumi.Input[_builtins.bool] ml_commons_only_run_on_ml_node: plugins.ml_commons.only_run_on_ml_node. Enable or disable running ML Commons tasks only on ML nodes. When enabled, ML tasks will only execute on nodes designated as ML nodes. Defaults to true.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ml_commons_trusted_connector_endpoints_regexes: plugins.ml_commons.trusted_connector_endpoints_regex. Adds the trusted endpoints to the cluster settings. Supports Java regex expressions.
-        :param pulumi.Input[_builtins.str] node_search_cache_size: The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 5gb. Requires restarting all OpenSearch nodes.
+        :param pulumi.Input[_builtins.str] node_search_cache_size: The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. Requires restarting all OpenSearch nodes.
         :param pulumi.Input['ManagedDatabaseOpensearchPropertiesOpenidArgs'] openid: OpenSearch OpenID Connect Configuration.
         :param pulumi.Input['ManagedDatabaseOpensearchPropertiesOpensearchDashboardsArgs'] opensearch_dashboards: OpenSearch Dashboards settings.
         :param pulumi.Input[_builtins.bool] override_main_response_version: Compatibility mode sets OpenSearch to report its version as 7.10 so clients continue to work. Default is false. Deprecated and ignored for service version 3.3 and higher.
@@ -8271,6 +8299,8 @@ class ManagedDatabaseOpensearchPropertiesArgs:
             pulumi.set(__self__, "knn_memory_circuit_breaker_limit", knn_memory_circuit_breaker_limit)
         if ml_commons_connector_access_control_enabled is not None:
             pulumi.set(__self__, "ml_commons_connector_access_control_enabled", ml_commons_connector_access_control_enabled)
+        if ml_commons_connector_vertexai_enabled is not None:
+            pulumi.set(__self__, "ml_commons_connector_vertexai_enabled", ml_commons_connector_vertexai_enabled)
         if ml_commons_max_model_on_node is not None:
             pulumi.set(__self__, "ml_commons_max_model_on_node", ml_commons_max_model_on_node)
         if ml_commons_model_access_control_enabled is not None:
@@ -8400,7 +8430,7 @@ class ManagedDatabaseOpensearchPropertiesArgs:
     @pulumi.getter(name="clusterFilecacheRemoteDataRatio")
     def cluster_filecache_remote_data_ratio(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+        The limit of how much total remote data can be referenced. Controls the ratio of remote data to local disk cache for file caching in remote store configurations. This setting determines how much remote data is cached locally to improve performance. Higher values cache more data locally but consume more disk space.
         """
         return pulumi.get(self, "cluster_filecache_remote_data_ratio")
 
@@ -8574,7 +8604,7 @@ class ManagedDatabaseOpensearchPropertiesArgs:
     @pulumi.getter(name="enableSearchableSnapshots")
     def enable_searchable_snapshots(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Enable searchable snapshots.
+        (DEPRECATED) Enable searchable snapshots.
         """
         return pulumi.get(self, "enable_searchable_snapshots")
 
@@ -8955,6 +8985,18 @@ class ManagedDatabaseOpensearchPropertiesArgs:
         pulumi.set(self, "ml_commons_connector_access_control_enabled", value)
 
     @_builtins.property
+    @pulumi.getter(name="mlCommonsConnectorVertexaiEnabled")
+    def ml_commons_connector_vertexai_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        plugins.ml_commons.connector.vertexai_enabled. Enable or disable the Vertex AI (google_cloud) connector for externally hosted models. Requires version 3.10 or later. Defaults to false.
+        """
+        return pulumi.get(self, "ml_commons_connector_vertexai_enabled")
+
+    @ml_commons_connector_vertexai_enabled.setter
+    def ml_commons_connector_vertexai_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "ml_commons_connector_vertexai_enabled", value)
+
+    @_builtins.property
     @pulumi.getter(name="mlCommonsMaxModelOnNode")
     def ml_commons_max_model_on_node(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -9042,7 +9084,7 @@ class ManagedDatabaseOpensearchPropertiesArgs:
     @pulumi.getter(name="nodeSearchCacheSize")
     def node_search_cache_size(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 5gb. Requires restarting all OpenSearch nodes.
+        The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. Requires restarting all OpenSearch nodes.
         """
         return pulumi.get(self, "node_search_cache_size")
 
@@ -12520,7 +12562,7 @@ class ManagedDatabasePostgresqlPropertiesArgsDict(TypedDict):
     """
     max_worker_processes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Sets the maximum number of background processes that the system can support. The default is `8`. Changing this parameter causes a service restart.
+    Sets the maximum number of background processes that the system can support. The default is `8` (`10 + number of CPU cores` on pg_lake services). Changing this parameter causes a service restart.
     """
     migration: NotRequired[pulumi.Input[Optional['ManagedDatabasePostgresqlPropertiesMigrationArgsDict']]]
     """
@@ -12533,6 +12575,10 @@ class ManagedDatabasePostgresqlPropertiesArgsDict(TypedDict):
     password_encryption: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Chooses the algorithm for encrypting passwords.
+    """
+    pg_cron: NotRequired[pulumi.Input[Optional['ManagedDatabasePostgresqlPropertiesPgCronArgsDict']]]
+    """
+    pg_cron extension configuration values. System-wide settings for the pg_cron extension.
     """
     pg_partman_bgw_interval: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -12709,6 +12755,7 @@ class ManagedDatabasePostgresqlPropertiesArgs:
                  migration: pulumi.Input[Optional['ManagedDatabasePostgresqlPropertiesMigrationArgs']] = None,
                  node_count: pulumi.Input[Optional[_builtins.int]] = None,
                  password_encryption: pulumi.Input[Optional[_builtins.str]] = None,
+                 pg_cron: pulumi.Input[Optional['ManagedDatabasePostgresqlPropertiesPgCronArgs']] = None,
                  pg_partman_bgw_interval: pulumi.Input[Optional[_builtins.int]] = None,
                  pg_partman_bgw_role: pulumi.Input[Optional[_builtins.str]] = None,
                  pg_stat_monitor_enable: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -12790,10 +12837,11 @@ class ManagedDatabasePostgresqlPropertiesArgs:
         :param pulumi.Input[_builtins.int] max_standby_streaming_delay: Max standby streaming delay in milliseconds. The default is `30000` (upstream default).
         :param pulumi.Input[_builtins.int] max_sync_workers_per_subscription: Maximum number of synchronization workers per subscription. The default is `2`.
         :param pulumi.Input[_builtins.int] max_wal_senders: PostgreSQL maximum WAL senders. The default is `20`. Changing this parameter causes a service restart.
-        :param pulumi.Input[_builtins.int] max_worker_processes: Sets the maximum number of background processes that the system can support. The default is `8`. Changing this parameter causes a service restart.
+        :param pulumi.Input[_builtins.int] max_worker_processes: Sets the maximum number of background processes that the system can support. The default is `8` (`10 + number of CPU cores` on pg_lake services). Changing this parameter causes a service restart.
         :param pulumi.Input['ManagedDatabasePostgresqlPropertiesMigrationArgs'] migration: Migrate data from existing server.
         :param pulumi.Input[_builtins.int] node_count: Number of nodes for the service.
         :param pulumi.Input[_builtins.str] password_encryption: Chooses the algorithm for encrypting passwords.
+        :param pulumi.Input['ManagedDatabasePostgresqlPropertiesPgCronArgs'] pg_cron: pg_cron extension configuration values. System-wide settings for the pg_cron extension.
         :param pulumi.Input[_builtins.int] pg_partman_bgw_interval: Sets the time interval in seconds to run pg_partman's scheduled tasks. The default is `3600`.
         :param pulumi.Input[_builtins.str] pg_partman_bgw_role: Controls which role to use for pg_partman's scheduled background tasks.
         :param pulumi.Input[_builtins.bool] pg_stat_monitor_enable: Enable pg_stat_monitor extension if available for the current cluster. Enable the pg_stat_monitor extension. Changing this parameter causes a service restart. When this extension is enabled, pg_stat_statements results for utility commands are unreliable.
@@ -12934,6 +12982,8 @@ class ManagedDatabasePostgresqlPropertiesArgs:
             pulumi.set(__self__, "node_count", node_count)
         if password_encryption is not None:
             pulumi.set(__self__, "password_encryption", password_encryption)
+        if pg_cron is not None:
+            pulumi.set(__self__, "pg_cron", pg_cron)
         if pg_partman_bgw_interval is not None:
             pulumi.set(__self__, "pg_partman_bgw_interval", pg_partman_bgw_interval)
         if pg_partman_bgw_role is not None:
@@ -13609,7 +13659,7 @@ class ManagedDatabasePostgresqlPropertiesArgs:
     @pulumi.getter(name="maxWorkerProcesses")
     def max_worker_processes(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Sets the maximum number of background processes that the system can support. The default is `8`. Changing this parameter causes a service restart.
+        Sets the maximum number of background processes that the system can support. The default is `8` (`10 + number of CPU cores` on pg_lake services). Changing this parameter causes a service restart.
         """
         return pulumi.get(self, "max_worker_processes")
 
@@ -13652,6 +13702,18 @@ class ManagedDatabasePostgresqlPropertiesArgs:
     @password_encryption.setter
     def password_encryption(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "password_encryption", value)
+
+    @_builtins.property
+    @pulumi.getter(name="pgCron")
+    def pg_cron(self) -> pulumi.Input[Optional['ManagedDatabasePostgresqlPropertiesPgCronArgs']]:
+        """
+        pg_cron extension configuration values. System-wide settings for the pg_cron extension.
+        """
+        return pulumi.get(self, "pg_cron")
+
+    @pg_cron.setter
+    def pg_cron(self, value: pulumi.Input[Optional['ManagedDatabasePostgresqlPropertiesPgCronArgs']]):
+        pulumi.set(self, "pg_cron", value)
 
     @_builtins.property
     @pulumi.getter(name="pgPartmanBgwInterval")
@@ -14189,6 +14251,35 @@ class ManagedDatabasePostgresqlPropertiesMigrationArgs:
     @username.setter
     def username(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "username", value)
+
+
+class ManagedDatabasePostgresqlPropertiesPgCronArgsDict(TypedDict):
+    max_running_jobs: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Maximum number of pg_cron jobs that can run concurrently. Only applied to services with the granite service architecture; legacy services accept the value but do not apply it. When omitted, PostgreSQL applies the pg_cron default for the active scheduler mode. Must not exceed max_worker_processes minus one. Changing this parameter causes a service restart.
+    """
+
+@pulumi.input_type
+class ManagedDatabasePostgresqlPropertiesPgCronArgs:
+    def __init__(__self__, *,
+                 max_running_jobs: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.int] max_running_jobs: Maximum number of pg_cron jobs that can run concurrently. Only applied to services with the granite service architecture; legacy services accept the value but do not apply it. When omitted, PostgreSQL applies the pg_cron default for the active scheduler mode. Must not exceed max_worker_processes minus one. Changing this parameter causes a service restart.
+        """
+        if max_running_jobs is not None:
+            pulumi.set(__self__, "max_running_jobs", max_running_jobs)
+
+    @_builtins.property
+    @pulumi.getter(name="maxRunningJobs")
+    def max_running_jobs(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum number of pg_cron jobs that can run concurrently. Only applied to services with the granite service architecture; legacy services accept the value but do not apply it. When omitted, PostgreSQL applies the pg_cron default for the active scheduler mode. Must not exceed max_worker_processes minus one. Changing this parameter causes a service restart.
+        """
+        return pulumi.get(self, "max_running_jobs")
+
+    @max_running_jobs.setter
+    def max_running_jobs(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_running_jobs", value)
 
 
 class ManagedDatabasePostgresqlPropertiesPgauditArgsDict(TypedDict):
@@ -15327,6 +15418,10 @@ class ManagedDatabaseValkeyPropertiesArgsDict(TypedDict):
     """
     Active memory defragmentation. Enable active memory defragmentation. When enabled, Valkey relocates objects off sparsely-used memory pages to reduce fragmentation and return memory to the operating system. Defragmentation runs on the main thread and consumes CPU, so it may increase latency under load.
     """
+    valkey_forkless_save: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Forkless save. Take RDB snapshots without the `fork` system call, avoiding the copy-on-write memory spike and the fork pause. Requires Valkey 9.2 or later and no modules in `valkey_modules_enabled`. Changing it replaces the service nodes.
+    """
     valkey_hotkeys_sampling_percentage: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkey_hotkeys_top_k` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
@@ -15379,6 +15474,10 @@ class ManagedDatabaseValkeyPropertiesArgsDict(TypedDict):
     """
     Require SSL to access Valkey.
     """
+    valkey_ssl_ca: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Valkey TLS certificate authority. Select the certificate authority used by the Valkey TLS endpoint.
+    """
     valkey_timeout: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Valkey idle connection timeout in seconds.
@@ -15407,6 +15506,7 @@ class ManagedDatabaseValkeyPropertiesArgs:
                  valkey_active_defrag_threshold_lower: pulumi.Input[Optional[_builtins.int]] = None,
                  valkey_active_expire_effort: pulumi.Input[Optional[_builtins.int]] = None,
                  valkey_activedefrag: pulumi.Input[Optional[_builtins.bool]] = None,
+                 valkey_forkless_save: pulumi.Input[Optional[_builtins.bool]] = None,
                  valkey_hotkeys_sampling_percentage: pulumi.Input[Optional[_builtins.int]] = None,
                  valkey_hotkeys_top_k: pulumi.Input[Optional[_builtins.int]] = None,
                  valkey_hotkeys_window_seconds: pulumi.Input[Optional[_builtins.int]] = None,
@@ -15420,6 +15520,7 @@ class ManagedDatabaseValkeyPropertiesArgs:
                  valkey_persistence: pulumi.Input[Optional[_builtins.str]] = None,
                  valkey_pubsub_client_output_buffer_limit: pulumi.Input[Optional[_builtins.int]] = None,
                  valkey_ssl: pulumi.Input[Optional[_builtins.bool]] = None,
+                 valkey_ssl_ca: pulumi.Input[Optional[_builtins.str]] = None,
                  valkey_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  valkey_version: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -15439,6 +15540,7 @@ class ManagedDatabaseValkeyPropertiesArgs:
         :param pulumi.Input[_builtins.int] valkey_active_defrag_threshold_lower: Active defrag minimum fragmentation percentage. Minimum percentage of fragmentation before active defragmentation starts. Only takes effect when `valkey_activedefrag` is enabled.
         :param pulumi.Input[_builtins.int] valkey_active_expire_effort: Active expire effort. Valkey reclaims expired keys both when accessed and in the background. The background process scans for expired keys to free memory. Increasing the active-expire-effort setting (default 1, max 10) uses more CPU to reclaim expired keys faster, reducing memory usage but potentially increasing latency.
         :param pulumi.Input[_builtins.bool] valkey_activedefrag: Active memory defragmentation. Enable active memory defragmentation. When enabled, Valkey relocates objects off sparsely-used memory pages to reduce fragmentation and return memory to the operating system. Defragmentation runs on the main thread and consumes CPU, so it may increase latency under load.
+        :param pulumi.Input[_builtins.bool] valkey_forkless_save: Forkless save. Take RDB snapshots without the `fork` system call, avoiding the copy-on-write memory spike and the fork pause. Requires Valkey 9.2 or later and no modules in `valkey_modules_enabled`. Changing it replaces the service nodes.
         :param pulumi.Input[_builtins.int] valkey_hotkeys_sampling_percentage: Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkey_hotkeys_top_k` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
         :param pulumi.Input[_builtins.int] valkey_hotkeys_top_k: Hot key detection top-K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
         :param pulumi.Input[_builtins.int] valkey_hotkeys_window_seconds: Hot key detection window. Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkey_hotkeys_top_k` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
@@ -15452,6 +15554,7 @@ class ManagedDatabaseValkeyPropertiesArgs:
         :param pulumi.Input[_builtins.str] valkey_persistence: Valkey persistence. Controls whether Valkey writes RDB dumps to disk. With `rdb`, RDB dumps are written for backups on the backup schedule and, if `frequent_snapshots` is enabled, every 10 minutes so the service can recover recent data after a restart. With `off`, no RDB dumps are written at all: backups and forking are unavailable, `frequent_snapshots` and `backup_hour`/`backup_minute` have no effect, and all data is lost if the service restarts or is powered off.
         :param pulumi.Input[_builtins.int] valkey_pubsub_client_output_buffer_limit: Pub/sub client output buffer hard limit in MB. Set output buffer limit for pub / sub clients in MB. The value is the hard limit, the soft limit is 1/4 of the hard limit. When setting the limit, be mindful of the available memory in the selected service plan.
         :param pulumi.Input[_builtins.bool] valkey_ssl: Require SSL to access Valkey.
+        :param pulumi.Input[_builtins.str] valkey_ssl_ca: Valkey TLS certificate authority. Select the certificate authority used by the Valkey TLS endpoint.
         :param pulumi.Input[_builtins.int] valkey_timeout: Valkey idle connection timeout in seconds.
         :param pulumi.Input[_builtins.str] valkey_version: Valkey major version.
         """
@@ -15487,6 +15590,8 @@ class ManagedDatabaseValkeyPropertiesArgs:
             pulumi.set(__self__, "valkey_active_expire_effort", valkey_active_expire_effort)
         if valkey_activedefrag is not None:
             pulumi.set(__self__, "valkey_activedefrag", valkey_activedefrag)
+        if valkey_forkless_save is not None:
+            pulumi.set(__self__, "valkey_forkless_save", valkey_forkless_save)
         if valkey_hotkeys_sampling_percentage is not None:
             pulumi.set(__self__, "valkey_hotkeys_sampling_percentage", valkey_hotkeys_sampling_percentage)
         if valkey_hotkeys_top_k is not None:
@@ -15513,6 +15618,8 @@ class ManagedDatabaseValkeyPropertiesArgs:
             pulumi.set(__self__, "valkey_pubsub_client_output_buffer_limit", valkey_pubsub_client_output_buffer_limit)
         if valkey_ssl is not None:
             pulumi.set(__self__, "valkey_ssl", valkey_ssl)
+        if valkey_ssl_ca is not None:
+            pulumi.set(__self__, "valkey_ssl_ca", valkey_ssl_ca)
         if valkey_timeout is not None:
             pulumi.set(__self__, "valkey_timeout", valkey_timeout)
         if valkey_version is not None:
@@ -15711,6 +15818,18 @@ class ManagedDatabaseValkeyPropertiesArgs:
         pulumi.set(self, "valkey_activedefrag", value)
 
     @_builtins.property
+    @pulumi.getter(name="valkeyForklessSave")
+    def valkey_forkless_save(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Forkless save. Take RDB snapshots without the `fork` system call, avoiding the copy-on-write memory spike and the fork pause. Requires Valkey 9.2 or later and no modules in `valkey_modules_enabled`. Changing it replaces the service nodes.
+        """
+        return pulumi.get(self, "valkey_forkless_save")
+
+    @valkey_forkless_save.setter
+    def valkey_forkless_save(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "valkey_forkless_save", value)
+
+    @_builtins.property
     @pulumi.getter(name="valkeyHotkeysSamplingPercentage")
     def valkey_hotkeys_sampling_percentage(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -15865,6 +15984,18 @@ class ManagedDatabaseValkeyPropertiesArgs:
     @valkey_ssl.setter
     def valkey_ssl(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "valkey_ssl", value)
+
+    @_builtins.property
+    @pulumi.getter(name="valkeySslCa")
+    def valkey_ssl_ca(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Valkey TLS certificate authority. Select the certificate authority used by the Valkey TLS endpoint.
+        """
+        return pulumi.get(self, "valkey_ssl_ca")
+
+    @valkey_ssl_ca.setter
+    def valkey_ssl_ca(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "valkey_ssl_ca", value)
 
     @_builtins.property
     @pulumi.getter(name="valkeyTimeout")

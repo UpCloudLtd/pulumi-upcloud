@@ -336,7 +336,7 @@ namespace UpCloud.Pulumi.UpCloud.Inputs
         public Input<int>? MaxWalSenders { get; set; }
 
         /// <summary>
-        /// Sets the maximum number of background processes that the system can support. The default is `8`. Changing this parameter causes a service restart.
+        /// Sets the maximum number of background processes that the system can support. The default is `8` (`10 + number of CPU cores` on PgLake services). Changing this parameter causes a service restart.
         /// </summary>
         [Input("maxWorkerProcesses")]
         public Input<int>? MaxWorkerProcesses { get; set; }
@@ -368,6 +368,12 @@ namespace UpCloud.Pulumi.UpCloud.Inputs
                 _passwordEncryption = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        /// <summary>
+        /// pg_cron extension configuration values. System-wide settings for the PgCron extension.
+        /// </summary>
+        [Input("pgCron")]
+        public Input<Inputs.ManagedDatabasePostgresqlPropertiesPgCronGetArgs>? PgCron { get; set; }
 
         /// <summary>
         /// Sets the time interval in seconds to run pg_partman's scheduled tasks. The default is `3600`.

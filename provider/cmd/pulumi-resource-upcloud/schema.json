@@ -2032,6 +2032,10 @@
                     "type": "integer",
                     "description": "Maximum size for the InnoDB change buffer, as a percentage of the total size of the buffer pool. Default is 25.\n"
                 },
+                "innodbChangeBuffering": {
+                    "type": "string",
+                    "description": "Which changes to secondary indexes InnoDB buffers and applies later: none, inserts, deletes, changes, purges or all. Buffering speeds up bulk loads and write-heavy workloads on tables whose secondary indexes are larger than the buffer pool. Default is all on MySQL 8.0 and none on MySQL 8.4.\n"
+                },
                 "innodbFlushNeighbors": {
                     "type": "integer",
                     "description": "Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent.\n"
@@ -2306,6 +2310,7 @@
                         "informationSchemaStatsExpiry",
                         "innodbAdaptiveHashIndex",
                         "innodbChangeBufferMaxSize",
+                        "innodbChangeBuffering",
                         "innodbFlushNeighbors",
                         "innodbFtCacheSize",
                         "innodbFtEnableStopword",
@@ -2567,7 +2572,7 @@
                 },
                 "clusterFilecacheRemoteDataRatio": {
                     "type": "integer",
-                    "description": "The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.\n"
+                    "description": "The limit of how much total remote data can be referenced. Controls the ratio of remote data to local disk cache for file caching in remote store configurations. This setting determines how much remote data is cached locally to improve performance. Higher values cache more data locally but consume more disk space.\n"
                 },
                 "clusterMaxShardsPerNode": {
                     "type": "integer",
@@ -2632,7 +2637,7 @@
                 },
                 "enableSearchableSnapshots": {
                     "type": "boolean",
-                    "description": "Enable searchable snapshots.\n"
+                    "description": "(DEPRECATED) Enable searchable snapshots.\n"
                 },
                 "enableSecurityAudit": {
                     "type": "boolean",
@@ -2764,6 +2769,10 @@
                     "type": "boolean",
                     "description": "plugins.ml_commons.connector_access_control_enabled. When set to true, the setting allows admins to control access and permissions to the connector API using backend_roles. Defaults to false.\n"
                 },
+                "mlCommonsConnectorVertexaiEnabled": {
+                    "type": "boolean",
+                    "description": "plugins.ml_commons.connector.vertexai_enabled. Enable or disable the Vertex AI (google_cloud) connector for externally hosted models. Requires version 3.10 or later. Defaults to false.\n"
+                },
                 "mlCommonsMaxModelOnNode": {
                     "type": "integer",
                     "description": "plugins.ml_commons.max_model_on_node. Maximum number of ML models that can be deployed on a single ML node. Defaults to 10.\n"
@@ -2797,7 +2806,7 @@
                 },
                 "nodeSearchCacheSize": {
                     "type": "string",
-                    "description": "The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 5gb. Requires restarting all OpenSearch nodes.\n"
+                    "description": "The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. Requires restarting all OpenSearch nodes.\n"
                 },
                 "openid": {
                     "$ref": "#/types/upcloud:index/ManagedDatabaseOpensearchPropertiesOpenid:ManagedDatabaseOpensearchPropertiesOpenid",
@@ -2969,6 +2978,7 @@
                         "knnMemoryCircuitBreakerEnabled",
                         "knnMemoryCircuitBreakerLimit",
                         "mlCommonsConnectorAccessControlEnabled",
+                        "mlCommonsConnectorVertexaiEnabled",
                         "mlCommonsMaxModelOnNode",
                         "mlCommonsModelAccessControlEnabled",
                         "mlCommonsModelAutoDeployEnable",
@@ -4162,7 +4172,7 @@
                 },
                 "maxWorkerProcesses": {
                     "type": "integer",
-                    "description": "Sets the maximum number of background processes that the system can support. The default is \u003cspan pulumi-lang-nodejs=\"`8`\" pulumi-lang-dotnet=\"`8`\" pulumi-lang-go=\"`8`\" pulumi-lang-python=\"`8`\" pulumi-lang-yaml=\"`8`\" pulumi-lang-java=\"`8`\" pulumi-lang-hcl=\"`8`\"\u003e`8`\u003c/span\u003e. Changing this parameter causes a service restart.\n"
+                    "description": "Sets the maximum number of background processes that the system can support. The default is \u003cspan pulumi-lang-nodejs=\"`8`\" pulumi-lang-dotnet=\"`8`\" pulumi-lang-go=\"`8`\" pulumi-lang-python=\"`8`\" pulumi-lang-yaml=\"`8`\" pulumi-lang-java=\"`8`\" pulumi-lang-hcl=\"`8`\"\u003e`8`\u003c/span\u003e (`10 + number of CPU cores` on\u003cspan pulumi-lang-nodejs=\" pgLake \" pulumi-lang-dotnet=\" PgLake \" pulumi-lang-go=\" pgLake \" pulumi-lang-python=\" pg_lake \" pulumi-lang-yaml=\" pgLake \" pulumi-lang-java=\" pgLake \" pulumi-lang-hcl=\" pg_lake \"\u003e pgLake \u003c/span\u003eservices). Changing this parameter causes a service restart.\n"
                 },
                 "migration": {
                     "$ref": "#/types/upcloud:index/ManagedDatabasePostgresqlPropertiesMigration:ManagedDatabasePostgresqlPropertiesMigration",
@@ -4176,6 +4186,10 @@
                     "type": "string",
                     "description": "Chooses the algorithm for encrypting passwords.\n",
                     "secret": true
+                },
+                "pgCron": {
+                    "$ref": "#/types/upcloud:index/ManagedDatabasePostgresqlPropertiesPgCron:ManagedDatabasePostgresqlPropertiesPgCron",
+                    "description": "pg_cron extension configuration values. System-wide settings for the\u003cspan pulumi-lang-nodejs=\" pgCron \" pulumi-lang-dotnet=\" PgCron \" pulumi-lang-go=\" pgCron \" pulumi-lang-python=\" pg_cron \" pulumi-lang-yaml=\" pgCron \" pulumi-lang-java=\" pgCron \" pulumi-lang-hcl=\" pg_cron \"\u003e pgCron \u003c/span\u003eextension.\n"
                 },
                 "pgPartmanBgwInterval": {
                     "type": "integer",
@@ -4434,6 +4448,22 @@
                         "port",
                         "ssl",
                         "username"
+                    ]
+                }
+            }
+        },
+        "upcloud:index/ManagedDatabasePostgresqlPropertiesPgCron:ManagedDatabasePostgresqlPropertiesPgCron": {
+            "properties": {
+                "maxRunningJobs": {
+                    "type": "integer",
+                    "description": "Maximum number of\u003cspan pulumi-lang-nodejs=\" pgCron \" pulumi-lang-dotnet=\" PgCron \" pulumi-lang-go=\" pgCron \" pulumi-lang-python=\" pg_cron \" pulumi-lang-yaml=\" pgCron \" pulumi-lang-java=\" pgCron \" pulumi-lang-hcl=\" pg_cron \"\u003e pgCron \u003c/span\u003ejobs that can run concurrently. Only applied to services with the granite service architecture; legacy services accept the value but do not apply it. When omitted, PostgreSQL applies the\u003cspan pulumi-lang-nodejs=\" pgCron \" pulumi-lang-dotnet=\" PgCron \" pulumi-lang-go=\" pgCron \" pulumi-lang-python=\" pg_cron \" pulumi-lang-yaml=\" pgCron \" pulumi-lang-java=\" pgCron \" pulumi-lang-hcl=\" pg_cron \"\u003e pgCron \u003c/span\u003edefault for the active scheduler mode. Must not exceed\u003cspan pulumi-lang-nodejs=\" maxWorkerProcesses \" pulumi-lang-dotnet=\" MaxWorkerProcesses \" pulumi-lang-go=\" maxWorkerProcesses \" pulumi-lang-python=\" max_worker_processes \" pulumi-lang-yaml=\" maxWorkerProcesses \" pulumi-lang-java=\" maxWorkerProcesses \" pulumi-lang-hcl=\" max_worker_processes \"\u003e maxWorkerProcesses \u003c/span\u003eminus one. Changing this parameter causes a service restart.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "maxRunningJobs"
                     ]
                 }
             }
@@ -4862,6 +4892,10 @@
                     "type": "boolean",
                     "description": "Active memory defragmentation. Enable active memory defragmentation. When enabled, Valkey relocates objects off sparsely-used memory pages to reduce fragmentation and return memory to the operating system. Defragmentation runs on the main thread and consumes CPU, so it may increase latency under load.\n"
                 },
+                "valkeyForklessSave": {
+                    "type": "boolean",
+                    "description": "Forkless save. Take RDB snapshots without the \u003cspan pulumi-lang-nodejs=\"`fork`\" pulumi-lang-dotnet=\"`Fork`\" pulumi-lang-go=\"`fork`\" pulumi-lang-python=\"`fork`\" pulumi-lang-yaml=\"`fork`\" pulumi-lang-java=\"`fork`\" pulumi-lang-hcl=\"`fork`\"\u003e`fork`\u003c/span\u003e system call, avoiding the copy-on-write memory spike and the fork pause. Requires Valkey 9.2 or later and no modules in \u003cspan pulumi-lang-nodejs=\"`valkeyModulesEnabled`\" pulumi-lang-dotnet=\"`ValkeyModulesEnabled`\" pulumi-lang-go=\"`valkeyModulesEnabled`\" pulumi-lang-python=\"`valkey_modules_enabled`\" pulumi-lang-yaml=\"`valkeyModulesEnabled`\" pulumi-lang-java=\"`valkeyModulesEnabled`\" pulumi-lang-hcl=\"`valkey_modules_enabled`\"\u003e`valkeyModulesEnabled`\u003c/span\u003e. Changing it replaces the service nodes.\n"
+                },
                 "valkeyHotkeysSamplingPercentage": {
                     "type": "integer",
                     "description": "Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when \u003cspan pulumi-lang-nodejs=\"`valkeyHotkeysTopK`\" pulumi-lang-dotnet=\"`ValkeyHotkeysTopK`\" pulumi-lang-go=\"`valkeyHotkeysTopK`\" pulumi-lang-python=\"`valkey_hotkeys_top_k`\" pulumi-lang-yaml=\"`valkeyHotkeysTopK`\" pulumi-lang-java=\"`valkeyHotkeysTopK`\" pulumi-lang-hcl=\"`valkey_hotkeys_top_k`\"\u003e`valkeyHotkeysTopK`\u003c/span\u003e is above 0. Defaults to 1. Requires Valkey 9.2 or later.\n"
@@ -4917,6 +4951,10 @@
                     "type": "boolean",
                     "description": "Require SSL to access Valkey.\n"
                 },
+                "valkeySslCa": {
+                    "type": "string",
+                    "description": "Valkey TLS certificate authority. Select the certificate authority used by the Valkey TLS endpoint.\n"
+                },
                 "valkeyTimeout": {
                     "type": "integer",
                     "description": "Valkey idle connection timeout in seconds.\n"
@@ -4945,6 +4983,7 @@
                         "valkeyActiveDefragThresholdLower",
                         "valkeyActiveExpireEffort",
                         "valkeyActivedefrag",
+                        "valkeyForklessSave",
                         "valkeyHotkeysSamplingPercentage",
                         "valkeyHotkeysTopK",
                         "valkeyHotkeysWindowSeconds",
@@ -4958,6 +4997,7 @@
                         "valkeyPersistence",
                         "valkeyPubsubClientOutputBufferLimit",
                         "valkeySsl",
+                        "valkeySslCa",
                         "valkeyTimeout",
                         "valkeyVersion"
                     ]
