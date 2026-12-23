@@ -6,6 +6,7 @@ package com.pulumi.upcloud.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.upcloud.inputs.ManagedDatabasePostgresqlPropertiesMigrationArgs;
+import com.pulumi.upcloud.inputs.ManagedDatabasePostgresqlPropertiesPgCronArgs;
 import com.pulumi.upcloud.inputs.ManagedDatabasePostgresqlPropertiesPgauditArgs;
 import com.pulumi.upcloud.inputs.ManagedDatabasePostgresqlPropertiesPgbouncerArgs;
 import com.pulumi.upcloud.inputs.ManagedDatabasePostgresqlPropertiesPglookoutArgs;
@@ -790,14 +791,14 @@ public final class ManagedDatabasePostgresqlPropertiesArgs extends com.pulumi.re
     }
 
     /**
-     * Sets the maximum number of background processes that the system can support. The default is `8`. Changing this parameter causes a service restart.
+     * Sets the maximum number of background processes that the system can support. The default is `8` (`10 + number of CPU cores` on pgLake services). Changing this parameter causes a service restart.
      * 
      */
     @Import(name="maxWorkerProcesses")
     private @Nullable Output<Integer> maxWorkerProcesses;
 
     /**
-     * @return Sets the maximum number of background processes that the system can support. The default is `8`. Changing this parameter causes a service restart.
+     * @return Sets the maximum number of background processes that the system can support. The default is `8` (`10 + number of CPU cores` on pgLake services). Changing this parameter causes a service restart.
      * 
      */
     public Optional<Output<Integer>> maxWorkerProcesses() {
@@ -847,6 +848,21 @@ public final class ManagedDatabasePostgresqlPropertiesArgs extends com.pulumi.re
      */
     public Optional<Output<String>> passwordEncryption() {
         return Optional.ofNullable(this.passwordEncryption);
+    }
+
+    /**
+     * pg_cron extension configuration values. System-wide settings for the pgCron extension.
+     * 
+     */
+    @Import(name="pgCron")
+    private @Nullable Output<ManagedDatabasePostgresqlPropertiesPgCronArgs> pgCron;
+
+    /**
+     * @return pg_cron extension configuration values. System-wide settings for the pgCron extension.
+     * 
+     */
+    public Optional<Output<ManagedDatabasePostgresqlPropertiesPgCronArgs>> pgCron() {
+        return Optional.ofNullable(this.pgCron);
     }
 
     /**
@@ -1342,6 +1358,7 @@ public final class ManagedDatabasePostgresqlPropertiesArgs extends com.pulumi.re
         this.migration = $.migration;
         this.nodeCount = $.nodeCount;
         this.passwordEncryption = $.passwordEncryption;
+        this.pgCron = $.pgCron;
         this.pgPartmanBgwInterval = $.pgPartmanBgwInterval;
         this.pgPartmanBgwRole = $.pgPartmanBgwRole;
         this.pgStatMonitorEnable = $.pgStatMonitorEnable;
@@ -2473,7 +2490,7 @@ public final class ManagedDatabasePostgresqlPropertiesArgs extends com.pulumi.re
         }
 
         /**
-         * @param maxWorkerProcesses Sets the maximum number of background processes that the system can support. The default is `8`. Changing this parameter causes a service restart.
+         * @param maxWorkerProcesses Sets the maximum number of background processes that the system can support. The default is `8` (`10 + number of CPU cores` on pgLake services). Changing this parameter causes a service restart.
          * 
          * @return builder
          * 
@@ -2484,7 +2501,7 @@ public final class ManagedDatabasePostgresqlPropertiesArgs extends com.pulumi.re
         }
 
         /**
-         * @param maxWorkerProcesses Sets the maximum number of background processes that the system can support. The default is `8`. Changing this parameter causes a service restart.
+         * @param maxWorkerProcesses Sets the maximum number of background processes that the system can support. The default is `8` (`10 + number of CPU cores` on pgLake services). Changing this parameter causes a service restart.
          * 
          * @return builder
          * 
@@ -2554,6 +2571,27 @@ public final class ManagedDatabasePostgresqlPropertiesArgs extends com.pulumi.re
          */
         public Builder passwordEncryption(String passwordEncryption) {
             return passwordEncryption(Output.of(passwordEncryption));
+        }
+
+        /**
+         * @param pgCron pg_cron extension configuration values. System-wide settings for the pgCron extension.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder pgCron(@Nullable Output<ManagedDatabasePostgresqlPropertiesPgCronArgs> pgCron) {
+            $.pgCron = pgCron;
+            return this;
+        }
+
+        /**
+         * @param pgCron pg_cron extension configuration values. System-wide settings for the pgCron extension.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder pgCron(ManagedDatabasePostgresqlPropertiesPgCronArgs pgCron) {
+            return pgCron(Output.of(pgCron));
         }
 
         /**

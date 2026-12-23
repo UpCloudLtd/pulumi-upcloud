@@ -260,6 +260,21 @@ public final class ManagedDatabaseValkeyPropertiesArgs extends com.pulumi.resour
     }
 
     /**
+     * Forkless save. Take RDB snapshots without the `fork` system call, avoiding the copy-on-write memory spike and the fork pause. Requires Valkey 9.2 or later and no modules in `valkeyModulesEnabled`. Changing it replaces the service nodes.
+     * 
+     */
+    @Import(name="valkeyForklessSave")
+    private @Nullable Output<Boolean> valkeyForklessSave;
+
+    /**
+     * @return Forkless save. Take RDB snapshots without the `fork` system call, avoiding the copy-on-write memory spike and the fork pause. Requires Valkey 9.2 or later and no modules in `valkeyModulesEnabled`. Changing it replaces the service nodes.
+     * 
+     */
+    public Optional<Output<Boolean>> valkeyForklessSave() {
+        return Optional.ofNullable(this.valkeyForklessSave);
+    }
+
+    /**
      * Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
      * 
      */
@@ -455,6 +470,21 @@ public final class ManagedDatabaseValkeyPropertiesArgs extends com.pulumi.resour
     }
 
     /**
+     * Valkey TLS certificate authority. Select the certificate authority used by the Valkey TLS endpoint.
+     * 
+     */
+    @Import(name="valkeySslCa")
+    private @Nullable Output<String> valkeySslCa;
+
+    /**
+     * @return Valkey TLS certificate authority. Select the certificate authority used by the Valkey TLS endpoint.
+     * 
+     */
+    public Optional<Output<String>> valkeySslCa() {
+        return Optional.ofNullable(this.valkeySslCa);
+    }
+
+    /**
      * Valkey idle connection timeout in seconds.
      * 
      */
@@ -503,6 +533,7 @@ public final class ManagedDatabaseValkeyPropertiesArgs extends com.pulumi.resour
         this.valkeyActiveDefragThresholdLower = $.valkeyActiveDefragThresholdLower;
         this.valkeyActiveExpireEffort = $.valkeyActiveExpireEffort;
         this.valkeyActivedefrag = $.valkeyActivedefrag;
+        this.valkeyForklessSave = $.valkeyForklessSave;
         this.valkeyHotkeysSamplingPercentage = $.valkeyHotkeysSamplingPercentage;
         this.valkeyHotkeysTopK = $.valkeyHotkeysTopK;
         this.valkeyHotkeysWindowSeconds = $.valkeyHotkeysWindowSeconds;
@@ -516,6 +547,7 @@ public final class ManagedDatabaseValkeyPropertiesArgs extends com.pulumi.resour
         this.valkeyPersistence = $.valkeyPersistence;
         this.valkeyPubsubClientOutputBufferLimit = $.valkeyPubsubClientOutputBufferLimit;
         this.valkeySsl = $.valkeySsl;
+        this.valkeySslCa = $.valkeySslCa;
         this.valkeyTimeout = $.valkeyTimeout;
         this.valkeyVersion = $.valkeyVersion;
     }
@@ -885,6 +917,27 @@ public final class ManagedDatabaseValkeyPropertiesArgs extends com.pulumi.resour
         }
 
         /**
+         * @param valkeyForklessSave Forkless save. Take RDB snapshots without the `fork` system call, avoiding the copy-on-write memory spike and the fork pause. Requires Valkey 9.2 or later and no modules in `valkeyModulesEnabled`. Changing it replaces the service nodes.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyForklessSave(@Nullable Output<Boolean> valkeyForklessSave) {
+            $.valkeyForklessSave = valkeyForklessSave;
+            return this;
+        }
+
+        /**
+         * @param valkeyForklessSave Forkless save. Take RDB snapshots without the `fork` system call, avoiding the copy-on-write memory spike and the fork pause. Requires Valkey 9.2 or later and no modules in `valkeyModulesEnabled`. Changing it replaces the service nodes.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyForklessSave(Boolean valkeyForklessSave) {
+            return valkeyForklessSave(Output.of(valkeyForklessSave));
+        }
+
+        /**
          * @param valkeyHotkeysSamplingPercentage Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
          * 
          * @return builder
@@ -1165,6 +1218,27 @@ public final class ManagedDatabaseValkeyPropertiesArgs extends com.pulumi.resour
          */
         public Builder valkeySsl(Boolean valkeySsl) {
             return valkeySsl(Output.of(valkeySsl));
+        }
+
+        /**
+         * @param valkeySslCa Valkey TLS certificate authority. Select the certificate authority used by the Valkey TLS endpoint.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeySslCa(@Nullable Output<String> valkeySslCa) {
+            $.valkeySslCa = valkeySslCa;
+            return this;
+        }
+
+        /**
+         * @param valkeySslCa Valkey TLS certificate authority. Select the certificate authority used by the Valkey TLS endpoint.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeySslCa(String valkeySslCa) {
+            return valkeySslCa(Output.of(valkeySslCa));
         }
 
         /**

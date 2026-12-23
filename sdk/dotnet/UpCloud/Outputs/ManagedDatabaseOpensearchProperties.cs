@@ -31,7 +31,7 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// </summary>
         public readonly bool? AutomaticUtilityNetworkIpFilter;
         /// <summary>
-        /// The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+        /// The limit of how much total remote data can be referenced. Controls the ratio of remote data to local disk cache for file caching in remote store configurations. This setting determines how much remote data is cached locally to improve performance. Higher values cache more data locally but consume more disk space.
         /// </summary>
         public readonly int? ClusterFilecacheRemoteDataRatio;
         /// <summary>
@@ -85,7 +85,7 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// </summary>
         public readonly bool? EnableRemoteBackedStorage;
         /// <summary>
-        /// Enable searchable snapshots.
+        /// (DEPRECATED) Enable searchable snapshots.
         /// </summary>
         public readonly bool? EnableSearchableSnapshots;
         /// <summary>
@@ -213,6 +213,10 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// </summary>
         public readonly bool? MlCommonsConnectorAccessControlEnabled;
         /// <summary>
+        /// plugins.ml_commons.connector.vertexai_enabled. Enable or disable the Vertex AI (google_cloud) connector for externally hosted models. Requires version 3.10 or later. Defaults to false.
+        /// </summary>
+        public readonly bool? MlCommonsConnectorVertexaiEnabled;
+        /// <summary>
         /// plugins.ml_commons.max_model_on_node. Maximum number of ML models that can be deployed on a single ML node. Defaults to 10.
         /// </summary>
         public readonly int? MlCommonsMaxModelOnNode;
@@ -241,7 +245,7 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// </summary>
         public readonly ImmutableArray<string> MlCommonsTrustedConnectorEndpointsRegexes;
         /// <summary>
-        /// The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 5gb. Requires restarting all OpenSearch nodes.
+        /// The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. Requires restarting all OpenSearch nodes.
         /// </summary>
         public readonly string? NodeSearchCacheSize;
         /// <summary>
@@ -463,6 +467,8 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
 
             bool? mlCommonsConnectorAccessControlEnabled,
 
+            bool? mlCommonsConnectorVertexaiEnabled,
+
             int? mlCommonsMaxModelOnNode,
 
             bool? mlCommonsModelAccessControlEnabled,
@@ -590,6 +596,7 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
             KnnMemoryCircuitBreakerEnabled = knnMemoryCircuitBreakerEnabled;
             KnnMemoryCircuitBreakerLimit = knnMemoryCircuitBreakerLimit;
             MlCommonsConnectorAccessControlEnabled = mlCommonsConnectorAccessControlEnabled;
+            MlCommonsConnectorVertexaiEnabled = mlCommonsConnectorVertexaiEnabled;
             MlCommonsMaxModelOnNode = mlCommonsMaxModelOnNode;
             MlCommonsModelAccessControlEnabled = mlCommonsModelAccessControlEnabled;
             MlCommonsModelAutoDeployEnable = mlCommonsModelAutoDeployEnable;

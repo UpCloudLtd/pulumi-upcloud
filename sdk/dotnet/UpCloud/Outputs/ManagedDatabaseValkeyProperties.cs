@@ -79,6 +79,10 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// </summary>
         public readonly bool? ValkeyActivedefrag;
         /// <summary>
+        /// Forkless save. Take RDB snapshots without the `Fork` system call, avoiding the copy-on-write memory spike and the fork pause. Requires Valkey 9.2 or later and no modules in `ValkeyModulesEnabled`. Changing it replaces the service nodes.
+        /// </summary>
+        public readonly bool? ValkeyForklessSave;
+        /// <summary>
         /// Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `ValkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
         /// </summary>
         public readonly int? ValkeyHotkeysSamplingPercentage;
@@ -131,6 +135,10 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// </summary>
         public readonly bool? ValkeySsl;
         /// <summary>
+        /// Valkey TLS certificate authority. Select the certificate authority used by the Valkey TLS endpoint.
+        /// </summary>
+        public readonly string? ValkeySslCa;
+        /// <summary>
         /// Valkey idle connection timeout in seconds.
         /// </summary>
         public readonly int? ValkeyTimeout;
@@ -173,6 +181,8 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
 
             bool? valkeyActivedefrag,
 
+            bool? valkeyForklessSave,
+
             int? valkeyHotkeysSamplingPercentage,
 
             int? valkeyHotkeysTopK,
@@ -199,6 +209,8 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
 
             bool? valkeySsl,
 
+            string? valkeySslCa,
+
             int? valkeyTimeout,
 
             string? valkeyVersion)
@@ -219,6 +231,7 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
             ValkeyActiveDefragThresholdLower = valkeyActiveDefragThresholdLower;
             ValkeyActiveExpireEffort = valkeyActiveExpireEffort;
             ValkeyActivedefrag = valkeyActivedefrag;
+            ValkeyForklessSave = valkeyForklessSave;
             ValkeyHotkeysSamplingPercentage = valkeyHotkeysSamplingPercentage;
             ValkeyHotkeysTopK = valkeyHotkeysTopK;
             ValkeyHotkeysWindowSeconds = valkeyHotkeysWindowSeconds;
@@ -232,6 +245,7 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
             ValkeyPersistence = valkeyPersistence;
             ValkeyPubsubClientOutputBufferLimit = valkeyPubsubClientOutputBufferLimit;
             ValkeySsl = valkeySsl;
+            ValkeySslCa = valkeySslCa;
             ValkeyTimeout = valkeyTimeout;
             ValkeyVersion = valkeyVersion;
         }

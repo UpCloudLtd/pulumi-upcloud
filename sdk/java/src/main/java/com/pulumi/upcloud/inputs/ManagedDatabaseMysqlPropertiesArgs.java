@@ -292,6 +292,21 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
     }
 
     /**
+     * Which changes to secondary indexes InnoDB buffers and applies later: none, inserts, deletes, changes, purges or all. Buffering speeds up bulk loads and write-heavy workloads on tables whose secondary indexes are larger than the buffer pool. Default is all on MySQL 8.0 and none on MySQL 8.4.
+     * 
+     */
+    @Import(name="innodbChangeBuffering")
+    private @Nullable Output<String> innodbChangeBuffering;
+
+    /**
+     * @return Which changes to secondary indexes InnoDB buffers and applies later: none, inserts, deletes, changes, purges or all. Buffering speeds up bulk loads and write-heavy workloads on tables whose secondary indexes are larger than the buffer pool. Default is all on MySQL 8.0 and none on MySQL 8.4.
+     * 
+     */
+    public Optional<Output<String>> innodbChangeBuffering() {
+        return Optional.ofNullable(this.innodbChangeBuffering);
+    }
+
+    /**
      * Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent.
      * 
      */
@@ -1242,6 +1257,7 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
         this.informationSchemaStatsExpiry = $.informationSchemaStatsExpiry;
         this.innodbAdaptiveHashIndex = $.innodbAdaptiveHashIndex;
         this.innodbChangeBufferMaxSize = $.innodbChangeBufferMaxSize;
+        this.innodbChangeBuffering = $.innodbChangeBuffering;
         this.innodbFlushNeighbors = $.innodbFlushNeighbors;
         this.innodbFtCacheSize = $.innodbFtCacheSize;
         this.innodbFtEnableStopword = $.innodbFtEnableStopword;
@@ -1700,6 +1716,27 @@ public final class ManagedDatabaseMysqlPropertiesArgs extends com.pulumi.resourc
          */
         public Builder innodbChangeBufferMaxSize(Integer innodbChangeBufferMaxSize) {
             return innodbChangeBufferMaxSize(Output.of(innodbChangeBufferMaxSize));
+        }
+
+        /**
+         * @param innodbChangeBuffering Which changes to secondary indexes InnoDB buffers and applies later: none, inserts, deletes, changes, purges or all. Buffering speeds up bulk loads and write-heavy workloads on tables whose secondary indexes are larger than the buffer pool. Default is all on MySQL 8.0 and none on MySQL 8.4.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder innodbChangeBuffering(@Nullable Output<String> innodbChangeBuffering) {
+            $.innodbChangeBuffering = innodbChangeBuffering;
+            return this;
+        }
+
+        /**
+         * @param innodbChangeBuffering Which changes to secondary indexes InnoDB buffers and applies later: none, inserts, deletes, changes, purges or all. Buffering speeds up bulk loads and write-heavy workloads on tables whose secondary indexes are larger than the buffer pool. Default is all on MySQL 8.0 and none on MySQL 8.4.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder innodbChangeBuffering(String innodbChangeBuffering) {
+            return innodbChangeBuffering(Output.of(innodbChangeBuffering));
         }
 
         /**

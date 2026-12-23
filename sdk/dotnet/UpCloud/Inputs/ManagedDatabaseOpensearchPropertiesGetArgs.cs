@@ -38,7 +38,7 @@ namespace UpCloud.Pulumi.UpCloud.Inputs
         public Input<bool>? AutomaticUtilityNetworkIpFilter { get; set; }
 
         /// <summary>
-        /// The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+        /// The limit of how much total remote data can be referenced. Controls the ratio of remote data to local disk cache for file caching in remote store configurations. This setting determines how much remote data is cached locally to improve performance. Higher values cache more data locally but consume more disk space.
         /// </summary>
         [Input("clusterFilecacheRemoteDataRatio")]
         public Input<int>? ClusterFilecacheRemoteDataRatio { get; set; }
@@ -144,7 +144,7 @@ namespace UpCloud.Pulumi.UpCloud.Inputs
         public Input<bool>? EnableRemoteBackedStorage { get; set; }
 
         /// <summary>
-        /// Enable searchable snapshots.
+        /// (DEPRECATED) Enable searchable snapshots.
         /// </summary>
         [Input("enableSearchableSnapshots")]
         public Input<bool>? EnableSearchableSnapshots { get; set; }
@@ -348,6 +348,12 @@ namespace UpCloud.Pulumi.UpCloud.Inputs
         public Input<bool>? MlCommonsConnectorAccessControlEnabled { get; set; }
 
         /// <summary>
+        /// plugins.ml_commons.connector.vertexai_enabled. Enable or disable the Vertex AI (google_cloud) connector for externally hosted models. Requires version 3.10 or later. Defaults to false.
+        /// </summary>
+        [Input("mlCommonsConnectorVertexaiEnabled")]
+        public Input<bool>? MlCommonsConnectorVertexaiEnabled { get; set; }
+
+        /// <summary>
         /// plugins.ml_commons.max_model_on_node. Maximum number of ML models that can be deployed on a single ML node. Defaults to 10.
         /// </summary>
         [Input("mlCommonsMaxModelOnNode")]
@@ -396,7 +402,7 @@ namespace UpCloud.Pulumi.UpCloud.Inputs
         }
 
         /// <summary>
-        /// The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 5gb. Requires restarting all OpenSearch nodes.
+        /// The limit of how much total remote data can be referenced. Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. Requires restarting all OpenSearch nodes.
         /// </summary>
         [Input("nodeSearchCacheSize")]
         public Input<string>? NodeSearchCacheSize { get; set; }

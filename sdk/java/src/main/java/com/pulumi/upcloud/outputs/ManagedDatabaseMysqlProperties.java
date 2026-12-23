@@ -108,6 +108,11 @@ public final class ManagedDatabaseMysqlProperties {
      */
     private @Nullable Integer innodbChangeBufferMaxSize;
     /**
+     * @return Which changes to secondary indexes InnoDB buffers and applies later: none, inserts, deletes, changes, purges or all. Buffering speeds up bulk loads and write-heavy workloads on tables whose secondary indexes are larger than the buffer pool. Default is all on MySQL 8.0 and none on MySQL 8.4.
+     * 
+     */
+    private @Nullable String innodbChangeBuffering;
+    /**
      * @return Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent.
      * 
      */
@@ -544,6 +549,13 @@ public final class ManagedDatabaseMysqlProperties {
      */
     public Optional<Integer> innodbChangeBufferMaxSize() {
         return Optional.ofNullable(this.innodbChangeBufferMaxSize);
+    }
+    /**
+     * @return Which changes to secondary indexes InnoDB buffers and applies later: none, inserts, deletes, changes, purges or all. Buffering speeds up bulk loads and write-heavy workloads on tables whose secondary indexes are larger than the buffer pool. Default is all on MySQL 8.0 and none on MySQL 8.4.
+     * 
+     */
+    public Optional<String> innodbChangeBuffering() {
+        return Optional.ofNullable(this.innodbChangeBuffering);
     }
     /**
      * @return Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent.
@@ -1007,6 +1019,7 @@ public final class ManagedDatabaseMysqlProperties {
         private @Nullable Integer informationSchemaStatsExpiry;
         private @Nullable Boolean innodbAdaptiveHashIndex;
         private @Nullable Integer innodbChangeBufferMaxSize;
+        private @Nullable String innodbChangeBuffering;
         private @Nullable Integer innodbFlushNeighbors;
         private @Nullable Integer innodbFtCacheSize;
         private @Nullable Boolean innodbFtEnableStopword;
@@ -1090,6 +1103,7 @@ public final class ManagedDatabaseMysqlProperties {
     	      this.informationSchemaStatsExpiry = defaults.informationSchemaStatsExpiry;
     	      this.innodbAdaptiveHashIndex = defaults.innodbAdaptiveHashIndex;
     	      this.innodbChangeBufferMaxSize = defaults.innodbChangeBufferMaxSize;
+    	      this.innodbChangeBuffering = defaults.innodbChangeBuffering;
     	      this.innodbFlushNeighbors = defaults.innodbFlushNeighbors;
     	      this.innodbFtCacheSize = defaults.innodbFtCacheSize;
     	      this.innodbFtEnableStopword = defaults.innodbFtEnableStopword;
@@ -1260,6 +1274,12 @@ public final class ManagedDatabaseMysqlProperties {
         public Builder innodbChangeBufferMaxSize(@Nullable Integer innodbChangeBufferMaxSize) {
 
             this.innodbChangeBufferMaxSize = innodbChangeBufferMaxSize;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder innodbChangeBuffering(@Nullable String innodbChangeBuffering) {
+
+            this.innodbChangeBuffering = innodbChangeBuffering;
             return this;
         }
         @CustomType.Setter
@@ -1657,6 +1677,7 @@ public final class ManagedDatabaseMysqlProperties {
             _resultValue.informationSchemaStatsExpiry = informationSchemaStatsExpiry;
             _resultValue.innodbAdaptiveHashIndex = innodbAdaptiveHashIndex;
             _resultValue.innodbChangeBufferMaxSize = innodbChangeBufferMaxSize;
+            _resultValue.innodbChangeBuffering = innodbChangeBuffering;
             _resultValue.innodbFlushNeighbors = innodbFlushNeighbors;
             _resultValue.innodbFtCacheSize = innodbFtCacheSize;
             _resultValue.innodbFtEnableStopword = innodbFtEnableStopword;

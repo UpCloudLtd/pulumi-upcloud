@@ -87,6 +87,10 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
         /// </summary>
         public readonly int? InnodbChangeBufferMaxSize;
         /// <summary>
+        /// Which changes to secondary indexes InnoDB buffers and applies later: none, inserts, deletes, changes, purges or all. Buffering speeds up bulk loads and write-heavy workloads on tables whose secondary indexes are larger than the buffer pool. Default is all on MySQL 8.0 and none on MySQL 8.4.
+        /// </summary>
+        public readonly string? InnodbChangeBuffering;
+        /// <summary>
         /// Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent.
         /// </summary>
         public readonly int? InnodbFlushNeighbors;
@@ -373,6 +377,8 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
 
             int? innodbChangeBufferMaxSize,
 
+            string? innodbChangeBuffering,
+
             int? innodbFlushNeighbors,
 
             int? innodbFtCacheSize,
@@ -515,6 +521,7 @@ namespace UpCloud.Pulumi.UpCloud.Outputs
             InformationSchemaStatsExpiry = informationSchemaStatsExpiry;
             InnodbAdaptiveHashIndex = innodbAdaptiveHashIndex;
             InnodbChangeBufferMaxSize = innodbChangeBufferMaxSize;
+            InnodbChangeBuffering = innodbChangeBuffering;
             InnodbFlushNeighbors = innodbFlushNeighbors;
             InnodbFtCacheSize = innodbFtCacheSize;
             InnodbFtEnableStopword = innodbFtEnableStopword;
