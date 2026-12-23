@@ -193,6 +193,9 @@
                     }
                 }
             },
+            "upcloud_loadbalancer_authority_certificate_bundle": {
+                "current": "upcloud:index/loadbalancerAuthorityCertificateBundle:LoadbalancerAuthorityCertificateBundle"
+            },
             "upcloud_loadbalancer_backend": {
                 "current": "upcloud:index/loadbalancerBackend:LoadbalancerBackend",
                 "fields": {
@@ -1057,6 +1060,7 @@
             "upcloud_kubernetes_cluster_authentication": {},
             "upcloud_kubernetes_node_group": {},
             "upcloud_loadbalancer": {},
+            "upcloud_loadbalancer_authority_certificate_bundle": {},
             "upcloud_loadbalancer_backend": {},
             "upcloud_loadbalancer_backend_tls_config": {},
             "upcloud_loadbalancer_dynamic_backend_member": {},
@@ -1108,6 +1112,7 @@
             "upcloud:index/kubernetesClusterAuthentication:KubernetesClusterAuthentication": 1,
             "upcloud:index/kubernetesNodeGroup:KubernetesNodeGroup": 1,
             "upcloud:index/loadbalancer:Loadbalancer": 1,
+            "upcloud:index/loadbalancerAuthorityCertificateBundle:LoadbalancerAuthorityCertificateBundle": 1,
             "upcloud:index/loadbalancerBackend:LoadbalancerBackend": 1,
             "upcloud:index/loadbalancerBackendTlsConfig:LoadbalancerBackendTlsConfig": 1,
             "upcloud:index/loadbalancerDynamicBackendMember:LoadbalancerDynamicBackendMember": 1,
