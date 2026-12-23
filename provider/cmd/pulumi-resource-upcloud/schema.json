@@ -8422,6 +8422,99 @@
                 "type": "object"
             }
         },
+        "upcloud:index/loadbalancerAuthorityCertificateBundle:LoadbalancerAuthorityCertificateBundle": {
+            "description": "This resource represents authority certificate bundle. Authority certificate bundles contain CA certificates that are used to verify the certificates presented by the backend members.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as std from \"@pulumi/std\";\nimport * as upcloud from \"@upcloud/pulumi-upcloud\";\n\nconst config = new pulumi.Config();\nconst caCertificatePath = config.require(\"caCertificatePath\");\nconst lbCbA1 = new upcloud.LoadbalancerAuthorityCertificateBundle(\"lb_cb_a1\", {\n    name: \"lb-cb-a1-test\",\n    certificate: std.base64encode({\n        input: std.file({\n            input: caCertificatePath,\n        }).result,\n    }).result,\n});\n```\n```python\nimport pulumi\nimport pulumi_std as std\nimport pulumi_upcloud as upcloud\n\nconfig = pulumi.Config()\nca_certificate_path = config.require(\"caCertificatePath\")\nlb_cb_a1 = upcloud.LoadbalancerAuthorityCertificateBundle(\"lb_cb_a1\",\n    name=\"lb-cb-a1-test\",\n    certificate=std.base64encode(input=std.file(input=ca_certificate_path)[\"result\"])[\"result\"])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Std = Pulumi.Std;\nusing UpCloud = UpCloud.Pulumi.UpCloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var config = new Config();\n    var caCertificatePath = config.Require(\"caCertificatePath\");\n    var lbCbA1 = new UpCloud.LoadbalancerAuthorityCertificateBundle(\"lb_cb_a1\", new()\n    {\n        Name = \"lb-cb-a1-test\",\n        Certificate = Std.Base64encode.Invoke(new()\n        {\n            Input = Std.File.Invoke(new()\n            {\n                Input = caCertificatePath,\n            }).Result,\n        }).Result,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/UpCloudLtd/pulumi-upcloud/sdk/go/upcloud\"\n\t\"github.com/pulumi/pulumi-std/sdk/go/std\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tcfg := config.New(ctx, \"\")\n\t\tcaCertificatePath := cfg.Require(\"caCertificatePath\")\n\t\tinvokeBase64encode, err := std.Base64encode(ctx, map[string]interface{}{\n\t\t\t\"input\": std.File(ctx, map[string]string{\n\t\t\t\t\"input\": caCertificatePath,\n\t\t\t}, nil).Result,\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = upcloud.NewLoadbalancerAuthorityCertificateBundle(ctx, \"lb_cb_a1\", \u0026upcloud.LoadbalancerAuthorityCertificateBundleArgs{\n\t\t\tName:        pulumi.String(\"lb-cb-a1-test\"),\n\t\t\tCertificate: invokeBase64encode.Result.(pulumi.String),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    upcloud = {\n      source = \"pulumi/upcloud\"\n    }\n  }\n}\n\nresource \"upcloud_loadbalancer_authority_certificate_bundle\" \"lb_cb_a1\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name        = \"lb-cb-a1-test\"\n  certificate = base64encode(file(var.caCertificatePath))\n}\nvariable \"caCertificatePath\" {\n  type = string\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.upcloud.LoadbalancerAuthorityCertificateBundle;\nimport com.pulumi.upcloud.LoadbalancerAuthorityCertificateBundleArgs;\nimport com.pulumi.std.StdFunctions;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var config = ctx.config();\n        final var caCertificatePath = config.require(\"caCertificatePath\");\n        var lbCbA1 = new LoadbalancerAuthorityCertificateBundle(\"lbCbA1\", LoadbalancerAuthorityCertificateBundleArgs.builder()\n            .name(\"lb-cb-a1-test\")\n            .certificate(StdFunctions.base64encode(Map.of(\"input\", StdFunctions.file(Map.of(\"input\", caCertificatePath)).get(\"result\"))).get(\"result\"))\n            .build());\n\n    }\n}\n```\n```yaml\nconfiguration:\n  caCertificatePath:\n    type: string\nresources:\n  lbCbA1:\n    type: upcloud:LoadbalancerAuthorityCertificateBundle\n    name: lb_cb_a1\n    properties:\n      name: lb-cb-a1-test\n      certificate:\n        fn::invoke:\n          function: std:base64encode\n          arguments:\n            input:\n              fn::invoke:\n                function: std:file\n                arguments:\n                  input: ${caCertificatePath}\n                return: result\n          return: result\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "properties": {
+                "certificate": {
+                    "type": "string",
+                    "description": "Certificate authority (CA) certificate as base64 encoded string. Must be in PEM format. Can be used in backend TLS configuration to verify the certificates of the backend members against a private CA."
+                },
+                "labels": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "User defined key-value pairs to classify the authority certificate bundle."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The name of the certificate bundle. Must be unique within customer account."
+                },
+                "notAfter": {
+                    "type": "string",
+                    "description": "The time after which a certificate is no longer valid."
+                },
+                "notBefore": {
+                    "type": "string",
+                    "description": "The time on which a certificate becomes valid."
+                },
+                "operationalState": {
+                    "type": "string",
+                    "description": "The service operational state indicates the service's current operational, effective state. Managed by the system."
+                }
+            },
+            "required": [
+                "certificate",
+                "labels",
+                "name",
+                "notAfter",
+                "notBefore",
+                "operationalState"
+            ],
+            "inputProperties": {
+                "certificate": {
+                    "type": "string",
+                    "description": "Certificate authority (CA) certificate as base64 encoded string. Must be in PEM format. Can be used in backend TLS configuration to verify the certificates of the backend members against a private CA."
+                },
+                "labels": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "User defined key-value pairs to classify the authority certificate bundle."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The name of the certificate bundle. Must be unique within customer account."
+                }
+            },
+            "requiredInputs": [
+                "certificate"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering LoadbalancerAuthorityCertificateBundle resources.\n",
+                "properties": {
+                    "certificate": {
+                        "type": "string",
+                        "description": "Certificate authority (CA) certificate as base64 encoded string. Must be in PEM format. Can be used in backend TLS configuration to verify the certificates of the backend members against a private CA."
+                    },
+                    "labels": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "User defined key-value pairs to classify the authority certificate bundle."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "The name of the certificate bundle. Must be unique within customer account."
+                    },
+                    "notAfter": {
+                        "type": "string",
+                        "description": "The time after which a certificate is no longer valid."
+                    },
+                    "notBefore": {
+                        "type": "string",
+                        "description": "The time on which a certificate becomes valid."
+                    },
+                    "operationalState": {
+                        "type": "string",
+                        "description": "The service operational state indicates the service's current operational, effective state. Managed by the system."
+                    }
+                },
+                "type": "object"
+            }
+        },
         "upcloud:index/loadbalancerBackend:LoadbalancerBackend": {
             "description": "This resource represents load balancer backend service.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as upcloud from \"@upcloud/pulumi-upcloud\";\n\nconst config = new pulumi.Config();\nconst lbZone = config.get(\"lbZone\") || \"fi-hel2\";\nconst lbNetwork = new upcloud.Network(\"lb_network\", {\n    ipNetwork: {\n        address: \"10.0.0.0/24\",\n        dhcp: true,\n        family: \"IPv4\",\n    },\n    name: \"lb-test-net\",\n    zone: lbZone,\n});\nconst lb = new upcloud.Loadbalancer(\"lb\", {\n    configuredStatus: \"started\",\n    name: \"lb-test\",\n    plan: \"development\",\n    zone: lbZone,\n    network: upcloudNetwork.lbNetwork.id,\n});\nconst lbBe1 = new upcloud.LoadbalancerBackend(\"lb_be_1\", {\n    loadbalancer: upcloudLoadbalancer.lb.id,\n    name: \"lb-be-1-test\",\n});\n```\n```python\nimport pulumi\nimport pulumi_upcloud as upcloud\n\nconfig = pulumi.Config()\nlb_zone = config.get(\"lbZone\")\nif lb_zone is None:\n    lb_zone = \"fi-hel2\"\nlb_network = upcloud.Network(\"lb_network\",\n    ip_network={\n        \"address\": \"10.0.0.0/24\",\n        \"dhcp\": True,\n        \"family\": \"IPv4\",\n    },\n    name=\"lb-test-net\",\n    zone=lb_zone)\nlb = upcloud.Loadbalancer(\"lb\",\n    configured_status=\"started\",\n    name=\"lb-test\",\n    plan=\"development\",\n    zone=lb_zone,\n    network=upcloud_network[\"lbNetwork\"][\"id\"])\nlb_be1 = upcloud.LoadbalancerBackend(\"lb_be_1\",\n    loadbalancer=upcloud_loadbalancer[\"lb\"][\"id\"],\n    name=\"lb-be-1-test\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing UpCloud = UpCloud.Pulumi.UpCloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var config = new Config();\n    var lbZone = config.Get(\"lbZone\") ?? \"fi-hel2\";\n    var lbNetwork = new UpCloud.Network(\"lb_network\", new()\n    {\n        IpNetwork = new UpCloud.Inputs.NetworkIpNetworkArgs\n        {\n            Address = \"10.0.0.0/24\",\n            Dhcp = true,\n            Family = \"IPv4\",\n        },\n        Name = \"lb-test-net\",\n        Zone = lbZone,\n    });\n\n    var lb = new UpCloud.Loadbalancer(\"lb\", new()\n    {\n        ConfiguredStatus = \"started\",\n        Name = \"lb-test\",\n        Plan = \"development\",\n        Zone = lbZone,\n        Network = upcloudNetwork.LbNetwork.Id,\n    });\n\n    var lbBe1 = new UpCloud.LoadbalancerBackend(\"lb_be_1\", new()\n    {\n        Loadbalancer = upcloudLoadbalancer.Lb.Id,\n        Name = \"lb-be-1-test\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/UpCloudLtd/pulumi-upcloud/sdk/go/upcloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tcfg := config.New(ctx, \"\")\n\t\tlbZone := \"fi-hel2\"\n\t\tif param := cfg.Get(\"lbZone\"); param != \"\" {\n\t\t\tlbZone = param\n\t\t}\n\t\t_, err := upcloud.NewNetwork(ctx, \"lb_network\", \u0026upcloud.NetworkArgs{\n\t\t\tIpNetwork: \u0026upcloud.NetworkIpNetworkArgs{\n\t\t\t\tAddress: pulumi.String(\"10.0.0.0/24\"),\n\t\t\t\tDhcp:    pulumi.Bool(true),\n\t\t\t\tFamily:  pulumi.String(\"IPv4\"),\n\t\t\t},\n\t\t\tName: pulumi.String(\"lb-test-net\"),\n\t\t\tZone: pulumi.String(lbZone),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = upcloud.NewLoadbalancer(ctx, \"lb\", \u0026upcloud.LoadbalancerArgs{\n\t\t\tConfiguredStatus: pulumi.String(\"started\"),\n\t\t\tName:             pulumi.String(\"lb-test\"),\n\t\t\tPlan:             pulumi.String(\"development\"),\n\t\t\tZone:             pulumi.String(lbZone),\n\t\t\tNetwork:          pulumi.Any(upcloudNetwork.LbNetwork.Id),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = upcloud.NewLoadbalancerBackend(ctx, \"lb_be_1\", \u0026upcloud.LoadbalancerBackendArgs{\n\t\t\tLoadbalancer: pulumi.Any(upcloudLoadbalancer.Lb.Id),\n\t\t\tName:         pulumi.String(\"lb-be-1-test\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    upcloud = {\n      source = \"pulumi/upcloud\"\n    }\n  }\n}\n\nresource \"upcloud_network\" \"lb_network\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  ip_network {\n    address = \"10.0.0.0/24\"\n    dhcp    = true\n    family  = \"IPv4\"\n  }\n  name = \"lb-test-net\"\n  zone = var.lbZone\n}\nresource \"upcloud_loadbalancer\" \"lb\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  configured_status = \"started\"\n  name              = \"lb-test\"\n  plan              = \"development\"\n  zone              = var.lbZone\n  network           = upcloudNetwork.lbNetwork.id\n}\nresource \"upcloud_loadbalancer_backend\" \"lb_be_1\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  loadbalancer = upcloudLoadbalancer.lb.id\n  name         = \"lb-be-1-test\"\n}\nvariable \"lbZone\" {\n  type    = string\n  default = \"fi-hel2\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.upcloud.Network;\nimport com.pulumi.upcloud.NetworkArgs;\nimport com.pulumi.upcloud.inputs.NetworkIpNetworkArgs;\nimport com.pulumi.upcloud.Loadbalancer;\nimport com.pulumi.upcloud.LoadbalancerArgs;\nimport com.pulumi.upcloud.LoadbalancerBackend;\nimport com.pulumi.upcloud.LoadbalancerBackendArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var config = ctx.config();\n        final var lbZone = config.get(\"lbZone\").orElse(\"fi-hel2\");\n        var lbNetwork = new Network(\"lbNetwork\", NetworkArgs.builder()\n            .ipNetwork(NetworkIpNetworkArgs.builder()\n                .address(\"10.0.0.0/24\")\n                .dhcp(true)\n                .family(\"IPv4\")\n                .build())\n            .name(\"lb-test-net\")\n            .zone(lbZone)\n            .build());\n\n        var lb = new Loadbalancer(\"lb\", LoadbalancerArgs.builder()\n            .configuredStatus(\"started\")\n            .name(\"lb-test\")\n            .plan(\"development\")\n            .zone(lbZone)\n            .network(upcloudNetwork.get(\"lbNetwork\").get(\"id\"))\n            .build());\n\n        var lbBe1 = new LoadbalancerBackend(\"lbBe1\", LoadbalancerBackendArgs.builder()\n            .loadbalancer(upcloudLoadbalancer.get(\"lb\").get(\"id\"))\n            .name(\"lb-be-1-test\")\n            .build());\n\n    }\n}\n```\n```yaml\nconfiguration:\n  lbZone:\n    type: string\n    default: fi-hel2\nresources:\n  lbNetwork:\n    type: upcloud:Network\n    name: lb_network\n    properties:\n      ipNetwork:\n        address: 10.0.0.0/24\n        dhcp: true\n        family: IPv4\n      name: lb-test-net\n      zone: ${lbZone}\n  lb:\n    type: upcloud:Loadbalancer\n    properties:\n      configuredStatus: started\n      name: lb-test\n      plan: development\n      zone: ${lbZone}\n      network: ${upcloudNetwork.lbNetwork.id}\n  lbBe1:\n    type: upcloud:LoadbalancerBackend\n    name: lb_be_1\n    properties:\n      loadbalancer: ${upcloudLoadbalancer.lb.id}\n      name: lb-be-1-test\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
             "properties": {
@@ -8968,7 +9061,7 @@
                 },
                 "matchers": {
                     "$ref": "#/types/upcloud:index/LoadbalancerFrontendRuleMatchers:LoadbalancerFrontendRuleMatchers",
-                    "description": "Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests."
+                    "description": "Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn't have matchers, then action applies to all incoming requests."
                 },
                 "matchingCondition": {
                     "type": "string",
@@ -9000,7 +9093,7 @@
                 },
                 "matchers": {
                     "$ref": "#/types/upcloud:index/LoadbalancerFrontendRuleMatchers:LoadbalancerFrontendRuleMatchers",
-                    "description": "Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests."
+                    "description": "Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn't have matchers, then action applies to all incoming requests."
                 },
                 "matchingCondition": {
                     "type": "string",
@@ -9032,7 +9125,7 @@
                     },
                     "matchers": {
                         "$ref": "#/types/upcloud:index/LoadbalancerFrontendRuleMatchers:LoadbalancerFrontendRuleMatchers",
-                        "description": "Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests."
+                        "description": "Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn't have matchers, then action applies to all incoming requests."
                     },
                     "matchingCondition": {
                         "type": "string",

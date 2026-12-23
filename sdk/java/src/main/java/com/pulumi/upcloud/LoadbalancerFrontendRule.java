@@ -160,14 +160,14 @@ public class LoadbalancerFrontendRule extends com.pulumi.resources.CustomResourc
         return this.frontend;
     }
     /**
-     * Set of rule matchers. If rule doesn&#39;t have matchers, then action applies to all incoming requests.
+     * Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn&#39;t have matchers, then action applies to all incoming requests.
      * 
      */
     @Export(name="matchers", refs={LoadbalancerFrontendRuleMatchers.class}, tree="[0]")
     private Output</* @Nullable */ LoadbalancerFrontendRuleMatchers> matchers;
 
     /**
-     * @return Set of rule matchers. If rule doesn&#39;t have matchers, then action applies to all incoming requests.
+     * @return Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn&#39;t have matchers, then action applies to all incoming requests.
      * 
      */
     public Output<Optional<LoadbalancerFrontendRuleMatchers>> matchers() {

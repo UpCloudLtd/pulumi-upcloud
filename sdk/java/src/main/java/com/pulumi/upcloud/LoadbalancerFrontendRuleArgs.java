@@ -50,14 +50,14 @@ public final class LoadbalancerFrontendRuleArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Set of rule matchers. If rule doesn&#39;t have matchers, then action applies to all incoming requests.
+     * Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn&#39;t have matchers, then action applies to all incoming requests.
      * 
      */
     @Import(name="matchers")
     private @Nullable Output<LoadbalancerFrontendRuleMatchersArgs> matchers;
 
     /**
-     * @return Set of rule matchers. If rule doesn&#39;t have matchers, then action applies to all incoming requests.
+     * @return Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn&#39;t have matchers, then action applies to all incoming requests.
      * 
      */
     public Optional<Output<LoadbalancerFrontendRuleMatchersArgs>> matchers() {
@@ -181,7 +181,7 @@ public final class LoadbalancerFrontendRuleArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param matchers Set of rule matchers. If rule doesn&#39;t have matchers, then action applies to all incoming requests.
+         * @param matchers Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn&#39;t have matchers, then action applies to all incoming requests.
          * 
          * @return builder
          * 
@@ -192,7 +192,7 @@ public final class LoadbalancerFrontendRuleArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param matchers Set of rule matchers. If rule doesn&#39;t have matchers, then action applies to all incoming requests.
+         * @param matchers Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn&#39;t have matchers, then action applies to all incoming requests.
          * 
          * @return builder
          * 

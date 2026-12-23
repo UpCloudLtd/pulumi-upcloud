@@ -35,6 +35,7 @@ from .kubernetes_cluster import *
 from .kubernetes_cluster_authentication import *
 from .kubernetes_node_group import *
 from .loadbalancer import *
+from .loadbalancer_authority_certificate_bundle import *
 from .loadbalancer_backend import *
 from .loadbalancer_backend_tls_config import *
 from .loadbalancer_dynamic_backend_member import *
@@ -179,6 +180,14 @@ _utilities.register(
   "fqn": "pulumi_upcloud",
   "classes": {
    "upcloud:index/loadbalancer:Loadbalancer": "Loadbalancer"
+  }
+ },
+ {
+  "pkg": "upcloud",
+  "mod": "index/loadbalancerAuthorityCertificateBundle",
+  "fqn": "pulumi_upcloud",
+  "classes": {
+   "upcloud:index/loadbalancerAuthorityCertificateBundle:LoadbalancerAuthorityCertificateBundle": "LoadbalancerAuthorityCertificateBundle"
   }
  },
  {

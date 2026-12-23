@@ -125,7 +125,7 @@ export class LoadbalancerFrontendRule extends pulumi.CustomResource {
      */
     declare public readonly frontend: pulumi.Output<string>;
     /**
-     * Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests.
+     * Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn't have matchers, then action applies to all incoming requests.
      */
     declare public readonly matchers: pulumi.Output<outputs.LoadbalancerFrontendRuleMatchers | undefined>;
     /**
@@ -193,7 +193,7 @@ export interface LoadbalancerFrontendRuleState {
      */
     frontend?: pulumi.Input<string | undefined>;
     /**
-     * Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests.
+     * Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn't have matchers, then action applies to all incoming requests.
      */
     matchers?: pulumi.Input<inputs.LoadbalancerFrontendRuleMatchers | undefined>;
     /**
@@ -223,7 +223,7 @@ export interface LoadbalancerFrontendRuleArgs {
      */
     frontend: pulumi.Input<string>;
     /**
-     * Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests.
+     * Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn't have matchers, then action applies to all incoming requests.
      */
     matchers?: pulumi.Input<inputs.LoadbalancerFrontendRuleMatchers | undefined>;
     /**

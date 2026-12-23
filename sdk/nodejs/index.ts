@@ -150,6 +150,11 @@ export type Loadbalancer = import("./loadbalancer").Loadbalancer;
 export const Loadbalancer: typeof import("./loadbalancer").Loadbalancer = null as any;
 utilities.lazyLoad(exports, ["Loadbalancer"], () => require("./loadbalancer"));
 
+export { LoadbalancerAuthorityCertificateBundleArgs, LoadbalancerAuthorityCertificateBundleState } from "./loadbalancerAuthorityCertificateBundle";
+export type LoadbalancerAuthorityCertificateBundle = import("./loadbalancerAuthorityCertificateBundle").LoadbalancerAuthorityCertificateBundle;
+export const LoadbalancerAuthorityCertificateBundle: typeof import("./loadbalancerAuthorityCertificateBundle").LoadbalancerAuthorityCertificateBundle = null as any;
+utilities.lazyLoad(exports, ["LoadbalancerAuthorityCertificateBundle"], () => require("./loadbalancerAuthorityCertificateBundle"));
+
 export { LoadbalancerBackendArgs, LoadbalancerBackendState } from "./loadbalancerBackend";
 export type LoadbalancerBackend = import("./loadbalancerBackend").LoadbalancerBackend;
 export const LoadbalancerBackend: typeof import("./loadbalancerBackend").LoadbalancerBackend = null as any;
@@ -371,6 +376,8 @@ const _module = {
                 return new KubernetesNodeGroup(name, <any>undefined, { urn })
             case "upcloud:index/loadbalancer:Loadbalancer":
                 return new Loadbalancer(name, <any>undefined, { urn })
+            case "upcloud:index/loadbalancerAuthorityCertificateBundle:LoadbalancerAuthorityCertificateBundle":
+                return new LoadbalancerAuthorityCertificateBundle(name, <any>undefined, { urn })
             case "upcloud:index/loadbalancerBackend:LoadbalancerBackend":
                 return new LoadbalancerBackend(name, <any>undefined, { urn })
             case "upcloud:index/loadbalancerBackendTlsConfig:LoadbalancerBackendTlsConfig":
@@ -460,6 +467,7 @@ pulumi.runtime.registerResourceModule("upcloud", "index/kubernetesCluster", _mod
 pulumi.runtime.registerResourceModule("upcloud", "index/kubernetesClusterAuthentication", _module)
 pulumi.runtime.registerResourceModule("upcloud", "index/kubernetesNodeGroup", _module)
 pulumi.runtime.registerResourceModule("upcloud", "index/loadbalancer", _module)
+pulumi.runtime.registerResourceModule("upcloud", "index/loadbalancerAuthorityCertificateBundle", _module)
 pulumi.runtime.registerResourceModule("upcloud", "index/loadbalancerBackend", _module)
 pulumi.runtime.registerResourceModule("upcloud", "index/loadbalancerBackendTlsConfig", _module)
 pulumi.runtime.registerResourceModule("upcloud", "index/loadbalancerDynamicBackendMember", _module)

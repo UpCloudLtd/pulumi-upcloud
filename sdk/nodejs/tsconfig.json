@@ -51,6 +51,7 @@
         "kubernetesClusterAuthentication.ts",
         "kubernetesNodeGroup.ts",
         "loadbalancer.ts",
+        "loadbalancerAuthorityCertificateBundle.ts",
         "loadbalancerBackend.ts",
         "loadbalancerBackendTlsConfig.ts",
         "loadbalancerDynamicBackendMember.ts",

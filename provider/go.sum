@@ -85,8 +85,8 @@ github.com/ProtonMail/go-crypto v1.5.2/go.mod h1:/RaSu30DaKO4RY+XdV/ACcCcZkGr7Ah
 github.com/RaveNoX/go-jsoncommentstrip v1.0.0/go.mod h1:78ihd09MekBnJnxpICcwzCMzGrKSKYe4AqU6PDYYpjk=
 github.com/UpCloudLtd/httplog v0.0.0-20260624214043-23b0cab8e085 h1:WKK9DZI0ZQikQjhHk+/X2HWKxFrENOvseaDysZE8nPs=
 github.com/UpCloudLtd/httplog v0.0.0-20260624214043-23b0cab8e085/go.mod h1:79ZjkJrYkl540hQ5Fy7XkRfR7109HGMTzHdVEkynTqw=
-github.com/UpCloudLtd/terraform-provider-upcloud v0.0.0-20261207093947-60861a8c1647 h1:Fp9uHsxRvLr7JgOtWryjAFSZbykTWgurgEXVNv4R0vU=
-github.com/UpCloudLtd/terraform-provider-upcloud v0.0.0-20261207093947-60861a8c1647/go.mod h1:z9YXxc4HVtLo4GDjG+3CrOQuL5lutescyPU/Jfn1xo8=
+github.com/UpCloudLtd/terraform-provider-upcloud v0.0.0-20261222111412-a1a82ba42802 h1:DS6GJ0KWN/NmBdT1lcRQsHOZbG0heq69EtrLx6h6hNA=
+github.com/UpCloudLtd/terraform-provider-upcloud v0.0.0-20261222111412-a1a82ba42802/go.mod h1:z9YXxc4HVtLo4GDjG+3CrOQuL5lutescyPU/Jfn1xo8=
 github.com/UpCloudLtd/upcloud-go-api/credentials v0.1.2-0.20260218111517-78b5a1eb8206 h1:r1Q2sxM6GkJiRrw14gFC9GHk49mh4ngpX+ihFNDZ4ro=
 github.com/UpCloudLtd/upcloud-go-api/credentials v0.1.2-0.20260218111517-78b5a1eb8206/go.mod h1:aZoVN4egBMe11BuJWJywm2aF1rZipCQ69VhacEtYm/M=
 github.com/UpCloudLtd/upcloud-go-api/v8 v8.42.0 h1:R7dIeJVAxfFJsYiufMYm79iVoR2x0yNodkYyHjMn9gw=
