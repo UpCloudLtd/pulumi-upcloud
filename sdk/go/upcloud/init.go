@@ -45,6 +45,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &KubernetesNodeGroup{}
 	case "upcloud:index/loadbalancer:Loadbalancer":
 		r = &Loadbalancer{}
+	case "upcloud:index/loadbalancerAuthorityCertificateBundle:LoadbalancerAuthorityCertificateBundle":
+		r = &LoadbalancerAuthorityCertificateBundle{}
 	case "upcloud:index/loadbalancerBackend:LoadbalancerBackend":
 		r = &LoadbalancerBackend{}
 	case "upcloud:index/loadbalancerBackendTlsConfig:LoadbalancerBackendTlsConfig":
@@ -206,6 +208,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"upcloud",
 		"index/loadbalancer",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"upcloud",
+		"index/loadbalancerAuthorityCertificateBundle",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

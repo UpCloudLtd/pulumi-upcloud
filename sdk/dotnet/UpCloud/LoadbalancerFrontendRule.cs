@@ -130,7 +130,7 @@ namespace UpCloud.Pulumi.UpCloud
         public Output<string> Frontend { get; private set; } = null!;
 
         /// <summary>
-        /// Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests.
+        /// Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn't have matchers, then action applies to all incoming requests.
         /// </summary>
         [Output("matchers")]
         public Output<Outputs.LoadbalancerFrontendRuleMatchers?> Matchers { get; private set; } = null!;
@@ -213,7 +213,7 @@ namespace UpCloud.Pulumi.UpCloud
         public Input<string> Frontend { get; set; } = null!;
 
         /// <summary>
-        /// Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests.
+        /// Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn't have matchers, then action applies to all incoming requests.
         /// </summary>
         [Input("matchers")]
         public Input<Inputs.LoadbalancerFrontendRuleMatchersArgs>? Matchers { get; set; }
@@ -257,7 +257,7 @@ namespace UpCloud.Pulumi.UpCloud
         public Input<string>? Frontend { get; set; }
 
         /// <summary>
-        /// Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests.
+        /// Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn't have matchers, then action applies to all incoming requests.
         /// </summary>
         [Input("matchers")]
         public Input<Inputs.LoadbalancerFrontendRuleMatchersGetArgs>? Matchers { get; set; }

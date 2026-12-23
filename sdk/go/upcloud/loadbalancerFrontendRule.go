@@ -125,7 +125,7 @@ type LoadbalancerFrontendRule struct {
 	Actions LoadbalancerFrontendRuleActionsPtrOutput `pulumi:"actions"`
 	// ID of the load balancer frontend to which the frontend rule is connected.
 	Frontend pulumi.StringOutput `pulumi:"frontend"`
-	// Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests.
+	// Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn't have matchers, then action applies to all incoming requests.
 	Matchers LoadbalancerFrontendRuleMatchersPtrOutput `pulumi:"matchers"`
 	// Defines boolean operator used to combine multiple matchers. Defaults to `and`.
 	MatchingCondition pulumi.StringOutput `pulumi:"matchingCondition"`
@@ -175,7 +175,7 @@ type loadbalancerFrontendRuleState struct {
 	Actions *LoadbalancerFrontendRuleActions `pulumi:"actions"`
 	// ID of the load balancer frontend to which the frontend rule is connected.
 	Frontend *string `pulumi:"frontend"`
-	// Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests.
+	// Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn't have matchers, then action applies to all incoming requests.
 	Matchers *LoadbalancerFrontendRuleMatchers `pulumi:"matchers"`
 	// Defines boolean operator used to combine multiple matchers. Defaults to `and`.
 	MatchingCondition *string `pulumi:"matchingCondition"`
@@ -190,7 +190,7 @@ type LoadbalancerFrontendRuleState struct {
 	Actions LoadbalancerFrontendRuleActionsPtrInput
 	// ID of the load balancer frontend to which the frontend rule is connected.
 	Frontend pulumi.StringPtrInput
-	// Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests.
+	// Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn't have matchers, then action applies to all incoming requests.
 	Matchers LoadbalancerFrontendRuleMatchersPtrInput
 	// Defines boolean operator used to combine multiple matchers. Defaults to `and`.
 	MatchingCondition pulumi.StringPtrInput
@@ -215,7 +215,7 @@ type loadbalancerFrontendRuleArgs struct {
 	Actions *LoadbalancerFrontendRuleActions `pulumi:"actions"`
 	// ID of the load balancer frontend to which the frontend rule is connected.
 	Frontend string `pulumi:"frontend"`
-	// Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests.
+	// Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn't have matchers, then action applies to all incoming requests.
 	Matchers *LoadbalancerFrontendRuleMatchers `pulumi:"matchers"`
 	// Defines boolean operator used to combine multiple matchers. Defaults to `and`.
 	MatchingCondition *string `pulumi:"matchingCondition"`
@@ -231,7 +231,7 @@ type LoadbalancerFrontendRuleArgs struct {
 	Actions LoadbalancerFrontendRuleActionsPtrInput
 	// ID of the load balancer frontend to which the frontend rule is connected.
 	Frontend pulumi.StringInput
-	// Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests.
+	// Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn't have matchers, then action applies to all incoming requests.
 	Matchers LoadbalancerFrontendRuleMatchersPtrInput
 	// Defines boolean operator used to combine multiple matchers. Defaults to `and`.
 	MatchingCondition pulumi.StringPtrInput
@@ -338,7 +338,7 @@ func (o LoadbalancerFrontendRuleOutput) Frontend() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadbalancerFrontendRule) pulumi.StringOutput { return v.Frontend }).(pulumi.StringOutput)
 }
 
-// Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests.
+// Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn't have matchers, then action applies to all incoming requests.
 func (o LoadbalancerFrontendRuleOutput) Matchers() LoadbalancerFrontendRuleMatchersPtrOutput {
 	return o.ApplyT(func(v *LoadbalancerFrontendRule) LoadbalancerFrontendRuleMatchersPtrOutput { return v.Matchers }).(LoadbalancerFrontendRuleMatchersPtrOutput)
 }

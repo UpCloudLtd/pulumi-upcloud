@@ -33,7 +33,7 @@ class LoadbalancerFrontendRuleArgs:
         :param pulumi.Input[_builtins.str] frontend: ID of the load balancer frontend to which the frontend rule is connected.
         :param pulumi.Input[_builtins.int] priority: Rule with the higher priority goes first. Rules with the same priority processed in alphabetical order.
         :param pulumi.Input['LoadbalancerFrontendRuleActionsArgs'] actions: Rule actions.
-        :param pulumi.Input['LoadbalancerFrontendRuleMatchersArgs'] matchers: Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests.
+        :param pulumi.Input['LoadbalancerFrontendRuleMatchersArgs'] matchers: Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn't have matchers, then action applies to all incoming requests.
         :param pulumi.Input[_builtins.str] matching_condition: Defines boolean operator used to combine multiple matchers. Defaults to `and`.
         :param pulumi.Input[_builtins.str] name: The name of the frontend rule. Must be unique within the frontend.
         """
@@ -88,7 +88,7 @@ class LoadbalancerFrontendRuleArgs:
     @pulumi.getter
     def matchers(self) -> pulumi.Input[Optional['LoadbalancerFrontendRuleMatchersArgs']]:
         """
-        Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests.
+        Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn't have matchers, then action applies to all incoming requests.
         """
         return pulumi.get(self, "matchers")
 
@@ -135,7 +135,7 @@ class _LoadbalancerFrontendRuleState:
 
         :param pulumi.Input['LoadbalancerFrontendRuleActionsArgs'] actions: Rule actions.
         :param pulumi.Input[_builtins.str] frontend: ID of the load balancer frontend to which the frontend rule is connected.
-        :param pulumi.Input['LoadbalancerFrontendRuleMatchersArgs'] matchers: Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests.
+        :param pulumi.Input['LoadbalancerFrontendRuleMatchersArgs'] matchers: Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn't have matchers, then action applies to all incoming requests.
         :param pulumi.Input[_builtins.str] matching_condition: Defines boolean operator used to combine multiple matchers. Defaults to `and`.
         :param pulumi.Input[_builtins.str] name: The name of the frontend rule. Must be unique within the frontend.
         :param pulumi.Input[_builtins.int] priority: Rule with the higher priority goes first. Rules with the same priority processed in alphabetical order.
@@ -181,7 +181,7 @@ class _LoadbalancerFrontendRuleState:
     @pulumi.getter
     def matchers(self) -> pulumi.Input[Optional['LoadbalancerFrontendRuleMatchersArgs']]:
         """
-        Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests.
+        Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn't have matchers, then action applies to all incoming requests.
         """
         return pulumi.get(self, "matchers")
 
@@ -312,7 +312,7 @@ class LoadbalancerFrontendRule(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['LoadbalancerFrontendRuleActionsArgs', 'LoadbalancerFrontendRuleActionsArgsDict', 'outputs.LoadbalancerFrontendRuleActions']] actions: Rule actions.
         :param pulumi.Input[_builtins.str] frontend: ID of the load balancer frontend to which the frontend rule is connected.
-        :param pulumi.Input[Union['LoadbalancerFrontendRuleMatchersArgs', 'LoadbalancerFrontendRuleMatchersArgsDict', 'outputs.LoadbalancerFrontendRuleMatchers']] matchers: Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests.
+        :param pulumi.Input[Union['LoadbalancerFrontendRuleMatchersArgs', 'LoadbalancerFrontendRuleMatchersArgsDict', 'outputs.LoadbalancerFrontendRuleMatchers']] matchers: Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn't have matchers, then action applies to all incoming requests.
         :param pulumi.Input[_builtins.str] matching_condition: Defines boolean operator used to combine multiple matchers. Defaults to `and`.
         :param pulumi.Input[_builtins.str] name: The name of the frontend rule. Must be unique within the frontend.
         :param pulumi.Input[_builtins.int] priority: Rule with the higher priority goes first. Rules with the same priority processed in alphabetical order.
@@ -457,7 +457,7 @@ class LoadbalancerFrontendRule(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['LoadbalancerFrontendRuleActionsArgs', 'LoadbalancerFrontendRuleActionsArgsDict', 'outputs.LoadbalancerFrontendRuleActions']] actions: Rule actions.
         :param pulumi.Input[_builtins.str] frontend: ID of the load balancer frontend to which the frontend rule is connected.
-        :param pulumi.Input[Union['LoadbalancerFrontendRuleMatchersArgs', 'LoadbalancerFrontendRuleMatchersArgsDict', 'outputs.LoadbalancerFrontendRuleMatchers']] matchers: Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests.
+        :param pulumi.Input[Union['LoadbalancerFrontendRuleMatchersArgs', 'LoadbalancerFrontendRuleMatchersArgsDict', 'outputs.LoadbalancerFrontendRuleMatchers']] matchers: Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn't have matchers, then action applies to all incoming requests.
         :param pulumi.Input[_builtins.str] matching_condition: Defines boolean operator used to combine multiple matchers. Defaults to `and`.
         :param pulumi.Input[_builtins.str] name: The name of the frontend rule. Must be unique within the frontend.
         :param pulumi.Input[_builtins.int] priority: Rule with the higher priority goes first. Rules with the same priority processed in alphabetical order.
@@ -512,7 +512,7 @@ class LoadbalancerFrontendRule(pulumi.CustomResource):
     @pulumi.getter
     def matchers(self) -> pulumi.Output[Optional['outputs.LoadbalancerFrontendRuleMatchers']]:
         """
-        Set of rule matchers. If rule doesn't have matchers, then action applies to all incoming requests.
+        Set of rule matchers. Each matcher type supports up to 40 entries. If rule doesn't have matchers, then action applies to all incoming requests.
         """
         return pulumi.get(self, "matchers")
 
