@@ -36,6 +36,7 @@ __all__ = [
     'KubernetesNodeGroupCustomPlan',
     'KubernetesNodeGroupGpuPlan',
     'KubernetesNodeGroupKubeletArg',
+    'KubernetesNodeGroupNodeUpdates',
     'KubernetesNodeGroupTaint',
     'LoadbalancerBackendProperties',
     'LoadbalancerFrontendNetwork',
@@ -74,6 +75,9 @@ __all__ = [
     'LoadbalancerNode',
     'LoadbalancerNodeNetwork',
     'LoadbalancerNodeNetworkIpAddress',
+    'ManagedDatabaseIntegrationEndpointPrometheusProperties',
+    'ManagedDatabaseIntegrationEndpointRsyslogProperties',
+    'ManagedDatabaseIntegrationLogsProperties',
     'ManagedDatabaseMysqlComponent',
     'ManagedDatabaseMysqlNetwork',
     'ManagedDatabaseMysqlNodeState',
@@ -155,6 +159,7 @@ __all__ = [
     'GetHostsHostResult',
     'GetHostsHostStatisticResult',
     'GetIpAddressesAddressResult',
+    'GetManagedDatabaseComponentsComponentResult',
     'GetManagedDatabaseMysqlSessionsSessionResult',
     'GetManagedDatabaseOpensearchIndicesIndexResult',
     'GetManagedDatabasePostgresqlSessionsSessionResult',
@@ -1459,6 +1464,68 @@ class KubernetesNodeGroupKubeletArg(dict):
         Kubelet argument value.
         """
         return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class KubernetesNodeGroupNodeUpdates(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "scheduleDow":
+            suggest = "schedule_dow"
+        elif key == "scheduleTime":
+            suggest = "schedule_time"
+        elif key == "kubernetesPatches":
+            suggest = "kubernetes_patches"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in KubernetesNodeGroupNodeUpdates. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        KubernetesNodeGroupNodeUpdates.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        KubernetesNodeGroupNodeUpdates.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 schedule_dow: _builtins.str,
+                 schedule_time: _builtins.str,
+                 kubernetes_patches: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str schedule_dow: The day of the week on which updates are performed. Valid values are `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`, and `daily`.
+        :param _builtins.str schedule_time: The time at which updates are applied, in UTC and `HH:MM` format, e.g. `06:00`.
+        :param _builtins.bool kubernetes_patches: If set to true, updates include Kubernetes package patch updates (kubeadm, kubectl, kubelet).
+        """
+        pulumi.set(__self__, "schedule_dow", schedule_dow)
+        pulumi.set(__self__, "schedule_time", schedule_time)
+        if kubernetes_patches is not None:
+            pulumi.set(__self__, "kubernetes_patches", kubernetes_patches)
+
+    @_builtins.property
+    @pulumi.getter(name="scheduleDow")
+    def schedule_dow(self) -> _builtins.str:
+        """
+        The day of the week on which updates are performed. Valid values are `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`, and `daily`.
+        """
+        return pulumi.get(self, "schedule_dow")
+
+    @_builtins.property
+    @pulumi.getter(name="scheduleTime")
+    def schedule_time(self) -> _builtins.str:
+        """
+        The time at which updates are applied, in UTC and `HH:MM` format, e.g. `06:00`.
+        """
+        return pulumi.get(self, "schedule_time")
+
+    @_builtins.property
+    @pulumi.getter(name="kubernetesPatches")
+    def kubernetes_patches(self) -> Optional[_builtins.bool]:
+        """
+        If set to true, updates include Kubernetes package patch updates (kubeadm, kubectl, kubelet).
+        """
+        return pulumi.get(self, "kubernetes_patches")
 
 
 @pulumi.output_type
@@ -3912,6 +3979,244 @@ class LoadbalancerNodeNetworkIpAddress(dict):
         Whether the node listens to the traffic
         """
         return pulumi.get(self, "listen")
+
+
+@pulumi.output_type
+class ManagedDatabaseIntegrationEndpointPrometheusProperties(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "basicAuthPassword":
+            suggest = "basic_auth_password"
+        elif key == "basicAuthUsername":
+            suggest = "basic_auth_username"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ManagedDatabaseIntegrationEndpointPrometheusProperties. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ManagedDatabaseIntegrationEndpointPrometheusProperties.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ManagedDatabaseIntegrationEndpointPrometheusProperties.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 basic_auth_password: _builtins.str,
+                 basic_auth_username: _builtins.str):
+        """
+        :param _builtins.str basic_auth_password: Password for the HTTP basic authentication of the Prometheus scrape endpoint.
+        :param _builtins.str basic_auth_username: Username for the HTTP basic authentication of the Prometheus scrape endpoint.
+        """
+        pulumi.set(__self__, "basic_auth_password", basic_auth_password)
+        pulumi.set(__self__, "basic_auth_username", basic_auth_username)
+
+    @_builtins.property
+    @pulumi.getter(name="basicAuthPassword")
+    def basic_auth_password(self) -> _builtins.str:
+        """
+        Password for the HTTP basic authentication of the Prometheus scrape endpoint.
+        """
+        return pulumi.get(self, "basic_auth_password")
+
+    @_builtins.property
+    @pulumi.getter(name="basicAuthUsername")
+    def basic_auth_username(self) -> _builtins.str:
+        """
+        Username for the HTTP basic authentication of the Prometheus scrape endpoint.
+        """
+        return pulumi.get(self, "basic_auth_username")
+
+
+@pulumi.output_type
+class ManagedDatabaseIntegrationEndpointRsyslogProperties(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "maxMessageSize":
+            suggest = "max_message_size"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ManagedDatabaseIntegrationEndpointRsyslogProperties. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ManagedDatabaseIntegrationEndpointRsyslogProperties.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ManagedDatabaseIntegrationEndpointRsyslogProperties.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 format: _builtins.str,
+                 port: _builtins.int,
+                 server: _builtins.str,
+                 ca: Optional[_builtins.str] = None,
+                 cert: Optional[_builtins.str] = None,
+                 key: Optional[_builtins.str] = None,
+                 logline: Optional[_builtins.str] = None,
+                 max_message_size: Optional[_builtins.int] = None,
+                 sd: Optional[_builtins.str] = None,
+                 tls: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str format: Message format. Available formats are `rfc5424`, `rfc3164` and `custom`. Use `logline` to define the template of the `custom` format.
+        :param _builtins.int port: Port of the syslog server.
+        :param _builtins.str server: Hostname or IP address of the syslog server.
+        :param _builtins.str ca: CA certificate in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+        :param _builtins.str cert: Client certificate in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+        :param _builtins.str key: Client private key in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+        :param _builtins.str logline: Template of the message. Required if `format` is `custom`. If not set, the value in the API is kept.
+        :param _builtins.int max_message_size: Maximum message size in bytes. If not set, the default value of the API is used.
+        :param _builtins.str sd: Structured data block for the message. Can be used only if `format` is `rfc5424`. If not set, the value in the API is kept. Set to an empty string to clear the value.
+        :param _builtins.bool tls: Use TLS when connecting to the syslog server.
+        """
+        pulumi.set(__self__, "format", format)
+        pulumi.set(__self__, "port", port)
+        pulumi.set(__self__, "server", server)
+        if ca is not None:
+            pulumi.set(__self__, "ca", ca)
+        if cert is not None:
+            pulumi.set(__self__, "cert", cert)
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if logline is not None:
+            pulumi.set(__self__, "logline", logline)
+        if max_message_size is not None:
+            pulumi.set(__self__, "max_message_size", max_message_size)
+        if sd is not None:
+            pulumi.set(__self__, "sd", sd)
+        if tls is not None:
+            pulumi.set(__self__, "tls", tls)
+
+    @_builtins.property
+    @pulumi.getter
+    def format(self) -> _builtins.str:
+        """
+        Message format. Available formats are `rfc5424`, `rfc3164` and `custom`. Use `logline` to define the template of the `custom` format.
+        """
+        return pulumi.get(self, "format")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> _builtins.int:
+        """
+        Port of the syslog server.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def server(self) -> _builtins.str:
+        """
+        Hostname or IP address of the syslog server.
+        """
+        return pulumi.get(self, "server")
+
+    @_builtins.property
+    @pulumi.getter
+    def ca(self) -> Optional[_builtins.str]:
+        """
+        CA certificate in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+        """
+        return pulumi.get(self, "ca")
+
+    @_builtins.property
+    @pulumi.getter
+    def cert(self) -> Optional[_builtins.str]:
+        """
+        Client certificate in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+        """
+        return pulumi.get(self, "cert")
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> Optional[_builtins.str]:
+        """
+        Client private key in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def logline(self) -> Optional[_builtins.str]:
+        """
+        Template of the message. Required if `format` is `custom`. If not set, the value in the API is kept.
+        """
+        return pulumi.get(self, "logline")
+
+    @_builtins.property
+    @pulumi.getter(name="maxMessageSize")
+    def max_message_size(self) -> Optional[_builtins.int]:
+        """
+        Maximum message size in bytes. If not set, the default value of the API is used.
+        """
+        return pulumi.get(self, "max_message_size")
+
+    @_builtins.property
+    @pulumi.getter
+    def sd(self) -> Optional[_builtins.str]:
+        """
+        Structured data block for the message. Can be used only if `format` is `rfc5424`. If not set, the value in the API is kept. Set to an empty string to clear the value.
+        """
+        return pulumi.get(self, "sd")
+
+    @_builtins.property
+    @pulumi.getter
+    def tls(self) -> Optional[_builtins.bool]:
+        """
+        Use TLS when connecting to the syslog server.
+        """
+        return pulumi.get(self, "tls")
+
+
+@pulumi.output_type
+class ManagedDatabaseIntegrationLogsProperties(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "opensearchIndexPrefix":
+            suggest = "opensearch_index_prefix"
+        elif key == "opensearchIndexDaysMax":
+            suggest = "opensearch_index_days_max"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ManagedDatabaseIntegrationLogsProperties. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ManagedDatabaseIntegrationLogsProperties.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ManagedDatabaseIntegrationLogsProperties.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 opensearch_index_prefix: _builtins.str,
+                 opensearch_index_days_max: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str opensearch_index_prefix: Prefix of the OpenSearch indices that the logs are stored in.
+        :param _builtins.int opensearch_index_days_max: Retention period of the OpenSearch indices in days.
+        """
+        pulumi.set(__self__, "opensearch_index_prefix", opensearch_index_prefix)
+        if opensearch_index_days_max is not None:
+            pulumi.set(__self__, "opensearch_index_days_max", opensearch_index_days_max)
+
+    @_builtins.property
+    @pulumi.getter(name="opensearchIndexPrefix")
+    def opensearch_index_prefix(self) -> _builtins.str:
+        """
+        Prefix of the OpenSearch indices that the logs are stored in.
+        """
+        return pulumi.get(self, "opensearch_index_prefix")
+
+    @_builtins.property
+    @pulumi.getter(name="opensearchIndexDaysMax")
+    def opensearch_index_days_max(self) -> Optional[_builtins.int]:
+        """
+        Retention period of the OpenSearch indices in days.
+        """
+        return pulumi.get(self, "opensearch_index_days_max")
 
 
 @pulumi.output_type
@@ -13789,6 +14094,68 @@ class GetIpAddressesAddressResult(dict):
         Zone of address, required when assigning a detached floating IP address, e.g. `de-fra1`. You can list available zones with `upctl zone list`.
         """
         return pulumi.get(self, "zone")
+
+
+@pulumi.output_type
+class GetManagedDatabaseComponentsComponentResult(dict):
+    def __init__(__self__, *,
+                 component: _builtins.str,
+                 host: _builtins.str,
+                 port: _builtins.int,
+                 route: _builtins.str,
+                 usage: _builtins.str):
+        """
+        :param _builtins.str component: Component name.
+        :param _builtins.str host: Hostname of the component.
+        :param _builtins.int port: Port number of the component.
+        :param _builtins.str route: Component network route type.
+        :param _builtins.str usage: Usage of the component.
+        """
+        pulumi.set(__self__, "component", component)
+        pulumi.set(__self__, "host", host)
+        pulumi.set(__self__, "port", port)
+        pulumi.set(__self__, "route", route)
+        pulumi.set(__self__, "usage", usage)
+
+    @_builtins.property
+    @pulumi.getter
+    def component(self) -> _builtins.str:
+        """
+        Component name.
+        """
+        return pulumi.get(self, "component")
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> _builtins.str:
+        """
+        Hostname of the component.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> _builtins.int:
+        """
+        Port number of the component.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def route(self) -> _builtins.str:
+        """
+        Component network route type.
+        """
+        return pulumi.get(self, "route")
+
+    @_builtins.property
+    @pulumi.getter
+    def usage(self) -> _builtins.str:
+        """
+        Usage of the component.
+        """
+        return pulumi.get(self, "usage")
 
 
 @pulumi.output_type

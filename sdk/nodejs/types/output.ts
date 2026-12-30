@@ -279,6 +279,29 @@ export interface GetIpAddressesAddress {
     zone: string;
 }
 
+export interface GetManagedDatabaseComponentsComponent {
+    /**
+     * Component name.
+     */
+    component: string;
+    /**
+     * Hostname of the component.
+     */
+    host: string;
+    /**
+     * Port number of the component.
+     */
+    port: number;
+    /**
+     * Component network route type.
+     */
+    route: string;
+    /**
+     * Usage of the component.
+     */
+    usage: string;
+}
+
 export interface GetManagedDatabaseMysqlSessionsSession {
     /**
      * Name of the application that is connected to this service.
@@ -885,6 +908,21 @@ export interface KubernetesNodeGroupKubeletArg {
      * Kubelet argument value.
      */
     value: string;
+}
+
+export interface KubernetesNodeGroupNodeUpdates {
+    /**
+     * If set to true, updates include Kubernetes package patch updates (kubeadm, kubectl, kubelet).
+     */
+    kubernetesPatches: boolean;
+    /**
+     * The day of the week on which updates are performed. Valid values are `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`, and `daily`.
+     */
+    scheduleDow: string;
+    /**
+     * The time at which updates are applied, in UTC and `HH:MM` format, e.g. `06:00`.
+     */
+    scheduleTime: string;
 }
 
 export interface KubernetesNodeGroupTaint {
@@ -1582,6 +1620,71 @@ export interface LoadbalancerNodeNetworkIpAddress {
      * Whether the node listens to the traffic
      */
     listen: boolean;
+}
+
+export interface ManagedDatabaseIntegrationEndpointPrometheusProperties {
+    /**
+     * Password for the HTTP basic authentication of the Prometheus scrape endpoint.
+     */
+    basicAuthPassword: string;
+    /**
+     * Username for the HTTP basic authentication of the Prometheus scrape endpoint.
+     */
+    basicAuthUsername: string;
+}
+
+export interface ManagedDatabaseIntegrationEndpointRsyslogProperties {
+    /**
+     * CA certificate in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+     */
+    ca?: string;
+    /**
+     * Client certificate in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+     */
+    cert?: string;
+    /**
+     * Message format. Available formats are `rfc5424`, `rfc3164` and `custom`. Use `logline` to define the template of the `custom` format.
+     */
+    format: string;
+    /**
+     * Client private key in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+     */
+    key?: string;
+    /**
+     * Template of the message. Required if `format` is `custom`. If not set, the value in the API is kept.
+     */
+    logline: string;
+    /**
+     * Maximum message size in bytes. If not set, the default value of the API is used.
+     */
+    maxMessageSize: number;
+    /**
+     * Port of the syslog server.
+     */
+    port: number;
+    /**
+     * Structured data block for the message. Can be used only if `format` is `rfc5424`. If not set, the value in the API is kept. Set to an empty string to clear the value.
+     */
+    sd: string;
+    /**
+     * Hostname or IP address of the syslog server.
+     */
+    server: string;
+    /**
+     * Use TLS when connecting to the syslog server.
+     */
+    tls: boolean;
+}
+
+export interface ManagedDatabaseIntegrationLogsProperties {
+    /**
+     * Retention period of the OpenSearch indices in days.
+     */
+    opensearchIndexDaysMax: number;
+    /**
+     * Prefix of the OpenSearch indices that the logs are stored in.
+     */
+    opensearchIndexPrefix: string;
 }
 
 export interface ManagedDatabaseMysqlComponent {

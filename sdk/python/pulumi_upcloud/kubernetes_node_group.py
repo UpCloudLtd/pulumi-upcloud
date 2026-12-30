@@ -32,6 +32,7 @@ class KubernetesNodeGroupArgs:
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_updates: pulumi.Input[Optional['KubernetesNodeGroupNodeUpdatesArgs']] = None,
                  ssh_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  storage_encryption: pulumi.Input[Optional[_builtins.str]] = None,
                  taints: pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesNodeGroupTaintArgs']]]] = None,
@@ -52,6 +53,7 @@ class KubernetesNodeGroupArgs:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: User defined key-value pairs to classify the node_group.
         :param pulumi.Input[_builtins.str] name: The name of the node group. Needs to be unique within a cluster. Either `name` or `name_prefix` must be specified.
         :param pulumi.Input[_builtins.str] name_prefix: Like name, but appends a random string to the end to create a unique name beginning with the specified prefix. This enables using `create_before_destroy` lifecycle setting. Conflicts with `name`.
+        :param pulumi.Input['KubernetesNodeGroupNodeUpdatesArgs'] node_updates: Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ssh_keys: You can optionally select SSH keys to be added as authorized keys to the nodes in this node group. This allows you to connect to the nodes via SSH once they are running.
         :param pulumi.Input[_builtins.str] storage_encryption: The storage encryption strategy to use for the nodes in this group. If not set, the cluster's storage encryption strategy will be used, if applicable. Valid values are `data-at-rest` and `none`.
         :param pulumi.Input[Sequence[pulumi.Input['KubernetesNodeGroupTaintArgs']]] taints: Taints for the nodes in this group.
@@ -76,6 +78,8 @@ class KubernetesNodeGroupArgs:
             pulumi.set(__self__, "name", name)
         if name_prefix is not None:
             pulumi.set(__self__, "name_prefix", name_prefix)
+        if node_updates is not None:
+            pulumi.set(__self__, "node_updates", node_updates)
         if ssh_keys is not None:
             pulumi.set(__self__, "ssh_keys", ssh_keys)
         if storage_encryption is not None:
@@ -220,6 +224,18 @@ class KubernetesNodeGroupArgs:
         pulumi.set(self, "name_prefix", value)
 
     @_builtins.property
+    @pulumi.getter(name="nodeUpdates")
+    def node_updates(self) -> pulumi.Input[Optional['KubernetesNodeGroupNodeUpdatesArgs']]:
+        """
+        Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
+        """
+        return pulumi.get(self, "node_updates")
+
+    @node_updates.setter
+    def node_updates(self, value: pulumi.Input[Optional['KubernetesNodeGroupNodeUpdatesArgs']]):
+        pulumi.set(self, "node_updates", value)
+
+    @_builtins.property
     @pulumi.getter(name="sshKeys")
     def ssh_keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
@@ -281,6 +297,7 @@ class _KubernetesNodeGroupState:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
                  node_count: pulumi.Input[Optional[_builtins.int]] = None,
+                 node_updates: pulumi.Input[Optional['KubernetesNodeGroupNodeUpdatesArgs']] = None,
                  plan: pulumi.Input[Optional[_builtins.str]] = None,
                  ssh_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  storage_encryption: pulumi.Input[Optional[_builtins.str]] = None,
@@ -301,6 +318,7 @@ class _KubernetesNodeGroupState:
         :param pulumi.Input[_builtins.str] name: The name of the node group. Needs to be unique within a cluster. Either `name` or `name_prefix` must be specified.
         :param pulumi.Input[_builtins.str] name_prefix: Like name, but appends a random string to the end to create a unique name beginning with the specified prefix. This enables using `create_before_destroy` lifecycle setting. Conflicts with `name`.
         :param pulumi.Input[_builtins.int] node_count: Amount of nodes to provision in the node group.
+        :param pulumi.Input['KubernetesNodeGroupNodeUpdatesArgs'] node_updates: Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
         :param pulumi.Input[_builtins.str] plan: The server plan used for the node group. You can list available plans with `upctl server plans`
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ssh_keys: You can optionally select SSH keys to be added as authorized keys to the nodes in this node group. This allows you to connect to the nodes via SSH once they are running.
         :param pulumi.Input[_builtins.str] storage_encryption: The storage encryption strategy to use for the nodes in this group. If not set, the cluster's storage encryption strategy will be used, if applicable. Valid values are `data-at-rest` and `none`.
@@ -327,6 +345,8 @@ class _KubernetesNodeGroupState:
             pulumi.set(__self__, "name_prefix", name_prefix)
         if node_count is not None:
             pulumi.set(__self__, "node_count", node_count)
+        if node_updates is not None:
+            pulumi.set(__self__, "node_updates", node_updates)
         if plan is not None:
             pulumi.set(__self__, "plan", plan)
         if ssh_keys is not None:
@@ -461,6 +481,18 @@ class _KubernetesNodeGroupState:
         pulumi.set(self, "node_count", value)
 
     @_builtins.property
+    @pulumi.getter(name="nodeUpdates")
+    def node_updates(self) -> pulumi.Input[Optional['KubernetesNodeGroupNodeUpdatesArgs']]:
+        """
+        Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
+        """
+        return pulumi.get(self, "node_updates")
+
+    @node_updates.setter
+    def node_updates(self, value: pulumi.Input[Optional['KubernetesNodeGroupNodeUpdatesArgs']]):
+        pulumi.set(self, "node_updates", value)
+
+    @_builtins.property
     @pulumi.getter
     def plan(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -537,6 +569,7 @@ class KubernetesNodeGroup(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
                  node_count: pulumi.Input[Optional[_builtins.int]] = None,
+                 node_updates: pulumi.Input[Optional[Union['KubernetesNodeGroupNodeUpdatesArgs', 'KubernetesNodeGroupNodeUpdatesArgsDict', 'outputs.KubernetesNodeGroupNodeUpdates']]] = None,
                  plan: pulumi.Input[Optional[_builtins.str]] = None,
                  ssh_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  storage_encryption: pulumi.Input[Optional[_builtins.str]] = None,
@@ -571,6 +604,11 @@ class KubernetesNodeGroup(pulumi.CustomResource):
             zone="fi-hel2")
         # Create a Kubernetes cluster node group
         group = upcloud.KubernetesNodeGroup("group",
+            node_updates={
+                "kubernetes_patches": True,
+                "schedule_dow": "Sunday",
+                "schedule_time": "03:00",
+            },
             taints=[{
                 "effect": "NoExecute",
                 "key": "taintKey",
@@ -622,6 +660,7 @@ class KubernetesNodeGroup(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: The name of the node group. Needs to be unique within a cluster. Either `name` or `name_prefix` must be specified.
         :param pulumi.Input[_builtins.str] name_prefix: Like name, but appends a random string to the end to create a unique name beginning with the specified prefix. This enables using `create_before_destroy` lifecycle setting. Conflicts with `name`.
         :param pulumi.Input[_builtins.int] node_count: Amount of nodes to provision in the node group.
+        :param pulumi.Input[Union['KubernetesNodeGroupNodeUpdatesArgs', 'KubernetesNodeGroupNodeUpdatesArgsDict', 'outputs.KubernetesNodeGroupNodeUpdates']] node_updates: Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
         :param pulumi.Input[_builtins.str] plan: The server plan used for the node group. You can list available plans with `upctl server plans`
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ssh_keys: You can optionally select SSH keys to be added as authorized keys to the nodes in this node group. This allows you to connect to the nodes via SSH once they are running.
         :param pulumi.Input[_builtins.str] storage_encryption: The storage encryption strategy to use for the nodes in this group. If not set, the cluster's storage encryption strategy will be used, if applicable. Valid values are `data-at-rest` and `none`.
@@ -662,6 +701,11 @@ class KubernetesNodeGroup(pulumi.CustomResource):
             zone="fi-hel2")
         # Create a Kubernetes cluster node group
         group = upcloud.KubernetesNodeGroup("group",
+            node_updates={
+                "kubernetes_patches": True,
+                "schedule_dow": "Sunday",
+                "schedule_time": "03:00",
+            },
             taints=[{
                 "effect": "NoExecute",
                 "key": "taintKey",
@@ -724,6 +768,7 @@ class KubernetesNodeGroup(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
                  node_count: pulumi.Input[Optional[_builtins.int]] = None,
+                 node_updates: pulumi.Input[Optional[Union['KubernetesNodeGroupNodeUpdatesArgs', 'KubernetesNodeGroupNodeUpdatesArgsDict', 'outputs.KubernetesNodeGroupNodeUpdates']]] = None,
                  plan: pulumi.Input[Optional[_builtins.str]] = None,
                  ssh_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  storage_encryption: pulumi.Input[Optional[_builtins.str]] = None,
@@ -752,6 +797,7 @@ class KubernetesNodeGroup(pulumi.CustomResource):
             if node_count is None and not opts.urn:
                 raise TypeError("Missing required property 'node_count'")
             __props__.__dict__["node_count"] = node_count
+            __props__.__dict__["node_updates"] = node_updates
             if plan is None and not opts.urn:
                 raise TypeError("Missing required property 'plan'")
             __props__.__dict__["plan"] = plan
@@ -779,6 +825,7 @@ class KubernetesNodeGroup(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
             node_count: pulumi.Input[Optional[_builtins.int]] = None,
+            node_updates: pulumi.Input[Optional[Union['KubernetesNodeGroupNodeUpdatesArgs', 'KubernetesNodeGroupNodeUpdatesArgsDict', 'outputs.KubernetesNodeGroupNodeUpdates']]] = None,
             plan: pulumi.Input[Optional[_builtins.str]] = None,
             ssh_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             storage_encryption: pulumi.Input[Optional[_builtins.str]] = None,
@@ -803,6 +850,7 @@ class KubernetesNodeGroup(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: The name of the node group. Needs to be unique within a cluster. Either `name` or `name_prefix` must be specified.
         :param pulumi.Input[_builtins.str] name_prefix: Like name, but appends a random string to the end to create a unique name beginning with the specified prefix. This enables using `create_before_destroy` lifecycle setting. Conflicts with `name`.
         :param pulumi.Input[_builtins.int] node_count: Amount of nodes to provision in the node group.
+        :param pulumi.Input[Union['KubernetesNodeGroupNodeUpdatesArgs', 'KubernetesNodeGroupNodeUpdatesArgsDict', 'outputs.KubernetesNodeGroupNodeUpdates']] node_updates: Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
         :param pulumi.Input[_builtins.str] plan: The server plan used for the node group. You can list available plans with `upctl server plans`
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ssh_keys: You can optionally select SSH keys to be added as authorized keys to the nodes in this node group. This allows you to connect to the nodes via SSH once they are running.
         :param pulumi.Input[_builtins.str] storage_encryption: The storage encryption strategy to use for the nodes in this group. If not set, the cluster's storage encryption strategy will be used, if applicable. Valid values are `data-at-rest` and `none`.
@@ -823,6 +871,7 @@ class KubernetesNodeGroup(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["name_prefix"] = name_prefix
         __props__.__dict__["node_count"] = node_count
+        __props__.__dict__["node_updates"] = node_updates
         __props__.__dict__["plan"] = plan
         __props__.__dict__["ssh_keys"] = ssh_keys
         __props__.__dict__["storage_encryption"] = storage_encryption
@@ -843,6 +892,7 @@ class KubernetesNodeGroup(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
             node_count: pulumi.Input[Optional[_builtins.int]] = None,
+            node_updates: pulumi.Input[Optional[Union['KubernetesNodeGroupNodeUpdatesArgs', 'KubernetesNodeGroupNodeUpdatesArgsDict', 'outputs.KubernetesNodeGroupNodeUpdates']]] = None,
             plan: pulumi.Input[Optional[_builtins.str]] = None,
             ssh_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             storage_encryption: pulumi.Input[Optional[_builtins.str]] = None,
@@ -859,6 +909,7 @@ class KubernetesNodeGroup(pulumi.CustomResource):
         __props__["name"] = name
         __props__["namePrefix"] = name_prefix
         __props__["nodeCount"] = node_count
+        __props__["nodeUpdates"] = node_updates
         __props__["plan"] = plan
         __props__["sshKeys"] = ssh_keys
         __props__["storageEncryption"] = storage_encryption
@@ -947,6 +998,14 @@ class KubernetesNodeGroup(pulumi.CustomResource):
         Amount of nodes to provision in the node group.
         """
         return pulumi.get(self, "node_count")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeUpdates")
+    def node_updates(self) -> pulumi.Output[Optional['outputs.KubernetesNodeGroupNodeUpdates']]:
+        """
+        Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
+        """
+        return pulumi.get(self, "node_updates")
 
     @_builtins.property
     @pulumi.getter

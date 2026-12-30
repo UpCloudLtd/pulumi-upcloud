@@ -19,6 +19,7 @@ from .get_ip_addresses import *
 from .get_kubernetes_cluster import *
 from .get_kubernetes_kubeconfig import *
 from .get_load_balancer_dns_challenge_domain import *
+from .get_managed_database_components import *
 from .get_managed_database_mysql_sessions import *
 from .get_managed_database_opensearch_indices import *
 from .get_managed_database_postgresql_sessions import *
@@ -47,6 +48,8 @@ from .loadbalancer_manual_certificate_bundle import *
 from .loadbalancer_resolver import *
 from .loadbalancer_static_backend_member import *
 from .managed_database_connection_pool import *
+from .managed_database_integration import *
+from .managed_database_integration_endpoint import *
 from .managed_database_logical_database import *
 from .managed_database_mysql import *
 from .managed_database_opensearch import *
@@ -276,6 +279,22 @@ _utilities.register(
   "fqn": "pulumi_upcloud",
   "classes": {
    "upcloud:index/managedDatabaseConnectionPool:ManagedDatabaseConnectionPool": "ManagedDatabaseConnectionPool"
+  }
+ },
+ {
+  "pkg": "upcloud",
+  "mod": "index/managedDatabaseIntegration",
+  "fqn": "pulumi_upcloud",
+  "classes": {
+   "upcloud:index/managedDatabaseIntegration:ManagedDatabaseIntegration": "ManagedDatabaseIntegration"
+  }
+ },
+ {
+  "pkg": "upcloud",
+  "mod": "index/managedDatabaseIntegrationEndpoint",
+  "fqn": "pulumi_upcloud",
+  "classes": {
+   "upcloud:index/managedDatabaseIntegrationEndpoint:ManagedDatabaseIntegrationEndpoint": "ManagedDatabaseIntegrationEndpoint"
   }
  },
  {

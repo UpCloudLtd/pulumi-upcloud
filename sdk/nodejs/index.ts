@@ -70,6 +70,11 @@ export const getLoadBalancerDnsChallengeDomain: typeof import("./getLoadBalancer
 export const getLoadBalancerDnsChallengeDomainOutput: typeof import("./getLoadBalancerDnsChallengeDomain").getLoadBalancerDnsChallengeDomainOutput = null as any;
 utilities.lazyLoad(exports, ["getLoadBalancerDnsChallengeDomain","getLoadBalancerDnsChallengeDomainOutput"], () => require("./getLoadBalancerDnsChallengeDomain"));
 
+export { GetManagedDatabaseComponentsArgs, GetManagedDatabaseComponentsResult, GetManagedDatabaseComponentsOutputArgs } from "./getManagedDatabaseComponents";
+export const getManagedDatabaseComponents: typeof import("./getManagedDatabaseComponents").getManagedDatabaseComponents = null as any;
+export const getManagedDatabaseComponentsOutput: typeof import("./getManagedDatabaseComponents").getManagedDatabaseComponentsOutput = null as any;
+utilities.lazyLoad(exports, ["getManagedDatabaseComponents","getManagedDatabaseComponentsOutput"], () => require("./getManagedDatabaseComponents"));
+
 export { GetManagedDatabaseMysqlSessionsArgs, GetManagedDatabaseMysqlSessionsResult, GetManagedDatabaseMysqlSessionsOutputArgs } from "./getManagedDatabaseMysqlSessions";
 export const getManagedDatabaseMysqlSessions: typeof import("./getManagedDatabaseMysqlSessions").getManagedDatabaseMysqlSessions = null as any;
 export const getManagedDatabaseMysqlSessionsOutput: typeof import("./getManagedDatabaseMysqlSessions").getManagedDatabaseMysqlSessionsOutput = null as any;
@@ -209,6 +214,16 @@ export { ManagedDatabaseConnectionPoolArgs, ManagedDatabaseConnectionPoolState }
 export type ManagedDatabaseConnectionPool = import("./managedDatabaseConnectionPool").ManagedDatabaseConnectionPool;
 export const ManagedDatabaseConnectionPool: typeof import("./managedDatabaseConnectionPool").ManagedDatabaseConnectionPool = null as any;
 utilities.lazyLoad(exports, ["ManagedDatabaseConnectionPool"], () => require("./managedDatabaseConnectionPool"));
+
+export { ManagedDatabaseIntegrationArgs, ManagedDatabaseIntegrationState } from "./managedDatabaseIntegration";
+export type ManagedDatabaseIntegration = import("./managedDatabaseIntegration").ManagedDatabaseIntegration;
+export const ManagedDatabaseIntegration: typeof import("./managedDatabaseIntegration").ManagedDatabaseIntegration = null as any;
+utilities.lazyLoad(exports, ["ManagedDatabaseIntegration"], () => require("./managedDatabaseIntegration"));
+
+export { ManagedDatabaseIntegrationEndpointArgs, ManagedDatabaseIntegrationEndpointState } from "./managedDatabaseIntegrationEndpoint";
+export type ManagedDatabaseIntegrationEndpoint = import("./managedDatabaseIntegrationEndpoint").ManagedDatabaseIntegrationEndpoint;
+export const ManagedDatabaseIntegrationEndpoint: typeof import("./managedDatabaseIntegrationEndpoint").ManagedDatabaseIntegrationEndpoint = null as any;
+utilities.lazyLoad(exports, ["ManagedDatabaseIntegrationEndpoint"], () => require("./managedDatabaseIntegrationEndpoint"));
 
 export { ManagedDatabaseLogicalDatabaseArgs, ManagedDatabaseLogicalDatabaseState } from "./managedDatabaseLogicalDatabase";
 export type ManagedDatabaseLogicalDatabase = import("./managedDatabaseLogicalDatabase").ManagedDatabaseLogicalDatabase;
@@ -400,6 +415,10 @@ const _module = {
                 return new LoadbalancerStaticBackendMember(name, <any>undefined, { urn })
             case "upcloud:index/managedDatabaseConnectionPool:ManagedDatabaseConnectionPool":
                 return new ManagedDatabaseConnectionPool(name, <any>undefined, { urn })
+            case "upcloud:index/managedDatabaseIntegration:ManagedDatabaseIntegration":
+                return new ManagedDatabaseIntegration(name, <any>undefined, { urn })
+            case "upcloud:index/managedDatabaseIntegrationEndpoint:ManagedDatabaseIntegrationEndpoint":
+                return new ManagedDatabaseIntegrationEndpoint(name, <any>undefined, { urn })
             case "upcloud:index/managedDatabaseLogicalDatabase:ManagedDatabaseLogicalDatabase":
                 return new ManagedDatabaseLogicalDatabase(name, <any>undefined, { urn })
             case "upcloud:index/managedDatabaseMysql:ManagedDatabaseMysql":
@@ -479,6 +498,8 @@ pulumi.runtime.registerResourceModule("upcloud", "index/loadbalancerManualCertif
 pulumi.runtime.registerResourceModule("upcloud", "index/loadbalancerResolver", _module)
 pulumi.runtime.registerResourceModule("upcloud", "index/loadbalancerStaticBackendMember", _module)
 pulumi.runtime.registerResourceModule("upcloud", "index/managedDatabaseConnectionPool", _module)
+pulumi.runtime.registerResourceModule("upcloud", "index/managedDatabaseIntegration", _module)
+pulumi.runtime.registerResourceModule("upcloud", "index/managedDatabaseIntegrationEndpoint", _module)
 pulumi.runtime.registerResourceModule("upcloud", "index/managedDatabaseLogicalDatabase", _module)
 pulumi.runtime.registerResourceModule("upcloud", "index/managedDatabaseMysql", _module)
 pulumi.runtime.registerResourceModule("upcloud", "index/managedDatabaseOpensearch", _module)

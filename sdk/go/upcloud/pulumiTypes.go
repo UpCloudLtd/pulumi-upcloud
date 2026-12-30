@@ -3288,6 +3288,181 @@ func (o KubernetesNodeGroupKubeletArgArrayOutput) Index(i pulumi.IntInput) Kuber
 	}).(KubernetesNodeGroupKubeletArgOutput)
 }
 
+type KubernetesNodeGroupNodeUpdates struct {
+	// If set to true, updates include Kubernetes package patch updates (kubeadm, kubectl, kubelet).
+	KubernetesPatches *bool `pulumi:"kubernetesPatches"`
+	// The day of the week on which updates are performed. Valid values are `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`, and `daily`.
+	ScheduleDow string `pulumi:"scheduleDow"`
+	// The time at which updates are applied, in UTC and `HH:MM` format, e.g. `06:00`.
+	ScheduleTime string `pulumi:"scheduleTime"`
+}
+
+// KubernetesNodeGroupNodeUpdatesInput is an input type that accepts KubernetesNodeGroupNodeUpdatesArgs and KubernetesNodeGroupNodeUpdatesOutput values.
+// You can construct a concrete instance of `KubernetesNodeGroupNodeUpdatesInput` via:
+//
+//	KubernetesNodeGroupNodeUpdatesArgs{...}
+type KubernetesNodeGroupNodeUpdatesInput interface {
+	pulumi.Input
+
+	ToKubernetesNodeGroupNodeUpdatesOutput() KubernetesNodeGroupNodeUpdatesOutput
+	ToKubernetesNodeGroupNodeUpdatesOutputWithContext(context.Context) KubernetesNodeGroupNodeUpdatesOutput
+}
+
+type KubernetesNodeGroupNodeUpdatesArgs struct {
+	// If set to true, updates include Kubernetes package patch updates (kubeadm, kubectl, kubelet).
+	KubernetesPatches pulumi.BoolPtrInput `pulumi:"kubernetesPatches"`
+	// The day of the week on which updates are performed. Valid values are `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`, and `daily`.
+	ScheduleDow pulumi.StringInput `pulumi:"scheduleDow"`
+	// The time at which updates are applied, in UTC and `HH:MM` format, e.g. `06:00`.
+	ScheduleTime pulumi.StringInput `pulumi:"scheduleTime"`
+}
+
+func (KubernetesNodeGroupNodeUpdatesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesNodeGroupNodeUpdates)(nil)).Elem()
+}
+
+func (i KubernetesNodeGroupNodeUpdatesArgs) ToKubernetesNodeGroupNodeUpdatesOutput() KubernetesNodeGroupNodeUpdatesOutput {
+	return i.ToKubernetesNodeGroupNodeUpdatesOutputWithContext(context.Background())
+}
+
+func (i KubernetesNodeGroupNodeUpdatesArgs) ToKubernetesNodeGroupNodeUpdatesOutputWithContext(ctx context.Context) KubernetesNodeGroupNodeUpdatesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesNodeGroupNodeUpdatesOutput)
+}
+
+func (i KubernetesNodeGroupNodeUpdatesArgs) ToKubernetesNodeGroupNodeUpdatesPtrOutput() KubernetesNodeGroupNodeUpdatesPtrOutput {
+	return i.ToKubernetesNodeGroupNodeUpdatesPtrOutputWithContext(context.Background())
+}
+
+func (i KubernetesNodeGroupNodeUpdatesArgs) ToKubernetesNodeGroupNodeUpdatesPtrOutputWithContext(ctx context.Context) KubernetesNodeGroupNodeUpdatesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesNodeGroupNodeUpdatesOutput).ToKubernetesNodeGroupNodeUpdatesPtrOutputWithContext(ctx)
+}
+
+// KubernetesNodeGroupNodeUpdatesPtrInput is an input type that accepts KubernetesNodeGroupNodeUpdatesArgs, KubernetesNodeGroupNodeUpdatesPtr and KubernetesNodeGroupNodeUpdatesPtrOutput values.
+// You can construct a concrete instance of `KubernetesNodeGroupNodeUpdatesPtrInput` via:
+//
+//	        KubernetesNodeGroupNodeUpdatesArgs{...}
+//
+//	or:
+//
+//	        nil
+type KubernetesNodeGroupNodeUpdatesPtrInput interface {
+	pulumi.Input
+
+	ToKubernetesNodeGroupNodeUpdatesPtrOutput() KubernetesNodeGroupNodeUpdatesPtrOutput
+	ToKubernetesNodeGroupNodeUpdatesPtrOutputWithContext(context.Context) KubernetesNodeGroupNodeUpdatesPtrOutput
+}
+
+type kubernetesNodeGroupNodeUpdatesPtrType KubernetesNodeGroupNodeUpdatesArgs
+
+func KubernetesNodeGroupNodeUpdatesPtr(v *KubernetesNodeGroupNodeUpdatesArgs) KubernetesNodeGroupNodeUpdatesPtrInput {
+	return (*kubernetesNodeGroupNodeUpdatesPtrType)(v)
+}
+
+func (*kubernetesNodeGroupNodeUpdatesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesNodeGroupNodeUpdates)(nil)).Elem()
+}
+
+func (i *kubernetesNodeGroupNodeUpdatesPtrType) ToKubernetesNodeGroupNodeUpdatesPtrOutput() KubernetesNodeGroupNodeUpdatesPtrOutput {
+	return i.ToKubernetesNodeGroupNodeUpdatesPtrOutputWithContext(context.Background())
+}
+
+func (i *kubernetesNodeGroupNodeUpdatesPtrType) ToKubernetesNodeGroupNodeUpdatesPtrOutputWithContext(ctx context.Context) KubernetesNodeGroupNodeUpdatesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesNodeGroupNodeUpdatesPtrOutput)
+}
+
+type KubernetesNodeGroupNodeUpdatesOutput struct{ *pulumi.OutputState }
+
+func (KubernetesNodeGroupNodeUpdatesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesNodeGroupNodeUpdates)(nil)).Elem()
+}
+
+func (o KubernetesNodeGroupNodeUpdatesOutput) ToKubernetesNodeGroupNodeUpdatesOutput() KubernetesNodeGroupNodeUpdatesOutput {
+	return o
+}
+
+func (o KubernetesNodeGroupNodeUpdatesOutput) ToKubernetesNodeGroupNodeUpdatesOutputWithContext(ctx context.Context) KubernetesNodeGroupNodeUpdatesOutput {
+	return o
+}
+
+func (o KubernetesNodeGroupNodeUpdatesOutput) ToKubernetesNodeGroupNodeUpdatesPtrOutput() KubernetesNodeGroupNodeUpdatesPtrOutput {
+	return o.ToKubernetesNodeGroupNodeUpdatesPtrOutputWithContext(context.Background())
+}
+
+func (o KubernetesNodeGroupNodeUpdatesOutput) ToKubernetesNodeGroupNodeUpdatesPtrOutputWithContext(ctx context.Context) KubernetesNodeGroupNodeUpdatesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KubernetesNodeGroupNodeUpdates) *KubernetesNodeGroupNodeUpdates {
+		return &v
+	}).(KubernetesNodeGroupNodeUpdatesPtrOutput)
+}
+
+// If set to true, updates include Kubernetes package patch updates (kubeadm, kubectl, kubelet).
+func (o KubernetesNodeGroupNodeUpdatesOutput) KubernetesPatches() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v KubernetesNodeGroupNodeUpdates) *bool { return v.KubernetesPatches }).(pulumi.BoolPtrOutput)
+}
+
+// The day of the week on which updates are performed. Valid values are `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`, and `daily`.
+func (o KubernetesNodeGroupNodeUpdatesOutput) ScheduleDow() pulumi.StringOutput {
+	return o.ApplyT(func(v KubernetesNodeGroupNodeUpdates) string { return v.ScheduleDow }).(pulumi.StringOutput)
+}
+
+// The time at which updates are applied, in UTC and `HH:MM` format, e.g. `06:00`.
+func (o KubernetesNodeGroupNodeUpdatesOutput) ScheduleTime() pulumi.StringOutput {
+	return o.ApplyT(func(v KubernetesNodeGroupNodeUpdates) string { return v.ScheduleTime }).(pulumi.StringOutput)
+}
+
+type KubernetesNodeGroupNodeUpdatesPtrOutput struct{ *pulumi.OutputState }
+
+func (KubernetesNodeGroupNodeUpdatesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesNodeGroupNodeUpdates)(nil)).Elem()
+}
+
+func (o KubernetesNodeGroupNodeUpdatesPtrOutput) ToKubernetesNodeGroupNodeUpdatesPtrOutput() KubernetesNodeGroupNodeUpdatesPtrOutput {
+	return o
+}
+
+func (o KubernetesNodeGroupNodeUpdatesPtrOutput) ToKubernetesNodeGroupNodeUpdatesPtrOutputWithContext(ctx context.Context) KubernetesNodeGroupNodeUpdatesPtrOutput {
+	return o
+}
+
+func (o KubernetesNodeGroupNodeUpdatesPtrOutput) Elem() KubernetesNodeGroupNodeUpdatesOutput {
+	return o.ApplyT(func(v *KubernetesNodeGroupNodeUpdates) KubernetesNodeGroupNodeUpdates {
+		if v != nil {
+			return *v
+		}
+		var ret KubernetesNodeGroupNodeUpdates
+		return ret
+	}).(KubernetesNodeGroupNodeUpdatesOutput)
+}
+
+// If set to true, updates include Kubernetes package patch updates (kubeadm, kubectl, kubelet).
+func (o KubernetesNodeGroupNodeUpdatesPtrOutput) KubernetesPatches() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *KubernetesNodeGroupNodeUpdates) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.KubernetesPatches
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The day of the week on which updates are performed. Valid values are `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`, and `daily`.
+func (o KubernetesNodeGroupNodeUpdatesPtrOutput) ScheduleDow() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesNodeGroupNodeUpdates) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ScheduleDow
+	}).(pulumi.StringPtrOutput)
+}
+
+// The time at which updates are applied, in UTC and `HH:MM` format, e.g. `06:00`.
+func (o KubernetesNodeGroupNodeUpdatesPtrOutput) ScheduleTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesNodeGroupNodeUpdates) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ScheduleTime
+	}).(pulumi.StringPtrOutput)
+}
+
 type KubernetesNodeGroupTaint struct {
 	// Taint effect.
 	Effect string `pulumi:"effect"`
@@ -8559,6 +8734,626 @@ func (o LoadbalancerNodeNetworkIpAddressArrayOutput) Index(i pulumi.IntInput) Lo
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) LoadbalancerNodeNetworkIpAddress {
 		return vs[0].([]LoadbalancerNodeNetworkIpAddress)[vs[1].(int)]
 	}).(LoadbalancerNodeNetworkIpAddressOutput)
+}
+
+type ManagedDatabaseIntegrationEndpointPrometheusProperties struct {
+	// Password for the HTTP basic authentication of the Prometheus scrape endpoint.
+	BasicAuthPassword string `pulumi:"basicAuthPassword"`
+	// Username for the HTTP basic authentication of the Prometheus scrape endpoint.
+	BasicAuthUsername string `pulumi:"basicAuthUsername"`
+}
+
+// ManagedDatabaseIntegrationEndpointPrometheusPropertiesInput is an input type that accepts ManagedDatabaseIntegrationEndpointPrometheusPropertiesArgs and ManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput values.
+// You can construct a concrete instance of `ManagedDatabaseIntegrationEndpointPrometheusPropertiesInput` via:
+//
+//	ManagedDatabaseIntegrationEndpointPrometheusPropertiesArgs{...}
+type ManagedDatabaseIntegrationEndpointPrometheusPropertiesInput interface {
+	pulumi.Input
+
+	ToManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput() ManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput
+	ToManagedDatabaseIntegrationEndpointPrometheusPropertiesOutputWithContext(context.Context) ManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput
+}
+
+type ManagedDatabaseIntegrationEndpointPrometheusPropertiesArgs struct {
+	// Password for the HTTP basic authentication of the Prometheus scrape endpoint.
+	BasicAuthPassword pulumi.StringInput `pulumi:"basicAuthPassword"`
+	// Username for the HTTP basic authentication of the Prometheus scrape endpoint.
+	BasicAuthUsername pulumi.StringInput `pulumi:"basicAuthUsername"`
+}
+
+func (ManagedDatabaseIntegrationEndpointPrometheusPropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ManagedDatabaseIntegrationEndpointPrometheusProperties)(nil)).Elem()
+}
+
+func (i ManagedDatabaseIntegrationEndpointPrometheusPropertiesArgs) ToManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput() ManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput {
+	return i.ToManagedDatabaseIntegrationEndpointPrometheusPropertiesOutputWithContext(context.Background())
+}
+
+func (i ManagedDatabaseIntegrationEndpointPrometheusPropertiesArgs) ToManagedDatabaseIntegrationEndpointPrometheusPropertiesOutputWithContext(ctx context.Context) ManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput)
+}
+
+func (i ManagedDatabaseIntegrationEndpointPrometheusPropertiesArgs) ToManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput() ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput {
+	return i.ToManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i ManagedDatabaseIntegrationEndpointPrometheusPropertiesArgs) ToManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutputWithContext(ctx context.Context) ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput).ToManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutputWithContext(ctx)
+}
+
+// ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrInput is an input type that accepts ManagedDatabaseIntegrationEndpointPrometheusPropertiesArgs, ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtr and ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput values.
+// You can construct a concrete instance of `ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrInput` via:
+//
+//	        ManagedDatabaseIntegrationEndpointPrometheusPropertiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrInput interface {
+	pulumi.Input
+
+	ToManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput() ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput
+	ToManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutputWithContext(context.Context) ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput
+}
+
+type managedDatabaseIntegrationEndpointPrometheusPropertiesPtrType ManagedDatabaseIntegrationEndpointPrometheusPropertiesArgs
+
+func ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtr(v *ManagedDatabaseIntegrationEndpointPrometheusPropertiesArgs) ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrInput {
+	return (*managedDatabaseIntegrationEndpointPrometheusPropertiesPtrType)(v)
+}
+
+func (*managedDatabaseIntegrationEndpointPrometheusPropertiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ManagedDatabaseIntegrationEndpointPrometheusProperties)(nil)).Elem()
+}
+
+func (i *managedDatabaseIntegrationEndpointPrometheusPropertiesPtrType) ToManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput() ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput {
+	return i.ToManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i *managedDatabaseIntegrationEndpointPrometheusPropertiesPtrType) ToManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutputWithContext(ctx context.Context) ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput)
+}
+
+type ManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput struct{ *pulumi.OutputState }
+
+func (ManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ManagedDatabaseIntegrationEndpointPrometheusProperties)(nil)).Elem()
+}
+
+func (o ManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput) ToManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput() ManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput {
+	return o
+}
+
+func (o ManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput) ToManagedDatabaseIntegrationEndpointPrometheusPropertiesOutputWithContext(ctx context.Context) ManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput {
+	return o
+}
+
+func (o ManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput) ToManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput() ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput {
+	return o.ToManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (o ManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput) ToManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutputWithContext(ctx context.Context) ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ManagedDatabaseIntegrationEndpointPrometheusProperties) *ManagedDatabaseIntegrationEndpointPrometheusProperties {
+		return &v
+	}).(ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput)
+}
+
+// Password for the HTTP basic authentication of the Prometheus scrape endpoint.
+func (o ManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput) BasicAuthPassword() pulumi.StringOutput {
+	return o.ApplyT(func(v ManagedDatabaseIntegrationEndpointPrometheusProperties) string { return v.BasicAuthPassword }).(pulumi.StringOutput)
+}
+
+// Username for the HTTP basic authentication of the Prometheus scrape endpoint.
+func (o ManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput) BasicAuthUsername() pulumi.StringOutput {
+	return o.ApplyT(func(v ManagedDatabaseIntegrationEndpointPrometheusProperties) string { return v.BasicAuthUsername }).(pulumi.StringOutput)
+}
+
+type ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ManagedDatabaseIntegrationEndpointPrometheusProperties)(nil)).Elem()
+}
+
+func (o ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput) ToManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput() ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput {
+	return o
+}
+
+func (o ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput) ToManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutputWithContext(ctx context.Context) ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput {
+	return o
+}
+
+func (o ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput) Elem() ManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput {
+	return o.ApplyT(func(v *ManagedDatabaseIntegrationEndpointPrometheusProperties) ManagedDatabaseIntegrationEndpointPrometheusProperties {
+		if v != nil {
+			return *v
+		}
+		var ret ManagedDatabaseIntegrationEndpointPrometheusProperties
+		return ret
+	}).(ManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput)
+}
+
+// Password for the HTTP basic authentication of the Prometheus scrape endpoint.
+func (o ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput) BasicAuthPassword() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseIntegrationEndpointPrometheusProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.BasicAuthPassword
+	}).(pulumi.StringPtrOutput)
+}
+
+// Username for the HTTP basic authentication of the Prometheus scrape endpoint.
+func (o ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput) BasicAuthUsername() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseIntegrationEndpointPrometheusProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.BasicAuthUsername
+	}).(pulumi.StringPtrOutput)
+}
+
+type ManagedDatabaseIntegrationEndpointRsyslogProperties struct {
+	// CA certificate in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+	Ca *string `pulumi:"ca"`
+	// Client certificate in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+	Cert *string `pulumi:"cert"`
+	// Message format. Available formats are `rfc5424`, `rfc3164` and `custom`. Use `logline` to define the template of the `custom` format.
+	Format string `pulumi:"format"`
+	// Client private key in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+	Key *string `pulumi:"key"`
+	// Template of the message. Required if `format` is `custom`. If not set, the value in the API is kept.
+	Logline *string `pulumi:"logline"`
+	// Maximum message size in bytes. If not set, the default value of the API is used.
+	MaxMessageSize *int `pulumi:"maxMessageSize"`
+	// Port of the syslog server.
+	Port int `pulumi:"port"`
+	// Structured data block for the message. Can be used only if `format` is `rfc5424`. If not set, the value in the API is kept. Set to an empty string to clear the value.
+	Sd *string `pulumi:"sd"`
+	// Hostname or IP address of the syslog server.
+	Server string `pulumi:"server"`
+	// Use TLS when connecting to the syslog server.
+	Tls *bool `pulumi:"tls"`
+}
+
+// ManagedDatabaseIntegrationEndpointRsyslogPropertiesInput is an input type that accepts ManagedDatabaseIntegrationEndpointRsyslogPropertiesArgs and ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput values.
+// You can construct a concrete instance of `ManagedDatabaseIntegrationEndpointRsyslogPropertiesInput` via:
+//
+//	ManagedDatabaseIntegrationEndpointRsyslogPropertiesArgs{...}
+type ManagedDatabaseIntegrationEndpointRsyslogPropertiesInput interface {
+	pulumi.Input
+
+	ToManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput() ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput
+	ToManagedDatabaseIntegrationEndpointRsyslogPropertiesOutputWithContext(context.Context) ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput
+}
+
+type ManagedDatabaseIntegrationEndpointRsyslogPropertiesArgs struct {
+	// CA certificate in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+	Ca pulumi.StringPtrInput `pulumi:"ca"`
+	// Client certificate in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+	Cert pulumi.StringPtrInput `pulumi:"cert"`
+	// Message format. Available formats are `rfc5424`, `rfc3164` and `custom`. Use `logline` to define the template of the `custom` format.
+	Format pulumi.StringInput `pulumi:"format"`
+	// Client private key in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// Template of the message. Required if `format` is `custom`. If not set, the value in the API is kept.
+	Logline pulumi.StringPtrInput `pulumi:"logline"`
+	// Maximum message size in bytes. If not set, the default value of the API is used.
+	MaxMessageSize pulumi.IntPtrInput `pulumi:"maxMessageSize"`
+	// Port of the syslog server.
+	Port pulumi.IntInput `pulumi:"port"`
+	// Structured data block for the message. Can be used only if `format` is `rfc5424`. If not set, the value in the API is kept. Set to an empty string to clear the value.
+	Sd pulumi.StringPtrInput `pulumi:"sd"`
+	// Hostname or IP address of the syslog server.
+	Server pulumi.StringInput `pulumi:"server"`
+	// Use TLS when connecting to the syslog server.
+	Tls pulumi.BoolPtrInput `pulumi:"tls"`
+}
+
+func (ManagedDatabaseIntegrationEndpointRsyslogPropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ManagedDatabaseIntegrationEndpointRsyslogProperties)(nil)).Elem()
+}
+
+func (i ManagedDatabaseIntegrationEndpointRsyslogPropertiesArgs) ToManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput() ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput {
+	return i.ToManagedDatabaseIntegrationEndpointRsyslogPropertiesOutputWithContext(context.Background())
+}
+
+func (i ManagedDatabaseIntegrationEndpointRsyslogPropertiesArgs) ToManagedDatabaseIntegrationEndpointRsyslogPropertiesOutputWithContext(ctx context.Context) ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput)
+}
+
+func (i ManagedDatabaseIntegrationEndpointRsyslogPropertiesArgs) ToManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput() ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput {
+	return i.ToManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i ManagedDatabaseIntegrationEndpointRsyslogPropertiesArgs) ToManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutputWithContext(ctx context.Context) ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput).ToManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutputWithContext(ctx)
+}
+
+// ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrInput is an input type that accepts ManagedDatabaseIntegrationEndpointRsyslogPropertiesArgs, ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtr and ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput values.
+// You can construct a concrete instance of `ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrInput` via:
+//
+//	        ManagedDatabaseIntegrationEndpointRsyslogPropertiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrInput interface {
+	pulumi.Input
+
+	ToManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput() ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput
+	ToManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutputWithContext(context.Context) ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput
+}
+
+type managedDatabaseIntegrationEndpointRsyslogPropertiesPtrType ManagedDatabaseIntegrationEndpointRsyslogPropertiesArgs
+
+func ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtr(v *ManagedDatabaseIntegrationEndpointRsyslogPropertiesArgs) ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrInput {
+	return (*managedDatabaseIntegrationEndpointRsyslogPropertiesPtrType)(v)
+}
+
+func (*managedDatabaseIntegrationEndpointRsyslogPropertiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ManagedDatabaseIntegrationEndpointRsyslogProperties)(nil)).Elem()
+}
+
+func (i *managedDatabaseIntegrationEndpointRsyslogPropertiesPtrType) ToManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput() ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput {
+	return i.ToManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i *managedDatabaseIntegrationEndpointRsyslogPropertiesPtrType) ToManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutputWithContext(ctx context.Context) ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput)
+}
+
+type ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput struct{ *pulumi.OutputState }
+
+func (ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ManagedDatabaseIntegrationEndpointRsyslogProperties)(nil)).Elem()
+}
+
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput) ToManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput() ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput {
+	return o
+}
+
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput) ToManagedDatabaseIntegrationEndpointRsyslogPropertiesOutputWithContext(ctx context.Context) ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput {
+	return o
+}
+
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput) ToManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput() ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput {
+	return o.ToManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput) ToManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutputWithContext(ctx context.Context) ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ManagedDatabaseIntegrationEndpointRsyslogProperties) *ManagedDatabaseIntegrationEndpointRsyslogProperties {
+		return &v
+	}).(ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput)
+}
+
+// CA certificate in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput) Ca() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseIntegrationEndpointRsyslogProperties) *string { return v.Ca }).(pulumi.StringPtrOutput)
+}
+
+// Client certificate in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput) Cert() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseIntegrationEndpointRsyslogProperties) *string { return v.Cert }).(pulumi.StringPtrOutput)
+}
+
+// Message format. Available formats are `rfc5424`, `rfc3164` and `custom`. Use `logline` to define the template of the `custom` format.
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput) Format() pulumi.StringOutput {
+	return o.ApplyT(func(v ManagedDatabaseIntegrationEndpointRsyslogProperties) string { return v.Format }).(pulumi.StringOutput)
+}
+
+// Client private key in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseIntegrationEndpointRsyslogProperties) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// Template of the message. Required if `format` is `custom`. If not set, the value in the API is kept.
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput) Logline() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseIntegrationEndpointRsyslogProperties) *string { return v.Logline }).(pulumi.StringPtrOutput)
+}
+
+// Maximum message size in bytes. If not set, the default value of the API is used.
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput) MaxMessageSize() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseIntegrationEndpointRsyslogProperties) *int { return v.MaxMessageSize }).(pulumi.IntPtrOutput)
+}
+
+// Port of the syslog server.
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput) Port() pulumi.IntOutput {
+	return o.ApplyT(func(v ManagedDatabaseIntegrationEndpointRsyslogProperties) int { return v.Port }).(pulumi.IntOutput)
+}
+
+// Structured data block for the message. Can be used only if `format` is `rfc5424`. If not set, the value in the API is kept. Set to an empty string to clear the value.
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput) Sd() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseIntegrationEndpointRsyslogProperties) *string { return v.Sd }).(pulumi.StringPtrOutput)
+}
+
+// Hostname or IP address of the syslog server.
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput) Server() pulumi.StringOutput {
+	return o.ApplyT(func(v ManagedDatabaseIntegrationEndpointRsyslogProperties) string { return v.Server }).(pulumi.StringOutput)
+}
+
+// Use TLS when connecting to the syslog server.
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput) Tls() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseIntegrationEndpointRsyslogProperties) *bool { return v.Tls }).(pulumi.BoolPtrOutput)
+}
+
+type ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ManagedDatabaseIntegrationEndpointRsyslogProperties)(nil)).Elem()
+}
+
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput) ToManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput() ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput {
+	return o
+}
+
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput) ToManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutputWithContext(ctx context.Context) ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput {
+	return o
+}
+
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput) Elem() ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput {
+	return o.ApplyT(func(v *ManagedDatabaseIntegrationEndpointRsyslogProperties) ManagedDatabaseIntegrationEndpointRsyslogProperties {
+		if v != nil {
+			return *v
+		}
+		var ret ManagedDatabaseIntegrationEndpointRsyslogProperties
+		return ret
+	}).(ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput)
+}
+
+// CA certificate in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput) Ca() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseIntegrationEndpointRsyslogProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Ca
+	}).(pulumi.StringPtrOutput)
+}
+
+// Client certificate in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput) Cert() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseIntegrationEndpointRsyslogProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Cert
+	}).(pulumi.StringPtrOutput)
+}
+
+// Message format. Available formats are `rfc5424`, `rfc3164` and `custom`. Use `logline` to define the template of the `custom` format.
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput) Format() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseIntegrationEndpointRsyslogProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Format
+	}).(pulumi.StringPtrOutput)
+}
+
+// Client private key in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseIntegrationEndpointRsyslogProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Key
+	}).(pulumi.StringPtrOutput)
+}
+
+// Template of the message. Required if `format` is `custom`. If not set, the value in the API is kept.
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput) Logline() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseIntegrationEndpointRsyslogProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Logline
+	}).(pulumi.StringPtrOutput)
+}
+
+// Maximum message size in bytes. If not set, the default value of the API is used.
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput) MaxMessageSize() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseIntegrationEndpointRsyslogProperties) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MaxMessageSize
+	}).(pulumi.IntPtrOutput)
+}
+
+// Port of the syslog server.
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseIntegrationEndpointRsyslogProperties) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.Port
+	}).(pulumi.IntPtrOutput)
+}
+
+// Structured data block for the message. Can be used only if `format` is `rfc5424`. If not set, the value in the API is kept. Set to an empty string to clear the value.
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput) Sd() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseIntegrationEndpointRsyslogProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Sd
+	}).(pulumi.StringPtrOutput)
+}
+
+// Hostname or IP address of the syslog server.
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput) Server() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseIntegrationEndpointRsyslogProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Server
+	}).(pulumi.StringPtrOutput)
+}
+
+// Use TLS when connecting to the syslog server.
+func (o ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput) Tls() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseIntegrationEndpointRsyslogProperties) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Tls
+	}).(pulumi.BoolPtrOutput)
+}
+
+type ManagedDatabaseIntegrationLogsProperties struct {
+	// Retention period of the OpenSearch indices in days.
+	OpensearchIndexDaysMax *int `pulumi:"opensearchIndexDaysMax"`
+	// Prefix of the OpenSearch indices that the logs are stored in.
+	OpensearchIndexPrefix string `pulumi:"opensearchIndexPrefix"`
+}
+
+// ManagedDatabaseIntegrationLogsPropertiesInput is an input type that accepts ManagedDatabaseIntegrationLogsPropertiesArgs and ManagedDatabaseIntegrationLogsPropertiesOutput values.
+// You can construct a concrete instance of `ManagedDatabaseIntegrationLogsPropertiesInput` via:
+//
+//	ManagedDatabaseIntegrationLogsPropertiesArgs{...}
+type ManagedDatabaseIntegrationLogsPropertiesInput interface {
+	pulumi.Input
+
+	ToManagedDatabaseIntegrationLogsPropertiesOutput() ManagedDatabaseIntegrationLogsPropertiesOutput
+	ToManagedDatabaseIntegrationLogsPropertiesOutputWithContext(context.Context) ManagedDatabaseIntegrationLogsPropertiesOutput
+}
+
+type ManagedDatabaseIntegrationLogsPropertiesArgs struct {
+	// Retention period of the OpenSearch indices in days.
+	OpensearchIndexDaysMax pulumi.IntPtrInput `pulumi:"opensearchIndexDaysMax"`
+	// Prefix of the OpenSearch indices that the logs are stored in.
+	OpensearchIndexPrefix pulumi.StringInput `pulumi:"opensearchIndexPrefix"`
+}
+
+func (ManagedDatabaseIntegrationLogsPropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ManagedDatabaseIntegrationLogsProperties)(nil)).Elem()
+}
+
+func (i ManagedDatabaseIntegrationLogsPropertiesArgs) ToManagedDatabaseIntegrationLogsPropertiesOutput() ManagedDatabaseIntegrationLogsPropertiesOutput {
+	return i.ToManagedDatabaseIntegrationLogsPropertiesOutputWithContext(context.Background())
+}
+
+func (i ManagedDatabaseIntegrationLogsPropertiesArgs) ToManagedDatabaseIntegrationLogsPropertiesOutputWithContext(ctx context.Context) ManagedDatabaseIntegrationLogsPropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ManagedDatabaseIntegrationLogsPropertiesOutput)
+}
+
+func (i ManagedDatabaseIntegrationLogsPropertiesArgs) ToManagedDatabaseIntegrationLogsPropertiesPtrOutput() ManagedDatabaseIntegrationLogsPropertiesPtrOutput {
+	return i.ToManagedDatabaseIntegrationLogsPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i ManagedDatabaseIntegrationLogsPropertiesArgs) ToManagedDatabaseIntegrationLogsPropertiesPtrOutputWithContext(ctx context.Context) ManagedDatabaseIntegrationLogsPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ManagedDatabaseIntegrationLogsPropertiesOutput).ToManagedDatabaseIntegrationLogsPropertiesPtrOutputWithContext(ctx)
+}
+
+// ManagedDatabaseIntegrationLogsPropertiesPtrInput is an input type that accepts ManagedDatabaseIntegrationLogsPropertiesArgs, ManagedDatabaseIntegrationLogsPropertiesPtr and ManagedDatabaseIntegrationLogsPropertiesPtrOutput values.
+// You can construct a concrete instance of `ManagedDatabaseIntegrationLogsPropertiesPtrInput` via:
+//
+//	        ManagedDatabaseIntegrationLogsPropertiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type ManagedDatabaseIntegrationLogsPropertiesPtrInput interface {
+	pulumi.Input
+
+	ToManagedDatabaseIntegrationLogsPropertiesPtrOutput() ManagedDatabaseIntegrationLogsPropertiesPtrOutput
+	ToManagedDatabaseIntegrationLogsPropertiesPtrOutputWithContext(context.Context) ManagedDatabaseIntegrationLogsPropertiesPtrOutput
+}
+
+type managedDatabaseIntegrationLogsPropertiesPtrType ManagedDatabaseIntegrationLogsPropertiesArgs
+
+func ManagedDatabaseIntegrationLogsPropertiesPtr(v *ManagedDatabaseIntegrationLogsPropertiesArgs) ManagedDatabaseIntegrationLogsPropertiesPtrInput {
+	return (*managedDatabaseIntegrationLogsPropertiesPtrType)(v)
+}
+
+func (*managedDatabaseIntegrationLogsPropertiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ManagedDatabaseIntegrationLogsProperties)(nil)).Elem()
+}
+
+func (i *managedDatabaseIntegrationLogsPropertiesPtrType) ToManagedDatabaseIntegrationLogsPropertiesPtrOutput() ManagedDatabaseIntegrationLogsPropertiesPtrOutput {
+	return i.ToManagedDatabaseIntegrationLogsPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i *managedDatabaseIntegrationLogsPropertiesPtrType) ToManagedDatabaseIntegrationLogsPropertiesPtrOutputWithContext(ctx context.Context) ManagedDatabaseIntegrationLogsPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ManagedDatabaseIntegrationLogsPropertiesPtrOutput)
+}
+
+type ManagedDatabaseIntegrationLogsPropertiesOutput struct{ *pulumi.OutputState }
+
+func (ManagedDatabaseIntegrationLogsPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ManagedDatabaseIntegrationLogsProperties)(nil)).Elem()
+}
+
+func (o ManagedDatabaseIntegrationLogsPropertiesOutput) ToManagedDatabaseIntegrationLogsPropertiesOutput() ManagedDatabaseIntegrationLogsPropertiesOutput {
+	return o
+}
+
+func (o ManagedDatabaseIntegrationLogsPropertiesOutput) ToManagedDatabaseIntegrationLogsPropertiesOutputWithContext(ctx context.Context) ManagedDatabaseIntegrationLogsPropertiesOutput {
+	return o
+}
+
+func (o ManagedDatabaseIntegrationLogsPropertiesOutput) ToManagedDatabaseIntegrationLogsPropertiesPtrOutput() ManagedDatabaseIntegrationLogsPropertiesPtrOutput {
+	return o.ToManagedDatabaseIntegrationLogsPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (o ManagedDatabaseIntegrationLogsPropertiesOutput) ToManagedDatabaseIntegrationLogsPropertiesPtrOutputWithContext(ctx context.Context) ManagedDatabaseIntegrationLogsPropertiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ManagedDatabaseIntegrationLogsProperties) *ManagedDatabaseIntegrationLogsProperties {
+		return &v
+	}).(ManagedDatabaseIntegrationLogsPropertiesPtrOutput)
+}
+
+// Retention period of the OpenSearch indices in days.
+func (o ManagedDatabaseIntegrationLogsPropertiesOutput) OpensearchIndexDaysMax() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ManagedDatabaseIntegrationLogsProperties) *int { return v.OpensearchIndexDaysMax }).(pulumi.IntPtrOutput)
+}
+
+// Prefix of the OpenSearch indices that the logs are stored in.
+func (o ManagedDatabaseIntegrationLogsPropertiesOutput) OpensearchIndexPrefix() pulumi.StringOutput {
+	return o.ApplyT(func(v ManagedDatabaseIntegrationLogsProperties) string { return v.OpensearchIndexPrefix }).(pulumi.StringOutput)
+}
+
+type ManagedDatabaseIntegrationLogsPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (ManagedDatabaseIntegrationLogsPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ManagedDatabaseIntegrationLogsProperties)(nil)).Elem()
+}
+
+func (o ManagedDatabaseIntegrationLogsPropertiesPtrOutput) ToManagedDatabaseIntegrationLogsPropertiesPtrOutput() ManagedDatabaseIntegrationLogsPropertiesPtrOutput {
+	return o
+}
+
+func (o ManagedDatabaseIntegrationLogsPropertiesPtrOutput) ToManagedDatabaseIntegrationLogsPropertiesPtrOutputWithContext(ctx context.Context) ManagedDatabaseIntegrationLogsPropertiesPtrOutput {
+	return o
+}
+
+func (o ManagedDatabaseIntegrationLogsPropertiesPtrOutput) Elem() ManagedDatabaseIntegrationLogsPropertiesOutput {
+	return o.ApplyT(func(v *ManagedDatabaseIntegrationLogsProperties) ManagedDatabaseIntegrationLogsProperties {
+		if v != nil {
+			return *v
+		}
+		var ret ManagedDatabaseIntegrationLogsProperties
+		return ret
+	}).(ManagedDatabaseIntegrationLogsPropertiesOutput)
+}
+
+// Retention period of the OpenSearch indices in days.
+func (o ManagedDatabaseIntegrationLogsPropertiesPtrOutput) OpensearchIndexDaysMax() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseIntegrationLogsProperties) *int {
+		if v == nil {
+			return nil
+		}
+		return v.OpensearchIndexDaysMax
+	}).(pulumi.IntPtrOutput)
+}
+
+// Prefix of the OpenSearch indices that the logs are stored in.
+func (o ManagedDatabaseIntegrationLogsPropertiesPtrOutput) OpensearchIndexPrefix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ManagedDatabaseIntegrationLogsProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.OpensearchIndexPrefix
+	}).(pulumi.StringPtrOutput)
 }
 
 type ManagedDatabaseMysqlComponent struct {
@@ -28594,6 +29389,139 @@ func (o GetIpAddressesAddressArrayOutput) Index(i pulumi.IntInput) GetIpAddresse
 	}).(GetIpAddressesAddressOutput)
 }
 
+type GetManagedDatabaseComponentsComponent struct {
+	// Component name.
+	Component string `pulumi:"component"`
+	// Hostname of the component.
+	Host string `pulumi:"host"`
+	// Port number of the component.
+	Port int `pulumi:"port"`
+	// Component network route type.
+	Route string `pulumi:"route"`
+	// Usage of the component.
+	Usage string `pulumi:"usage"`
+}
+
+// GetManagedDatabaseComponentsComponentInput is an input type that accepts GetManagedDatabaseComponentsComponentArgs and GetManagedDatabaseComponentsComponentOutput values.
+// You can construct a concrete instance of `GetManagedDatabaseComponentsComponentInput` via:
+//
+//	GetManagedDatabaseComponentsComponentArgs{...}
+type GetManagedDatabaseComponentsComponentInput interface {
+	pulumi.Input
+
+	ToGetManagedDatabaseComponentsComponentOutput() GetManagedDatabaseComponentsComponentOutput
+	ToGetManagedDatabaseComponentsComponentOutputWithContext(context.Context) GetManagedDatabaseComponentsComponentOutput
+}
+
+type GetManagedDatabaseComponentsComponentArgs struct {
+	// Component name.
+	Component pulumi.StringInput `pulumi:"component"`
+	// Hostname of the component.
+	Host pulumi.StringInput `pulumi:"host"`
+	// Port number of the component.
+	Port pulumi.IntInput `pulumi:"port"`
+	// Component network route type.
+	Route pulumi.StringInput `pulumi:"route"`
+	// Usage of the component.
+	Usage pulumi.StringInput `pulumi:"usage"`
+}
+
+func (GetManagedDatabaseComponentsComponentArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetManagedDatabaseComponentsComponent)(nil)).Elem()
+}
+
+func (i GetManagedDatabaseComponentsComponentArgs) ToGetManagedDatabaseComponentsComponentOutput() GetManagedDatabaseComponentsComponentOutput {
+	return i.ToGetManagedDatabaseComponentsComponentOutputWithContext(context.Background())
+}
+
+func (i GetManagedDatabaseComponentsComponentArgs) ToGetManagedDatabaseComponentsComponentOutputWithContext(ctx context.Context) GetManagedDatabaseComponentsComponentOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetManagedDatabaseComponentsComponentOutput)
+}
+
+// GetManagedDatabaseComponentsComponentArrayInput is an input type that accepts GetManagedDatabaseComponentsComponentArray and GetManagedDatabaseComponentsComponentArrayOutput values.
+// You can construct a concrete instance of `GetManagedDatabaseComponentsComponentArrayInput` via:
+//
+//	GetManagedDatabaseComponentsComponentArray{ GetManagedDatabaseComponentsComponentArgs{...} }
+type GetManagedDatabaseComponentsComponentArrayInput interface {
+	pulumi.Input
+
+	ToGetManagedDatabaseComponentsComponentArrayOutput() GetManagedDatabaseComponentsComponentArrayOutput
+	ToGetManagedDatabaseComponentsComponentArrayOutputWithContext(context.Context) GetManagedDatabaseComponentsComponentArrayOutput
+}
+
+type GetManagedDatabaseComponentsComponentArray []GetManagedDatabaseComponentsComponentInput
+
+func (GetManagedDatabaseComponentsComponentArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetManagedDatabaseComponentsComponent)(nil)).Elem()
+}
+
+func (i GetManagedDatabaseComponentsComponentArray) ToGetManagedDatabaseComponentsComponentArrayOutput() GetManagedDatabaseComponentsComponentArrayOutput {
+	return i.ToGetManagedDatabaseComponentsComponentArrayOutputWithContext(context.Background())
+}
+
+func (i GetManagedDatabaseComponentsComponentArray) ToGetManagedDatabaseComponentsComponentArrayOutputWithContext(ctx context.Context) GetManagedDatabaseComponentsComponentArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetManagedDatabaseComponentsComponentArrayOutput)
+}
+
+type GetManagedDatabaseComponentsComponentOutput struct{ *pulumi.OutputState }
+
+func (GetManagedDatabaseComponentsComponentOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetManagedDatabaseComponentsComponent)(nil)).Elem()
+}
+
+func (o GetManagedDatabaseComponentsComponentOutput) ToGetManagedDatabaseComponentsComponentOutput() GetManagedDatabaseComponentsComponentOutput {
+	return o
+}
+
+func (o GetManagedDatabaseComponentsComponentOutput) ToGetManagedDatabaseComponentsComponentOutputWithContext(ctx context.Context) GetManagedDatabaseComponentsComponentOutput {
+	return o
+}
+
+// Component name.
+func (o GetManagedDatabaseComponentsComponentOutput) Component() pulumi.StringOutput {
+	return o.ApplyT(func(v GetManagedDatabaseComponentsComponent) string { return v.Component }).(pulumi.StringOutput)
+}
+
+// Hostname of the component.
+func (o GetManagedDatabaseComponentsComponentOutput) Host() pulumi.StringOutput {
+	return o.ApplyT(func(v GetManagedDatabaseComponentsComponent) string { return v.Host }).(pulumi.StringOutput)
+}
+
+// Port number of the component.
+func (o GetManagedDatabaseComponentsComponentOutput) Port() pulumi.IntOutput {
+	return o.ApplyT(func(v GetManagedDatabaseComponentsComponent) int { return v.Port }).(pulumi.IntOutput)
+}
+
+// Component network route type.
+func (o GetManagedDatabaseComponentsComponentOutput) Route() pulumi.StringOutput {
+	return o.ApplyT(func(v GetManagedDatabaseComponentsComponent) string { return v.Route }).(pulumi.StringOutput)
+}
+
+// Usage of the component.
+func (o GetManagedDatabaseComponentsComponentOutput) Usage() pulumi.StringOutput {
+	return o.ApplyT(func(v GetManagedDatabaseComponentsComponent) string { return v.Usage }).(pulumi.StringOutput)
+}
+
+type GetManagedDatabaseComponentsComponentArrayOutput struct{ *pulumi.OutputState }
+
+func (GetManagedDatabaseComponentsComponentArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetManagedDatabaseComponentsComponent)(nil)).Elem()
+}
+
+func (o GetManagedDatabaseComponentsComponentArrayOutput) ToGetManagedDatabaseComponentsComponentArrayOutput() GetManagedDatabaseComponentsComponentArrayOutput {
+	return o
+}
+
+func (o GetManagedDatabaseComponentsComponentArrayOutput) ToGetManagedDatabaseComponentsComponentArrayOutputWithContext(ctx context.Context) GetManagedDatabaseComponentsComponentArrayOutput {
+	return o
+}
+
+func (o GetManagedDatabaseComponentsComponentArrayOutput) Index(i pulumi.IntInput) GetManagedDatabaseComponentsComponentOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetManagedDatabaseComponentsComponent {
+		return vs[0].([]GetManagedDatabaseComponentsComponent)[vs[1].(int)]
+	}).(GetManagedDatabaseComponentsComponentOutput)
+}
+
 type GetManagedDatabaseMysqlSessionsSession struct {
 	// Name of the application that is connected to this service.
 	ApplicationName string `pulumi:"applicationName"`
@@ -30587,6 +31515,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesNodeGroupGpuPlanPtrInput)(nil)).Elem(), KubernetesNodeGroupGpuPlanArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesNodeGroupKubeletArgInput)(nil)).Elem(), KubernetesNodeGroupKubeletArgArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesNodeGroupKubeletArgArrayInput)(nil)).Elem(), KubernetesNodeGroupKubeletArgArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesNodeGroupNodeUpdatesInput)(nil)).Elem(), KubernetesNodeGroupNodeUpdatesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesNodeGroupNodeUpdatesPtrInput)(nil)).Elem(), KubernetesNodeGroupNodeUpdatesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesNodeGroupTaintInput)(nil)).Elem(), KubernetesNodeGroupTaintArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesNodeGroupTaintArrayInput)(nil)).Elem(), KubernetesNodeGroupTaintArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadbalancerBackendPropertiesInput)(nil)).Elem(), LoadbalancerBackendPropertiesArgs{})
@@ -30663,6 +31593,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadbalancerNodeNetworkArrayInput)(nil)).Elem(), LoadbalancerNodeNetworkArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadbalancerNodeNetworkIpAddressInput)(nil)).Elem(), LoadbalancerNodeNetworkIpAddressArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadbalancerNodeNetworkIpAddressArrayInput)(nil)).Elem(), LoadbalancerNodeNetworkIpAddressArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ManagedDatabaseIntegrationEndpointPrometheusPropertiesInput)(nil)).Elem(), ManagedDatabaseIntegrationEndpointPrometheusPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrInput)(nil)).Elem(), ManagedDatabaseIntegrationEndpointPrometheusPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ManagedDatabaseIntegrationEndpointRsyslogPropertiesInput)(nil)).Elem(), ManagedDatabaseIntegrationEndpointRsyslogPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrInput)(nil)).Elem(), ManagedDatabaseIntegrationEndpointRsyslogPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ManagedDatabaseIntegrationLogsPropertiesInput)(nil)).Elem(), ManagedDatabaseIntegrationLogsPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ManagedDatabaseIntegrationLogsPropertiesPtrInput)(nil)).Elem(), ManagedDatabaseIntegrationLogsPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ManagedDatabaseMysqlComponentInput)(nil)).Elem(), ManagedDatabaseMysqlComponentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ManagedDatabaseMysqlComponentArrayInput)(nil)).Elem(), ManagedDatabaseMysqlComponentArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ManagedDatabaseMysqlNetworkInput)(nil)).Elem(), ManagedDatabaseMysqlNetworkArgs{})
@@ -30825,6 +31761,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetHostsHostStatisticArrayInput)(nil)).Elem(), GetHostsHostStatisticArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIpAddressesAddressInput)(nil)).Elem(), GetIpAddressesAddressArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIpAddressesAddressArrayInput)(nil)).Elem(), GetIpAddressesAddressArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetManagedDatabaseComponentsComponentInput)(nil)).Elem(), GetManagedDatabaseComponentsComponentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetManagedDatabaseComponentsComponentArrayInput)(nil)).Elem(), GetManagedDatabaseComponentsComponentArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetManagedDatabaseMysqlSessionsSessionInput)(nil)).Elem(), GetManagedDatabaseMysqlSessionsSessionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetManagedDatabaseMysqlSessionsSessionArrayInput)(nil)).Elem(), GetManagedDatabaseMysqlSessionsSessionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetManagedDatabaseOpensearchIndicesIndexInput)(nil)).Elem(), GetManagedDatabaseOpensearchIndicesIndexArgs{})
@@ -30890,6 +31828,8 @@ func init() {
 	pulumi.RegisterOutputType(KubernetesNodeGroupGpuPlanPtrOutput{})
 	pulumi.RegisterOutputType(KubernetesNodeGroupKubeletArgOutput{})
 	pulumi.RegisterOutputType(KubernetesNodeGroupKubeletArgArrayOutput{})
+	pulumi.RegisterOutputType(KubernetesNodeGroupNodeUpdatesOutput{})
+	pulumi.RegisterOutputType(KubernetesNodeGroupNodeUpdatesPtrOutput{})
 	pulumi.RegisterOutputType(KubernetesNodeGroupTaintOutput{})
 	pulumi.RegisterOutputType(KubernetesNodeGroupTaintArrayOutput{})
 	pulumi.RegisterOutputType(LoadbalancerBackendPropertiesOutput{})
@@ -30966,6 +31906,12 @@ func init() {
 	pulumi.RegisterOutputType(LoadbalancerNodeNetworkArrayOutput{})
 	pulumi.RegisterOutputType(LoadbalancerNodeNetworkIpAddressOutput{})
 	pulumi.RegisterOutputType(LoadbalancerNodeNetworkIpAddressArrayOutput{})
+	pulumi.RegisterOutputType(ManagedDatabaseIntegrationEndpointPrometheusPropertiesOutput{})
+	pulumi.RegisterOutputType(ManagedDatabaseIntegrationEndpointPrometheusPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(ManagedDatabaseIntegrationEndpointRsyslogPropertiesOutput{})
+	pulumi.RegisterOutputType(ManagedDatabaseIntegrationEndpointRsyslogPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(ManagedDatabaseIntegrationLogsPropertiesOutput{})
+	pulumi.RegisterOutputType(ManagedDatabaseIntegrationLogsPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(ManagedDatabaseMysqlComponentOutput{})
 	pulumi.RegisterOutputType(ManagedDatabaseMysqlComponentArrayOutput{})
 	pulumi.RegisterOutputType(ManagedDatabaseMysqlNetworkOutput{})
@@ -31128,6 +32074,8 @@ func init() {
 	pulumi.RegisterOutputType(GetHostsHostStatisticArrayOutput{})
 	pulumi.RegisterOutputType(GetIpAddressesAddressOutput{})
 	pulumi.RegisterOutputType(GetIpAddressesAddressArrayOutput{})
+	pulumi.RegisterOutputType(GetManagedDatabaseComponentsComponentOutput{})
+	pulumi.RegisterOutputType(GetManagedDatabaseComponentsComponentArrayOutput{})
 	pulumi.RegisterOutputType(GetManagedDatabaseMysqlSessionsSessionOutput{})
 	pulumi.RegisterOutputType(GetManagedDatabaseMysqlSessionsSessionArrayOutput{})
 	pulumi.RegisterOutputType(GetManagedDatabaseOpensearchIndicesIndexOutput{})

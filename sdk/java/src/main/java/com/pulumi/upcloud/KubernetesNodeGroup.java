@@ -14,6 +14,7 @@ import com.pulumi.upcloud.outputs.KubernetesNodeGroupCloudNativePlan;
 import com.pulumi.upcloud.outputs.KubernetesNodeGroupCustomPlan;
 import com.pulumi.upcloud.outputs.KubernetesNodeGroupGpuPlan;
 import com.pulumi.upcloud.outputs.KubernetesNodeGroupKubeletArg;
+import com.pulumi.upcloud.outputs.KubernetesNodeGroupNodeUpdates;
 import com.pulumi.upcloud.outputs.KubernetesNodeGroupTaint;
 import java.lang.Boolean;
 import java.lang.Integer;
@@ -44,6 +45,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.upcloud.KubernetesClusterArgs;
  * import com.pulumi.upcloud.KubernetesNodeGroup;
  * import com.pulumi.upcloud.KubernetesNodeGroupArgs;
+ * import com.pulumi.upcloud.inputs.KubernetesNodeGroupNodeUpdatesArgs;
  * import com.pulumi.upcloud.inputs.KubernetesNodeGroupTaintArgs;
  * import com.pulumi.upcloud.inputs.KubernetesNodeGroupGpuPlanArgs;
  * import com.pulumi.upcloud.inputs.KubernetesNodeGroupCloudNativePlanArgs;
@@ -86,6 +88,11 @@ import javax.annotation.Nullable;
  * 
  *         // Create a Kubernetes cluster node group
  *         var group = new KubernetesNodeGroup("group", KubernetesNodeGroupArgs.builder()
+ *             .nodeUpdates(KubernetesNodeGroupNodeUpdatesArgs.builder()
+ *                 .kubernetesPatches(true)
+ *                 .scheduleDow("Sunday")
+ *                 .scheduleTime("03:00")
+ *                 .build())
  *             .taints(KubernetesNodeGroupTaintArgs.builder()
  *                 .effect("NoExecute")
  *                 .key("taintKey")
@@ -273,6 +280,20 @@ public class KubernetesNodeGroup extends com.pulumi.resources.CustomResource {
      */
     public Output<Integer> nodeCount() {
         return this.nodeCount;
+    }
+    /**
+     * Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
+     * 
+     */
+    @Export(name="nodeUpdates", refs={KubernetesNodeGroupNodeUpdates.class}, tree="[0]")
+    private Output</* @Nullable */ KubernetesNodeGroupNodeUpdates> nodeUpdates;
+
+    /**
+     * @return Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
+     * 
+     */
+    public Output<Optional<KubernetesNodeGroupNodeUpdates>> nodeUpdates() {
+        return Codegen.optional(this.nodeUpdates);
     }
     /**
      * The server plan used for the node group. You can list available plans with `upctl server plans`
