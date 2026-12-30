@@ -101,6 +101,9 @@
                     }
                 }
             },
+            "upcloud_ip_address_ptr_record": {
+                "current": "upcloud:index/ipAddressPtrRecord:IpAddressPtrRecord"
+            },
             "upcloud_kubernetes_cluster": {
                 "current": "upcloud:index/kubernetesCluster:KubernetesCluster",
                 "fields": {
@@ -1076,6 +1079,11 @@
             "upcloud_firewall_ruleset": {},
             "upcloud_floating_ip_address": {},
             "upcloud_gateway": {},
+            "upcloud_ip_address_ptr_record": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
             "upcloud_kubernetes_cluster": {},
             "upcloud_kubernetes_cluster_authentication": {},
             "upcloud_kubernetes_node_group": {},
@@ -1130,6 +1138,7 @@
             "upcloud:index/gateway:Gateway": 1,
             "upcloud:index/gatewayConnection:GatewayConnection": 0,
             "upcloud:index/gatewayConnectionTunnel:GatewayConnectionTunnel": 0,
+            "upcloud:index/ipAddressPtrRecord:IpAddressPtrRecord": 1,
             "upcloud:index/kubernetesCluster:KubernetesCluster": 1,
             "upcloud:index/kubernetesClusterAuthentication:KubernetesClusterAuthentication": 1,
             "upcloud:index/kubernetesNodeGroup:KubernetesNodeGroup": 1,

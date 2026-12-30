@@ -135,6 +135,11 @@ export const getZones: typeof import("./getZones").getZones = null as any;
 export const getZonesOutput: typeof import("./getZones").getZonesOutput = null as any;
 utilities.lazyLoad(exports, ["getZones","getZonesOutput"], () => require("./getZones"));
 
+export { IpAddressPtrRecordArgs, IpAddressPtrRecordState } from "./ipAddressPtrRecord";
+export type IpAddressPtrRecord = import("./ipAddressPtrRecord").IpAddressPtrRecord;
+export const IpAddressPtrRecord: typeof import("./ipAddressPtrRecord").IpAddressPtrRecord = null as any;
+utilities.lazyLoad(exports, ["IpAddressPtrRecord"], () => require("./ipAddressPtrRecord"));
+
 export { KubernetesClusterArgs, KubernetesClusterState } from "./kubernetesCluster";
 export type KubernetesCluster = import("./kubernetesCluster").KubernetesCluster;
 export const KubernetesCluster: typeof import("./kubernetesCluster").KubernetesCluster = null as any;
@@ -383,6 +388,8 @@ const _module = {
                 return new GatewayConnection(name, <any>undefined, { urn })
             case "upcloud:index/gatewayConnectionTunnel:GatewayConnectionTunnel":
                 return new GatewayConnectionTunnel(name, <any>undefined, { urn })
+            case "upcloud:index/ipAddressPtrRecord:IpAddressPtrRecord":
+                return new IpAddressPtrRecord(name, <any>undefined, { urn })
             case "upcloud:index/kubernetesCluster:KubernetesCluster":
                 return new KubernetesCluster(name, <any>undefined, { urn })
             case "upcloud:index/kubernetesClusterAuthentication:KubernetesClusterAuthentication":
@@ -482,6 +489,7 @@ pulumi.runtime.registerResourceModule("upcloud", "index/floatingIpAddress", _mod
 pulumi.runtime.registerResourceModule("upcloud", "index/gateway", _module)
 pulumi.runtime.registerResourceModule("upcloud", "index/gatewayConnection", _module)
 pulumi.runtime.registerResourceModule("upcloud", "index/gatewayConnectionTunnel", _module)
+pulumi.runtime.registerResourceModule("upcloud", "index/ipAddressPtrRecord", _module)
 pulumi.runtime.registerResourceModule("upcloud", "index/kubernetesCluster", _module)
 pulumi.runtime.registerResourceModule("upcloud", "index/kubernetesClusterAuthentication", _module)
 pulumi.runtime.registerResourceModule("upcloud", "index/kubernetesNodeGroup", _module)

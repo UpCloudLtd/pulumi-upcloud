@@ -37,6 +37,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &GatewayConnection{}
 	case "upcloud:index/gatewayConnectionTunnel:GatewayConnectionTunnel":
 		r = &GatewayConnectionTunnel{}
+	case "upcloud:index/ipAddressPtrRecord:IpAddressPtrRecord":
+		r = &IpAddressPtrRecord{}
 	case "upcloud:index/kubernetesCluster:KubernetesCluster":
 		r = &KubernetesCluster{}
 	case "upcloud:index/kubernetesClusterAuthentication:KubernetesClusterAuthentication":
@@ -192,6 +194,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"upcloud",
 		"index/gatewayConnectionTunnel",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"upcloud",
+		"index/ipAddressPtrRecord",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

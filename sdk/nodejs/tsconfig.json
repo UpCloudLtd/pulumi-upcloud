@@ -48,6 +48,7 @@
         "getZone.ts",
         "getZones.ts",
         "index.ts",
+        "ipAddressPtrRecord.ts",
         "kubernetesCluster.ts",
         "kubernetesClusterAuthentication.ts",
         "kubernetesNodeGroup.ts",
