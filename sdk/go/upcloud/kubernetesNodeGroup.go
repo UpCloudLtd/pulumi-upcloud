@@ -62,6 +62,11 @@ import (
 //			}
 //			// Create a Kubernetes cluster node group
 //			_, err = upcloud.NewKubernetesNodeGroup(ctx, "group", &upcloud.KubernetesNodeGroupArgs{
+//				NodeUpdates: &upcloud.KubernetesNodeGroupNodeUpdatesArgs{
+//					KubernetesPatches: pulumi.Bool(true),
+//					ScheduleDow:       pulumi.String("Sunday"),
+//					ScheduleTime:      pulumi.String("03:00"),
+//				},
 //				Taints: upcloud.KubernetesNodeGroupTaintArray{
 //					&upcloud.KubernetesNodeGroupTaintArgs{
 //						Effect: pulumi.String("NoExecute"),
@@ -140,6 +145,8 @@ type KubernetesNodeGroup struct {
 	NamePrefix pulumi.StringPtrOutput `pulumi:"namePrefix"`
 	// Amount of nodes to provision in the node group.
 	NodeCount pulumi.IntOutput `pulumi:"nodeCount"`
+	// Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
+	NodeUpdates KubernetesNodeGroupNodeUpdatesPtrOutput `pulumi:"nodeUpdates"`
 	// The server plan used for the node group. You can list available plans with `upctl server plans`
 	Plan pulumi.StringOutput `pulumi:"plan"`
 	// You can optionally select SSH keys to be added as authorized keys to the nodes in this node group. This allows you to connect to the nodes via SSH once they are running.
@@ -213,6 +220,8 @@ type kubernetesNodeGroupState struct {
 	NamePrefix *string `pulumi:"namePrefix"`
 	// Amount of nodes to provision in the node group.
 	NodeCount *int `pulumi:"nodeCount"`
+	// Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
+	NodeUpdates *KubernetesNodeGroupNodeUpdates `pulumi:"nodeUpdates"`
 	// The server plan used for the node group. You can list available plans with `upctl server plans`
 	Plan *string `pulumi:"plan"`
 	// You can optionally select SSH keys to be added as authorized keys to the nodes in this node group. This allows you to connect to the nodes via SSH once they are running.
@@ -248,6 +257,8 @@ type KubernetesNodeGroupState struct {
 	NamePrefix pulumi.StringPtrInput
 	// Amount of nodes to provision in the node group.
 	NodeCount pulumi.IntPtrInput
+	// Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
+	NodeUpdates KubernetesNodeGroupNodeUpdatesPtrInput
 	// The server plan used for the node group. You can list available plans with `upctl server plans`
 	Plan pulumi.StringPtrInput
 	// You can optionally select SSH keys to be added as authorized keys to the nodes in this node group. This allows you to connect to the nodes via SSH once they are running.
@@ -293,6 +304,8 @@ type kubernetesNodeGroupArgs struct {
 	NamePrefix *string `pulumi:"namePrefix"`
 	// Amount of nodes to provision in the node group.
 	NodeCount int `pulumi:"nodeCount"`
+	// Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
+	NodeUpdates *KubernetesNodeGroupNodeUpdates `pulumi:"nodeUpdates"`
 	// The server plan used for the node group. You can list available plans with `upctl server plans`
 	Plan string `pulumi:"plan"`
 	// You can optionally select SSH keys to be added as authorized keys to the nodes in this node group. This allows you to connect to the nodes via SSH once they are running.
@@ -329,6 +342,8 @@ type KubernetesNodeGroupArgs struct {
 	NamePrefix pulumi.StringPtrInput
 	// Amount of nodes to provision in the node group.
 	NodeCount pulumi.IntInput
+	// Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
+	NodeUpdates KubernetesNodeGroupNodeUpdatesPtrInput
 	// The server plan used for the node group. You can list available plans with `upctl server plans`
 	Plan pulumi.StringInput
 	// You can optionally select SSH keys to be added as authorized keys to the nodes in this node group. This allows you to connect to the nodes via SSH once they are running.
@@ -478,6 +493,11 @@ func (o KubernetesNodeGroupOutput) NamePrefix() pulumi.StringPtrOutput {
 // Amount of nodes to provision in the node group.
 func (o KubernetesNodeGroupOutput) NodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *KubernetesNodeGroup) pulumi.IntOutput { return v.NodeCount }).(pulumi.IntOutput)
+}
+
+// Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
+func (o KubernetesNodeGroupOutput) NodeUpdates() KubernetesNodeGroupNodeUpdatesPtrOutput {
+	return o.ApplyT(func(v *KubernetesNodeGroup) KubernetesNodeGroupNodeUpdatesPtrOutput { return v.NodeUpdates }).(KubernetesNodeGroupNodeUpdatesPtrOutput)
 }
 
 // The server plan used for the node group. You can list available plans with `upctl server plans`

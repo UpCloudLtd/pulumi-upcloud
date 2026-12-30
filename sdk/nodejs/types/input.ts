@@ -1057,6 +1057,21 @@ export interface KubernetesNodeGroupKubeletArg {
     value: pulumi.Input<string>;
 }
 
+export interface KubernetesNodeGroupNodeUpdates {
+    /**
+     * If set to true, updates include Kubernetes package patch updates (kubeadm, kubectl, kubelet).
+     */
+    kubernetesPatches?: pulumi.Input<boolean | undefined>;
+    /**
+     * The day of the week on which updates are performed. Valid values are `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`, and `daily`.
+     */
+    scheduleDow: pulumi.Input<string>;
+    /**
+     * The time at which updates are applied, in UTC and `HH:MM` format, e.g. `06:00`.
+     */
+    scheduleTime: pulumi.Input<string>;
+}
+
 export interface KubernetesNodeGroupTaint {
     /**
      * Taint effect.
@@ -1752,6 +1767,71 @@ export interface LoadbalancerNodeNetworkIpAddress {
      * Whether the node listens to the traffic
      */
     listen?: pulumi.Input<boolean | undefined>;
+}
+
+export interface ManagedDatabaseIntegrationEndpointPrometheusProperties {
+    /**
+     * Password for the HTTP basic authentication of the Prometheus scrape endpoint.
+     */
+    basicAuthPassword: pulumi.Input<string>;
+    /**
+     * Username for the HTTP basic authentication of the Prometheus scrape endpoint.
+     */
+    basicAuthUsername: pulumi.Input<string>;
+}
+
+export interface ManagedDatabaseIntegrationEndpointRsyslogProperties {
+    /**
+     * CA certificate in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+     */
+    ca?: pulumi.Input<string | undefined>;
+    /**
+     * Client certificate in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+     */
+    cert?: pulumi.Input<string | undefined>;
+    /**
+     * Message format. Available formats are `rfc5424`, `rfc3164` and `custom`. Use `logline` to define the template of the `custom` format.
+     */
+    format: pulumi.Input<string>;
+    /**
+     * Client private key in PEM format. Can be used only if `tls` is `true`. Removing the value forces replacement of the endpoint.
+     */
+    key?: pulumi.Input<string | undefined>;
+    /**
+     * Template of the message. Required if `format` is `custom`. If not set, the value in the API is kept.
+     */
+    logline?: pulumi.Input<string | undefined>;
+    /**
+     * Maximum message size in bytes. If not set, the default value of the API is used.
+     */
+    maxMessageSize?: pulumi.Input<number | undefined>;
+    /**
+     * Port of the syslog server.
+     */
+    port: pulumi.Input<number>;
+    /**
+     * Structured data block for the message. Can be used only if `format` is `rfc5424`. If not set, the value in the API is kept. Set to an empty string to clear the value.
+     */
+    sd?: pulumi.Input<string | undefined>;
+    /**
+     * Hostname or IP address of the syslog server.
+     */
+    server: pulumi.Input<string>;
+    /**
+     * Use TLS when connecting to the syslog server.
+     */
+    tls?: pulumi.Input<boolean | undefined>;
+}
+
+export interface ManagedDatabaseIntegrationLogsProperties {
+    /**
+     * Retention period of the OpenSearch indices in days.
+     */
+    opensearchIndexDaysMax?: pulumi.Input<number | undefined>;
+    /**
+     * Prefix of the OpenSearch indices that the logs are stored in.
+     */
+    opensearchIndexPrefix: pulumi.Input<string>;
 }
 
 export interface ManagedDatabaseMysqlComponent {

@@ -57,6 +57,12 @@ namespace UpCloud.Pulumi.UpCloud
     ///     // Create a Kubernetes cluster node group
     ///     var @group = new UpCloud.KubernetesNodeGroup("group", new()
     ///     {
+    ///         NodeUpdates = new UpCloud.Inputs.KubernetesNodeGroupNodeUpdatesArgs
+    ///         {
+    ///             KubernetesPatches = true,
+    ///             ScheduleDow = "Sunday",
+    ///             ScheduleTime = "03:00",
+    ///         },
     ///         Taints = new[]
     ///         {
     ///             new UpCloud.Inputs.KubernetesNodeGroupTaintArgs
@@ -174,6 +180,12 @@ namespace UpCloud.Pulumi.UpCloud
         /// </summary>
         [Output("nodeCount")]
         public Output<int> NodeCount { get; private set; } = null!;
+
+        /// <summary>
+        /// Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
+        /// </summary>
+        [Output("nodeUpdates")]
+        public Output<Outputs.KubernetesNodeGroupNodeUpdates?> NodeUpdates { get; private set; } = null!;
 
         /// <summary>
         /// The server plan used for the node group. You can list available plans with `upctl server plans`
@@ -327,6 +339,12 @@ namespace UpCloud.Pulumi.UpCloud
         public Input<int> NodeCount { get; set; } = null!;
 
         /// <summary>
+        /// Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
+        /// </summary>
+        [Input("nodeUpdates")]
+        public Input<Inputs.KubernetesNodeGroupNodeUpdatesArgs>? NodeUpdates { get; set; }
+
+        /// <summary>
         /// The server plan used for the node group. You can list available plans with `upctl server plans`
         /// </summary>
         [Input("plan", required: true)]
@@ -449,6 +467,12 @@ namespace UpCloud.Pulumi.UpCloud
         /// </summary>
         [Input("nodeCount")]
         public Input<int>? NodeCount { get; set; }
+
+        /// <summary>
+        /// Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
+        /// </summary>
+        [Input("nodeUpdates")]
+        public Input<Inputs.KubernetesNodeGroupNodeUpdatesGetArgs>? NodeUpdates { get; set; }
 
         /// <summary>
         /// The server plan used for the node group. You can list available plans with `upctl server plans`

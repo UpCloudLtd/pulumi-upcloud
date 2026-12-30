@@ -69,6 +69,10 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &LoadbalancerStaticBackendMember{}
 	case "upcloud:index/managedDatabaseConnectionPool:ManagedDatabaseConnectionPool":
 		r = &ManagedDatabaseConnectionPool{}
+	case "upcloud:index/managedDatabaseIntegration:ManagedDatabaseIntegration":
+		r = &ManagedDatabaseIntegration{}
+	case "upcloud:index/managedDatabaseIntegrationEndpoint:ManagedDatabaseIntegrationEndpoint":
+		r = &ManagedDatabaseIntegrationEndpoint{}
 	case "upcloud:index/managedDatabaseLogicalDatabase:ManagedDatabaseLogicalDatabase":
 		r = &ManagedDatabaseLogicalDatabase{}
 	case "upcloud:index/managedDatabaseMysql:ManagedDatabaseMysql":
@@ -268,6 +272,16 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"upcloud",
 		"index/managedDatabaseConnectionPool",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"upcloud",
+		"index/managedDatabaseIntegration",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"upcloud",
+		"index/managedDatabaseIntegrationEndpoint",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

@@ -18,6 +18,8 @@ import com.pulumi.upcloud.inputs.GetKubernetesClusterArgs;
 import com.pulumi.upcloud.inputs.GetKubernetesClusterPlainArgs;
 import com.pulumi.upcloud.inputs.GetKubernetesKubeconfigArgs;
 import com.pulumi.upcloud.inputs.GetKubernetesKubeconfigPlainArgs;
+import com.pulumi.upcloud.inputs.GetManagedDatabaseComponentsArgs;
+import com.pulumi.upcloud.inputs.GetManagedDatabaseComponentsPlainArgs;
 import com.pulumi.upcloud.inputs.GetManagedDatabaseMysqlSessionsArgs;
 import com.pulumi.upcloud.inputs.GetManagedDatabaseMysqlSessionsPlainArgs;
 import com.pulumi.upcloud.inputs.GetManagedDatabaseOpensearchIndicesArgs;
@@ -47,6 +49,7 @@ import com.pulumi.upcloud.outputs.GetIpAddressesResult;
 import com.pulumi.upcloud.outputs.GetKubernetesClusterResult;
 import com.pulumi.upcloud.outputs.GetKubernetesKubeconfigResult;
 import com.pulumi.upcloud.outputs.GetLoadBalancerDnsChallengeDomainResult;
+import com.pulumi.upcloud.outputs.GetManagedDatabaseComponentsResult;
 import com.pulumi.upcloud.outputs.GetManagedDatabaseMysqlSessionsResult;
 import com.pulumi.upcloud.outputs.GetManagedDatabaseOpensearchIndicesResult;
 import com.pulumi.upcloud.outputs.GetManagedDatabasePostgresqlSessionsResult;
@@ -1555,6 +1558,41 @@ public final class UpcloudFunctions {
      */
     public static CompletableFuture<GetLoadBalancerDnsChallengeDomainResult> getLoadBalancerDnsChallengeDomainPlain(InvokeArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("upcloud:index/getLoadBalancerDnsChallengeDomain:getLoadBalancerDnsChallengeDomain", TypeShape.of(GetLoadBalancerDnsChallengeDomainResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Returns the components of a managed database service. Components describe how to connect to the service, for example, the host and port of the `prometheus` component that is available when the service has a `prometheus` integration.
+     * 
+     */
+    public static Output<GetManagedDatabaseComponentsResult> getManagedDatabaseComponents(GetManagedDatabaseComponentsArgs args) {
+        return getManagedDatabaseComponents(args, InvokeOptions.Empty);
+    }
+    /**
+     * Returns the components of a managed database service. Components describe how to connect to the service, for example, the host and port of the `prometheus` component that is available when the service has a `prometheus` integration.
+     * 
+     */
+    public static CompletableFuture<GetManagedDatabaseComponentsResult> getManagedDatabaseComponentsPlain(GetManagedDatabaseComponentsPlainArgs args) {
+        return getManagedDatabaseComponentsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Returns the components of a managed database service. Components describe how to connect to the service, for example, the host and port of the `prometheus` component that is available when the service has a `prometheus` integration.
+     * 
+     */
+    public static Output<GetManagedDatabaseComponentsResult> getManagedDatabaseComponents(GetManagedDatabaseComponentsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("upcloud:index/getManagedDatabaseComponents:getManagedDatabaseComponents", TypeShape.of(GetManagedDatabaseComponentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Returns the components of a managed database service. Components describe how to connect to the service, for example, the host and port of the `prometheus` component that is available when the service has a `prometheus` integration.
+     * 
+     */
+    public static Output<GetManagedDatabaseComponentsResult> getManagedDatabaseComponents(GetManagedDatabaseComponentsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("upcloud:index/getManagedDatabaseComponents:getManagedDatabaseComponents", TypeShape.of(GetManagedDatabaseComponentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Returns the components of a managed database service. Components describe how to connect to the service, for example, the host and port of the `prometheus` component that is available when the service has a `prometheus` integration.
+     * 
+     */
+    public static CompletableFuture<GetManagedDatabaseComponentsResult> getManagedDatabaseComponentsPlain(GetManagedDatabaseComponentsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("upcloud:index/getManagedDatabaseComponents:getManagedDatabaseComponents", TypeShape.of(GetManagedDatabaseComponentsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Current sessions of a MySQL managed database

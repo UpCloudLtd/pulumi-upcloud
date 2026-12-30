@@ -36,6 +36,11 @@ import * as utilities from "./utilities";
  * });
  * // Create a Kubernetes cluster node group
  * const group = new upcloud.KubernetesNodeGroup("group", {
+ *     nodeUpdates: {
+ *         kubernetesPatches: true,
+ *         scheduleDow: "Sunday",
+ *         scheduleTime: "03:00",
+ *     },
  *     taints: [{
  *         effect: "NoExecute",
  *         key: "taintKey",
@@ -157,6 +162,10 @@ export class KubernetesNodeGroup extends pulumi.CustomResource {
      */
     declare public readonly nodeCount: pulumi.Output<number>;
     /**
+     * Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
+     */
+    declare public readonly nodeUpdates: pulumi.Output<outputs.KubernetesNodeGroupNodeUpdates | undefined>;
+    /**
      * The server plan used for the node group. You can list available plans with `upctl server plans`
      */
     declare public readonly plan: pulumi.Output<string>;
@@ -200,6 +209,7 @@ export class KubernetesNodeGroup extends pulumi.CustomResource {
             resourceInputs["name"] = state?.name;
             resourceInputs["namePrefix"] = state?.namePrefix;
             resourceInputs["nodeCount"] = state?.nodeCount;
+            resourceInputs["nodeUpdates"] = state?.nodeUpdates;
             resourceInputs["plan"] = state?.plan;
             resourceInputs["sshKeys"] = state?.sshKeys;
             resourceInputs["storageEncryption"] = state?.storageEncryption;
@@ -226,6 +236,7 @@ export class KubernetesNodeGroup extends pulumi.CustomResource {
             resourceInputs["name"] = args?.name;
             resourceInputs["namePrefix"] = args?.namePrefix;
             resourceInputs["nodeCount"] = args?.nodeCount;
+            resourceInputs["nodeUpdates"] = args?.nodeUpdates;
             resourceInputs["plan"] = args?.plan;
             resourceInputs["sshKeys"] = args?.sshKeys;
             resourceInputs["storageEncryption"] = args?.storageEncryption;
@@ -283,6 +294,10 @@ export interface KubernetesNodeGroupState {
      * Amount of nodes to provision in the node group.
      */
     nodeCount?: pulumi.Input<number | undefined>;
+    /**
+     * Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
+     */
+    nodeUpdates?: pulumi.Input<inputs.KubernetesNodeGroupNodeUpdates | undefined>;
     /**
      * The server plan used for the node group. You can list available plans with `upctl server plans`
      */
@@ -351,6 +366,10 @@ export interface KubernetesNodeGroupArgs {
      * Amount of nodes to provision in the node group.
      */
     nodeCount: pulumi.Input<number>;
+    /**
+     * Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
+     */
+    nodeUpdates?: pulumi.Input<inputs.KubernetesNodeGroupNodeUpdates | undefined>;
     /**
      * The server plan used for the node group. You can list available plans with `upctl server plans`
      */

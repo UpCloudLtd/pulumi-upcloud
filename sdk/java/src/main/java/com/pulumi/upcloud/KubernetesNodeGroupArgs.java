@@ -10,6 +10,7 @@ import com.pulumi.upcloud.inputs.KubernetesNodeGroupCloudNativePlanArgs;
 import com.pulumi.upcloud.inputs.KubernetesNodeGroupCustomPlanArgs;
 import com.pulumi.upcloud.inputs.KubernetesNodeGroupGpuPlanArgs;
 import com.pulumi.upcloud.inputs.KubernetesNodeGroupKubeletArgArgs;
+import com.pulumi.upcloud.inputs.KubernetesNodeGroupNodeUpdatesArgs;
 import com.pulumi.upcloud.inputs.KubernetesNodeGroupTaintArgs;
 import java.lang.Boolean;
 import java.lang.Integer;
@@ -180,6 +181,21 @@ public final class KubernetesNodeGroupArgs extends com.pulumi.resources.Resource
     }
 
     /**
+     * Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
+     * 
+     */
+    @Import(name="nodeUpdates")
+    private @Nullable Output<KubernetesNodeGroupNodeUpdatesArgs> nodeUpdates;
+
+    /**
+     * @return Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
+     * 
+     */
+    public Optional<Output<KubernetesNodeGroupNodeUpdatesArgs>> nodeUpdates() {
+        return Optional.ofNullable(this.nodeUpdates);
+    }
+
+    /**
      * The server plan used for the node group. You can list available plans with `upctl server plans`
      * 
      */
@@ -267,6 +283,7 @@ public final class KubernetesNodeGroupArgs extends com.pulumi.resources.Resource
         this.name = $.name;
         this.namePrefix = $.namePrefix;
         this.nodeCount = $.nodeCount;
+        this.nodeUpdates = $.nodeUpdates;
         this.plan = $.plan;
         this.sshKeys = $.sshKeys;
         this.storageEncryption = $.storageEncryption;
@@ -516,6 +533,27 @@ public final class KubernetesNodeGroupArgs extends com.pulumi.resources.Resource
          */
         public Builder nodeCount(Integer nodeCount) {
             return nodeCount(Output.of(nodeCount));
+        }
+
+        /**
+         * @param nodeUpdates Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder nodeUpdates(@Nullable Output<KubernetesNodeGroupNodeUpdatesArgs> nodeUpdates) {
+            $.nodeUpdates = nodeUpdates;
+            return this;
+        }
+
+        /**
+         * @param nodeUpdates Schedule for periodic package updates on the nodes of this group. Changing this block replaces the node group.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder nodeUpdates(KubernetesNodeGroupNodeUpdatesArgs nodeUpdates) {
+            return nodeUpdates(Output.of(nodeUpdates));
         }
 
         /**
