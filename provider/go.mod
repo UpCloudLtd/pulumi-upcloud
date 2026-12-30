@@ -3,7 +3,7 @@ module github.com/UpCloudLtd/pulumi-upcloud/provider
 go 1.26.11
 
 require (
-	github.com/UpCloudLtd/terraform-provider-upcloud v0.0.0-20261223104244-782304b602f0
+	github.com/UpCloudLtd/terraform-provider-upcloud v0.0.0-20261229133920-cca3e3c6cf51
 	github.com/hashicorp/terraform-plugin-sdk/v2 v2.40.1
 	github.com/pulumi/pulumi-terraform-bridge/v3 v3.143.0
 )

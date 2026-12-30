@@ -148,6 +148,9 @@
                     "kubelet_args": {
                         "maxItemsOne": false
                     },
+                    "node_updates": {
+                        "maxItemsOne": true
+                    },
                     "ssh_keys": {
                         "maxItemsOne": false
                     },
@@ -360,6 +363,12 @@
             },
             "upcloud_managed_database_connection_pool": {
                 "current": "upcloud:index/managedDatabaseConnectionPool:ManagedDatabaseConnectionPool"
+            },
+            "upcloud_managed_database_integration": {
+                "current": "upcloud:index/managedDatabaseIntegration:ManagedDatabaseIntegration"
+            },
+            "upcloud_managed_database_integration_endpoint": {
+                "current": "upcloud:index/managedDatabaseIntegrationEndpoint:ManagedDatabaseIntegrationEndpoint"
             },
             "upcloud_managed_database_logical_database": {
                 "current": "upcloud:index/managedDatabaseLogicalDatabase:ManagedDatabaseLogicalDatabase"
@@ -881,6 +890,14 @@
             "upcloud_load_balancer_dns_challenge_domain": {
                 "current": "upcloud:index/getLoadBalancerDnsChallengeDomain:getLoadBalancerDnsChallengeDomain"
             },
+            "upcloud_managed_database_components": {
+                "current": "upcloud:index/getManagedDatabaseComponents:getManagedDatabaseComponents",
+                "fields": {
+                    "components": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "upcloud_managed_database_mysql_sessions": {
                 "current": "upcloud:index/getManagedDatabaseMysqlSessions:getManagedDatabaseMysqlSessions",
                 "fields": {
@@ -1075,6 +1092,8 @@
             "upcloud_loadbalancer_resolver": {},
             "upcloud_loadbalancer_static_backend_member": {},
             "upcloud_managed_database_connection_pool": {},
+            "upcloud_managed_database_integration": {},
+            "upcloud_managed_database_integration_endpoint": {},
             "upcloud_managed_database_logical_database": {},
             "upcloud_managed_database_mysql": {},
             "upcloud_managed_database_opensearch": {},
@@ -1127,6 +1146,8 @@
             "upcloud:index/loadbalancerResolver:LoadbalancerResolver": 1,
             "upcloud:index/loadbalancerStaticBackendMember:LoadbalancerStaticBackendMember": 1,
             "upcloud:index/managedDatabaseConnectionPool:ManagedDatabaseConnectionPool": 1,
+            "upcloud:index/managedDatabaseIntegration:ManagedDatabaseIntegration": 1,
+            "upcloud:index/managedDatabaseIntegrationEndpoint:ManagedDatabaseIntegrationEndpoint": 1,
             "upcloud:index/managedDatabaseLogicalDatabase:ManagedDatabaseLogicalDatabase": 1,
             "upcloud:index/managedDatabaseMysql:ManagedDatabaseMysql": 1,
             "upcloud:index/managedDatabaseOpensearch:ManagedDatabaseOpensearch": 1,
@@ -1159,6 +1180,7 @@
             "upcloud:index/getKubernetesCluster:getKubernetesCluster": 1,
             "upcloud:index/getKubernetesKubeconfig:getKubernetesKubeconfig": 1,
             "upcloud:index/getLoadBalancerDnsChallengeDomain:getLoadBalancerDnsChallengeDomain": 1,
+            "upcloud:index/getManagedDatabaseComponents:getManagedDatabaseComponents": 1,
             "upcloud:index/getManagedDatabaseMysqlSessions:getManagedDatabaseMysqlSessions": 0,
             "upcloud:index/getManagedDatabaseOpensearchIndices:getManagedDatabaseOpensearchIndices": 0,
             "upcloud:index/getManagedDatabasePostgresqlSessions:getManagedDatabasePostgresqlSessions": 0,
