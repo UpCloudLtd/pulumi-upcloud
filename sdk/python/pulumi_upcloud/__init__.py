@@ -32,6 +32,7 @@ from .get_storage import *
 from .get_tags import *
 from .get_zone import *
 from .get_zones import *
+from .ip_address_ptr_record import *
 from .kubernetes_cluster import *
 from .kubernetes_cluster_authentication import *
 from .kubernetes_node_group import *
@@ -151,6 +152,14 @@ _utilities.register(
   "fqn": "pulumi_upcloud",
   "classes": {
    "upcloud:index/gatewayConnectionTunnel:GatewayConnectionTunnel": "GatewayConnectionTunnel"
+  }
+ },
+ {
+  "pkg": "upcloud",
+  "mod": "index/ipAddressPtrRecord",
+  "fqn": "pulumi_upcloud",
+  "classes": {
+   "upcloud:index/ipAddressPtrRecord:IpAddressPtrRecord": "IpAddressPtrRecord"
   }
  },
  {
