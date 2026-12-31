@@ -8,7 +8,7 @@
     },
     "dependencies": {
         "@kubernetes/client-node": "^1.4.0",
-        "@pulumi/kubernetes": "^4.32.0",
+        "@pulumi/kubernetes": "^4.35.1",
         "@pulumi/pulumi": "^3.250.0",
         "@upcloud/pulumi-upcloud": "^0.15.0"
     },
